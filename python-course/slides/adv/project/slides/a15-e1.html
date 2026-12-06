@@ -1,6 +1,6 @@
 <section id="a15-e1" class="" data-transition="fade">
 <p class="eyebrow">15차시 · 예제 1</p><h2>CSV 성적 자료 읽기</h2><p class="desc">숫자 칸은 int로 변환</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24">CSV = <span class="st">'''이름,국어,수학,과학</span><br><span class="st">하늘,90,85,77</span><br><span class="st">바다,72,95,88</span><br><span class="st">별,64,70,99'''</span><br>&#160;<br><span class="kw">def</span> load(text):<br>&#160;&#160;&#160;&#160;rows = [l.split(<span class="st">','</span>) <span class="kw">for</span> l <span class="kw">in</span> text.strip().split(<span class="st">'\n'</span>)]<br>&#160;&#160;&#160;&#160;head = rows[<span class="nu">0</span>]<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> [{h: (v <span class="kw">if</span> h == <span class="st">'이름'</span> <span class="kw">else</span> <span class="bi">int</span>(v)) <span class="kw">for</span> h, v <span class="kw">in</span> <span class="bi">zip</span>(head, r)} <span class="kw">for</span> r <span class="kw">in</span> rows[<span class="nu">1</span>:]]<br>data = load(CSV)<br><span class="bi">print</span>(data[<span class="nu">0</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">{'이름': '하늘', '국어': 90, '수학': 85, '과학': 77}</p></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 교실 업무 자동화</p>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
 <aside>숫자 칸은 int로 변환
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.

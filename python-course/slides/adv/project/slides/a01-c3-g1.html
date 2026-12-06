@@ -1,0 +1,14 @@
+<section id="a01-c3-g1" class="" data-transition="fade">
+<p class="eyebrow">01차시 · 개념 3 문법 자세히</p><h2>f-문자열 서식</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">{값:&gt;폭} {값:&lt;폭} {값:^폭}</td><td>폭 칸 안에서 오른쪽·왼쪽·가운데 맞춤</td><td class="tx">f'[{"ab":&gt;5}]' → '[   ab]'</td></tr><tr><td class="tf">{값:.자릿수f}</td><td>소수점 아래 자릿수를 정한다. 반올림해서 보여 준다</td><td class="tx">f'{3.14159:.2f}' → '3.14'</td></tr><tr><td class="tf">{값:,}</td><td>천 단위마다 쉼표를 넣는다</td><td class="tx">f'{1234567:,}' → '1,234,567'</td></tr><tr><td class="tf">{값:0폭d}</td><td>정수를 폭 자리로 맞추고 빈자리를 0으로 채운다</td><td class="tx">f'{7:03d}' → '007'</td></tr><tr><td class="tf">{값:채움^폭}</td><td>콜론 바로 뒤 글자로 빈칸을 채운다</td><td class="tx">f'{"제목":*^8}' → '***제목***'</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· f를 빼먹으면 {값}이 그대로 출력된다</p><p>· 숫자 서식(.2f, d)을 문자열에 쓰면 ValueError</p></div>
+<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
+<aside>문법 자세히
+- {값:&gt;폭} {값:&lt;폭} {값:^폭}: 폭 칸 안에서 오른쪽·왼쪽·가운데 맞춤 (예: f&#x27;[{&quot;ab&quot;:&gt;5}]&#x27; → &#x27;[   ab]&#x27;)
+- {값:.자릿수f}: 소수점 아래 자릿수를 정한다. 반올림해서 보여 준다 (예: f&#x27;{3.14159:.2f}&#x27; → &#x27;3.14&#x27;)
+- {값:,}: 천 단위마다 쉼표를 넣는다 (예: f&#x27;{1234567:,}&#x27; → &#x27;1,234,567&#x27;)
+- {값:0폭d}: 정수를 폭 자리로 맞추고 빈자리를 0으로 채운다 (예: f&#x27;{7:03d}&#x27; → &#x27;007&#x27;)
+- {값:채움^폭}: 콜론 바로 뒤 글자로 빈칸을 채운다 (예: f&#x27;{&quot;제목&quot;:*^8}&#x27; → &#x27;***제목***&#x27;)
+
+자주 하는 실수:
+- f를 빼먹으면 {값}이 그대로 출력된다
+- 숫자 서식(.2f, d)을 문자열에 쓰면 ValueError</aside>
+</section>

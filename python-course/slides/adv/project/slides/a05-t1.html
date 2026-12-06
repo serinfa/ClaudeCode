@@ -1,0 +1,10 @@
+<section id="a05-t1" class="alt" data-transition="fade">
+<p class="eyebrow">05차시 · 용어 정리</p><h2>리스트 심화: 2차원 리스트와 컴프리헨션에서 쓰는 말</h2><table class="tg"><tr class="hd"><th style="width:20%">용어</th><th style="width:48%">뜻</th><th style="width:32%">예</th></tr><tr><td class="tn">슬라이싱 간격</td><td>[시작:끝:간격]의 세 번째 값. 간격만큼 건너뛰며 꺼낸다. 음수면 거꾸로 간다</td><td class="tx">[0, 1, 2, 3, 4][::2] → [0, 2, 4]</td></tr><tr><td class="tn">제자리 변경</td><td>새 자료를 만들지 않고 원본을 직접 바꾸는 것. sort()는 제자리 정렬이고 None을 돌려준다</td><td class="tx">[3, 1].sort() → None</td></tr><tr><td class="tn">행과 열</td><td>2차원 리스트에서 가로줄이 행, 세로줄이 열이다. table[행][열]로 꺼낸다</td><td class="tx">[[1, 2], [3, 4]][0][1] → 2</td></tr><tr><td class="tn">컴프리헨션</td><td>[식 for 변수 in 자료 if 조건] 한 줄로 새 리스트를 만드는 문법</td><td class="tx">[x * 2 for x in range(3)] → [0, 2, 4]</td></tr><tr><td class="tn">반복 가능 (iterable)</td><td>for로 하나씩 꺼낼 수 있는 자료. 리스트, 문자열, range, 딕셔너리 등</td><td class="tx">list('abc') → ['a', 'b', 'c']</td></tr></table>
+<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>용어 정리
+- 슬라이싱 간격: [시작:끝:간격]의 세 번째 값. 간격만큼 건너뛰며 꺼낸다. 음수면 거꾸로 간다 (예: [0, 1, 2, 3, 4][::2] → [0, 2, 4])
+- 제자리 변경: 새 자료를 만들지 않고 원본을 직접 바꾸는 것. sort()는 제자리 정렬이고 None을 돌려준다 (예: [3, 1].sort() → None)
+- 행과 열: 2차원 리스트에서 가로줄이 행, 세로줄이 열이다. table[행][열]로 꺼낸다 (예: [[1, 2], [3, 4]][0][1] → 2)
+- 컴프리헨션: [식 for 변수 in 자료 if 조건] 한 줄로 새 리스트를 만드는 문법 (예: [x * 2 for x in range(3)] → [0, 2, 4])
+- 반복 가능 (iterable): for로 하나씩 꺼낼 수 있는 자료. 리스트, 문자열, range, 딕셔너리 등 (예: list(&#x27;abc&#x27;) → [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;])</aside>
+</section>

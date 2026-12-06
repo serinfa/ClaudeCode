@@ -1,6 +1,6 @@
 <section id="a16-e4" class="alt" data-transition="fade">
 <p class="eyebrow">16차시 · 예제 4</p><h2>생태계 먹이 사슬 퀴즈</h2><p class="desc">과학: 딕셔너리로 관계 표현</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">eats = {<span class="st">'메뚜기'</span>: <span class="st">'풀'</span>, <span class="st">'개구리'</span>: <span class="st">'메뚜기'</span>, <span class="st">'뱀'</span>: <span class="st">'개구리'</span>, <span class="st">'매'</span>: <span class="st">'뱀'</span>}<br><span class="kw">def</span> chain(top):<br>&#160;&#160;&#160;&#160;path = [top]<br>&#160;&#160;&#160;&#160;<span class="kw">while</span> path[-<span class="nu">1</span>] <span class="kw">in</span> eats:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;path.append(eats[path[-<span class="nu">1</span>]])<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">' → '</span>.join(path[::-<span class="nu">1</span>])<br>&#160;<br><span class="bi">print</span>(chain(<span class="st">'매'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">풀 → 메뚜기 → 개구리 → 뱀 → 매</p></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 초등 학습용 프로그램 발표</p>
+<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
 <aside>과학: 딕셔너리로 관계 표현
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.

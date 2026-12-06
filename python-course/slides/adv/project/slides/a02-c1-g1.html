@@ -1,0 +1,14 @@
+<section id="a02-c1-g1" class="" data-transition="fade">
+<p class="eyebrow">02차시 · 개념 1 문법 자세히</p><h2>자주 쓰는 문자열 메서드</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">s.upper() / s.lower()</td><td>모두 대문자 / 모두 소문자로 바꾼 새 문자열</td><td class="tx">'Py'.upper(), 'Py'.lower() → 'PY', 'py'</td></tr><tr><td class="tf">s.strip()</td><td>앞뒤 공백(빈칸·줄바꿈)을 없앤다. 가운데 공백은 그대로</td><td class="tx">'  hi there  '.strip() → 'hi there'</td></tr><tr><td class="tf">s.replace(a, b)</td><td>a를 모두 b로 바꾼 새 문자열</td><td class="tx">'banana'.replace('a', 'o') → 'bonono'</td></tr><tr><td class="tf">s.count(a) / s.find(a)</td><td>a가 나온 횟수 / 처음 나온 위치. 없으면 find는 -1</td><td class="tx">'banana'.count('a'), 'banana'.find('n') → 3, 2</td></tr><tr><td class="tf">s.split(구분자) / 구분자.join(리스트)</td><td>문자열 → 리스트로 나누기 / 리스트 → 문자열로 잇기</td><td class="tx">'a,b'.split(','), '-'.join(['a', 'b']) → ['a', 'b'], 'a-b'</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· join은 구분자 쪽에서 부른다: '-'.join(리스트) (리스트.join 아님)</p><p>· join할 리스트의 원소는 모두 문자열이어야 한다</p></div>
+<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
+<aside>문법 자세히
+- s.upper() / s.lower(): 모두 대문자 / 모두 소문자로 바꾼 새 문자열 (예: &#x27;Py&#x27;.upper(), &#x27;Py&#x27;.lower() → &#x27;PY&#x27;, &#x27;py&#x27;)
+- s.strip(): 앞뒤 공백(빈칸·줄바꿈)을 없앤다. 가운데 공백은 그대로 (예: &#x27;  hi there  &#x27;.strip() → &#x27;hi there&#x27;)
+- s.replace(a, b): a를 모두 b로 바꾼 새 문자열 (예: &#x27;banana&#x27;.replace(&#x27;a&#x27;, &#x27;o&#x27;) → &#x27;bonono&#x27;)
+- s.count(a) / s.find(a): a가 나온 횟수 / 처음 나온 위치. 없으면 find는 -1 (예: &#x27;banana&#x27;.count(&#x27;a&#x27;), &#x27;banana&#x27;.find(&#x27;n&#x27;) → 3, 2)
+- s.split(구분자) / 구분자.join(리스트): 문자열 → 리스트로 나누기 / 리스트 → 문자열로 잇기 (예: &#x27;a,b&#x27;.split(&#x27;,&#x27;), &#x27;-&#x27;.join([&#x27;a&#x27;, &#x27;b&#x27;]) → [&#x27;a&#x27;, &#x27;b&#x27;], &#x27;a-b&#x27;)
+
+자주 하는 실수:
+- join은 구분자 쪽에서 부른다: &#x27;-&#x27;.join(리스트) (리스트.join 아님)
+- join할 리스트의 원소는 모두 문자열이어야 한다</aside>
+</section>

@@ -1,0 +1,14 @@
+<section id="a13-c1-g1" class="" data-transition="fade">
+<p class="eyebrow">13차시 · 개념 1 문법 자세히</p><h2>매개변수의 종류</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">f(1, 2)</td><td>위치 인자: 순서대로 매개변수에 들어간다</td><td class="tx">a=1, b=2</td></tr><tr><td class="tf">f(b=2, a=1)</td><td>키워드 인자: 이름으로 짝을 맞춘다</td><td class="tx">a=1, b=2</td></tr><tr><td class="tf">def f(a, b=10):</td><td>기본값 매개변수. 생략하면 기본값을 쓴다</td><td class="tx">f(1) → b=10</td></tr><tr><td class="tf">def f(*nums):</td><td>인자를 몇 개든 튜플로 받는다</td><td class="tx">total(80, 90, 75) → nums=(80, 90, 75)</td></tr><tr><td class="tf">def f(**opts):</td><td>키워드 인자를 딕셔너리로 받는다</td><td class="tx">f(x=1) → opts={'x': 1}</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 기본값 매개변수는 뒤쪽에: def f(a=1, b)는 SyntaxError</p><p>· *nums 뒤의 매개변수는 키워드로만 넘길 수 있다 (unit='개')</p></div>
+<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<aside>문법 자세히
+- f(1, 2): 위치 인자: 순서대로 매개변수에 들어간다 (예: a=1, b=2)
+- f(b=2, a=1): 키워드 인자: 이름으로 짝을 맞춘다 (예: a=1, b=2)
+- def f(a, b=10):: 기본값 매개변수. 생략하면 기본값을 쓴다 (예: f(1) → b=10)
+- def f(*nums):: 인자를 몇 개든 튜플로 받는다 (예: total(80, 90, 75) → nums=(80, 90, 75))
+- def f(**opts):: 키워드 인자를 딕셔너리로 받는다 (예: f(x=1) → opts={&#x27;x&#x27;: 1})
+
+자주 하는 실수:
+- 기본값 매개변수는 뒤쪽에: def f(a=1, b)는 SyntaxError
+- *nums 뒤의 매개변수는 키워드로만 넘길 수 있다 (unit=&#x27;개&#x27;)</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="a02-c3-g1" class="" data-transition="fade">
+<p class="eyebrow">02차시 · 개념 3 문법 자세히</p><h2>문자와 코드값</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">ord(문자)</td><td>문자의 유니코드 번호</td><td class="tx">ord('A'), ord('a') → 65, 97</td></tr><tr><td class="tf">chr(번호)</td><td>번호에 해당하는 문자</td><td class="tx">chr(66), chr(44032) → 'B', '가'</td></tr><tr><td class="tf">한글 번호</td><td>'가'(44032)부터 11172자가 가나다 순서로 놓여 있다</td><td class="tx">ord('각') - ord('가') → 1</td></tr><tr><td class="tf">문자열 비교 &lt;, &gt;</td><td>앞 글자부터 번호를 비교한다 (사전 순서)</td><td class="tx">'수학' &lt; '수확' → True</td></tr><tr><td class="tf">대문자 &lt; 소문자</td><td>대문자 번호가 소문자보다 작다</td><td class="tx">'Z' &lt; 'a' → True</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· ord에는 글자 한 개만 넣는다: ord('AB')는 TypeError</p></div>
+<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
+<aside>문법 자세히
+- ord(문자): 문자의 유니코드 번호 (예: ord(&#x27;A&#x27;), ord(&#x27;a&#x27;) → 65, 97)
+- chr(번호): 번호에 해당하는 문자 (예: chr(66), chr(44032) → &#x27;B&#x27;, &#x27;가&#x27;)
+- 한글 번호: &#x27;가&#x27;(44032)부터 11172자가 가나다 순서로 놓여 있다 (예: ord(&#x27;각&#x27;) - ord(&#x27;가&#x27;) → 1)
+- 문자열 비교 &lt;, &gt;: 앞 글자부터 번호를 비교한다 (사전 순서) (예: &#x27;수학&#x27; &lt; &#x27;수확&#x27; → True)
+- 대문자 &lt; 소문자: 대문자 번호가 소문자보다 작다 (예: &#x27;Z&#x27; &lt; &#x27;a&#x27; → True)
+
+자주 하는 실수:
+- ord에는 글자 한 개만 넣는다: ord(&#x27;AB&#x27;)는 TypeError</aside>
+</section>

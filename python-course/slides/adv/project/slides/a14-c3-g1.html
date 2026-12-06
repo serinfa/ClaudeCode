@@ -1,0 +1,14 @@
+<section id="a14-c3-g1" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 개념 3 문법 자세히</p><h2>재귀 함수</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">종료 조건</td><td>더 줄일 수 없는 가장 작은 경우. 바로 값을 돌려준다</td><td class="tx">if n == 0: return 1</td></tr><tr><td class="tf">재귀 호출</td><td>같은 함수를 더 작은 입력으로 부른다</td><td class="tx">return n * fact(n - 1)</td></tr><tr><td class="tf">호출 쌓기</td><td>fact(3) → 3 × fact(2) → 3 × 2 × fact(1) …</td><td class="tx">math.factorial(3) → 6</td></tr><tr><td class="tf">RecursionError</td><td>너무 깊이(기본 약 1000번) 부르면 멈춘다</td><td class="tx">fact(5000) → RecursionError</td></tr><tr><td class="tf">반복문으로 바꾸기</td><td>대부분의 재귀는 for·while로도 쓸 수 있다</td><td class="tx">math.prod(range(1, 6)) → 120</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 종료 조건이 없거나 입력이 줄지 않으면 RecursionError</p><p>· fact(-1)처럼 종료 조건을 건너뛰는 입력에 주의</p></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>문법 자세히
+- 종료 조건: 더 줄일 수 없는 가장 작은 경우. 바로 값을 돌려준다 (예: if n == 0: return 1)
+- 재귀 호출: 같은 함수를 더 작은 입력으로 부른다 (예: return n * fact(n - 1))
+- 호출 쌓기: fact(3) → 3 × fact(2) → 3 × 2 × fact(1) … (예: math.factorial(3) → 6)
+- RecursionError: 너무 깊이(기본 약 1000번) 부르면 멈춘다 (예: fact(5000) → RecursionError)
+- 반복문으로 바꾸기: 대부분의 재귀는 for·while로도 쓸 수 있다 (예: math.prod(range(1, 6)) → 120)
+
+자주 하는 실수:
+- 종료 조건이 없거나 입력이 줄지 않으면 RecursionError
+- fact(-1)처럼 종료 조건을 건너뛰는 입력에 주의</aside>
+</section>

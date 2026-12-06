@@ -1,0 +1,14 @@
+<section id="a14-c1-g1" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 개념 1 문법 자세히</p><h2>변수의 범위 (LEGB)</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">지역 (Local)</td><td>함수 안에서 대입한 이름. 함수 안에서만 보인다</td><td class="tx">def f(): x = 'local'</td></tr><tr><td class="tf">감싸는 함수 (Enclosing)</td><td>함수 안의 함수가 바깥 함수의 이름을 읽는다</td><td class="tx">def outer(): y = 1; def inner(): y</td></tr><tr><td class="tf">전역 (Global)</td><td>파일 맨 위 수준의 이름</td><td class="tx">x = 'global'</td></tr><tr><td class="tf">내장 (Built-in)</td><td>파이썬이 기본으로 가진 이름</td><td class="tx">print, len, max</td></tr><tr><td class="tf">찾는 순서 L → E → G → B</td><td>가까운 곳부터 찾고 처음 찾은 것을 쓴다</td><td class="tx">f() 안의 x → 'local'</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 함수 안에서 대입하면 같은 이름이어도 새 지역 변수가 생긴다</p><p>· list = [1, 2]처럼 내장 이름을 덮으면 list()를 못 쓴다</p></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>문법 자세히
+- 지역 (Local): 함수 안에서 대입한 이름. 함수 안에서만 보인다 (예: def f(): x = &#x27;local&#x27;)
+- 감싸는 함수 (Enclosing): 함수 안의 함수가 바깥 함수의 이름을 읽는다 (예: def outer(): y = 1; def inner(): y)
+- 전역 (Global): 파일 맨 위 수준의 이름 (예: x = &#x27;global&#x27;)
+- 내장 (Built-in): 파이썬이 기본으로 가진 이름 (예: print, len, max)
+- 찾는 순서 L → E → G → B: 가까운 곳부터 찾고 처음 찾은 것을 쓴다 (예: f() 안의 x → &#x27;local&#x27;)
+
+자주 하는 실수:
+- 함수 안에서 대입하면 같은 이름이어도 새 지역 변수가 생긴다
+- list = [1, 2]처럼 내장 이름을 덮으면 list()를 못 쓴다</aside>
+</section>

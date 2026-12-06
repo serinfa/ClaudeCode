@@ -1,0 +1,13 @@
+<section id="a02-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">02차시 · 개념 2 문법 자세히</p><h2>문자열은 바꿀 수 없다</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">s[번호] = 값</td><td>문자열 글자는 바꿀 수 없다 → TypeError</td><td class="tx">'python'[0] = 'P' → TypeError</td></tr><tr><td class="tf">s.upper()</td><td>원본은 그대로, 새 문자열을 돌려준다</td><td class="tx">s = 'py'; s.upper(); s → 'py'</td></tr><tr><td class="tf">s = s.메서드()</td><td>바꾼 결과를 쓰려면 다시 대입한다</td><td class="tx">s = s.upper() → s는 'PY'</td></tr><tr><td class="tf">새 문자열 만들기</td><td>슬라이싱과 +로 고친 문자열을 새로 만든다</td><td class="tx">'P' + 'python'[1:] → 'Python'</td></tr><tr><td class="tf">리스트와 비교</td><td>리스트는 가변이라 원소를 바꿀 수 있다</td><td class="tx">a = [1, 2]; a[0] = 9 → [9, 2]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· s.replace(...)만 쓰고 대입하지 않으면 s는 바뀌지 않는다</p></div>
+<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
+<aside>문법 자세히
+- s[번호] = 값: 문자열 글자는 바꿀 수 없다 → TypeError (예: &#x27;python&#x27;[0] = &#x27;P&#x27; → TypeError)
+- s.upper(): 원본은 그대로, 새 문자열을 돌려준다 (예: s = &#x27;py&#x27;; s.upper(); s → &#x27;py&#x27;)
+- s = s.메서드(): 바꾼 결과를 쓰려면 다시 대입한다 (예: s = s.upper() → s는 &#x27;PY&#x27;)
+- 새 문자열 만들기: 슬라이싱과 +로 고친 문자열을 새로 만든다 (예: &#x27;P&#x27; + &#x27;python&#x27;[1:] → &#x27;Python&#x27;)
+- 리스트와 비교: 리스트는 가변이라 원소를 바꿀 수 있다 (예: a = [1, 2]; a[0] = 9 → [9, 2])
+
+자주 하는 실수:
+- s.replace(...)만 쓰고 대입하지 않으면 s는 바뀌지 않는다</aside>
+</section>

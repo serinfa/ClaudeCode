@@ -1,0 +1,14 @@
+<section id="a09-c1-g1" class="" data-transition="fade">
+<p class="eyebrow">09차시 · 개념 1 문법 자세히</p><h2>순회 도구</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">enumerate(자료, start=1)</td><td>(번호, 값) 쌍. start로 시작 번호를 정한다</td><td class="tx">list(enumerate(['가', '나'], start=1)) → [(1, '가'), (2, '나')]</td></tr><tr><td class="tf">zip(A, B)</td><td>같은 자리끼리 묶는다. 짧은 쪽에 맞춰 끝난다</td><td class="tx">list(zip(['하늘', '바다'], [90, 85])) → [('하늘', 90), ('바다', 85)]</td></tr><tr><td class="tf">for i, (a, b) in …</td><td>튜플 안의 튜플도 괄호로 한 번에 나눈다</td><td class="tx">for i, (n, s) in enumerate(zip(…)):</td></tr><tr><td class="tf">range(시작, 끝, 간격)</td><td>끝은 포함하지 않는다</td><td class="tx">list(range(10, 0, -3)) → [10, 7, 4, 1]</td></tr><tr><td class="tf">reversed(자료)</td><td>뒤에서부터 꺼낸다</td><td class="tx">list(reversed([1, 2, 3])) → [3, 2, 1]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· for i in range(len(a)): a[i] 대신 enumerate를 쓰면 더 읽기 쉽다</p><p>· zip은 길이가 다르면 남는 원소를 버린다</p></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>문법 자세히
+- enumerate(자료, start=1): (번호, 값) 쌍. start로 시작 번호를 정한다 (예: list(enumerate([&#x27;가&#x27;, &#x27;나&#x27;], start=1)) → [(1, &#x27;가&#x27;), (2, &#x27;나&#x27;)])
+- zip(A, B): 같은 자리끼리 묶는다. 짧은 쪽에 맞춰 끝난다 (예: list(zip([&#x27;하늘&#x27;, &#x27;바다&#x27;], [90, 85])) → [(&#x27;하늘&#x27;, 90), (&#x27;바다&#x27;, 85)])
+- for i, (a, b) in …: 튜플 안의 튜플도 괄호로 한 번에 나눈다 (예: for i, (n, s) in enumerate(zip(…)):)
+- range(시작, 끝, 간격): 끝은 포함하지 않는다 (예: list(range(10, 0, -3)) → [10, 7, 4, 1])
+- reversed(자료): 뒤에서부터 꺼낸다 (예: list(reversed([1, 2, 3])) → [3, 2, 1])
+
+자주 하는 실수:
+- for i in range(len(a)): a[i] 대신 enumerate를 쓰면 더 읽기 쉽다
+- zip은 길이가 다르면 남는 원소를 버린다</aside>
+</section>

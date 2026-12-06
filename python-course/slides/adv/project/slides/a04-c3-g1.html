@@ -1,0 +1,14 @@
+<section id="a04-c3-g1" class="" data-transition="fade">
+<p class="eyebrow">04차시 · 개념 3 문법 자세히</p><h2>여러 값 입력받기</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">input().split()</td><td>한 줄을 빈칸 기준으로 나눈 문자열 리스트</td><td class="tx">'12 30'.split() → ['12', '30']</td></tr><tr><td class="tf">map(함수, 자료)</td><td>모든 원소에 함수를 적용한다 (결과는 map 객체)</td><td class="tx">list(map(int, ['5', '3'])) → [5, 3]</td></tr><tr><td class="tf">a, b = map(int, …)</td><td>두 수를 한 번에 정수로 받는다</td><td class="tx">a, b = map(int, '12 30'.split())</td></tr><tr><td class="tf">list(map(…))</td><td>결과를 리스트로 바꿔 여러 번 쓸 수 있게 한다</td><td class="tx">list(map(int, '5 3 9'.split())) → [5, 3, 9]</td></tr><tr><td class="tf">split(',')</td><td>빈칸 대신 쉼표로 나눈다</td><td class="tx">'1,2,3'.split(',') → ['1', '2', '3']</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· input()은 문자열: '12' + '30'은 '1230'</p><p>· map 결과는 한 번 쓰면 비어 버린다. 여러 번 쓰려면 list()로</p></div>
+<p class="foot">심화 04차시 · 변수 심화: 자료형, 참조, 입력 처리</p>
+<aside>문법 자세히
+- input().split(): 한 줄을 빈칸 기준으로 나눈 문자열 리스트 (예: &#x27;12 30&#x27;.split() → [&#x27;12&#x27;, &#x27;30&#x27;])
+- map(함수, 자료): 모든 원소에 함수를 적용한다 (결과는 map 객체) (예: list(map(int, [&#x27;5&#x27;, &#x27;3&#x27;])) → [5, 3])
+- a, b = map(int, …): 두 수를 한 번에 정수로 받는다 (예: a, b = map(int, &#x27;12 30&#x27;.split()))
+- list(map(…)): 결과를 리스트로 바꿔 여러 번 쓸 수 있게 한다 (예: list(map(int, &#x27;5 3 9&#x27;.split())) → [5, 3, 9])
+- split(&#x27;,&#x27;): 빈칸 대신 쉼표로 나눈다 (예: &#x27;1,2,3&#x27;.split(&#x27;,&#x27;) → [&#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;])
+
+자주 하는 실수:
+- input()은 문자열: &#x27;12&#x27; + &#x27;30&#x27;은 &#x27;1230&#x27;
+- map 결과는 한 번 쓰면 비어 버린다. 여러 번 쓰려면 list()로</aside>
+</section>

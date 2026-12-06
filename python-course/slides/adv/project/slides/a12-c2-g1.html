@@ -1,0 +1,14 @@
+<section id="a12-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">12차시 · 개념 2 문법 자세히</p><h2>map · filter · any · all</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">map(함수, 자료)</td><td>모든 원소에 함수를 적용</td><td class="tx">list(map(lambda x: x * 10, [3, 8])) → [30, 80]</td></tr><tr><td class="tf">filter(함수, 자료)</td><td>함수 결과가 참인 원소만 남긴다</td><td class="tx">list(filter(lambda x: x % 2 == 0, [3, 8, 12, 5])) → [8, 12]</td></tr><tr><td class="tf">any(조건 for …)</td><td>하나라도 참이면 True</td><td class="tx">any(x &gt; 10 for x in [3, 8, 12]) → True</td></tr><tr><td class="tf">all(조건 for …)</td><td>모두 참이면 True</td><td class="tx">all(x &gt; 0 for x in [3, 8, 12]) → True</td></tr><tr><td class="tf">컴프리헨션으로</td><td>같은 일을 리스트 컴프리헨션으로도 할 수 있다</td><td class="tx">[x * 10 for x in [3, 8]] → [30, 80]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· map·filter 결과는 list()로 바꿔야 내용이 보인다</p><p>· 빈 자료에 all()은 True, any()는 False</p></div>
+<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<aside>문법 자세히
+- map(함수, 자료): 모든 원소에 함수를 적용 (예: list(map(lambda x: x * 10, [3, 8])) → [30, 80])
+- filter(함수, 자료): 함수 결과가 참인 원소만 남긴다 (예: list(filter(lambda x: x % 2 == 0, [3, 8, 12, 5])) → [8, 12])
+- any(조건 for …): 하나라도 참이면 True (예: any(x &gt; 10 for x in [3, 8, 12]) → True)
+- all(조건 for …): 모두 참이면 True (예: all(x &gt; 0 for x in [3, 8, 12]) → True)
+- 컴프리헨션으로: 같은 일을 리스트 컴프리헨션으로도 할 수 있다 (예: [x * 10 for x in [3, 8]] → [30, 80])
+
+자주 하는 실수:
+- map·filter 결과는 list()로 바꿔야 내용이 보인다
+- 빈 자료에 all()은 True, any()는 False</aside>
+</section>

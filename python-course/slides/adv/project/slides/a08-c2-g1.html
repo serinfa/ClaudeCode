@@ -1,0 +1,13 @@
+<section id="a08-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">08차시 · 개념 2 문법 자세히</p><h2>입력 검증 패턴</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">s.isdigit()</td><td>모든 글자가 숫자이면 True</td><td class="tx">'42'.isdigit(), '-3'.isdigit(), '3.5'.isdigit() → True, False, False</td></tr><tr><td class="tf">a &lt;= n &lt;= b</td><td>범위 검사를 한 번에 쓴다</td><td class="tx">1 &lt;= 150 &lt;= 100 → False</td></tr><tr><td class="tf">if not 조건:</td><td>조건이 거짓일 때 (잘못된 입력일 때)</td><td class="tx">not (1 &lt;= 50 &lt;= 100) → False</td></tr><tr><td class="tf">while True: … break</td><td>올바른 값이 들어올 때까지 다시 묻는다</td><td class="tx">if ok: break</td></tr><tr><td class="tf">s.strip()</td><td>검사 전에 앞뒤 공백을 없앤다</td><td class="tx">' 42 '.strip().isdigit() → True</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· isdigit()은 음수·소수를 False로 본다. 필요하면 try-except로 검사</p></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>문법 자세히
+- s.isdigit(): 모든 글자가 숫자이면 True (예: &#x27;42&#x27;.isdigit(), &#x27;-3&#x27;.isdigit(), &#x27;3.5&#x27;.isdigit() → True, False, False)
+- a &lt;= n &lt;= b: 범위 검사를 한 번에 쓴다 (예: 1 &lt;= 150 &lt;= 100 → False)
+- if not 조건:: 조건이 거짓일 때 (잘못된 입력일 때) (예: not (1 &lt;= 50 &lt;= 100) → False)
+- while True: … break: 올바른 값이 들어올 때까지 다시 묻는다 (예: if ok: break)
+- s.strip(): 검사 전에 앞뒤 공백을 없앤다 (예: &#x27; 42 &#x27;.strip().isdigit() → True)
+
+자주 하는 실수:
+- isdigit()은 음수·소수를 False로 본다. 필요하면 try-except로 검사</aside>
+</section>

@@ -1,6 +1,6 @@
 <section id="a15-c3" class="" data-transition="fade">
 <p class="eyebrow">15차시 · 개념 3</p><h2>모둠 편성 알고리즘</h2><div class="cols"><ul class="pts"><li>무작위: shuffle 후 k명씩 자르기</li><li>균형: 점수순 정렬 후 ‘지그재그’로 배정</li><li>지그재그: 1→2→3→3→2→1 모둠 순서로</li><li>모둠 평균이 비슷해지는지 확인</li></ul><div class="side mini"><div class="codebox"><p class="code s28">order = []<br><span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;row = [<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>]<br>&#160;&#160;&#160;&#160;order += row <span class="kw">if</span> r % <span class="nu">2</span> == <span class="nu">0</span> <span class="kw">else</span> row[::-<span class="nu">1</span>]<br><span class="bi">print</span>(order)</p></div><div class="outbox"><p class="out">[1, 2, 3, 3, 2, 1, 1, 2, 3]</p></div></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 교실 업무 자동화</p>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
 <aside>핵심: 무작위: shuffle 후 k명씩 자르기 / 균형: 점수순 정렬 후 ‘지그재그’로 배정 / 지그재그: 1→2→3→3→2→1 모둠 순서로 / 모둠 평균이 비슷해지는지 확인
 
 실행 결과:

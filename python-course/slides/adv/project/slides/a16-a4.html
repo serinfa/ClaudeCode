@@ -1,6 +1,6 @@
 <section id="a16-a4" class="alt" data-transition="fade">
 <p class="eyebrow">16차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">[주제 D] 사회: 지역별 인구 딕셔너리(가상)로 인구가 많은 순 정렬과 전체 대비 비율(%)을 출력하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">pop = {<span class="st">'가동'</span>: <span class="nu">32000</span>, <span class="st">'나동'</span>: <span class="nu">18500</span>, <span class="st">'다동'</span>: <span class="nu">41200</span>, <span class="st">'라동'</span>: <span class="nu">9800</span>}<br>total = <span class="bi">sum</span>(pop.values())<br><span class="kw">for</span> name, p <span class="kw">in</span> <span class="bi">sorted</span>(pop.items(), key=<span class="kw">lambda</span> x: -x[<span class="nu">1</span>]):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{name}<span class="st"> </span>{p:<span class="st">&gt;7,</span>}<span class="st">명 </span>{p / total * <span class="nu">100</span>:<span class="st">5.1f</span>}<span class="st">%'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">다동&#160;&#160;41,200명&#160;&#160;40.6%<br>가동&#160;&#160;32,000명&#160;&#160;31.5%<br>나동&#160;&#160;18,500명&#160;&#160;18.2%<br>라동&#160;&#160;&#160;9,800명&#160;&#160;&#160;9.7%</p></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 초등 학습용 프로그램 발표</p>
+<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
 <aside>[문제 4] [주제 D] 사회: 지역별 인구 딕셔너리(가상)로 인구가 많은 순 정렬과 전체 대비 비율(%)을 출력하라.
 
 예시 답안:

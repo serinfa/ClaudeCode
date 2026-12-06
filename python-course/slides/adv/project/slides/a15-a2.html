@@ -1,6 +1,6 @@
 <section id="a15-a2" class="alt" data-transition="fade">
 <p class="eyebrow">15차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">학생별 국·수·과 점수 딕셔너리에서 과목별 최고점 학생을 구하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">data = {<span class="st">'하늘'</span>: [<span class="nu">90</span>, <span class="nu">85</span>, <span class="nu">77</span>], <span class="st">'바다'</span>: [<span class="nu">72</span>, <span class="nu">95</span>, <span class="nu">88</span>], <span class="st">'별'</span>: [<span class="nu">64</span>, <span class="nu">70</span>, <span class="nu">99</span>]}<br><span class="kw">for</span> i, sub <span class="kw">in</span> <span class="bi">enumerate</span>([<span class="st">'국어'</span>, <span class="st">'수학'</span>, <span class="st">'과학'</span>]):<br>&#160;&#160;&#160;&#160;best = <span class="bi">max</span>(data, key=<span class="kw">lambda</span> n: data[n][i])<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(sub, best, data[best][i])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">국어 하늘 90<br>수학 바다 95<br>과학 별 99</p></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 교실 업무 자동화</p>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
 <aside>[문제 2] 학생별 국·수·과 점수 딕셔너리에서 과목별 최고점 학생을 구하라.
 
 예시 답안:

@@ -1,0 +1,13 @@
+<section id="a11-c3-g1" class="" data-transition="fade">
+<p class="eyebrow">11차시 · 개념 3 문법 자세히</p><h2>정렬 알고리즘</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">a[i], a[i+1] = a[i+1], a[i]</td><td>두 원소의 자리를 바꾼다</td><td class="tx">a = [5, 2] → [2, 5]</td></tr><tr><td class="tf">버블 정렬</td><td>이웃끼리 비교해 큰 값을 뒤로 보낸다. 한 바퀴에 최댓값 하나가 자리 잡는다</td><td class="tx">5 2 4 1 → 2 4 1 5</td></tr><tr><td class="tf">range(len(a)-1, 0, -1)</td><td>비교할 끝 위치를 한 칸씩 줄인다</td><td class="tx">list(range(3, 0, -1)) → [3, 2, 1]</td></tr><tr><td class="tf">선택 정렬</td><td>남은 것 중 가장 작은 값을 골라 앞으로 보낸다</td><td class="tx">min → 맨 앞과 교환</td></tr><tr><td class="tf">조기 종료</td><td>한 바퀴 동안 교환이 없으면 이미 정렬된 것</td><td class="tx">if not swapped: break</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· range(end)에서 i + 1이 범위를 넘지 않는지 확인 (IndexError)</p></div>
+<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
+<aside>문법 자세히
+- a[i], a[i+1] = a[i+1], a[i]: 두 원소의 자리를 바꾼다 (예: a = [5, 2] → [2, 5])
+- 버블 정렬: 이웃끼리 비교해 큰 값을 뒤로 보낸다. 한 바퀴에 최댓값 하나가 자리 잡는다 (예: 5 2 4 1 → 2 4 1 5)
+- range(len(a)-1, 0, -1): 비교할 끝 위치를 한 칸씩 줄인다 (예: list(range(3, 0, -1)) → [3, 2, 1])
+- 선택 정렬: 남은 것 중 가장 작은 값을 골라 앞으로 보낸다 (예: min → 맨 앞과 교환)
+- 조기 종료: 한 바퀴 동안 교환이 없으면 이미 정렬된 것 (예: if not swapped: break)
+
+자주 하는 실수:
+- range(end)에서 i + 1이 범위를 넘지 않는지 확인 (IndexError)</aside>
+</section>

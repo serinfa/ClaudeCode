@@ -1,0 +1,14 @@
+<section id="a09-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">09차시 · 개념 2 문법 자세히</p><h2>누적 패턴 4가지</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">total = 0 → total += x</td><td>합: 0에서 시작해 더해 간다</td><td class="tx">sum([4, 9, 2, 7]) → 22</td></tr><tr><td class="tf">prod = 1 → prod *= x</td><td>곱: 1에서 시작해 곱해 간다</td><td class="tx">math.prod([4, 9, 2, 7]) → 504</td></tr><tr><td class="tf">cnt = 0 → if 조건: cnt += 1</td><td>개수: 조건이 참일 때만 1을 더한다</td><td class="tx">len([x for x in [4, 9, 2, 7] if x % 2 == 1]) → 2</td></tr><tr><td class="tf">best = 첫 원소 → if x &gt; best</td><td>최댓값: 더 큰 값을 만나면 바꾼다</td><td class="tx">max([4, 9, 2, 7]) → 9</td></tr><tr><td class="tf">a, b = 0, 1</td><td>여러 누적 변수를 한 줄에 초기화</td><td class="tx">total, prod = 0, 1</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 곱의 초기값을 0으로 두면 결과가 항상 0</p><p>· 초기화를 반복문 안에 두면 매번 0으로 돌아간다</p></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>문법 자세히
+- total = 0 → total += x: 합: 0에서 시작해 더해 간다 (예: sum([4, 9, 2, 7]) → 22)
+- prod = 1 → prod *= x: 곱: 1에서 시작해 곱해 간다 (예: math.prod([4, 9, 2, 7]) → 504)
+- cnt = 0 → if 조건: cnt += 1: 개수: 조건이 참일 때만 1을 더한다 (예: len([x for x in [4, 9, 2, 7] if x % 2 == 1]) → 2)
+- best = 첫 원소 → if x &gt; best: 최댓값: 더 큰 값을 만나면 바꾼다 (예: max([4, 9, 2, 7]) → 9)
+- a, b = 0, 1: 여러 누적 변수를 한 줄에 초기화 (예: total, prod = 0, 1)
+
+자주 하는 실수:
+- 곱의 초기값을 0으로 두면 결과가 항상 0
+- 초기화를 반복문 안에 두면 매번 0으로 돌아간다</aside>
+</section>

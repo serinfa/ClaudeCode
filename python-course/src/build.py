@@ -110,7 +110,12 @@ def explain_slides(add, sec, tag, sid_base, no, label, title, code, inputs, seen
 
 import ast as _ast
 import math as _math
-from grammar_basic import TERMS, GRAM
+import grammar_basic as _gb
+import grammar_adv as _ga
+from fractions import Fraction as _Fraction
+from datetime import date as _date, timedelta as _timedelta
+TERMS = {**{("b", k): v for k, v in _gb.TERMS.items()}, **{("a", k): v for k, v in _ga.TERMS.items()}}
+GRAM = {**_gb.GRAM, **_ga.GRAM}
 
 TERM_ROWS = 5
 GRAM_ROWS = 5
@@ -121,7 +126,7 @@ def ex_text(ex):
     if ex.startswith("!"):
         return ex[1:]
     try:
-        r = eval(ex, {"math": _math})
+        r = eval(ex, {"math": _math, "Fraction": _Fraction, "date": _date, "timedelta": _timedelta})
         node = _ast.parse(ex, mode="eval").body
         if isinstance(r, tuple) and isinstance(node, _ast.Tuple) and not ex.lstrip().startswith("("):
             shown = ", ".join(repr(x) for x in r)
@@ -133,7 +138,7 @@ def ex_text(ex):
 
 
 def term_slides(add, sec, tag, no, title, foot):
-    rows = TERMS.get(no)
+    rows = TERMS.get((tag[0], no))
     if not rows:
         return
     pages = [rows[i:i + TERM_ROWS] for i in range(0, len(rows), TERM_ROWS)]
@@ -173,8 +178,8 @@ def gram_slides(add, sec, sid_base, no, label, title, foot):
             f'<th style="width:30%">예 → 결과</th></tr>{trs}</table>{warn}', foot, notes))
 
 
-def md_terms(no):
-    rows = TERMS.get(no)
+def md_terms(pre, no):
+    rows = TERMS.get((pre, no))
     if not rows:
         return ""
     esc = lambda t: t.replace("|", "\\|")
@@ -498,7 +503,7 @@ def build_deck(mod, outdir):
             "", f"{no}차시 도입. 지난 차시 과제를 2~3명 발표시키고 학습 목표를 함께 읽는다."))
         sections[f"s{no}"] = {"description": f"{no}차시 {s['title']}", "start": sid}
         seen = set()
-        if pre == "b":
+        if True:
             term_slides(add, sec, tag, no, s["title"], foot)
         # concepts
         for ci, c in enumerate(s["concepts"], 1):
@@ -521,7 +526,7 @@ def build_deck(mod, outdir):
             gram_slides(add, sec, sid, no, f"개념 {ci}", c["title"], foot)
             if c.get("code"):
                 explain_slides(add, sec, tag, sid, no, f"개념 {ci}", c["title"], c["code"], c.get("inputs"), seen, foot,
-                               words=not (pre == "b" and sid in GRAM))
+                               words=sid not in GRAM)
         # examples
         for ei, e in enumerate(s["examples"], 1):
             sid = f"{tag}-e{ei}"
@@ -625,8 +630,8 @@ def build_notebooks(mod, outdir):
             sol = kind == "해설"
             cells = [md(head)]
             seen = set()
-            if md_terms(no) and C["id"] == "basic":
-                cells.append(md(md_terms(no)))
+            if md_terms(C["id"][0], no):
+                cells.append(md(md_terms(C["id"][0], no)))
             cells.append(md("## 1. 개념"))
             for ci, c in enumerate(s["concepts"], 1):
                 cells.append(md(f"### {c['title']}\n" + "\n".join(f"- {p}" for p in c["points"])))
@@ -683,8 +688,8 @@ def build_guide(mod, path):
         no = s["no"]
         L += ["---", "", f"## {s['no']:02d}차시. {s['title']}", "", f"교재: {s['book']}", "", "**학습 목표**", ""]
         L += [f"{i}. {g}" for i, g in enumerate(s["goals"], 1)]
-        if md_terms(no) and C["id"] == "basic":
-            L += ["", md_terms(no)]
+        if md_terms(C["id"][0], no):
+            L += ["", md_terms(C["id"][0], no)]
         L += ["", "### 개념", ""]
         seen = set()
         for ci, c in enumerate(s["concepts"], 1):

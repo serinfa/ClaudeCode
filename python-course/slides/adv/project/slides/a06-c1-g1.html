@@ -1,0 +1,14 @@
+<section id="a06-c1-g1" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 개념 1 문법 자세히</p><h2>딕셔너리 순회와 빈도 세기</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">for k in d:</td><td>키를 하나씩 꺼낸다</td><td class="tx">list({'a': 1, 'b': 2}) → ['a', 'b']</td></tr><tr><td class="tf">d.values() / d.items()</td><td>값만 / (키, 값) 쌍으로 꺼낸다</td><td class="tx">list({'a': 1}.items()) → [('a', 1)]</td></tr><tr><td class="tf">d.get(키, 기본값)</td><td>키가 없으면 기본값을 돌려준다 (에러 없음)</td><td class="tx">{'a': 1}.get('z', 0) → 0</td></tr><tr><td class="tf">d[x] = d.get(x, 0) + 1</td><td>빈도 세기 패턴: 처음이면 0에서 시작</td><td class="tx">cnt['짜장'] → 1, 2, 3 …</td></tr><tr><td class="tf">sorted(d.items(), key=…)</td><td>값 기준 정렬</td><td class="tx">sorted({'a': 3, 'b': 1}.items(), key=lambda kv: kv[1]) → [('b', 1), ('a', 3)]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· d[없는 키]로 읽으면 KeyError: get을 쓴다</p><p>· 키에 리스트는 쓸 수 없다 (가변이라 TypeError)</p></div>
+<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<aside>문법 자세히
+- for k in d:: 키를 하나씩 꺼낸다 (예: list({&#x27;a&#x27;: 1, &#x27;b&#x27;: 2}) → [&#x27;a&#x27;, &#x27;b&#x27;])
+- d.values() / d.items(): 값만 / (키, 값) 쌍으로 꺼낸다 (예: list({&#x27;a&#x27;: 1}.items()) → [(&#x27;a&#x27;, 1)])
+- d.get(키, 기본값): 키가 없으면 기본값을 돌려준다 (에러 없음) (예: {&#x27;a&#x27;: 1}.get(&#x27;z&#x27;, 0) → 0)
+- d[x] = d.get(x, 0) + 1: 빈도 세기 패턴: 처음이면 0에서 시작 (예: cnt[&#x27;짜장&#x27;] → 1, 2, 3 …)
+- sorted(d.items(), key=…): 값 기준 정렬 (예: sorted({&#x27;a&#x27;: 3, &#x27;b&#x27;: 1}.items(), key=lambda kv: kv[1]) → [(&#x27;b&#x27;, 1), (&#x27;a&#x27;, 3)])
+
+자주 하는 실수:
+- d[없는 키]로 읽으면 KeyError: get을 쓴다
+- 키에 리스트는 쓸 수 없다 (가변이라 TypeError)</aside>
+</section>
