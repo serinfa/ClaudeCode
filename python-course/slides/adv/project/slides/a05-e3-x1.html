@@ -1,0 +1,8 @@
+<section id="a05-e3-x1" class="" data-transition="fade">
+<p class="eyebrow">05차시 · 예제 3 코드 풀이</p><h2>[[0]*3]*3 의 함정</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">bad</td><td>변수</td><td>잘못 만든 2차원 리스트 · 처음 값 [[0] * 3] * 3 → 마지막 값 [[1, 0, 0], [1, 0, 0]… (리스트 list)</td></tr><tr><td style="color:var(--accent)">good</td><td>변수</td><td>올바른 2차원 리스트 · 처음 값 [[0] * 3 for _ in… → 마지막 값 [[1, 0, 0], [0, 0, 0]… (리스트 list)</td></tr><tr><td style="color:var(--accent)">_</td><td>임시 변수</td><td>컴프리헨션 안에서 range(3)의 값을 하나씩 받음</td></tr></table>
+<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>코드 풀이
+- bad (변수): 잘못 만든 2차원 리스트 · 처음 값 [[0] * 3] * 3 → 마지막 값 [[1, 0, 0], [1, 0, 0]… (리스트 list)
+- good (변수): 올바른 2차원 리스트 · 처음 값 [[0] * 3 for _ in… → 마지막 값 [[1, 0, 0], [0, 0, 0]… (리스트 list)
+- _ (임시 변수): 컴프리헨션 안에서 range(3)의 값을 하나씩 받음</aside>
+</section>

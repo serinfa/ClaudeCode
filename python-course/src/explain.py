@@ -1,0 +1,253 @@
+# -*- coding: utf-8 -*-
+"""코드 한 조각을 분석해 ‘코드 풀이’ 표(항목, 종류, 설명)를 만든다.
+
+명령어·문법은 glossary.G에서, 변수는 AST 분석 + 실제 실행 결과(마지막 값)로 설명한다.
+"""
+import ast
+import builtins
+import contextlib
+import io
+import keyword
+import tokenize
+
+from glossary import G, VAR_MEANING
+
+G.setdefault("키워드 인자", ("함수 옵션", "함수(이름=값): 이름을 붙여 값을 넘긴다. 예: sep='-', reverse=True"))
+G.setdefault("*나머지", ("언패킹", "*이름: 남은 값을 모두 모아 받는다 (함수 매개변수면 가변 인자)"))
+
+MODULES = {"math", "random", "fractions", "datetime"}
+
+
+def _final_namespace(code, inputs):
+    vals = list(inputs or [])
+    ns = {"__name__": "__main__"}
+    old = builtins.input
+
+    def fake(prompt=""):
+        if not vals:
+            raise RuntimeError("no input")
+        return vals.pop(0)
+
+    builtins.input = fake
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            exec(compile(code, "<cell>", "exec"), ns)
+    except Exception:  # noqa: BLE001 - 에러를 보여 주는 예제도 있다
+        pass
+    finally:
+        builtins.input = old
+    return ns
+
+
+def _short(v, n=22):
+    s = repr(v)
+    if isinstance(v, (range, type(len))) or callable(v):
+        return None
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+TYPE_KO = {"int": "정수 int", "float": "실수 float", "str": "문자열 str", "list": "리스트 list",
+           "dict": "딕셔너리 dict", "tuple": "튜플 tuple", "bool": "불리언 bool", "set": "집합 set",
+           "NoneType": "None", "Fraction": "분수 Fraction", "date": "날짜 date"}
+
+
+def _unparse(node, n=24):
+    s = ast.unparse(node)
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+def _term_rows(code):
+    """(pos, key) 목록: 명령어·연산자·문법 요소가 처음 나오는 위치."""
+    found = {}
+
+    def add(pos, key):
+        if key in G and key not in found:
+            found[key] = pos
+
+    try:
+        toks = list(tokenize.generate_tokens(io.StringIO(code + "\n").readline))
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        toks = []
+    depth = 0
+    prev = [None, None]  # 직전 두 토큰
+    for t in toks:
+        pos = t.start
+        name = tokenize.tok_name.get(t.type, "")
+        if t.type == tokenize.COMMENT:
+            add(pos, "#")
+        elif name == "FSTRING_START" or (t.type == tokenize.STRING and t.string[:1] in "fF"):
+            add(pos, "f-문자열")
+        elif t.type == tokenize.STRING:
+            add(pos, "따옴표")
+        elif t.type == tokenize.INDENT:
+            add(pos, "들여쓰기")
+        elif t.type == tokenize.NAME:
+            p1 = prev[1]
+            if p1 is not None and p1.string == ".":
+                mod = prev[0].string if prev[0] is not None else ""
+                if f"{mod}.{t.string}" in G:
+                    add(pos, f"{mod}.{t.string}")
+                elif "." + t.string in G:
+                    add(pos, "." + t.string)
+            elif keyword.iskeyword(t.string) or t.string in ("True", "False", "None"):
+                add(pos, t.string)
+            elif t.string in MODULES:
+                add(pos, t.string)
+            elif t.string in G and t.string in dir(builtins):
+                add(pos, t.string)
+            elif t.string in ("Fraction", "date", "timedelta"):
+                add(pos, t.string)
+        elif t.type == tokenize.OP:
+            s = t.string
+            if s in "([{":
+                depth += 1
+            elif s in ")]}":
+                depth -= 1
+            elif s == "=":
+                add(pos, "키워드 인자" if depth > 0 else "=")
+            elif s == "*" and prev[1] is not None and prev[1].string in ("(", ",", "=") :
+                add(pos, "*나머지")
+            elif s in G:
+                add(pos, s)
+        if t.type not in (tokenize.NL, tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT, tokenize.COMMENT):
+            prev = [prev[1], t]
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        tree = None
+    if tree is not None:
+        for n in ast.walk(tree):
+            pos = (getattr(n, "lineno", 0), getattr(n, "col_offset", 0))
+            if isinstance(n, ast.Subscript):
+                add(pos, "슬라이싱" if isinstance(n.slice, ast.Slice) else "인덱스")
+            elif isinstance(n, ast.List) and isinstance(n.ctx, ast.Load):
+                add(pos, "리스트")
+            elif isinstance(n, ast.Dict):
+                add(pos, "딕셔너리")
+            elif isinstance(n, ast.Set):
+                add(pos, "집합")
+            elif isinstance(n, (ast.ListComp, ast.GeneratorExp, ast.DictComp)):
+                add(pos, "컴프리헨션")
+            elif isinstance(n, ast.Return) and isinstance(n.value, ast.Tuple):
+                add(pos, "튜플")
+    return sorted(found.items(), key=lambda kv: kv[1])
+
+
+def _display(key):
+    kind = G[key][0]
+    if kind in ("내장 함수", "math 함수", "random 함수") or key in ("Fraction", "date", "timedelta"):
+        return key + "()"
+    if key.startswith("."):
+        return key + "()"
+    return key
+
+
+def _var_rows(code, ns):
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return []
+    rows, seen = [], set()
+    parents = {}
+    for p in ast.walk(tree):
+        for c in ast.iter_child_nodes(p):
+            parents[c] = p
+
+    def enclosing_fn(node):
+        while node in parents:
+            node = parents[node]
+            if isinstance(node, ast.FunctionDef):
+                return node.name
+        return None
+
+    def final(name, fn):
+        if fn or name not in ns:
+            return ""
+        v = ns[name]
+        s = _short(v)
+        if s is None:
+            return ""
+        return f" → 마지막 값 {s} ({TYPE_KO.get(type(v).__name__, type(v).__name__)})"
+
+    def add(pos, name, kind, desc):
+        if name in seen or name.startswith("__"):
+            return
+        seen.add(name)
+        rows.append((pos, name, kind, desc))
+
+    def names_in(target):
+        if isinstance(target, ast.Name):
+            return [target]
+        if isinstance(target, (ast.Tuple, ast.List)):
+            out = []
+            for e in target.elts:
+                out += names_in(e.value if isinstance(e, ast.Starred) else e)
+            return out
+        return []
+
+    for n in ast.walk(tree):
+        pos = (getattr(n, "lineno", 0), getattr(n, "col_offset", 0))
+        if isinstance(n, ast.FunctionDef):
+            args = [a.arg for a in n.args.args] + ([("*" + n.args.vararg.arg)] if n.args.vararg else [])
+            has_ret = any(isinstance(x, ast.Return) and x.value is not None for x in ast.walk(n))
+            add(pos, n.name, "함수(직접 만듦)",
+                f"def로 만든 함수 · 매개변수 ({', '.join(args) or '없음'}) · " +
+                ("결과를 return으로 돌려줌" if has_ret else "출력만 하고 돌려주는 값 없음"))
+            for a in n.args.args + ([n.args.vararg] if n.args.vararg else []) + n.args.kwonlyargs:
+                m = VAR_MEANING.get(a.arg)
+                add((a.lineno, a.col_offset), a.arg, "매개변수",
+                    f"함수 {n.name}의 매개변수{f'({m})' if m else ''}: 호출할 때 넘겨준 값을 받는다")
+        elif isinstance(n, ast.For):
+            for t in names_in(n.target):
+                m = VAR_MEANING.get(t.id)
+                add((t.lineno, t.col_offset), t.id, "반복 변수",
+                    f"{f'{m} · ' if m else ''}{_unparse(n.iter)}의 값을 하나씩 받으며 반복")
+        elif isinstance(n, ast.comprehension):
+            for t in names_in(n.target):
+                add((t.lineno, t.col_offset), t.id, "임시 변수",
+                    f"컴프리헨션 안에서 {_unparse(n.iter)}의 값을 하나씩 받음")
+        elif isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            targets = n.targets if isinstance(n, ast.Assign) else [n.target]
+            fn = enclosing_fn(n)
+            for tg in targets:
+                multi = isinstance(tg, (ast.Tuple, ast.List))
+                for t in names_in(tg):
+                    m = VAR_MEANING.get(t.id)
+                    head = f"{m} · " if m else ""
+                    where = f"함수 {fn} 안의 지역 변수 · " if fn else ""
+                    if multi:
+                        src = f"여러 값을 나눠 받음: {_unparse(n.value, 18)}"
+                    elif isinstance(n, ast.AugAssign):
+                        src = "기존 값을 갱신"
+                    else:
+                        src = f"처음 값 {_unparse(n.value, 18)}"
+                    fin = final(t.id, fn)
+                    if not multi and not isinstance(n, ast.AugAssign) and t.id in ns and _short(ns[t.id]) == _unparse(n.value, 18):
+                        fin = f" ({TYPE_KO.get(type(ns[t.id]).__name__, type(ns[t.id]).__name__)})"
+                    add((t.lineno, t.col_offset), t.id, "변수", head + where + src + fin)
+        elif isinstance(n, ast.Global):
+            for g in n.names:
+                pass
+        elif isinstance(n, ast.ImportFrom) or isinstance(n, ast.Import):
+            for a in n.names:
+                if a.asname:
+                    add(pos, a.asname, "별명", f"{a.name}을(를) 짧게 부르는 이름 (as)")
+        elif isinstance(n, ast.ExceptHandler) and n.name:
+            add(pos, n.name, "변수", "except … as e: 발생한 에러 정보를 담는다")
+    rows.sort(key=lambda r: r[0])
+    return [(name, kind, desc) for _, name, kind, desc in rows]
+
+
+def explain(code, inputs=None, seen=None):
+    """코드 풀이 행 목록 [(항목, 종류, 설명)]. seen에 있는 용어는 건너뛴다(같은 차시 중복 방지)."""
+    ns = _final_namespace(code, inputs)
+    rows = []
+    for key, _ in _term_rows(code):
+        if seen is not None:
+            if key in seen:
+                continue
+            seen.add(key)
+        kind, desc = G[key]
+        rows.append((_display(key), kind, desc))
+    var_rows = _var_rows(code, ns)
+    return rows, var_rows

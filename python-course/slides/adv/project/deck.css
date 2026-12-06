@@ -66,6 +66,9 @@ ol.goals { font-size:30px; line-height:1.45; margin:0; padding-left:40px; color:
 .wcard .txt { font-size:30px; line-height:1.5; }
 .next { font-size:28px; color:var(--body); margin-top:8px; }
 /* tables */
+table.xp { font-size:27px; width:100%; color:var(--ink); }
+.xp td, .xp th { padding:9px 14px; }
+.xp tr.hd { background:var(--soft); }
 table.syl { font-size:30px; width:100%; color:var(--ink); }
 .cover-sub { font-size:36px; color:#C9D3DB; }
 .cover-meta { font-size:26px; color:#9DB0BF; }
