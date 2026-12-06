@@ -26,6 +26,7 @@
   "order": [
     "cover",
     "agenda",
+    "survey-pre",
     "s1-what",
     "s1-roles",
     "s1-jobs",
@@ -60,7 +61,8 @@
     "s4-saf",
     "s4-missions",
     "s4-graph",
-    "s5-share"
+    "s5-share",
+    "survey-post"
   ],
   "sections": {
     "build": {
