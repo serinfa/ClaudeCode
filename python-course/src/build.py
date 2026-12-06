@@ -1,0 +1,470 @@
+# -*- coding: utf-8 -*-
+"""Build slides (Slides artifact files), Colab notebooks and teacher guides from content_*.py.
+
+usage: python3 build.py [out_dir]   (기본값: python-course/ — slides/, notebooks/, guide_*.md 생성)
+"""
+import html
+import io
+import json
+import keyword
+import os
+import re
+import sys
+import tokenize
+import unicodedata
+
+import content_adv
+import content_basic
+from runner import run
+
+NOW = "2026-12-06T10:09:28Z"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = sys.argv[1] if len(sys.argv) > 1 else ROOT
+
+THEMES = {
+    "basic": dict(accent="#B5531A", accent_soft="#F3E3D3", label="기초"),
+    "adv": dict(accent="#1F6A72", accent_soft="#D7E9E8", label="심화"),
+}
+BUILTINS = {"print", "len", "range", "input", "int", "float", "str", "list", "dict", "set", "tuple",
+            "sum", "max", "min", "abs", "round", "sorted", "type", "bool", "divmod", "enumerate",
+            "zip", "map", "filter", "any", "all", "ord", "chr", "bin", "hex", "pow", "repr", "id",
+            "isinstance", "reversed", "help"}
+
+
+def w(s):
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in s)
+
+
+def esc_line(s):
+    """Escape text and keep indentation / runs of spaces (single spaces stay breakable)."""
+    s = html.escape(s, quote=False)
+    s = re.sub(r"^ +", lambda m: "&#160;" * len(m.group()), s)
+    s = re.sub(r" {2,}", lambda m: "&#160;" * len(m.group()), s)
+    return s
+
+
+# ------------------------------------------------------------------ highlighting
+def highlight(code):
+    lines = code.split("\n")
+    colors = [[None] * len(l) for l in lines]
+    try:
+        toks = list(tokenize.generate_tokens(io.StringIO(code + "\n").readline))
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        toks = []
+    for t in toks:
+        cls = None
+        if t.type == tokenize.COMMENT:
+            cls = "cm"
+        elif t.type == tokenize.STRING:
+            cls = "st"
+        elif t.type == tokenize.NUMBER:
+            cls = "nu"
+        elif t.type == tokenize.NAME and keyword.iskeyword(t.string):
+            cls = "kw"
+        elif t.type == tokenize.NAME and t.string in BUILTINS:
+            cls = "bi"
+        if not cls:
+            continue
+        (sr, sc), (er, ec) = t.start, t.end
+        for r in range(sr, er + 1):
+            if r - 1 >= len(lines):
+                break
+            a = sc if r == sr else 0
+            b = ec if r == er else len(lines[r - 1])
+            for i in range(a, min(b, len(lines[r - 1]))):
+                colors[r - 1][i] = cls
+    # f-strings in py3.12 tokenize into parts; colour FSTRING_MIDDLE/END too
+    for t in toks:
+        if tokenize.tok_name.get(t.type, "").startswith("FSTRING"):
+            (sr, sc), (er, ec) = t.start, t.end
+            if sr == er and sr - 1 < len(lines):
+                for i in range(sc, min(ec, len(lines[sr - 1]))):
+                    colors[sr - 1][i] = "st"
+    out = []
+    for line, cl in zip(lines, colors):
+        parts, cur, buf = [], None, ""
+        for ch, c in zip(line, cl):
+            if c != cur:
+                if buf:
+                    parts.append((cur, buf))
+                cur, buf = c, ""
+            buf += ch
+        if buf:
+            parts.append((cur, buf))
+        html_line = ""
+        lead = True
+        for c, txt in parts:
+            if lead:
+                m = re.match(r"^ +", txt)
+                if m:
+                    html_line += "&#160;" * len(m.group())
+                    txt = txt[len(m.group()):]
+                if txt:
+                    lead = False
+            t = html.escape(txt, quote=False)
+            t = re.sub(r" {2,}", lambda m: "&#160;" * len(m.group()), t)
+            html_line += f'<span class="{c}">{t}</span>' if c else t
+        out.append(html_line or "&#160;")
+    return "<br>".join(out)
+
+
+def out_html(text, max_lines=14):
+    lines = text.split("\n") if text else ["(출력 없음)"]
+    if len(lines) > max_lines:
+        lines = lines[:max_lines - 1] + ["… (이하 생략)"]
+    return "<br>".join(esc_line(l) or "&#160;" for l in lines)
+
+
+def code_block(code, output, inputs=None, wide=False):
+    """Return html for code + output, choosing side-by-side or stacked layout."""
+    cl = code.split("\n")
+    ol = (output or "").split("\n")
+    cw = max(w(l) for l in cl)
+    ow = max(w(l) for l in ol) if output else 0
+    n = max(len(cl), min(len(ol), 14))
+    csize = 32 if n <= 6 else 28 if n <= 10 else 26 if n <= 12 else 24
+    if cw > 58 or ow > 44:
+        csize = min(csize, 28)
+    stacked = cw > 58 or ow > 44
+    if stacked and (len(cl) + min(len(ol), 14)) > 15:
+        stacked = False
+    if stacked and len(cl) + min(len(ol), 14) > 11:
+        csize = min(csize, 24)
+    inp = ""
+    if inputs:
+        inp = f'<p class="inp">입력 예시: {html.escape(" / ".join(inputs))}</p>'
+    lay = "stack" if stacked else "side"
+    return (f'<div class="run {lay}">'
+            f'<div class="codebox"><p class="lbl">코드</p><p class="code s{csize}">{highlight(code)}</p></div>'
+            f'<div class="outbox"><p class="lbl">실행 결과</p><p class="out s{csize}">{out_html(output)}</p>{inp}</div>'
+            f"</div>")
+
+
+# ------------------------------------------------------------------ deck css
+def deck_css(t):
+    return f"""
+:root {{ --ink:#172A3A; --paper:#F7F5EF; --paper2:#EDE9DF; --accent:{t['accent']}; --soft:{t['accent_soft']};
+  --body:#45515E; --code:#1B2733; --codeink:#E6EDF3; }}
+section {{ padding:104px 128px 150px; background:var(--paper); color:var(--ink);
+  font-family:'IBM Plex Sans KR', Arial, sans-serif; display:flex; flex-direction:column; gap:20px; }}
+section.dark {{ background:var(--ink); color:#F4F1E8; justify-content:center; }}
+section.alt {{ background:var(--paper2); }}
+.eyebrow {{ font-size:24px; font-weight:600; color:var(--accent); letter-spacing:2px; }}
+section.dark .eyebrow {{ color:#F2B880; }}
+h1 {{ font-size:88px; font-weight:700; line-height:1.12; margin:0; }}
+h2 {{ font-size:54px; font-weight:700; line-height:1.15; margin:0; }}
+h3 {{ font-size:34px; font-weight:600; margin:0; line-height:1.3; }}
+p {{ margin:0; }}
+.lead {{ font-size:32px; color:var(--body); line-height:1.45; }}
+section.dark .lead {{ color:#C9D3DB; }}
+.desc {{ font-size:30px; color:var(--body); }}
+.foot {{ position:absolute; left:128px; bottom:56px; width:1664px; font-size:24px; color:#7A8590; }}
+section.dark .foot {{ color:#9DB0BF; }}
+/* code */
+.run {{ display:flex; gap:28px; margin-top:8px; }}
+.run.side {{ flex-direction:row; align-items:stretch; }}
+.run.side .codebox {{ flex:1.35; }}
+.run.side .outbox {{ flex:1; }}
+.run.stack {{ flex-direction:column; gap:16px; }}
+.codebox {{ background:var(--code); border-radius:16px; padding:24px 30px; display:flex; flex-direction:column; gap:10px; }}
+.outbox {{ background:#FBFAF6; border:2px solid #CFC8B8; border-radius:16px; padding:24px 30px; display:flex; flex-direction:column; gap:10px; }}
+.lbl {{ font-size:24px; font-weight:600; color:#8FA3B5; letter-spacing:1px; }}
+.outbox .lbl {{ color:#7A6E58; }}
+.code {{ font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace; color:var(--codeink); line-height:1.42; }}
+.code.s26 {{ font-size:26px; }}
+.code.s24 {{ font-size:24px; }}
+.code.s28 {{ font-size:28px; }}
+.code.s32 {{ font-size:32px; }}
+.out.s32 {{ font-size:30px; }} .out.s28 {{ font-size:26px; }}
+.out {{ font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace; font-size:24px; line-height:1.42; color:var(--ink); }}
+.inp {{ font-size:24px; color:var(--accent); }}
+.kw {{ color:#7DCFFF; }} .st {{ color:#F2C57C; }} .cm {{ color:#8A9BAD; }} .nu {{ color:#C3A6FF; }} .bi {{ color:#9CE5A8; }}
+/* concept */
+.cols {{ display:flex; gap:48px; align-items:flex-start; }}
+.cols .pts {{ flex:1; }}
+.cols .side {{ flex:1.15; display:flex; flex-direction:column; gap:16px; }}
+ul.pts {{ font-size:30px; line-height:1.45; color:var(--ink); margin:0; padding-left:36px; display:flex; flex-direction:column; gap:14px; }}
+.grid4 {{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:12px; }}
+.card {{ background:#FFFFFF; border-left:8px solid var(--accent); border-radius:12px; padding:28px 32px; }}
+.card .txt {{ font-size:30px; line-height:1.45; }}
+.mini .codebox, .mini .outbox {{ padding:18px 24px; }}
+/* divider */
+.divrow {{ display:flex; gap:72px; align-items:flex-start; }}
+.bignum {{ font-size:220px; font-weight:700; color:var(--accent); line-height:1; }}
+section.dark .bignum {{ color:#F2B880; }}
+.divmain {{ flex:1; display:flex; flex-direction:column; gap:22px; }}
+.book {{ font-size:26px; color:#C9D3DB; }}
+ol.goals {{ font-size:30px; line-height:1.45; margin:0; padding-left:40px; color:#F4F1E8; display:flex; flex-direction:column; gap:8px; }}
+.chips {{ display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }}
+.chip {{ font-size:24px; background:#24394C; color:#E8EEF2; padding:8px 18px; border-radius:999px; }}
+/* problems */
+.probs {{ display:flex; flex-direction:column; gap:28px; margin-top:8px; }}
+.prob {{ display:flex; gap:28px; align-items:flex-start; background:#FFFFFF; border-radius:14px; padding:30px 32px; }}
+.pnum {{ font-size:32px; font-weight:700; color:#FBFBF8; background:var(--accent); border-radius:999px; padding:4px 18px; }}
+.ptxt {{ font-size:33px; line-height:1.45; flex:1; }}
+.pin {{ font-size:24px; color:var(--accent); }}
+/* wrap */
+.wrapgrid {{ display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:12px; }}
+.wcard {{ background:#FFFFFF; border-radius:16px; padding:32px 36px; display:flex; flex-direction:column; gap:14px; }}
+.wcard h3 {{ color:var(--accent); }}
+.wcard .txt {{ font-size:30px; line-height:1.5; }}
+.next {{ font-size:28px; color:var(--body); margin-top:8px; }}
+/* tables */
+table.syl {{ font-size:30px; width:100%; color:var(--ink); }}
+.cover-sub {{ font-size:36px; color:#C9D3DB; }}
+.cover-meta {{ font-size:26px; color:#9DB0BF; }}
+.steps {{ display:flex; gap:24px; margin-top:24px; }}
+.step {{ flex:1; background:#FFFFFF; border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:12px; border-top:8px solid var(--accent); }}
+.step .n {{ font-size:56px; font-weight:700; color:var(--accent); }}
+.step .txt {{ font-size:28px; line-height:1.45; }}
+"""
+
+
+# ------------------------------------------------------------------ slides
+def sec(sid, cls, inner, foot, notes=""):
+    n = f"<aside>{html.escape(notes[:3900])}</aside>" if notes else ""
+    f = f'<p class="foot">{html.escape(foot)}</p>' if foot else ""
+    return f'<section id="{sid}" class="{cls}" data-transition="fade">\n{inner}\n{f}\n{n}\n</section>\n'
+
+
+def E(s):
+    return html.escape(s, quote=False)
+
+
+def build_deck(mod, outdir):
+    C, S = mod.COURSE, mod.S
+    t = THEMES[C["id"]]
+    pre = C["id"][0]  # b / a
+    slides, order, sections = {}, [], {}
+    total_h = C["hours"]
+
+    def add(sid, html_):
+        slides[sid] = html_
+        order.append(sid)
+
+    # cover
+    add("cover", sec("cover", "dark",
+        f'<p class="eyebrow">교육대학교 예비교사 대상 · 파이썬 {t["label"]}과정</p>'
+        f'<h1>{E(C["title"])}</h1>'
+        f'<p class="cover-sub">{E(C["subtitle"])}</p>'
+        f'<p class="cover-meta">교재: 『기초 정수론과 파이썬』(최근배·최은선·박남제, 홍릉) 제1부 파이썬 코딩 기초 · 실습 환경: 구글 코랩</p>',
+        "", f"{C['title']} 과정 소개. 대상: {C['audience']}"))
+    # overview tables
+    for part in range(2):
+        rows = "".join(
+            f"<tr><td>{s['no']:02d}</td><td>{E(s['title'])}</td><td>{E(s['book'])}</td></tr>"
+            for s in S[part * 8:(part + 1) * 8])
+        add(f"overview{part + 1}", sec(f"overview{part + 1}", "alt",
+            f'<p class="eyebrow">과정 한눈에 보기 ({part + 1}/2)</p>'
+            f'<h2>{"1–8" if part == 0 else "9–16"}차시 구성</h2>'
+            f'<table class="syl"><tr><th style="width:9%;text-align:left">차시</th><th style="width:41%;text-align:left">주제</th><th style="width:50%;text-align:left">교재 연계</th></tr>{rows}</table>',
+            f"{t['label']}과정 · 과정 개요"))
+    # method slide
+    tp = " · ".join(f"{a} {b}분" for a, b in C["time_plan"])
+    add("method", sec("method", "",
+        '<p class="eyebrow">수업 방법</p><h2>손코딩 → 코랩 → 비교하기</h2>'
+        '<div class="steps">'
+        '<div class="step"><p class="n">1</p><h3>손코딩</h3><p class="txt">정답을 가리고 종이에 먼저 코드를 쓰고 결과를 예측한다 (교재의 회색 칸)</p></div>'
+        '<div class="step"><p class="n">2</p><h3>코랩 실행</h3><p class="txt">구글 코랩 새 노트에 직접 입력해 실행하고 에러 메시지를 읽는다</p></div>'
+        '<div class="step"><p class="n">3</p><h3>비교·수정</h3><p class="txt">정답 코드와 비교해 다른 점을 찾고, 다른 방법으로도 풀어 본다</p></div>'
+        '<div class="step"><p class="n">4</p><h3>교실 연결</h3><p class="txt">초등 교과 단원과 연결해 ‘내가 가르친다면?’을 토의한다</p></div>'
+        '</div>'
+        f'<p class="next">매 차시 {total_h}시간 운영: {E(tp)}</p>',
+        f"{t['label']}과정 · 수업 방법", "교재 머리말의 학습법(손코딩→코랩→정답 비교)을 매 차시 반복한다."))
+    sections["s0"] = {"description": f"{C['title']} 과정 소개와 수업 방법", "start": "cover"}
+
+    for s in S:
+        no = s["no"]
+        tag = f"{pre}{no:02d}"
+        foot = f"{t['label']} {no:02d}차시 · {s['title']}"
+        # divider
+        goals = "".join(f"<li>{E(g)}</li>" for g in s["goals"])
+        chips = "".join(f'<p class="chip">{E(a)} {b}분</p>' for a, b in C["time_plan"])
+        sid = f"{tag}-intro"
+        add(sid, sec(sid, "dark",
+            f'<div class="divrow"><p class="bignum">{no:02d}</p><div class="divmain">'
+            f'<p class="eyebrow">{no:02d}차시 · {total_h}시간</p><h1 style="font-size:72px">{E(s["title"])}</h1>'
+            f'<p class="book">교재: {E(s["book"])}</p>'
+            f'<h3 style="color:#F2B880">학습 목표</h3><ol class="goals">{goals}</ol>'
+            f'<div class="chips">{chips}</div></div></div>',
+            "", f"{no}차시 도입. 지난 차시 과제를 2~3명 발표시키고 학습 목표를 함께 읽는다."))
+        sections[f"s{no}"] = {"description": f"{no}차시 {s['title']}", "start": sid}
+        # concepts
+        for ci, c in enumerate(s["concepts"], 1):
+            sid = f"{tag}-c{ci}"
+            head = f'<p class="eyebrow">{no:02d}차시 · 개념 {ci}</p><h2>{E(c["title"])}</h2>'
+            if c.get("code"):
+                out, _ = run(c["code"], c.get("inputs"), c.get("error", False))
+                pts = "".join(f"<li>{E(p)}</li>" for p in c["points"])
+                cl = c["code"].split("\n")
+                csize = 28 if len(cl) <= 8 else 26 if len(cl) <= 11 else 24
+                body = (f'<div class="cols"><ul class="pts">{pts}</ul><div class="side mini">'
+                        f'<div class="codebox"><p class="code s{csize}">{highlight(c["code"])}</p></div>'
+                        f'<div class="outbox"><p class="out">{out_html(out, 9)}</p></div></div></div>')
+                notes = "핵심: " + " / ".join(c["points"]) + "\n\n실행 결과:\n" + out
+            else:
+                cards = "".join(f'<div class="card"><p class="txt">{E(p)}</p></div>' for p in c["points"])
+                body = f'<div class="grid4">{cards}</div>'
+                notes = "핵심: " + " / ".join(c["points"])
+            add(sid, sec(sid, "", head + body, foot, notes))
+        # examples
+        for ei, e in enumerate(s["examples"], 1):
+            sid = f"{tag}-e{ei}"
+            out, _ = run(e["code"], e.get("inputs"), e.get("error", False))
+            body = (f'<p class="eyebrow">{no:02d}차시 · 예제 {ei}</p><h2>{E(e["title"])}</h2>'
+                    f'<p class="desc">{E(e["desc"])}</p>' + code_block(e["code"], out, e.get("inputs")))
+            notes = (e.get("note") or e["desc"]) + "\n\n먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.\n\n실행 결과:\n" + out
+            add(sid, sec(sid, "alt" if ei % 2 == 0 else "", body, foot, notes))
+        # problems (3 per slide)
+        probs = s["problems"]
+        chunks = [probs[i:i + 3] for i in range(0, len(probs), 3)]
+        for pi, ch in enumerate(chunks, 1):
+            sid = f"{tag}-p{pi}"
+            items, notes = "", []
+            for k, p in enumerate(ch, (pi - 1) * 3 + 1):
+                pin = f'<p class="pin">입력 예시: {E(" / ".join(p["inputs"]))}</p>' if p.get("inputs") else ""
+                items += (f'<div class="prob"><p class="pnum">{k}</p><div class="ptxt"><p>{E(p["q"])}</p>{pin}</div></div>')
+                out, _ = run(p["sol"], p.get("inputs"))
+                notes.append(f"[문제 {k} 예시 답안]\n{p['sol']}\n→ 결과: {out}")
+            more = f" ({pi}/{len(chunks)})" if len(chunks) > 1 else ""
+            add(sid, sec(sid, "",
+                f'<p class="eyebrow">{no:02d}차시 · 문제 풀이{more}</p><h2>손코딩 → 코랩으로 풀어 보기</h2>'
+                f'<div class="probs">{items}</div>', foot, "\n\n".join(notes)))
+        # wrap
+        sid = f"{tag}-wrap"
+        nxt = next((x for x in S if x["no"] == no + 1), None)
+        nxt_txt = f"다음 차시: {nxt['no']:02d}. {nxt['title']}" if nxt else "과정을 마칩니다. 수고했습니다!"
+        add(sid, sec(sid, "alt",
+            f'<p class="eyebrow">{no:02d}차시 · 정리</p><h2>교실로 연결하기</h2>'
+            f'<div class="wrapgrid"><div class="wcard"><h3>초등 수업 연계</h3><p class="txt">{E(s["link"])}</p></div>'
+            f'<div class="wcard"><h3>과제</h3><p class="txt">{E(s["hw"])}</p></div></div>'
+            f'<p class="next">{E(nxt_txt)}</p>', foot,
+            "정리: 학습 목표를 다시 확인하고, ‘내가 초등 교사라면 이 내용을 어떻게 가르칠까?’를 짝과 1분간 이야기한다."))
+
+    proj = os.path.join(outdir, "project")
+    os.makedirs(os.path.join(proj, "slides"), exist_ok=True)
+    for sid, h in slides.items():
+        with open(os.path.join(proj, "slides", f"{sid}.html"), "w", encoding="utf-8") as f:
+            f.write(h)
+    with open(os.path.join(proj, "deck.css"), "w", encoding="utf-8") as f:
+        f.write(deck_css(t))
+    deck = {
+        "v": 5, "createdOnFiles": {"v": 1, "at": NOW}, "lists": "css",
+        "format": {"v": 1, "shared": ["project/deck.css"]},
+        "title": f"{C['title']} ({C['hours']}시간 × 16차시)",
+        "order": order, "sections": sections, "cover": "cover",
+        "faces": {
+            "ibm-plex-sans-kr": {"family": "IBM Plex Sans KR",
+                                 "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap"},
+            "ibm-plex-mono": {"family": "IBM Plex Mono",
+                              "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap"},
+        },
+        "designSystems": [],
+    }
+    with open(os.path.join(proj, "deck.json"), "w", encoding="utf-8") as f:
+        json.dump(deck, f, ensure_ascii=False, indent=1)
+    return len(order)
+
+
+# ------------------------------------------------------------------ notebooks
+def md(text):
+    return {"cell_type": "markdown", "metadata": {}, "source": text}
+
+
+def codecell(src, outputs=None):
+    o = []
+    if outputs:
+        o = [{"output_type": "stream", "name": "stdout", "text": outputs + "\n"}]
+    return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": o, "source": src}
+
+
+def write_nb(path, cells):
+    nb = {"nbformat": 4, "nbformat_minor": 5,
+          "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"},
+                       "language_info": {"name": "python"}, "colab": {"provenance": []}},
+          "cells": cells}
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(nb, f, ensure_ascii=False, indent=1)
+
+
+def build_notebooks(mod, outdir):
+    C, S = mod.COURSE, mod.S
+    lab = THEMES[C["id"]]["label"]
+    os.makedirs(outdir, exist_ok=True)
+    for s in S:
+        no = s["no"]
+        head = (f"# [{lab} {no:02d}차시] {s['title']}\n\n"
+                f"- 교재: {s['book']}\n- 시간: {C['hours']}시간\n\n**학습 목표**\n" +
+                "\n".join(f"1. {g}" for g in s["goals"]) +
+                "\n\n> 학습법: 정답을 보기 전에 **손코딩 → 결과 예측 → 실행 → 비교** 순서로 진행하세요.")
+        for kind in ("실습", "해설"):
+            sol = kind == "해설"
+            cells = [md(head)]
+            cells.append(md("## 1. 개념"))
+            for c in s["concepts"]:
+                cells.append(md(f"### {c['title']}\n" + "\n".join(f"- {p}" for p in c["points"])))
+                if c.get("code"):
+                    out, _ = run(c["code"], c.get("inputs"), c.get("error", False))
+                    cells.append(codecell(c["code"], out if sol else None))
+            cells.append(md("## 2. 예제 (먼저 결과를 예측해 보세요)"))
+            for i, e in enumerate(s["examples"], 1):
+                note = f"\n\n입력 예시: `{' / '.join(e['inputs'])}`" if e.get("inputs") else ""
+                cells.append(md(f"### 예제 {i}. {e['title']}\n{e['desc']}{note}"))
+                out, _ = run(e["code"], e.get("inputs"), e.get("error", False))
+                cells.append(codecell(e["code"], out if sol else None))
+            cells.append(md("## 3. 문제"))
+            for i, p in enumerate(s["problems"], 1):
+                note = f"\n\n입력 예시: `{' / '.join(p['inputs'])}`" if p.get("inputs") else ""
+                cells.append(md(f"### 문제 {i}\n{p['q']}{note}"))
+                if sol:
+                    out, _ = run(p["sol"], p.get("inputs"))
+                    cells.append(codecell(p["sol"], out))
+                else:
+                    cells.append(codecell("# 손코딩한 코드를 여기에 입력하고 실행해 보세요\n"))
+            cells.append(md(f"## 4. 교실로 연결하기\n- **초등 수업 연계**: {s['link']}\n- **과제**: {s['hw']}"))
+            fname = f"{C['id']}{no:02d}_{kind}.ipynb"
+            write_nb(os.path.join(outdir, fname), cells)
+
+
+# ------------------------------------------------------------------ guide
+def build_guide(mod, path):
+    C, S = mod.COURSE, mod.S
+    L = [f"# {C['title']} — 강의계획서 · 예제 · 문제 해설", "",
+         f"- 과정: {C['subtitle']}", f"- 대상: {C['audience']}",
+         "- 교재: 『기초 정수론과 파이썬』(최근배·최은선·박남제, 홍릉) **제1부 파이썬 코딩 기초** (1장 설치, 2장 자료형, 3장 조건문, 4장 반복문, 5장 함수)",
+         "- 실습 환경: 구글 코랩 (VS Code·아나콘다도 가능)", "",
+         "## 차시별 시간 운영", "", "| 단계 | 시간 |", "|---|---|"]
+    L += [f"| {a} | {b}분 |" for a, b in C["time_plan"]]
+    L += ["", "## 과정 개요", "", "| 차시 | 주제 | 교재 연계 | 예제 | 문제 |", "|---|---|---|---|---|"]
+    L += [f"| {s['no']:02d} | {s['title']} | {s['book']} | {len(s['examples'])} | {len(s['problems'])} |" for s in S]
+    L += ["", "## 평가 (예시)", "", "| 항목 | 비율 |", "|---|---|",
+          "| 출석·수업 참여(손코딩 노트) | 20% |", "| 차시 과제 | 30% |",
+          "| 중간 프로젝트 | 20% |", "| 최종 프로젝트(발표·지도안) | 30% |", ""]
+    for s in S:
+        L += ["---", "", f"## {s['no']:02d}차시. {s['title']}", "", f"교재: {s['book']}", "", "**학습 목표**", ""]
+        L += [f"{i}. {g}" for i, g in enumerate(s["goals"], 1)]
+        L += ["", "### 개념", ""]
+        for c in s["concepts"]:
+            L += [f"**{c['title']}**", ""] + [f"- {p}" for p in c["points"]] + [""]
+        L += ["### 예제", ""]
+        for i, e in enumerate(s["examples"], 1):
+            out, _ = run(e["code"], e.get("inputs"), e.get("error", False))
+            inp = f" (입력 예시: {' / '.join(e['inputs'])})" if e.get("inputs") else ""
+            L += [f"**예제 {i}. {e['title']}** — {e['desc']}{inp}", "", "```python", e["code"], "```", "", "실행 결과:", "", "```text", out, "```", ""]
+        L += ["### 문제와 해설", ""]
+        for i, p in enumerate(s["problems"], 1):
+            out, _ = run(p["sol"], p.get("inputs"))
+            inp = f" (입력 예시: {' / '.join(p['inputs'])})" if p.get("inputs") else ""
+            L += [f"**문제 {i}.** {p['q']}{inp}", "", "예시 답안:", "", "```python", p["sol"], "```", "", "실행 결과:", "", "```text", out, "```", ""]
+        L += ["### 교실로 연결하기", "", f"- 초등 수업 연계: {s['link']}", f"- 과제: {s['hw']}", ""]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(L))
+
+
+if __name__ == "__main__":
+    for mod in (content_basic, content_adv):
+        cid = mod.COURSE["id"]
+        n = build_deck(mod, os.path.join(OUT, "slides", cid))
+        build_notebooks(mod, os.path.join(ROOT, "notebooks", cid))
+        build_guide(mod, os.path.join(ROOT, f"guide_{cid}.md"))
+        print(cid, "slides:", n)

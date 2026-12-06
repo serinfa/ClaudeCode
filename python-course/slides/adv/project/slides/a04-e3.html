@@ -1,0 +1,11 @@
+<section id="a04-e3" class="" data-transition="fade">
+<p class="eyebrow">04차시 · 예제 3</p><h2>참조 때문에 생기는 일</h2><p class="desc">모둠 명단을 복사했다고 생각했는데…</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">team1 = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>]<br>team2 = team1<br>team2.append(<span class="st">'별'</span>)<br><span class="bi">print</span>(<span class="st">'1모둠:'</span>, team1)<br>team3 = team1[:]<br>team3.append(<span class="st">'달'</span>)<br><span class="bi">print</span>(<span class="st">'1모둠:'</span>, team1, <span class="st">'/ 3모둠:'</span>, team3)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1모둠: ['하늘', '바다', '별']<br>1모둠: ['하늘', '바다', '별'] / 3모둠: ['하늘', '바다', '별', '달']</p></div></div>
+<p class="foot">심화 04차시 · 변수 심화: 자료형, 참조, 입력 처리</p>
+<aside>모둠 명단을 복사했다고 생각했는데…
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+1모둠: [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;]
+1모둠: [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;] / 3모둠: [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;, &#x27;달&#x27;]</aside>
+</section>

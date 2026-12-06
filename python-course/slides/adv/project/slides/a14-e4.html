@@ -1,0 +1,11 @@
+<section id="a14-e4" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 예제 4</p><h2>재귀 vs 반복: 피보나치</h2><p class="desc">같은 계산을 반복하는 재귀는 느리다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">calls = <span class="nu">0</span><br><span class="kw">def</span> fib(n):<br>&#160;&#160;&#160;&#160;<span class="kw">global</span> calls<br>&#160;&#160;&#160;&#160;calls += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> n <span class="kw">if</span> n &lt; <span class="nu">2</span> <span class="kw">else</span> fib(n - <span class="nu">1</span>) + fib(n - <span class="nu">2</span>)<br>&#160;<br><span class="bi">print</span>(fib(<span class="nu">20</span>), <span class="st">'호출 수:'</span>, calls)<br>a, b = <span class="nu">0</span>, <span class="nu">1</span><br><span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">20</span>):<br>&#160;&#160;&#160;&#160;a, b = b, a + b<br><span class="bi">print</span>(a, <span class="st">'반복 20번'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">6765 호출 수: 21891<br>6765 반복 20번</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>같은 계산을 반복하는 재귀는 느리다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+6765 호출 수: 21891
+6765 반복 20번</aside>
+</section>

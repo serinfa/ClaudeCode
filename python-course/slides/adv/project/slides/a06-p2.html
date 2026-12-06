@@ -1,0 +1,29 @@
+<section id="a06-p2" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 문제 풀이 (2/2)</p><h2>손코딩 → 코랩으로 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>딕셔너리 {'하늘':85,'바다':92,'별':70}을 점수 높은 순으로 정렬해 출력하라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>영한 사전 {'cat':'고양이','dog':'개'}를 뒤집어 한영 사전을 만들어라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>0, '', '0', [], [[]], None, ' ' 각각의 bool 값을 표로 출력하고 이유를 설명하라.</p></div></div></div>
+<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<aside>[문제 4 예시 답안]
+d = {&#x27;하늘&#x27;: 85, &#x27;바다&#x27;: 92, &#x27;별&#x27;: 70}
+for k, v in sorted(d.items(), key=lambda x: x[1], reverse=True):
+    print(k, v)
+→ 결과: 바다 92
+하늘 85
+별 70
+
+[문제 5 예시 답안]
+ek = {&#x27;cat&#x27;: &#x27;고양이&#x27;, &#x27;dog&#x27;: &#x27;개&#x27;}
+ke = {v: k for k, v in ek.items()}
+print(ke)
+→ 결과: {&#x27;고양이&#x27;: &#x27;cat&#x27;, &#x27;개&#x27;: &#x27;dog&#x27;}
+
+[문제 6 예시 답안]
+for v in [0, &#x27;&#x27;, &#x27;0&#x27;, [], [[]], None, &#x27; &#x27;]:
+    print(f&#x27;{v!r:&gt;6} → {bool(v)}&#x27;)
+# &#x27;0&#x27;·&#x27; &#x27;·[[]] 는 비어 있지 않으므로 참
+→ 결과:      0 → False
+    &#x27;&#x27; → False
+   &#x27;0&#x27; → True
+    [] → False
+  [[]] → True
+  None → False
+   &#x27; &#x27; → True</aside>
+</section>

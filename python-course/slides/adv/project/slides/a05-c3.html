@@ -1,0 +1,10 @@
+<section id="a05-c3" class="" data-transition="fade">
+<p class="eyebrow">05차시 · 개념 3</p><h2>리스트 컴프리헨션</h2><div class="cols"><ul class="pts"><li>[식 for x in 반복가능 if 조건]</li><li>변환: [x * 2 for x in nums]</li><li>선택: [x for x in nums if x % 2 == 0]</li><li>2차원 생성: [[0] * 3 for _ in range(3)]</li></ul><div class="side mini"><div class="codebox"><p class="code s28">nums = <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">11</span>)<br><span class="bi">print</span>([x * x <span class="kw">for</span> x <span class="kw">in</span> nums])<br><span class="bi">print</span>([x <span class="kw">for</span> x <span class="kw">in</span> nums <span class="kw">if</span> x % <span class="nu">3</span> == <span class="nu">0</span>])<br>grid = [[r * c <span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">4</span>)] <span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">4</span>)]<br><span class="bi">print</span>(grid)</p></div><div class="outbox"><p class="out">[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]<br>[3, 6, 9]<br>[[1, 2, 3], [2, 4, 6], [3, 6, 9]]</p></div></div></div>
+<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>핵심: [식 for x in 반복가능 if 조건] / 변환: [x * 2 for x in nums] / 선택: [x for x in nums if x % 2 == 0] / 2차원 생성: [[0] * 3 for _ in range(3)]
+
+실행 결과:
+[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+[3, 6, 9]
+[[1, 2, 3], [2, 4, 6], [3, 6, 9]]</aside>
+</section>

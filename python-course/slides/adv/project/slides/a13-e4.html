@@ -1,0 +1,12 @@
+<section id="a13-e4" class="alt" data-transition="fade">
+<p class="eyebrow">13차시 · 예제 4</p><h2>함수도 값이다</h2><p class="desc">함수를 리스트에 담아 차례로 호출</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> double(x): <span class="kw">return</span> x * <span class="nu">2</span><br><span class="kw">def</span> square(x): <span class="kw">return</span> x * x<br><span class="kw">def</span> neg(x): <span class="kw">return</span> -x<br>&#160;<br>x = <span class="nu">3</span><br><span class="kw">for</span> f <span class="kw">in</span> [double, square, neg]:<br>&#160;&#160;&#160;&#160;x = f(x)<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(f.__name__, <span class="st">'→'</span>, x)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">double → 6<br>square → 36<br>neg → -36</p></div></div>
+<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<aside>함수를 리스트에 담아 차례로 호출
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+double → 6
+square → 36
+neg → -36</aside>
+</section>

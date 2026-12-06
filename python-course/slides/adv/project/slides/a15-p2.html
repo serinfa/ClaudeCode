@@ -1,0 +1,48 @@
+<section id="a15-p2" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 풀이 (2/2)</p><h2>손코딩 → 코랩으로 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>학생 10명(1~10번)을 seed 7로 무작위 섞어 4명·3명·3명 모둠으로 나눠라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>점수 딕셔너리를 받아 ‘이름: ■■■■ 점수’ 형태의 막대 그래프 문자열 리스트를 돌려주는 함수를 만들어라. (■ 1개 = 10점)</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>메뉴(1 성적표, 2 결석 요약, 0 종료)를 while True로 구성한 업무 도우미의 뼈대를 만들어라. (입력 예: 1, 2, 9, 0)</p><p class="pin">입력 예시: 1 / 2 / 9 / 0</p></div></div></div>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 교실 업무 자동화</p>
+<aside>[문제 4 예시 답안]
+import random
+random.seed(7)
+kids = list(range(1, 11))
+random.shuffle(kids)
+print(kids[:4], kids[4:7], kids[7:])
+→ 결과: [9, 4, 2, 5] [8, 1, 10] [7, 3, 6]
+
+[문제 5 예시 답안]
+def bar_chart(scores):
+    return [f&#x27;{n:&lt;3}: &#x27; + &#x27;■&#x27; * (s // 10) + f&#x27; {s}&#x27; for n, s in scores.items()]
+
+for line in bar_chart({&#x27;하늘&#x27;: 90, &#x27;바다&#x27;: 72, &#x27;별&#x27;: 64}):
+    print(line)
+→ 결과: 하늘 : ■■■■■■■■■ 90
+바다 : ■■■■■■■ 72
+별  : ■■■■■■ 64
+
+[문제 6 예시 답안]
+def score_report():
+    print(&#x27;[성적표 출력]&#x27;)
+
+def absent_report():
+    print(&#x27;[결석 요약 출력]&#x27;)
+
+while True:
+    m = input(&#x27;메뉴(1/2/0): &#x27;)
+    if m == &#x27;1&#x27;:
+        score_report()
+    elif m == &#x27;2&#x27;:
+        absent_report()
+    elif m == &#x27;0&#x27;:
+        print(&#x27;종료&#x27;)
+        break
+    else:
+        print(&#x27;잘못된 메뉴&#x27;)
+→ 결과: 메뉴(1/2/0): 1
+[성적표 출력]
+메뉴(1/2/0): 2
+[결석 요약 출력]
+메뉴(1/2/0): 9
+잘못된 메뉴
+메뉴(1/2/0): 0
+종료</aside>
+</section>

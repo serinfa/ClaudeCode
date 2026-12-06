@@ -1,0 +1,14 @@
+<section id="a14-e2" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 예제 2</p><h2>재귀 호출 따라가기</h2><p class="desc">들여쓰기로 호출 깊이 시각화</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> countdown(n, depth=<span class="nu">0</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'&#160;&#160;'</span> * depth + <span class="st">f'countdown(</span>{n}<span class="st">)'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'&#160;&#160;'</span> * depth + <span class="st">'발사!'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span><br>&#160;&#160;&#160;&#160;countdown(n - <span class="nu">1</span>, depth + <span class="nu">1</span>)<br>&#160;<br>countdown(<span class="nu">3</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">countdown(3)<br>&#160;&#160;countdown(2)<br>&#160;&#160;&#160;&#160;countdown(1)<br>&#160;&#160;&#160;&#160;&#160;&#160;countdown(0)<br>&#160;&#160;&#160;&#160;&#160;&#160;발사!</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>들여쓰기로 호출 깊이 시각화
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+countdown(3)
+  countdown(2)
+    countdown(1)
+      countdown(0)
+      발사!</aside>
+</section>

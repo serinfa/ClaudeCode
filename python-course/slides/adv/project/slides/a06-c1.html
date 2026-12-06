@@ -1,0 +1,8 @@
+<section id="a06-c1" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 개념 1</p><h2>딕셔너리 순회와 빈도 세기</h2><div class="cols"><ul class="pts"><li>for k in d / for v in d.values() / for k, v in d.items()</li><li>빈도: d[x] = d.get(x, 0) + 1</li><li>Key는 바꿀 수 없는 값(문자, 숫자, 튜플)만 가능</li><li>sorted(d.items(), key=…)로 값 기준 정렬</li></ul><div class="side mini"><div class="codebox"><p class="code s28">votes = [<span class="st">'짜장'</span>, <span class="st">'피자'</span>, <span class="st">'짜장'</span>, <span class="st">'치킨'</span>, <span class="st">'짜장'</span>, <span class="st">'피자'</span>]<br>cnt = {}<br><span class="kw">for</span> v <span class="kw">in</span> votes:<br>&#160;&#160;&#160;&#160;cnt[v] = cnt.get(v, <span class="nu">0</span>) + <span class="nu">1</span><br><span class="bi">print</span>(cnt)</p></div><div class="outbox"><p class="out">{'짜장': 3, '피자': 2, '치킨': 1}</p></div></div></div>
+<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<aside>핵심: for k in d / for v in d.values() / for k, v in d.items() / 빈도: d[x] = d.get(x, 0) + 1 / Key는 바꿀 수 없는 값(문자, 숫자, 튜플)만 가능 / sorted(d.items(), key=…)로 값 기준 정렬
+
+실행 결과:
+{&#x27;짜장&#x27;: 3, &#x27;피자&#x27;: 2, &#x27;치킨&#x27;: 1}</aside>
+</section>

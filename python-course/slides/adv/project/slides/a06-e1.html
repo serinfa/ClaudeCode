@@ -1,0 +1,13 @@
+<section id="a06-e1" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 예제 1</p><h2>급식 메뉴 투표 결과</h2><p class="desc">빈도 세기 + 최다 득표</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">votes = <span class="st">'짜장 피자 짜장 치킨 짜장 피자 치킨 짜장'</span>.split()<br>cnt = {}<br><span class="kw">for</span> v <span class="kw">in</span> votes:<br>&#160;&#160;&#160;&#160;cnt[v] = cnt.get(v, <span class="nu">0</span>) + <span class="nu">1</span><br><span class="kw">for</span> menu, n <span class="kw">in</span> <span class="bi">sorted</span>(cnt.items(), key=<span class="kw">lambda</span> x: -x[<span class="nu">1</span>]):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{menu:<span class="st">&lt;4</span>}<span class="st">'</span>, <span class="st">'■'</span> * n, n)<br><span class="bi">print</span>(<span class="st">'1위:'</span>, <span class="bi">max</span>(cnt, key=cnt.get))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">짜장&#160;&#160;&#160;■■■■ 4<br>피자&#160;&#160;&#160;■■ 2<br>치킨&#160;&#160;&#160;■■ 2<br>1위: 짜장</p></div></div>
+<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<aside>빈도 세기 + 최다 득표
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+짜장   ■■■■ 4
+피자   ■■ 2
+치킨   ■■ 2
+1위: 짜장</aside>
+</section>

@@ -1,0 +1,8 @@
+<section id="a13-c2" class="" data-transition="fade">
+<p class="eyebrow">13차시 · 개념 2</p><h2>함수의 약속: docstring과 테스트</h2><div class="cols"><ul class="pts"><li>"""설명""" 을 함수 첫 줄에 → help(함수)로 확인</li><li>입력·출력·예시를 적는다</li><li>assert로 예시가 맞는지 자동 확인</li><li>print 대신 return 하는 함수가 테스트하기 쉽다</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">def</span> avg(nums):<br>&#160;&#160;&#160;&#160;<span class="st">"""숫자 리스트의 평균을 돌려준다. 예: avg([1, 3]) → 2.0"""</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">sum</span>(nums) / <span class="bi">len</span>(nums)<br>&#160;<br><span class="kw">assert</span> avg([<span class="nu">1</span>, <span class="nu">3</span>]) == <span class="nu">2.0</span><br><span class="bi">print</span>(avg.__doc__)</p></div><div class="outbox"><p class="out">숫자 리스트의 평균을 돌려준다. 예: avg([1, 3]) → 2.0</p></div></div></div>
+<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<aside>핵심: &quot;&quot;&quot;설명&quot;&quot;&quot; 을 함수 첫 줄에 → help(함수)로 확인 / 입력·출력·예시를 적는다 / assert로 예시가 맞는지 자동 확인 / print 대신 return 하는 함수가 테스트하기 쉽다
+
+실행 결과:
+숫자 리스트의 평균을 돌려준다. 예: avg([1, 3]) → 2.0</aside>
+</section>

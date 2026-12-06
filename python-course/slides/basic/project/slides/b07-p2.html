@@ -1,0 +1,16 @@
+<section id="b07-p2" class="" data-transition="fade">
+<p class="eyebrow">07차시 · 문제 풀이 (2/2)</p><h2>손코딩 → 코랩으로 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>윤년 조건: (4의 배수이고 100의 배수가 아님) 또는 400의 배수. 2024, 1900, 2000을 판단하라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>not (3 &gt; 5) 와 not 3 &gt; 5 의 결과를 예측하고 확인하라.</p></div></div></div>
+<p class="foot">기초 07차시 · 비교 연산자와 논리 연산자</p>
+<aside>[문제 4 예시 답안]
+for y in [2024, 1900, 2000]:
+    print(y, (y % 4 == 0 and y % 100 != 0) or y % 400 == 0)
+→ 결과: 2024 True
+1900 False
+2000 True
+
+[문제 5 예시 답안]
+print(not (3 &gt; 5))   # not False → True
+print(not 3 &gt; 5)     # 비교가 먼저 계산 → not False → True
+→ 결과: True
+True</aside>
+</section>

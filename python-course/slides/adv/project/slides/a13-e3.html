@@ -1,0 +1,11 @@
+<section id="a13-e3" class="" data-transition="fade">
+<p class="eyebrow">13차시 · 예제 3</p><h2>하향식 설계: 성적 보고서</h2><p class="desc">작은 함수들을 조합</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> average(xs): <span class="kw">return</span> <span class="bi">sum</span>(xs) / <span class="bi">len</span>(xs)<br><span class="kw">def</span> grade(a): <span class="kw">return</span> <span class="st">'A'</span> <span class="kw">if</span> a &gt;= <span class="nu">90</span> <span class="kw">else</span> <span class="st">'B'</span> <span class="kw">if</span> a &gt;= <span class="nu">80</span> <span class="kw">else</span> <span class="st">'C'</span><br><span class="kw">def</span> report(name, xs):<br>&#160;&#160;&#160;&#160;a = average(xs)<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'</span>{name}<span class="st">: 평균 </span>{a:<span class="st">.1f</span>}<span class="st"> (</span>{grade(a)}<span class="st">)'</span><br>&#160;<br><span class="kw">def</span> main():<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> n, xs <span class="kw">in</span> {<span class="st">'하늘'</span>: [<span class="nu">92</span>, <span class="nu">88</span>], <span class="st">'바다'</span>: [<span class="nu">75</span>, <span class="nu">81</span>]}.items():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(report(n, xs))<br>&#160;<br>main()</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">하늘: 평균 90.0 (A)<br>바다: 평균 78.0 (C)</p></div></div>
+<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<aside>작은 함수들을 조합
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+하늘: 평균 90.0 (A)
+바다: 평균 78.0 (C)</aside>
+</section>

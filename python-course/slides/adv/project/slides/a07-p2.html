@@ -1,0 +1,40 @@
+<section id="a07-p2" class="" data-transition="fade">
+<p class="eyebrow">07차시 · 문제 풀이 (2/2)</p><h2>손코딩 → 코랩으로 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>연·월을 받아 그 달의 날수를 돌려주는 days_in_month(y, m)을 만들어라. (윤년 2월 29일)</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>세 변의 길이로 삼각형의 종류를 각에 따라(예각·직각·둔각) 판별하라. (가장 긴 변 c: c² 와 a²+b² 비교)</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>assert를 사용해 위 days_in_month 함수의 테스트 4개를 작성하라. (모두 통과하면 ‘테스트 통과’ 출력)</p></div></div></div>
+<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
+<aside>[문제 4 예시 답안]
+def days_in_month(y, m):
+    if m == 2:
+        leap = (y % 4 == 0 and y % 100 != 0) or y % 400 == 0
+        return 29 if leap else 28
+    elif m in [4, 6, 9, 11]:
+        return 30
+    return 31
+
+print(days_in_month(2024, 2), days_in_month(2026, 2), days_in_month(2026, 4))
+→ 결과: 29 28 30
+
+[문제 5 예시 답안]
+def tri_angle(a, b, c):
+    a, b, c = sorted([a, b, c])
+    if a + b &lt;= c:
+        return &#x27;삼각형 아님&#x27;
+    if c * c == a * a + b * b:
+        return &#x27;직각&#x27;
+    return &#x27;둔각&#x27; if c * c &gt; a * a + b * b else &#x27;예각&#x27;
+
+print(tri_angle(3, 4, 5), tri_angle(4, 5, 6), tri_angle(2, 3, 4), tri_angle(1, 2, 3))
+→ 결과: 직각 예각 둔각 삼각형 아님
+
+[문제 6 예시 답안]
+def days_in_month(y, m):
+    if m == 2:
+        return 29 if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0 else 28
+    return 30 if m in [4, 6, 9, 11] else 31
+
+assert days_in_month(2000, 2) == 29
+assert days_in_month(1900, 2) == 28
+assert days_in_month(2026, 9) == 30
+assert days_in_month(2026, 12) == 31
+print(&#x27;테스트 통과&#x27;)
+→ 결과: 테스트 통과</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="a15-e2" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 2</p><h2>순위표 만들기</h2><p class="desc">평균 기준 정렬 + 동점 처리 생략</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">data = [{<span class="st">'이름'</span>: <span class="st">'하늘'</span>, <span class="st">'국어'</span>: <span class="nu">90</span>, <span class="st">'수학'</span>: <span class="nu">85</span>},<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<span class="st">'이름'</span>: <span class="st">'바다'</span>, <span class="st">'국어'</span>: <span class="nu">72</span>, <span class="st">'수학'</span>: <span class="nu">95</span>},<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<span class="st">'이름'</span>: <span class="st">'별'</span>, <span class="st">'국어'</span>: <span class="nu">64</span>, <span class="st">'수학'</span>: <span class="nu">70</span>}]<br><span class="kw">def</span> avg(s): <span class="kw">return</span> (s[<span class="st">'국어'</span>] + s[<span class="st">'수학'</span>]) / <span class="nu">2</span><br><span class="kw">for</span> i, s <span class="kw">in</span> <span class="bi">enumerate</span>(<span class="bi">sorted</span>(data, key=avg, reverse=<span class="kw">True</span>), <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f"</span>{i}<span class="st">위 </span>{s[<span class="st">'이름'</span>]:<span class="st">&lt;3</span>}<span class="st"> </span>{avg(s):<span class="st">.1f</span>}<span class="st">"</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1위 하늘&#160;&#160;87.5<br>2위 바다&#160;&#160;83.5<br>3위 별&#160;&#160;&#160;67.0</p></div></div>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 교실 업무 자동화</p>
+<aside>평균 기준 정렬 + 동점 처리 생략
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+1위 하늘  87.5
+2위 바다  83.5
+3위 별   67.0</aside>
+</section>

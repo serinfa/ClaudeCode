@@ -1,0 +1,11 @@
+<section id="a16-e1" class="" data-transition="fade">
+<p class="eyebrow">16차시 · 예제 1</p><h2>끝말잇기 판정기</h2><p class="desc">국어: 앞 낱말의 끝 글자로 시작하는지 검사</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> valid_chain(words):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> prev, cur <span class="kw">in</span> <span class="bi">zip</span>(words, words[<span class="nu">1</span>:]):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> prev[-<span class="nu">1</span>] != cur[<span class="nu">0</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'실패: </span>{prev}<span class="st"> → </span>{cur}<span class="st">'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'성공!'</span><br>&#160;<br><span class="bi">print</span>(valid_chain([<span class="st">'기차'</span>, <span class="st">'차표'</span>, <span class="st">'표범'</span>, <span class="st">'범고래'</span>]))<br><span class="bi">print</span>(valid_chain([<span class="st">'사과'</span>, <span class="st">'과일'</span>, <span class="st">'자두'</span>]))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">성공!<br>실패: 과일 → 자두</p></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트 II: 초등 학습용 프로그램 발표</p>
+<aside>국어: 앞 낱말의 끝 글자로 시작하는지 검사
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+성공!
+실패: 과일 → 자두</aside>
+</section>

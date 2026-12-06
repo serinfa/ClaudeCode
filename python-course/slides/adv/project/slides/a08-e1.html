@@ -1,0 +1,15 @@
+<section id="a08-e1" class="" data-transition="fade">
+<p class="eyebrow">08차시 · 예제 1</p><h2>올바른 점수가 들어올 때까지</h2><p class="desc">예시 입력: 백점, 120, 85</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">while</span> <span class="kw">True</span>:<br>&#160;&#160;&#160;&#160;text = <span class="bi">input</span>(<span class="st">'점수(0~100): '</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;score = <span class="bi">int</span>(text)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ValueError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'숫자로 입력하세요'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">continue</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="nu">0</span> &lt;= score &lt;= <span class="nu">100</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'0~100 사이로 입력하세요'</span>)<br><span class="bi">print</span>(<span class="st">'입력 완료:'</span>, score)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">점수(0~100): 백점<br>숫자로 입력하세요<br>점수(0~100): 120<br>0~100 사이로 입력하세요<br>점수(0~100): 85<br>입력 완료: 85</p><p class="inp">입력 예시: 백점 / 120 / 85</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>예시 입력: 백점, 120, 85
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+점수(0~100): 백점
+숫자로 입력하세요
+점수(0~100): 120
+0~100 사이로 입력하세요
+점수(0~100): 85
+입력 완료: 85</aside>
+</section>

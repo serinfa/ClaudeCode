@@ -1,0 +1,12 @@
+<section id="a13-e1" class="" data-transition="fade">
+<p class="eyebrow">13차시 · 예제 1</p><h2>원·직사각형·삼각형 넓이</h2><p class="desc">함수 여러 개 + 딕셔너리로 선택</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> math<br><span class="kw">def</span> circle(r): <span class="kw">return</span> math.pi * r * r<br><span class="kw">def</span> rect(w, h): <span class="kw">return</span> w * h<br><span class="kw">def</span> tri(b, h): <span class="kw">return</span> b * h / <span class="nu">2</span><br>&#160;<br>shapes = {<span class="st">'원'</span>: (circle, [<span class="nu">3</span>]), <span class="st">'직사각형'</span>: (rect, [<span class="nu">4</span>, <span class="nu">5</span>]), <span class="st">'삼각형'</span>: (tri, [<span class="nu">6</span>, <span class="nu">4</span>])}<br><span class="kw">for</span> name, (f, args) <span class="kw">in</span> shapes.items():<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{name}<span class="st">: </span>{f(*args):<span class="st">.2f</span>}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">원: 28.27<br>직사각형: 20.00<br>삼각형: 12.00</p></div></div>
+<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<aside>함수 여러 개 + 딕셔너리로 선택
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+원: 28.27
+직사각형: 20.00
+삼각형: 12.00</aside>
+</section>

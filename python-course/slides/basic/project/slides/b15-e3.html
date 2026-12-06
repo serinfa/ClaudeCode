@@ -1,0 +1,12 @@
+<section id="b15-e3" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 3</p><h2>총점 순위표</h2><p class="desc">(총점, 이름) 쌍을 정렬</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">data = {<span class="st">'하늘'</span>: [<span class="nu">90</span>, <span class="nu">85</span>], <span class="st">'바다'</span>: [<span class="nu">78</span>, <span class="nu">92</span>], <span class="st">'별'</span>: [<span class="nu">64</span>, <span class="nu">70</span>]}<br>ranking = <span class="bi">sorted</span>([(<span class="bi">sum</span>(v), k) <span class="kw">for</span> k, v <span class="kw">in</span> data.items()], reverse=<span class="kw">True</span>)<br><span class="kw">for</span> rank, (total, name) <span class="kw">in</span> <span class="bi">enumerate</span>(ranking, start=<span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{rank}<span class="st">등 </span>{name}<span class="st"> (</span>{total}<span class="st">점)'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1등 하늘 (175점)<br>2등 바다 (170점)<br>3등 별 (134점)</p></div></div>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>(총점, 이름) 쌍을 정렬
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+1등 하늘 (175점)
+2등 바다 (170점)
+3등 별 (134점)</aside>
+</section>

@@ -1,0 +1,10 @@
+<section id="a08-c1" class="" data-transition="fade">
+<p class="eyebrow">08차시 · 개념 1</p><h2>예외 처리 try ~ except</h2><div class="cols"><ul class="pts"><li>try: 실행해 볼 코드 / except 에러종류: 실패했을 때</li><li>int('열') → ValueError, 10 / 0 → ZeroDivisionError</li><li>else: 성공했을 때, finally: 항상</li><li>에러를 숨기지 말고 사용자에게 친절한 안내를</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">for</span> text <span class="kw">in</span> [<span class="st">'12'</span>, <span class="st">'열둘'</span>, <span class="st">'0'</span>]:<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;n = <span class="bi">int</span>(text)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="nu">100</span> / n)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ValueError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(text, <span class="st">'→ 숫자가 아니에요'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ZeroDivisionError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'0으로 나눌 수 없어요'</span>)</p></div><div class="outbox"><p class="out">8.333333333333334<br>열둘 → 숫자가 아니에요<br>0으로 나눌 수 없어요</p></div></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>핵심: try: 실행해 볼 코드 / except 에러종류: 실패했을 때 / int(&#x27;열&#x27;) → ValueError, 10 / 0 → ZeroDivisionError / else: 성공했을 때, finally: 항상 / 에러를 숨기지 말고 사용자에게 친절한 안내를
+
+실행 결과:
+8.333333333333334
+열둘 → 숫자가 아니에요
+0으로 나눌 수 없어요</aside>
+</section>

@@ -1,0 +1,11 @@
+<section id="b15-e2" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 2</p><h2>과목별 평균</h2><p class="desc">과목 이름을 반복 변수로</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">students = [{<span class="st">'국어'</span>: <span class="nu">90</span>, <span class="st">'수학'</span>: <span class="nu">85</span>},<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<span class="st">'국어'</span>: <span class="nu">78</span>, <span class="st">'수학'</span>: <span class="nu">92</span>},<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;{<span class="st">'국어'</span>: <span class="nu">64</span>, <span class="st">'수학'</span>: <span class="nu">70</span>}]<br><span class="kw">for</span> subject <span class="kw">in</span> [<span class="st">'국어'</span>, <span class="st">'수학'</span>]:<br>&#160;&#160;&#160;&#160;scores = [s[subject] <span class="kw">for</span> s <span class="kw">in</span> students]<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(subject, <span class="st">'평균:'</span>, <span class="bi">round</span>(<span class="bi">sum</span>(scores) / <span class="bi">len</span>(scores), <span class="nu">1</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">국어 평균: 77.3<br>수학 평균: 82.3</p></div></div>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>과목 이름을 반복 변수로
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+국어 평균: 77.3
+수학 평균: 82.3</aside>
+</section>

@@ -1,0 +1,11 @@
+<section id="a05-e4" class="alt" data-transition="fade">
+<p class="eyebrow">05차시 · 예제 4</p><h2>좌석 자리 바꾸기</h2><p class="desc">shuffle 후 2차원으로 재배치</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> random<br>random.seed(<span class="nu">5</span>)<br>kids = [<span class="st">'가'</span>, <span class="st">'나'</span>, <span class="st">'다'</span>, <span class="st">'라'</span>, <span class="st">'마'</span>, <span class="st">'바'</span>]<br>random.shuffle(kids)<br>seats = [kids[i:i + <span class="nu">3</span>] <span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">0</span>, <span class="nu">6</span>, <span class="nu">3</span>)]<br><span class="kw">for</span> row <span class="kw">in</span> seats:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(row)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">['나', '가', '라']<br>['바', '다', '마']</p></div></div>
+<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>shuffle 후 2차원으로 재배치
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+[&#x27;나&#x27;, &#x27;가&#x27;, &#x27;라&#x27;]
+[&#x27;바&#x27;, &#x27;다&#x27;, &#x27;마&#x27;]</aside>
+</section>

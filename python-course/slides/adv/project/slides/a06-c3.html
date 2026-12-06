@@ -1,0 +1,10 @@
+<section id="a06-c3" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 개념 3</p><h2>불리언 심화 (교재 표 1.2.1)</h2><div class="cols"><ul class="pts"><li>거짓: False, 0, 0.0, '', [], (), {}, None</li><li>그 외 값은 모두 참 → if 리스트: 로 비었는지 검사</li><li>A and B : A가 거짓이면 B는 계산하지 않는다 (단락 평가)</li><li>A or B : A가 참이면 A를 돌려준다 → 기본값 패턴</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="bi">print</span>(<span class="bi">bool</span>(<span class="kw">None</span>), <span class="bi">bool</span>(<span class="nu">0.0</span>), <span class="bi">bool</span>(<span class="st">'0'</span>))<br>name = <span class="st">''</span><br><span class="bi">print</span>(name <span class="kw">or</span> <span class="st">'이름 없음'</span>)<br><span class="bi">print</span>([] <span class="kw">and</span> <span class="nu">1</span>/<span class="nu">0</span>)</p></div><div class="outbox"><p class="out">False False True<br>이름 없음<br>[]</p></div></div></div>
+<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<aside>핵심: 거짓: False, 0, 0.0, &#x27;&#x27;, [], (), {}, None / 그 외 값은 모두 참 → if 리스트: 로 비었는지 검사 / A and B : A가 거짓이면 B는 계산하지 않는다 (단락 평가) / A or B : A가 참이면 A를 돌려준다 → 기본값 패턴
+
+실행 결과:
+False False True
+이름 없음
+[]</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="a07-e3" class="" data-transition="fade">
+<p class="eyebrow">07차시 · 예제 3</p><h2>가위바위보 판정</h2><p class="desc">경우를 줄이는 아이디어: 이기는 쌍 목록</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24">win = [(<span class="st">'가위'</span>, <span class="st">'보'</span>), (<span class="st">'바위'</span>, <span class="st">'가위'</span>), (<span class="st">'보'</span>, <span class="st">'바위'</span>)]<br><span class="kw">for</span> me, you <span class="kw">in</span> [(<span class="st">'가위'</span>, <span class="st">'보'</span>), (<span class="st">'보'</span>, <span class="st">'가위'</span>), (<span class="st">'바위'</span>, <span class="st">'바위'</span>)]:<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> me == you:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;r = <span class="st">'비김'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> (me, you) <span class="kw">in</span> win:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;r = <span class="st">'이김'</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;r = <span class="st">'짐'</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(me, <span class="st">'vs'</span>, you, <span class="st">'→'</span>, r)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">가위 vs 보 → 이김<br>보 vs 가위 → 짐<br>바위 vs 바위 → 비김</p></div></div>
+<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
+<aside>경우를 줄이는 아이디어: 이기는 쌍 목록
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+가위 vs 보 → 이김
+보 vs 가위 → 짐
+바위 vs 바위 → 비김</aside>
+</section>

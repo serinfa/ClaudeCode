@@ -1,0 +1,10 @@
+<section id="a02-e4" class="alt" data-transition="fade">
+<p class="eyebrow">02차시 · 예제 4</p><h2>알파벳 한 칸씩 밀기</h2><p class="desc">ord·chr로 문자 변환 (카이사르 암호의 원리)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">word = <span class="st">'HELLO'</span><br>result = <span class="st">''</span><br><span class="kw">for</span> ch <span class="kw">in</span> word:<br>&#160;&#160;&#160;&#160;result += <span class="bi">chr</span>((<span class="bi">ord</span>(ch) - <span class="nu">65</span> + <span class="nu">3</span>) % <span class="nu">26</span> + <span class="nu">65</span>)<br><span class="bi">print</span>(result)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">KHOOR</p></div></div>
+<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
+<aside>ord·chr로 문자 변환 (카이사르 암호의 원리)
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+KHOOR</aside>
+</section>

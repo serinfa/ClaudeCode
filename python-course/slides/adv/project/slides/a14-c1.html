@@ -1,0 +1,9 @@
+<section id="a14-c1" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 개념 1</p><h2>변수의 범위 (LEGB)</h2><div class="cols"><ul class="pts"><li>함수 안에서 만든 변수 → 지역(Local)</li><li>함수 밖에서 만든 변수 → 전역(Global)</li><li>이름을 찾는 순서: 지역 → (감싸는 함수) → 전역 → 내장</li><li>지역에서 전역 이름에 대입하면 새 지역 변수가 생긴다</li></ul><div class="side mini"><div class="codebox"><p class="code s28">x = <span class="st">'global'</span><br><span class="kw">def</span> f():<br>&#160;&#160;&#160;&#160;x = <span class="st">'local'</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'안:'</span>, x)<br>f()<br><span class="bi">print</span>(<span class="st">'밖:'</span>, x)</p></div><div class="outbox"><p class="out">안: local<br>밖: global</p></div></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>핵심: 함수 안에서 만든 변수 → 지역(Local) / 함수 밖에서 만든 변수 → 전역(Global) / 이름을 찾는 순서: 지역 → (감싸는 함수) → 전역 → 내장 / 지역에서 전역 이름에 대입하면 새 지역 변수가 생긴다
+
+실행 결과:
+안: local
+밖: global</aside>
+</section>

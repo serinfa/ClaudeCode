@@ -1,0 +1,12 @@
+<section id="a05-e2" class="alt" data-transition="fade">
+<p class="eyebrow">05차시 · 예제 2</p><h2>과목별(열) 평균</h2><p class="desc">열 단위로 모으기</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">scores = [[<span class="nu">90</span>, <span class="nu">85</span>, <span class="nu">77</span>],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[<span class="nu">72</span>, <span class="nu">95</span>, <span class="nu">88</span>],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[<span class="nu">64</span>, <span class="nu">70</span>, <span class="nu">99</span>]]<br><span class="kw">for</span> c, subject <span class="kw">in</span> <span class="bi">enumerate</span>([<span class="st">'국어'</span>, <span class="st">'수학'</span>, <span class="st">'과학'</span>]):<br>&#160;&#160;&#160;&#160;col = [row[c] <span class="kw">for</span> row <span class="kw">in</span> scores]<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(subject, <span class="bi">round</span>(<span class="bi">sum</span>(col) / <span class="bi">len</span>(col), <span class="nu">1</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">국어 75.3<br>수학 83.3<br>과학 88.0</p></div></div>
+<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>열 단위로 모으기
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+국어 75.3
+수학 83.3
+과학 88.0</aside>
+</section>

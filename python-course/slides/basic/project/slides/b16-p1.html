@@ -1,0 +1,38 @@
+<section id="b16-p1" class="" data-transition="fade">
+<p class="eyebrow">16차시 · 문제 풀이</p><h2>손코딩 → 코랩으로 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>[주제 예시 A] 곱셈구구 연습기: 단을 입력받아 9문제를 내고 맞힌 개수를 알려 주는 함수 quiz(dan)을 만들어라.</p><p class="pin">입력 예시: 3 / 6 / 9 / 12 / 15 / 18 / 21 / 24 / 26</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>[주제 예시 B] 시각 계산기: 시작 시각(시, 분)과 걸린 시간(분)을 받아 끝난 시각을 돌려주는 함수를 만들어라. (9시 40분 + 95분)</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>[주제 예시 C] 분수 계산기: fractions.Fraction으로 1/2 + 1/3, 3/4 × 2/9 를 기약분수로 출력하라.</p></div></div></div>
+<p class="foot">기초 16차시 · 최종 프로젝트: 초등 수학 학습 도우미</p>
+<aside>[문제 1 예시 답안]
+def quiz(dan):
+    right = 0
+    for i in range(1, 10):
+        if int(input(f&#x27;{dan} × {i} = &#x27;)) == dan * i:
+            right += 1
+    return right
+
+print(&#x27;맞힌 개수:&#x27;, quiz(3))
+→ 결과: 3 × 1 = 3
+3 × 2 = 6
+3 × 3 = 9
+3 × 4 = 12
+3 × 5 = 15
+3 × 6 = 18
+3 × 7 = 21
+3 × 8 = 24
+3 × 9 = 26
+맞힌 개수: 8
+
+[문제 2 예시 답안]
+def end_time(h, m, minutes):
+    total = h * 60 + m + minutes
+    return divmod(total % (24 * 60), 60)
+
+print(end_time(9, 40, 95))
+→ 결과: (11, 15)
+
+[문제 3 예시 답안]
+from fractions import Fraction
+print(Fraction(1, 2) + Fraction(1, 3))
+print(Fraction(3, 4) * Fraction(2, 9))
+→ 결과: 5/6
+1/6</aside>
+</section>

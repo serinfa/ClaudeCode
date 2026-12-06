@@ -1,0 +1,15 @@
+<section id="a12-e4" class="alt" data-transition="fade">
+<p class="eyebrow">12차시 · 예제 4</p><h2>주사위 1000번 실험</h2><p class="desc">random + 빈도 → 확률의 감각</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> random<br>random.seed(<span class="nu">1</span>)<br>cnt = [<span class="nu">0</span>] * <span class="nu">7</span><br><span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1000</span>):<br>&#160;&#160;&#160;&#160;cnt[random.randint(<span class="nu">1</span>, <span class="nu">6</span>)] += <span class="nu">1</span><br><span class="kw">for</span> face <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">7</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(face, <span class="st">'■'</span> * (cnt[face] // <span class="nu">10</span>), cnt[face])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1 ■■■■■■■■■■■■■■■■ 160<br>2 ■■■■■■■■■■■■■■■■ 166<br>3 ■■■■■■■■■■■■■■■■ 165<br>4 ■■■■■■■■■■■■■■■■ 163<br>5 ■■■■■■■■■■■■■■■■■■ 183<br>6 ■■■■■■■■■■■■■■■■ 163</p></div></div>
+<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<aside>random + 빈도 → 확률의 감각
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+1 ■■■■■■■■■■■■■■■■ 160
+2 ■■■■■■■■■■■■■■■■ 166
+3 ■■■■■■■■■■■■■■■■ 165
+4 ■■■■■■■■■■■■■■■■ 163
+5 ■■■■■■■■■■■■■■■■■■ 183
+6 ■■■■■■■■■■■■■■■■ 163</aside>
+</section>

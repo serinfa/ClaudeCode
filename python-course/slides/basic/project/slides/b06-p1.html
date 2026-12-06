@@ -1,0 +1,21 @@
+<section id="b06-p1" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 문제 풀이 (1/2)</p><h2>손코딩 → 코랩으로 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>이름·학년·반을 담은 학생 딕셔너리를 만들고, 'hobby' 키를 추가한 뒤 전체를 출력하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>가격표 {'사과':1200, '배':2500, '귤':500}로 사과 2개 + 배 3개의 금액을 계산하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>가격표에 없는 '수박'을 get()으로 찾으면 무엇이 출력되는가? 기본값 0을 주어 다시 찾아라.</p></div></div></div>
+<p class="foot">기초 06차시 · 딕셔너리와 불리언</p>
+<aside>[문제 1 예시 답안]
+student = {&#x27;name&#x27;: &#x27;이바다&#x27;, &#x27;grade&#x27;: 3, &#x27;class&#x27;: 2}
+student[&#x27;hobby&#x27;] = &#x27;축구&#x27;
+print(student)
+→ 결과: {&#x27;name&#x27;: &#x27;이바다&#x27;, &#x27;grade&#x27;: 3, &#x27;class&#x27;: 2, &#x27;hobby&#x27;: &#x27;축구&#x27;}
+
+[문제 2 예시 답안]
+price = {&#x27;사과&#x27;: 1200, &#x27;배&#x27;: 2500, &#x27;귤&#x27;: 500}
+print(price[&#x27;사과&#x27;] * 2 + price[&#x27;배&#x27;] * 3, &#x27;원&#x27;)
+→ 결과: 9900 원
+
+[문제 3 예시 답안]
+price = {&#x27;사과&#x27;: 1200, &#x27;배&#x27;: 2500}
+print(price.get(&#x27;수박&#x27;))
+print(price.get(&#x27;수박&#x27;, 0))
+→ 결과: None
+0</aside>
+</section>

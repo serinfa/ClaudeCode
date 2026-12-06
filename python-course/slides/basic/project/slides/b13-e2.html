@@ -1,0 +1,12 @@
+<section id="b13-e2" class="alt" data-transition="fade">
+<p class="eyebrow">13차시 · 예제 2</p><h2>발표자 뽑기와 모둠 편성</h2><p class="desc">seed를 고정하면 매번 같은 결과</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> random<br>random.seed(<span class="nu">2026</span>)<br>names = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'산'</span>, <span class="st">'들'</span>, <span class="st">'별'</span>, <span class="st">'달'</span>]<br><span class="bi">print</span>(<span class="st">'발표자:'</span>, random.choice(names))<br>random.shuffle(names)<br><span class="bi">print</span>(<span class="st">'1모둠:'</span>, names[:<span class="nu">3</span>])<br><span class="bi">print</span>(<span class="st">'2모둠:'</span>, names[<span class="nu">3</span>:])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">발표자: 하늘<br>1모둠: ['달', '바다', '들']<br>2모둠: ['하늘', '별', '산']</p></div></div>
+<p class="foot">기초 13차시 · 내장 함수와 모듈</p>
+<aside>seed를 고정하면 매번 같은 결과
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+발표자: 하늘
+1모둠: [&#x27;달&#x27;, &#x27;바다&#x27;, &#x27;들&#x27;]
+2모둠: [&#x27;하늘&#x27;, &#x27;별&#x27;, &#x27;산&#x27;]</aside>
+</section>

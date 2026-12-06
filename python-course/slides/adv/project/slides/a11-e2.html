@@ -1,0 +1,10 @@
+<section id="a11-e2" class="alt" data-transition="fade">
+<p class="eyebrow">11차시 · 예제 2</p><h2>continue로 결석생 건너뛰기</h2><p class="desc">None인 자료는 계산에서 제외</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">scores = [<span class="nu">80</span>, <span class="kw">None</span>, <span class="nu">95</span>, <span class="nu">70</span>, <span class="kw">None</span>, <span class="nu">88</span>]<br>total = cnt = <span class="nu">0</span><br><span class="kw">for</span> s <span class="kw">in</span> scores:<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> s <span class="kw">is</span> <span class="kw">None</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">continue</span><br>&#160;&#160;&#160;&#160;total += s<br>&#160;&#160;&#160;&#160;cnt += <span class="nu">1</span><br><span class="bi">print</span>(<span class="st">f'응시 </span>{cnt}<span class="st">명 평균 </span>{total / cnt:<span class="st">.1f</span>}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">응시 4명 평균 83.2</p></div></div>
+<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
+<aside>None인 자료는 계산에서 제외
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+응시 4명 평균 83.2</aside>
+</section>

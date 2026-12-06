@@ -1,0 +1,8 @@
+<section id="a14-c2" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 개념 2</p><h2>global은 신중하게</h2><div class="cols"><ul class="pts"><li>global x : 함수 안에서 전역 x를 바꾸겠다는 선언</li><li>값의 변화가 여기저기서 일어나면 추적이 어렵다</li><li>대안: 매개변수로 받고 return 으로 돌려준다</li><li>전역 상수(바뀌지 않는 값)는 대문자 이름: MAX_SCORE</li></ul><div class="side mini"><div class="codebox"><p class="code s26">count = <span class="nu">0</span><br><span class="kw">def</span> add_global():<br>&#160;&#160;&#160;&#160;<span class="kw">global</span> count<br>&#160;&#160;&#160;&#160;count += <span class="nu">1</span><br>&#160;<br><span class="kw">def</span> add_pure(c):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> c + <span class="nu">1</span><br>&#160;<br>add_global()<br><span class="bi">print</span>(count, add_pure(count))</p></div><div class="outbox"><p class="out">1 2</p></div></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>핵심: global x : 함수 안에서 전역 x를 바꾸겠다는 선언 / 값의 변화가 여기저기서 일어나면 추적이 어렵다 / 대안: 매개변수로 받고 return 으로 돌려준다 / 전역 상수(바뀌지 않는 값)는 대문자 이름: MAX_SCORE
+
+실행 결과:
+1 2</aside>
+</section>

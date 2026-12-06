@@ -1,0 +1,12 @@
+<section id="a12-e3" class="" data-transition="fade">
+<p class="eyebrow">12차시 · 예제 3</p><h2>방학까지 D-day와 요일</h2><p class="desc">datetime 활용</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">from</span> datetime <span class="kw">import</span> date, timedelta<br>start = date(<span class="nu">2026</span>, <span class="nu">12</span>, <span class="nu">6</span>)<br>vacation = date(<span class="nu">2027</span>, <span class="nu">1</span>, <span class="nu">8</span>)<br><span class="bi">print</span>(<span class="st">'D -'</span>, (vacation - start).days)<br>days = <span class="st">'월화수목금토일'</span><br><span class="bi">print</span>(<span class="st">'방학식:'</span>, days[vacation.weekday()] + <span class="st">'요일'</span>)<br><span class="bi">print</span>(<span class="st">'100일 후:'</span>, start + timedelta(days=<span class="nu">100</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">D - 33<br>방학식: 금요일<br>100일 후: 2027-03-16</p></div></div>
+<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<aside>datetime 활용
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+D - 33
+방학식: 금요일
+100일 후: 2027-03-16</aside>
+</section>

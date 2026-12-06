@@ -1,0 +1,10 @@
+<section id="a11-e4" class="alt" data-transition="fade">
+<p class="eyebrow">11차시 · 예제 4</p><h2>탐색 횟수 비교</h2><p class="desc">선형 vs 이분 (1~1024에서 1000 찾기)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">data = <span class="bi">list</span>(<span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">1025</span>))<br>t1 = data.index(<span class="nu">1000</span>) + <span class="nu">1</span><br>lo, hi, t2 = <span class="nu">0</span>, <span class="bi">len</span>(data) - <span class="nu">1</span>, <span class="nu">0</span><br><span class="kw">while</span> lo &lt;= hi:<br>&#160;&#160;&#160;&#160;mid = (lo + hi) // <span class="nu">2</span><br>&#160;&#160;&#160;&#160;t2 += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> data[mid] == <span class="nu">1000</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;lo, hi = (mid + <span class="nu">1</span>, hi) <span class="kw">if</span> data[mid] &lt; <span class="nu">1000</span> <span class="kw">else</span> (lo, mid - <span class="nu">1</span>)<br><span class="bi">print</span>(<span class="st">'선형:'</span>, t1, <span class="st">'번 / 이분:'</span>, t2, <span class="st">'번'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">선형: 1000 번 / 이분: 7 번</p></div></div>
+<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
+<aside>선형 vs 이분 (1~1024에서 1000 찾기)
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+선형: 1000 번 / 이분: 7 번</aside>
+</section>

@@ -1,0 +1,31 @@
+<section id="b10-p1" class="" data-transition="fade">
+<p class="eyebrow">10차시 · 문제 풀이 (1/2)</p><h2>손코딩 → 코랩으로 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>for와 range로 구구단 7단을 ‘7 × 1 = 7’ 형식으로 출력하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>1부터 100까지 짝수의 합을 range의 간격을 이용해 구하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>점수 리스트 [80, 95, 70, 88]의 평균을 sum() 없이 for로 구하라.</p></div></div></div>
+<p class="foot">기초 10차시 · for 반복문과 range()</p>
+<aside>[문제 1 예시 답안]
+for i in range(1, 10):
+    print(f&#x27;7 × {i} = {7 * i}&#x27;)
+→ 결과: 7 × 1 = 7
+7 × 2 = 14
+7 × 3 = 21
+7 × 4 = 28
+7 × 5 = 35
+7 × 6 = 42
+7 × 7 = 49
+7 × 8 = 56
+7 × 9 = 63
+
+[문제 2 예시 답안]
+total = 0
+for i in range(2, 101, 2):
+    total += i
+print(total)
+→ 결과: 2550
+
+[문제 3 예시 답안]
+scores = [80, 95, 70, 88]
+total = 0
+for s in scores:
+    total += s
+print(total / len(scores))
+→ 결과: 83.25</aside>
+</section>

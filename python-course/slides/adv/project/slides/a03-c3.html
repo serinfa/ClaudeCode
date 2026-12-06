@@ -1,0 +1,10 @@
+<section id="a03-c3" class="" data-transition="fade">
+<p class="eyebrow">03차시 · 개념 3</p><h2>실수 오차 다루기</h2><div class="cols"><ul class="pts"><li>0.1은 2진법으로 무한소수 → 근삿값으로 저장</li><li>실수끼리 == 비교 대신 abs(a - b) &lt; 1e-9</li><li>fractions.Fraction: 분수를 정확하게 계산</li><li>돈 계산은 원 단위 정수로 처리하는 것이 안전</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">from</span> fractions <span class="kw">import</span> Fraction<br><span class="bi">print</span>(<span class="nu">0.1</span> + <span class="nu">0.2</span>)<br><span class="bi">print</span>(<span class="bi">abs</span>((<span class="nu">0.1</span> + <span class="nu">0.2</span>) - <span class="nu">0.3</span>) &lt; <span class="nu">1e-9</span>)<br><span class="bi">print</span>(Fraction(<span class="nu">1</span>, <span class="nu">10</span>) + Fraction(<span class="nu">2</span>, <span class="nu">10</span>))</p></div><div class="outbox"><p class="out">0.30000000000000004<br>True<br>3/10</p></div></div></div>
+<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
+<aside>핵심: 0.1은 2진법으로 무한소수 → 근삿값으로 저장 / 실수끼리 == 비교 대신 abs(a - b) &lt; 1e-9 / fractions.Fraction: 분수를 정확하게 계산 / 돈 계산은 원 단위 정수로 처리하는 것이 안전
+
+실행 결과:
+0.30000000000000004
+True
+3/10</aside>
+</section>

@@ -1,0 +1,10 @@
+<section id="a10-e1" class="" data-transition="fade">
+<p class="eyebrow">10차시 · 예제 1</p><h2>이분 탐색 업다운</h2><p class="desc">컴퓨터가 1~100의 숫자를 최소 횟수로 맞히기</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">secret = <span class="nu">73</span><br>lo, hi, tries = <span class="nu">1</span>, <span class="nu">100</span>, <span class="nu">0</span><br><span class="kw">while</span> lo &lt;= hi:<br>&#160;&#160;&#160;&#160;mid = (lo + hi) // <span class="nu">2</span><br>&#160;&#160;&#160;&#160;tries += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> mid == secret:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> mid &lt; secret:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;lo = mid + <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hi = mid - <span class="nu">1</span><br><span class="bi">print</span>(<span class="st">f'</span>{mid}<span class="st">을(를) </span>{tries}<span class="st">번 만에 찾음'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">73을(를) 6번 만에 찾음</p></div></div>
+<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
+<aside>컴퓨터가 1~100의 숫자를 최소 횟수로 맞히기
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+73을(를) 6번 만에 찾음</aside>
+</section>

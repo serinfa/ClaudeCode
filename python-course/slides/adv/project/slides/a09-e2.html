@@ -1,0 +1,13 @@
+<section id="a09-e2" class="alt" data-transition="fade">
+<p class="eyebrow">09차시 · 예제 2</p><h2>두 반 점수 비교</h2><p class="desc">zip으로 나란히 순회</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">a = [<span class="nu">80</span>, <span class="nu">75</span>, <span class="nu">92</span>, <span class="nu">60</span>]<br>b = [<span class="nu">85</span>, <span class="nu">70</span>, <span class="nu">92</span>, <span class="nu">66</span>]<br><span class="kw">for</span> i, (x, y) <span class="kw">in</span> <span class="bi">enumerate</span>(<span class="bi">zip</span>(a, b), <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;mark = <span class="st">'='</span> <span class="kw">if</span> x == y <span class="kw">else</span> (<span class="st">'▲'</span> <span class="kw">if</span> x &gt; y <span class="kw">else</span> <span class="st">'▼'</span>)<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{i}<span class="st">번 문항 1반 </span>{x}<span class="st"> </span>{mark}<span class="st"> 2반 </span>{y}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">1번 문항 1반 80 ▼ 2반 85<br>2번 문항 1반 75 ▲ 2반 70<br>3번 문항 1반 92 = 2반 92<br>4번 문항 1반 60 ▼ 2반 66</p></div></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>zip으로 나란히 순회
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+1번 문항 1반 80 ▼ 2반 85
+2번 문항 1반 75 ▲ 2반 70
+3번 문항 1반 92 = 2반 92
+4번 문항 1반 60 ▼ 2반 66</aside>
+</section>

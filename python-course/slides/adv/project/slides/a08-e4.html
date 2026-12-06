@@ -1,0 +1,10 @@
+<section id="a08-e4" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 예제 4</p><h2>자료로 분리한 등급 규칙</h2><p class="desc">(기준, 등급) 목록을 차례로 검사</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">rules = [(<span class="nu">90</span>, <span class="st">'매우 잘함'</span>), (<span class="nu">80</span>, <span class="st">'잘함'</span>), (<span class="nu">70</span>, <span class="st">'보통'</span>), (<span class="nu">0</span>, <span class="st">'노력 요함'</span>)]<br><span class="kw">def</span> level(score):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> cut, name <span class="kw">in</span> rules:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> score &gt;= cut:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> name<br>&#160;<br><span class="bi">print</span>([level(s) <span class="kw">for</span> s <span class="kw">in</span> [<span class="nu">95</span>, <span class="nu">82</span>, <span class="nu">71</span>, <span class="nu">30</span>]])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">['매우 잘함', '잘함', '보통', '노력 요함']</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>(기준, 등급) 목록을 차례로 검사
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+[&#x27;매우 잘함&#x27;, &#x27;잘함&#x27;, &#x27;보통&#x27;, &#x27;노력 요함&#x27;]</aside>
+</section>

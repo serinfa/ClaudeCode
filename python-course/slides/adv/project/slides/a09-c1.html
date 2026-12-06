@@ -1,0 +1,10 @@
+<section id="a09-c1" class="" data-transition="fade">
+<p class="eyebrow">09차시 · 개념 1</p><h2>순회 도구</h2><div class="cols"><ul class="pts"><li>enumerate(리스트, start=1): (번호, 값) 쌍</li><li>zip(A, B): 두 리스트를 나란히</li><li>range(시작, 끝, 간격): 수열 만들기</li><li>reversed(), sorted() 와 함께 쓰기</li></ul><div class="side mini"><div class="codebox"><p class="code s28">names = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>]<br>scores = [<span class="nu">90</span>, <span class="nu">85</span>, <span class="nu">77</span>]<br><span class="kw">for</span> i, (n, s) <span class="kw">in</span> <span class="bi">enumerate</span>(<span class="bi">zip</span>(names, scores), start=<span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(i, n, s)</p></div><div class="outbox"><p class="out">1 하늘 90<br>2 바다 85<br>3 별 77</p></div></div></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>핵심: enumerate(리스트, start=1): (번호, 값) 쌍 / zip(A, B): 두 리스트를 나란히 / range(시작, 끝, 간격): 수열 만들기 / reversed(), sorted() 와 함께 쓰기
+
+실행 결과:
+1 하늘 90
+2 바다 85
+3 별 77</aside>
+</section>
