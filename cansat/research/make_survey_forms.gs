@@ -9,7 +9,7 @@
  *  4. [실행 로그]에 나오는 응답 주소(학생용)와 편집 주소를 확인합니다.
  *     폼 2개와 응답 시트 1개(탭 2개)가 내 Google Drive에 생깁니다.
  *
- * 문항을 고치려면 아래 ITEMS / POST_ONLY 배열만 바꾸고 다시 실행하면 됩니다.
+ * 문항을 고치려면 아래 ITEMS, SATISFACTION, ACTIVITIES, CHOICE_QUESTIONS 배열만 바꾸고 다시 실행하면 됩니다.
  * 다시 실행하면 새 폼이 또 만들어지니, 예전 폼은 Drive에서 지우세요.
  */
 
@@ -76,12 +76,26 @@ const ACTIVITIES = [
   '⑤ 1분 발표',
 ];
 
-const OPEN_QUESTIONS = [
-  '오늘 가장 기억에 남는 순간은 언제였나요? 왜 그런가요?',
-  '가장 어려웠던 것은 무엇이고, 어떻게 해결했나요?',
-  '캔위성을 만들고 나서 인공위성에 대한 생각이 어떻게 달라졌나요?',
-  '캔위성에 기능을 하나 더 넣는다면 무엇을 넣고 싶나요?',
-  '캠프에서 바뀌었으면 하는 점이 있나요?',
+// 객관식 소감 문항. multi: true 는 여러 개 고르기(체크박스). 모두 '기타' 칸을 둡니다.
+const CHOICE_QUESTIONS = [
+  { title: 'H1 오늘 가장 기억에 남는 활동은 무엇인가요?', choices: [
+    '인공위성 이야기', '부품 알기와 선 연결하기', '아두이노 코딩 미션',
+    '지상국으로 데이터 받기', '운동장 탐사 미션', '1분 발표'] },
+  { title: 'H2 가장 어려웠던 것은 무엇인가요?', choices: [
+    '선 연결하기', '코드 고치기', '업로드·오류 해결', 'Wi-Fi·지상국 연결',
+    '그래프·데이터 읽기', '발표하기', '어려운 것 없었음'] },
+  { title: 'H3 어려울 때 어떻게 해결했나요? (여러 개 골라도 돼요)', multi: true, choices: [
+    '혼자 다시 해 봄', '설명서·슬라이드를 다시 봄', '친구에게 물어봄',
+    '선생님께 물어봄', 'AI 도구에 물어봄', '해결하지 못함'] },
+  { title: 'H4 캔위성을 만들고 나서 인공위성에 대한 생각은 어떻게 달라졌나요?', choices: [
+    '인공위성이 어떻게 일하는지 알게 됨', '나도 만들 수 있을 것 같음',
+    '생각보다 어렵다고 느낌', '더 알고 싶어짐', '달라진 것 없음'] },
+  { title: 'H5 캔위성에 기능을 하나 더 넣는다면?', choices: [
+    '더 좋은 카메라', '낙하산 자동 펼치기', '더 멀리 보내는 통신',
+    '공기 질·먼지 센서', '소리·빛 센서', '스스로 움직이기'] },
+  { title: 'H6 캠프에서 바뀌었으면 하는 점은? (여러 개 골라도 돼요)', multi: true, choices: [
+    '시간을 더 길게', '설명을 더 쉽게', '쉬는 시간을 더', '운동장 활동을 더',
+    '코딩 시간을 더', '바꿀 것 없음'] },
 ];
 
 function createAllForms() {
@@ -154,9 +168,10 @@ function buildForm_(phase, sheet) {
         .setColumns(['1 아주 쉬움', '2', '3', '4', '5 아주 어려움'])
         .setRequired(true);
 
-    form.addPageBreakItem().setTitle('내 생각 쓰기').setHelpText('짧게 써도 괜찮아요.');
-    OPEN_QUESTIONS.forEach(function (q, i) {
-      form.addParagraphTextItem().setTitle((i + 1) + '. ' + q).setRequired(false);
+    form.addPageBreakItem().setTitle('내 생각 고르기');
+    CHOICE_QUESTIONS.forEach(function (q) {
+      const item = q.multi ? form.addCheckboxItem() : form.addMultipleChoiceItem();
+      item.setTitle(q.title).setChoiceValues(q.choices).showOtherOption(true).setRequired(true);
     });
   }
 
