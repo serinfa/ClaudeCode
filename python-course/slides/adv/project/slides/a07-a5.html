@@ -1,0 +1,19 @@
+<section id="a07-a5" class="alt" data-transition="fade">
+<p class="eyebrow">07차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">세 변의 길이로 삼각형의 종류를 각에 따라(예각·직각·둔각) 판별하라. (가장 긴 변 c: c² 와 a²+b² 비교)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> tri_angle(a, b, c):<br>&#160;&#160;&#160;&#160;a, b, c = <span class="bi">sorted</span>([a, b, c])<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> a + b &lt;= c:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'삼각형 아님'</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> c * c == a * a + b * b:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'직각'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'둔각'</span> <span class="kw">if</span> c * c &gt; a * a + b * b <span class="kw">else</span> <span class="st">'예각'</span><br>&#160;<br><span class="bi">print</span>(tri_angle(<span class="nu">3</span>, <span class="nu">4</span>, <span class="nu">5</span>), tri_angle(<span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">6</span>), tri_angle(<span class="nu">2</span>, <span class="nu">3</span>, <span class="nu">4</span>), tri_angle(<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">직각 예각 둔각 삼각형 아님</p></div></div>
+<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
+<aside>[문제 5] 세 변의 길이로 삼각형의 종류를 각에 따라(예각·직각·둔각) 판별하라. (가장 긴 변 c: c² 와 a²+b² 비교)
+
+예시 답안:
+def tri_angle(a, b, c):
+    a, b, c = sorted([a, b, c])
+    if a + b &lt;= c:
+        return &#x27;삼각형 아님&#x27;
+    if c * c == a * a + b * b:
+        return &#x27;직각&#x27;
+    return &#x27;둔각&#x27; if c * c &gt; a * a + b * b else &#x27;예각&#x27;
+
+print(tri_angle(3, 4, 5), tri_angle(4, 5, 6), tri_angle(2, 3, 4), tri_angle(1, 2, 3))
+
+실행 결과:
+직각 예각 둔각 삼각형 아님</aside>
+</section>

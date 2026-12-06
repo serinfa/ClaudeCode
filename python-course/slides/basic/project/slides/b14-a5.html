@@ -1,0 +1,18 @@
+<section id="b14-a5" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">다음 코드의 출력을 예측하라: a=1; def g(): a=5; print(a) → g(); print(a)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">a = <span class="nu">1</span><br><span class="kw">def</span> g():<br>&#160;&#160;&#160;&#160;a = <span class="nu">5</span>&#160;&#160;&#160;&#160;&#160;&#160;<span class="cm"># 지역 변수</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(a)<br>&#160;<br>g()<br><span class="bi">print</span>(a)&#160;&#160;&#160;&#160;<span class="cm"># 전역 a는 그대로 1</span></p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">5<br>1</p></div></div>
+<p class="foot">기초 14차시 · 사용자 정의 함수와 변수의 범위</p>
+<aside>[문제 5] 다음 코드의 출력을 예측하라: a=1; def g(): a=5; print(a) → g(); print(a)
+
+예시 답안:
+a = 1
+def g():
+    a = 5      # 지역 변수
+    print(a)
+
+g()
+print(a)    # 전역 a는 그대로 1
+
+실행 결과:
+5
+1</aside>
+</section>

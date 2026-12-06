@@ -471,3 +471,17 @@ L = {
         "3진수 '1210201'을 10진수로 바꿔요. → 1315",
     ],
 }
+
+
+# 추가 예제(extra_basic.py)의 줄별 풀이를 이어 붙인다
+def _merge_extra():
+    import content_basic
+    from extra_basic import X
+    for s in content_basic.S:
+        ex = X.get(s["no"], [])
+        base = len(s["examples"]) - len(ex)
+        for i, d in enumerate(ex, base + 1):
+            L[f"b{s['no']:02d}-e{i}"] = d["read"]
+
+
+_merge_extra()

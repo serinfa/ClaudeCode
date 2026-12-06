@@ -1,0 +1,16 @@
+<section id="a14-a3" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">1부터 n까지의 합을 재귀 함수 rsum(n)으로 구하라. (rsum(100))</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> rsum(n):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="nu">1</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> n + rsum(n - <span class="nu">1</span>)<br>&#160;<br><span class="bi">print</span>(rsum(<span class="nu">100</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">5050</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>[문제 3] 1부터 n까지의 합을 재귀 함수 rsum(n)으로 구하라. (rsum(100))
+
+예시 답안:
+def rsum(n):
+    if n == 1:
+        return 1
+    return n + rsum(n - 1)
+
+print(rsum(100))
+
+실행 결과:
+5050</aside>
+</section>

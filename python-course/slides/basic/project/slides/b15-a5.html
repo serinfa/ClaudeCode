@@ -1,0 +1,17 @@
+<section id="b15-a5" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">줄넘기 기록 [45, 62, 38, 71, 55]을 막대 그래프(■ 1개 = 10회)로 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">records = [<span class="nu">45</span>, <span class="nu">62</span>, <span class="nu">38</span>, <span class="nu">71</span>, <span class="nu">55</span>]<br><span class="kw">for</span> i, r <span class="kw">in</span> <span class="bi">enumerate</span>(records, start=<span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{i}<span class="st">번 '</span> + <span class="st">'■'</span> * (r // <span class="nu">10</span>) + <span class="st">f' </span>{r}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">1번 ■■■■ 45<br>2번 ■■■■■■ 62<br>3번 ■■■ 38<br>4번 ■■■■■■■ 71<br>5번 ■■■■■ 55</p></div></div>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>[문제 5] 줄넘기 기록 [45, 62, 38, 71, 55]을 막대 그래프(■ 1개 = 10회)로 출력하라.
+
+예시 답안:
+records = [45, 62, 38, 71, 55]
+for i, r in enumerate(records, start=1):
+    print(f&#x27;{i}번 &#x27; + &#x27;■&#x27; * (r // 10) + f&#x27; {r}&#x27;)
+
+실행 결과:
+1번 ■■■■ 45
+2번 ■■■■■■ 62
+3번 ■■■ 38
+4번 ■■■■■■■ 71
+5번 ■■■■■ 55</aside>
+</section>

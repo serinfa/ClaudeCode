@@ -1,0 +1,8 @@
+<section id="b06-e5-r1" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 예제 5 한 줄씩 읽기</p><h2>비어 있으면 거짓</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(<span class="bi">bool</span>(<span class="nu">0</span>), <span class="bi">bool</span>(<span class="nu">0.0</span>), <span class="bi">bool</span>(<span class="st">''</span>))</p></td><td class="rt">0, 0.0, 빈 글자는 모두 거짓 → False False False</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(<span class="bi">bool</span>(<span class="st">'0'</span>), <span class="bi">bool</span>(<span class="st">' '</span>))</p></td><td class="rt">글자 '0'과 빈칸 ' '은 글자가 들어 있으니 참 → True True</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(<span class="bi">bool</span>({}), <span class="bi">bool</span>({<span class="st">'a'</span>: <span class="nu">1</span>}))</p></td><td class="rt">빈 사전은 거짓, 내용이 있는 사전은 참 → False True</td></tr></table>
+<p class="foot">기초 06차시 · 딕셔너리와 불리언</p>
+<aside>한 줄씩 읽기
+- print(bool(0), bool(0.0), bool(&#x27;&#x27;))  →  0, 0.0, 빈 글자는 모두 거짓 → False False False
+- print(bool(&#x27;0&#x27;), bool(&#x27; &#x27;))  →  글자 &#x27;0&#x27;과 빈칸 &#x27; &#x27;은 글자가 들어 있으니 참 → True True
+- print(bool({}), bool({&#x27;a&#x27;: 1}))  →  빈 사전은 거짓, 내용이 있는 사전은 참 → False True</aside>
+</section>

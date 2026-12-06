@@ -1,0 +1,14 @@
+<section id="a14-a5" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">하노이 탑의 이동 횟수를 n=1~10에 대해 구하고 2ⁿ−1과 같은지 확인하라. (출력 없이 횟수만 세는 함수)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> moves(n):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">1</span> <span class="kw">if</span> n == <span class="nu">1</span> <span class="kw">else</span> <span class="nu">2</span> * moves(n - <span class="nu">1</span>) + <span class="nu">1</span><br>&#160;<br><span class="bi">print</span>([(n, moves(n), <span class="nu">2</span> ** n - <span class="nu">1</span>) <span class="kw">for</span> n <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">11</span>)])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[(1, 1, 1), (2, 3, 3), (3, 7, 7), (4, 15, 15), (5, 31, 31), (6, 63, 63), (7, 127, 127), (8, 255, 255), (9, 511, 511), (10, 1023, 1023)]</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>[문제 5] 하노이 탑의 이동 횟수를 n=1~10에 대해 구하고 2ⁿ−1과 같은지 확인하라. (출력 없이 횟수만 세는 함수)
+
+예시 답안:
+def moves(n):
+    return 1 if n == 1 else 2 * moves(n - 1) + 1
+
+print([(n, moves(n), 2 ** n - 1) for n in range(1, 11)])
+
+실행 결과:
+[(1, 1, 1), (2, 3, 3), (3, 7, 7), (4, 15, 15), (5, 31, 31), (6, 63, 63), (7, 127, 127), (8, 255, 255), (9, 511, 511), (10, 1023, 1023)]</aside>
+</section>

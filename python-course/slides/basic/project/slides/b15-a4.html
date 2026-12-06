@@ -1,0 +1,26 @@
+<section id="b15-a4" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">학생 수를 먼저 입력받고, 이름과 점수를 차례로 입력받아 평균 이상인 학생을 출력하라. (입력 예: 3, 하늘 80, 바다 95, 별 70)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">n = <span class="bi">int</span>(<span class="bi">input</span>(<span class="st">'학생 수: '</span>))<br>data = {}<br><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(n):<br>&#160;&#160;&#160;&#160;name = <span class="bi">input</span>(<span class="st">'이름: '</span>)<br>&#160;&#160;&#160;&#160;data[name] = <span class="bi">int</span>(<span class="bi">input</span>(<span class="st">'점수: '</span>))<br>avg = <span class="bi">sum</span>(data.values()) / n<br><span class="bi">print</span>(<span class="st">'평균:'</span>, <span class="bi">round</span>(avg, <span class="nu">1</span>))<br><span class="bi">print</span>(<span class="st">'평균 이상:'</span>, [k <span class="kw">for</span> k, v <span class="kw">in</span> data.items() <span class="kw">if</span> v &gt;= avg])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">학생 수: 3<br>이름: 하늘<br>점수: 80<br>이름: 바다<br>점수: 95<br>이름: 별<br>점수: 70<br>평균: 81.7<br>평균 이상: ['바다']</p><p class="inp">입력 예시: 3 / 하늘 / 80 / 바다 / 95 / 별 / 70</p></div></div>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>[문제 4] 학생 수를 먼저 입력받고, 이름과 점수를 차례로 입력받아 평균 이상인 학생을 출력하라. (입력 예: 3, 하늘 80, 바다 95, 별 70)
+
+예시 답안:
+n = int(input(&#x27;학생 수: &#x27;))
+data = {}
+for i in range(n):
+    name = input(&#x27;이름: &#x27;)
+    data[name] = int(input(&#x27;점수: &#x27;))
+avg = sum(data.values()) / n
+print(&#x27;평균:&#x27;, round(avg, 1))
+print(&#x27;평균 이상:&#x27;, [k for k, v in data.items() if v &gt;= avg])
+
+실행 결과:
+학생 수: 3
+이름: 하늘
+점수: 80
+이름: 바다
+점수: 95
+이름: 별
+점수: 70
+평균: 81.7
+평균 이상: [&#x27;바다&#x27;]</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="b15-e5-r1" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 5 한 줄씩 읽기 (1/2)</p><h2>등급별 인원 세기</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:27px">scores = [<span class="nu">95</span>, <span class="nu">82</span>, <span class="nu">67</span>, <span class="nu">88</span>, <span class="nu">74</span>, <span class="nu">91</span>]</p></td><td class="rt">여섯 학생의 점수예요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">count = {<span class="st">'A'</span>: <span class="nu">0</span>, <span class="st">'B'</span>: <span class="nu">0</span>, <span class="st">'C'</span>: <span class="nu">0</span>}</p></td><td class="rt">등급마다 인원을 셀 칸을 0으로 만들어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="kw">for</span> sc <span class="kw">in</span> scores:</p></td><td class="rt">점수를 하나씩 sc에 꺼내요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">&#160;&#160;&#160;&#160;<span class="kw">if</span> sc &gt;= <span class="nu">90</span>:</p></td><td class="rt">90점 이상이면</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count[<span class="st">'A'</span>] += <span class="nu">1</span></p></td><td class="rt">A 칸을 1 늘려요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">&#160;&#160;&#160;&#160;<span class="kw">elif</span> sc &gt;= <span class="nu">80</span>:</p></td><td class="rt">80점 이상이면</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count[<span class="st">'B'</span>] += <span class="nu">1</span></p></td><td class="rt">B 칸을 1 늘려요.</td></tr></table>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>한 줄씩 읽기
+- scores = [95, 82, 67, 88, 74, 91]  →  여섯 학생의 점수예요.
+- count = {&#x27;A&#x27;: 0, &#x27;B&#x27;: 0, &#x27;C&#x27;: 0}  →  등급마다 인원을 셀 칸을 0으로 만들어요.
+- for sc in scores:  →  점수를 하나씩 sc에 꺼내요.
+- if sc &gt;= 90:  →  90점 이상이면
+- count[&#x27;A&#x27;] += 1  →  A 칸을 1 늘려요.
+- elif sc &gt;= 80:  →  80점 이상이면
+- count[&#x27;B&#x27;] += 1  →  B 칸을 1 늘려요.</aside>
+</section>

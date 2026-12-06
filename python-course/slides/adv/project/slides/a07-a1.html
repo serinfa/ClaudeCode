@@ -1,0 +1,21 @@
+<section id="a07-a1" class="alt" data-transition="fade">
+<p class="eyebrow">07차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">BMI = 몸무게(kg) / 키(m)² 를 계산해 18.5 미만 저체중, 23 미만 정상, 25 미만 과체중, 그 외 비만으로 판정하는 함수를 만들고 경계값으로 테스트하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> bmi_level(w, h):<br>&#160;&#160;&#160;&#160;bmi = w / h ** <span class="nu">2</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> bmi &lt; <span class="nu">18.5</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'저체중'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> bmi &lt; <span class="nu">23</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'정상'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> bmi &lt; <span class="nu">25</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'과체중'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'비만'</span><br>&#160;<br><span class="bi">print</span>(bmi_level(<span class="nu">50</span>, <span class="nu">1.65</span>), bmi_level(<span class="nu">68</span>, <span class="nu">1.70</span>), bmi_level(<span class="nu">80</span>, <span class="nu">1.70</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">저체중 과체중 비만</p></div></div>
+<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
+<aside>[문제 1] BMI = 몸무게(kg) / 키(m)² 를 계산해 18.5 미만 저체중, 23 미만 정상, 25 미만 과체중, 그 외 비만으로 판정하는 함수를 만들고 경계값으로 테스트하라.
+
+예시 답안:
+def bmi_level(w, h):
+    bmi = w / h ** 2
+    if bmi &lt; 18.5:
+        return &#x27;저체중&#x27;
+    elif bmi &lt; 23:
+        return &#x27;정상&#x27;
+    elif bmi &lt; 25:
+        return &#x27;과체중&#x27;
+    return &#x27;비만&#x27;
+
+print(bmi_level(50, 1.65), bmi_level(68, 1.70), bmi_level(80, 1.70))
+
+실행 결과:
+저체중 과체중 비만</aside>
+</section>

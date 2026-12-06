@@ -1,0 +1,12 @@
+<section id="a08-e5" class="" data-transition="fade">
+<p class="eyebrow">08차시 · 예제 5</p><h2>숫자만 골라 더하기</h2><p class="desc">int()가 실패하는 값은 except로 건너뛴다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">data = [<span class="st">'10'</span>, <span class="st">'7'</span>, <span class="st">'다섯'</span>, <span class="st">'3.5'</span>, <span class="st">'20'</span>]<br>total = <span class="nu">0</span><br><span class="kw">for</span> x <span class="kw">in</span> data:<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;total += <span class="bi">int</span>(x)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ValueError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'건너뜀:'</span>, x)<br><span class="bi">print</span>(<span class="st">'합계:'</span>, total)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">건너뜀: 다섯<br>건너뜀: 3.5<br>합계: 37</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>int()가 실패하는 값은 except로 건너뛴다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+건너뜀: 다섯
+건너뜀: 3.5
+합계: 37</aside>
+</section>

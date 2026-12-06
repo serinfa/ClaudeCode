@@ -1,0 +1,10 @@
+<section id="b05-e5-r1" class="" data-transition="fade">
+<p class="eyebrow">05차시 · 예제 5 한 줄씩 읽기</p><h2>가장 낮은 점수 빼고 평균</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:25px">scores = [<span class="nu">70</span>, <span class="nu">85</span>, <span class="nu">90</span>, <span class="nu">60</span>]</p></td><td class="rt">점수 4개를 리스트에 담아요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px">scores.sort()</p></td><td class="rt">작은 수부터 차례대로 정리해요. → [60, 70, 85, 90]</td></tr><tr><td class="rc"><p class="code" style="font-size:25px">scores.pop(<span class="nu">0</span>)</p></td><td class="rt">0번(맨 앞) 값 60을 꺼내 리스트에서 빼요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px"><span class="bi">print</span>(scores)</p></td><td class="rt">남은 점수를 보여 줘요. → [70, 85, 90]</td></tr><tr><td class="rc"><p class="code" style="font-size:25px"><span class="bi">print</span>(<span class="bi">round</span>(<span class="bi">sum</span>(scores) / <span class="bi">len</span>(scores), <span class="nu">1</span>))</p></td><td class="rt">남은 점수의 평균을 소수 첫째 자리까지 반올림해요. → 81.7</td></tr></table>
+<p class="foot">기초 05차시 · 리스트</p>
+<aside>한 줄씩 읽기
+- scores = [70, 85, 90, 60]  →  점수 4개를 리스트에 담아요.
+- scores.sort()  →  작은 수부터 차례대로 정리해요. → [60, 70, 85, 90]
+- scores.pop(0)  →  0번(맨 앞) 값 60을 꺼내 리스트에서 빼요.
+- print(scores)  →  남은 점수를 보여 줘요. → [70, 85, 90]
+- print(round(sum(scores) / len(scores), 1))  →  남은 점수의 평균을 소수 첫째 자리까지 반올림해요. → 81.7</aside>
+</section>

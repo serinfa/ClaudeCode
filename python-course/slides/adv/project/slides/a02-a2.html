@@ -1,0 +1,15 @@
+<section id="a02-a2" class="alt" data-transition="fade">
+<p class="eyebrow">02차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">전화번호 '010-1234-5678'에서 '-'를 없앤 문자열과, 가운데 4자리를 '****'로 가린 문자열을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">tel = <span class="st">'010-1234-5678'</span><br><span class="bi">print</span>(tel.replace(<span class="st">'-'</span>, <span class="st">''</span>))<br>parts = tel.split(<span class="st">'-'</span>)<br><span class="bi">print</span>(parts[<span class="nu">0</span>] + <span class="st">'-****-'</span> + parts[<span class="nu">2</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">01012345678<br>010-****-5678</p></div></div>
+<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
+<aside>[문제 2] 전화번호 &#x27;010-1234-5678&#x27;에서 &#x27;-&#x27;를 없앤 문자열과, 가운데 4자리를 &#x27;****&#x27;로 가린 문자열을 출력하라.
+
+예시 답안:
+tel = &#x27;010-1234-5678&#x27;
+print(tel.replace(&#x27;-&#x27;, &#x27;&#x27;))
+parts = tel.split(&#x27;-&#x27;)
+print(parts[0] + &#x27;-****-&#x27; + parts[2])
+
+실행 결과:
+01012345678
+010-****-5678</aside>
+</section>

@@ -1,0 +1,26 @@
+<section id="b09-a3" class="alt" data-transition="fade">
+<p class="eyebrow">09차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">3문제를 출제하고 맞힌 개수에 따라 3개 ‘최고’, 2개 ‘잘함’, 그 외 ‘다시 도전’을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24">right = <span class="nu">0</span><br><span class="kw">if</span> <span class="bi">int</span>(<span class="bi">input</span>(<span class="st">'8 + 5 = '</span>)) == <span class="nu">13</span>:<br>&#160;&#160;&#160;&#160;right += <span class="nu">1</span><br><span class="kw">if</span> <span class="bi">int</span>(<span class="bi">input</span>(<span class="st">'12 - 7 = '</span>)) == <span class="nu">5</span>:<br>&#160;&#160;&#160;&#160;right += <span class="nu">1</span><br><span class="kw">if</span> <span class="bi">int</span>(<span class="bi">input</span>(<span class="st">'6 × 4 = '</span>)) == <span class="nu">24</span>:<br>&#160;&#160;&#160;&#160;right += <span class="nu">1</span><br><span class="kw">if</span> right == <span class="nu">3</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'최고'</span>)<br><span class="kw">elif</span> right == <span class="nu">2</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'잘함'</span>)<br><span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'다시 도전'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">8 + 5 = 13<br>12 - 7 = 5<br>6 × 4 = 25<br>잘함</p><p class="inp">입력 예시: 13 / 5 / 25</p></div></div>
+<p class="foot">기초 09차시 · 중간 프로젝트: 연산 퀴즈 프로그램</p>
+<aside>[문제 3] 3문제를 출제하고 맞힌 개수에 따라 3개 ‘최고’, 2개 ‘잘함’, 그 외 ‘다시 도전’을 출력하라.
+
+예시 답안:
+right = 0
+if int(input(&#x27;8 + 5 = &#x27;)) == 13:
+    right += 1
+if int(input(&#x27;12 - 7 = &#x27;)) == 5:
+    right += 1
+if int(input(&#x27;6 × 4 = &#x27;)) == 24:
+    right += 1
+if right == 3:
+    print(&#x27;최고&#x27;)
+elif right == 2:
+    print(&#x27;잘함&#x27;)
+else:
+    print(&#x27;다시 도전&#x27;)
+
+실행 결과:
+8 + 5 = 13
+12 - 7 = 5
+6 × 4 = 25
+잘함</aside>
+</section>

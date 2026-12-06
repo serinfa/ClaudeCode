@@ -1,0 +1,18 @@
+<section id="b11-a4" class="alt" data-transition="fade">
+<p class="eyebrow">11차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">콜라츠 규칙(짝수면 ÷2, 홀수면 ×3+1)으로 6이 1이 될 때까지의 수열을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">n = <span class="nu">6</span><br><span class="kw">while</span> n != <span class="nu">1</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(n, end=<span class="st">' → '</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n % <span class="nu">2</span> == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;n = n // <span class="nu">2</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;n = <span class="nu">3</span> * n + <span class="nu">1</span><br><span class="bi">print</span>(<span class="nu">1</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1</p></div></div>
+<p class="foot">기초 11차시 · while 반복문과 break · continue</p>
+<aside>[문제 4] 콜라츠 규칙(짝수면 ÷2, 홀수면 ×3+1)으로 6이 1이 될 때까지의 수열을 출력하라.
+
+예시 답안:
+n = 6
+while n != 1:
+    print(n, end=&#x27; → &#x27;)
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = 3 * n + 1
+print(1)
+
+실행 결과:
+6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1</aside>
+</section>

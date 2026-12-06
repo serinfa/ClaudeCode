@@ -1,0 +1,22 @@
+<section id="a08-a6" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">try/except/else/finally 가 실행되는 순서를 int('7')과 int('칠') 두 경우로 출력해 비교하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">for</span> t <span class="kw">in</span> [<span class="st">'7'</span>, <span class="st">'칠'</span>]:<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;n = <span class="bi">int</span>(t)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ValueError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(t, <span class="st">'except'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(t, <span class="st">'else'</span>, n)<br>&#160;&#160;&#160;&#160;<span class="kw">finally</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(t, <span class="st">'finally'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">7 else 7<br>7 finally<br>칠 except<br>칠 finally</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>[문제 6] try/except/else/finally 가 실행되는 순서를 int(&#x27;7&#x27;)과 int(&#x27;칠&#x27;) 두 경우로 출력해 비교하라.
+
+예시 답안:
+for t in [&#x27;7&#x27;, &#x27;칠&#x27;]:
+    try:
+        n = int(t)
+    except ValueError:
+        print(t, &#x27;except&#x27;)
+    else:
+        print(t, &#x27;else&#x27;, n)
+    finally:
+        print(t, &#x27;finally&#x27;)
+
+실행 결과:
+7 else 7
+7 finally
+칠 except
+칠 finally</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="a09-a6" class="alt" data-transition="fade">
+<p class="eyebrow">09차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">for i in range(n): for j in range(i, n): 의 안쪽 실행 횟수를 n = 5, 10, 20 에 대해 세고 규칙을 찾아라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">for</span> n <span class="kw">in</span> [<span class="nu">5</span>, <span class="nu">10</span>, <span class="nu">20</span>]:<br>&#160;&#160;&#160;&#160;cnt = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(n):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">for</span> j <span class="kw">in</span> <span class="bi">range</span>(i, n):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cnt += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(n, cnt, n * (n + <span class="nu">1</span>) // <span class="nu">2</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">5 15 15<br>10 55 55<br>20 210 210</p></div></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>[문제 6] for i in range(n): for j in range(i, n): 의 안쪽 실행 횟수를 n = 5, 10, 20 에 대해 세고 규칙을 찾아라.
+
+예시 답안:
+for n in [5, 10, 20]:
+    cnt = 0
+    for i in range(n):
+        for j in range(i, n):
+            cnt += 1
+    print(n, cnt, n * (n + 1) // 2)
+
+실행 결과:
+5 15 15
+10 55 55
+20 210 210</aside>
+</section>

@@ -1,0 +1,11 @@
+<section id="a08-e6" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 예제 6</p><h2>없는 키 처리 두 가지</h2><p class="desc">try-except KeyError와 get(키, 기본값)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">stock = {<span class="st">'연필'</span>: <span class="nu">12</span>, <span class="st">'지우개'</span>: <span class="nu">5</span>}<br><span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(stock[<span class="st">'자'</span>])<br><span class="kw">except</span> KeyError <span class="kw">as</span> e:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'없는 물품:'</span>, e)<br><span class="bi">print</span>(<span class="st">'자 재고:'</span>, stock.get(<span class="st">'자'</span>, <span class="nu">0</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">없는 물품: '자'<br>자 재고: 0</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>try-except KeyError와 get(키, 기본값)
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+없는 물품: &#x27;자&#x27;
+자 재고: 0</aside>
+</section>

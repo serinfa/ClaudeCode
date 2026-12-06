@@ -1,0 +1,14 @@
+<section id="b07-a4" class="alt" data-transition="fade">
+<p class="eyebrow">07차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">윤년 조건: (4의 배수이고 100의 배수가 아님) 또는 400의 배수. 2024, 1900, 2000을 판단하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">for</span> y <span class="kw">in</span> [<span class="nu">2024</span>, <span class="nu">1900</span>, <span class="nu">2000</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(y, (y % <span class="nu">4</span> == <span class="nu">0</span> <span class="kw">and</span> y % <span class="nu">100</span> != <span class="nu">0</span>) <span class="kw">or</span> y % <span class="nu">400</span> == <span class="nu">0</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">2024 True<br>1900 False<br>2000 True</p></div></div>
+<p class="foot">기초 07차시 · 비교 연산자와 논리 연산자</p>
+<aside>[문제 4] 윤년 조건: (4의 배수이고 100의 배수가 아님) 또는 400의 배수. 2024, 1900, 2000을 판단하라.
+
+예시 답안:
+for y in [2024, 1900, 2000]:
+    print(y, (y % 4 == 0 and y % 100 != 0) or y % 400 == 0)
+
+실행 결과:
+2024 True
+1900 False
+2000 True</aside>
+</section>

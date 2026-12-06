@@ -1,0 +1,11 @@
+<section id="a15-e6" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 6</p><h2>급식 잔반 통계</h2><p class="desc">평균, 가장 많은 날, 평균을 넘은 날을 구한다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">waste = {<span class="st">'월'</span>: <span class="nu">12.5</span>, <span class="st">'화'</span>: <span class="nu">8.0</span>, <span class="st">'수'</span>: <span class="nu">15.2</span>, <span class="st">'목'</span>: <span class="nu">9.8</span>, <span class="st">'금'</span>: <span class="nu">11.0</span>}<br>avg = <span class="bi">sum</span>(waste.values()) / <span class="bi">len</span>(waste)<br>worst = <span class="bi">max</span>(waste, key=waste.get)<br><span class="bi">print</span>(<span class="st">f'평균 </span>{avg:<span class="st">.1f</span>}<span class="st">kg, 최다 </span>{worst}<span class="st">요일 </span>{waste[worst]}<span class="st">kg'</span>)<br><span class="bi">print</span>(<span class="st">'평균 초과:'</span>, [d <span class="kw">for</span> d, w <span class="kw">in</span> waste.items() <span class="kw">if</span> w &gt; avg])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">평균 11.3kg, 최다 수요일 15.2kg<br>평균 초과: ['월', '수']</p></div></div>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 교실 업무 자동화</p>
+<aside>평균, 가장 많은 날, 평균을 넘은 날을 구한다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+평균 11.3kg, 최다 수요일 15.2kg
+평균 초과: [&#x27;월&#x27;, &#x27;수&#x27;]</aside>
+</section>

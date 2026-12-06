@@ -1,0 +1,19 @@
+<section id="a07-a4" class="alt" data-transition="fade">
+<p class="eyebrow">07차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">연·월을 받아 그 달의 날수를 돌려주는 days_in_month(y, m)을 만들어라. (윤년 2월 29일)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> days_in_month(y, m):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> m == <span class="nu">2</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;leap = (y % <span class="nu">4</span> == <span class="nu">0</span> <span class="kw">and</span> y % <span class="nu">100</span> != <span class="nu">0</span>) <span class="kw">or</span> y % <span class="nu">400</span> == <span class="nu">0</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">29</span> <span class="kw">if</span> leap <span class="kw">else</span> <span class="nu">28</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> m <span class="kw">in</span> [<span class="nu">4</span>, <span class="nu">6</span>, <span class="nu">9</span>, <span class="nu">11</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">30</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">31</span><br>&#160;<br><span class="bi">print</span>(days_in_month(<span class="nu">2024</span>, <span class="nu">2</span>), days_in_month(<span class="nu">2026</span>, <span class="nu">2</span>), days_in_month(<span class="nu">2026</span>, <span class="nu">4</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">29 28 30</p></div></div>
+<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
+<aside>[문제 4] 연·월을 받아 그 달의 날수를 돌려주는 days_in_month(y, m)을 만들어라. (윤년 2월 29일)
+
+예시 답안:
+def days_in_month(y, m):
+    if m == 2:
+        leap = (y % 4 == 0 and y % 100 != 0) or y % 400 == 0
+        return 29 if leap else 28
+    elif m in [4, 6, 9, 11]:
+        return 30
+    return 31
+
+print(days_in_month(2024, 2), days_in_month(2026, 2), days_in_month(2026, 4))
+
+실행 결과:
+29 28 30</aside>
+</section>

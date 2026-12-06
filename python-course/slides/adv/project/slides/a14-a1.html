@@ -1,0 +1,20 @@
+<section id="a14-a1" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">다음 코드의 출력을 예측하라. a=1 / def f(): a=2; def g(): print(a) … 단, g는 f 안에서 정의되어 호출된다.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">a = <span class="nu">1</span><br><span class="kw">def</span> f():<br>&#160;&#160;&#160;&#160;a = <span class="nu">2</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> g():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(a)&#160;&#160;&#160;<span class="cm"># 감싸는 함수 f의 a</span><br>&#160;&#160;&#160;&#160;g()<br>&#160;<br>f()<br><span class="bi">print</span>(a)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">2<br>1</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>[문제 1] 다음 코드의 출력을 예측하라. a=1 / def f(): a=2; def g(): print(a) … 단, g는 f 안에서 정의되어 호출된다.
+
+예시 답안:
+a = 1
+def f():
+    a = 2
+    def g():
+        print(a)   # 감싸는 함수 f의 a
+    g()
+
+f()
+print(a)
+
+실행 결과:
+2
+1</aside>
+</section>

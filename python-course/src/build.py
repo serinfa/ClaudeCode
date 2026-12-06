@@ -370,20 +370,20 @@ def build_deck(mod, outdir):
         add(f"overview{part + 1}", sec(f"overview{part + 1}", "alt",
             f'<p class="eyebrow">과정 한눈에 보기 ({part + 1}/2)</p>'
             f'<h2>{"1–8" if part == 0 else "9–16"}차시 구성</h2>'
-            f'<table class="syl"><tr><th style="width:9%;text-align:left">차시</th><th style="width:41%;text-align:left">주제</th><th style="width:50%;text-align:left">교재 연계</th></tr>{rows}</table>',
+            f'<table class="syl"><tr><th style="width:9%;text-align:left">차시</th><th style="width:41%;text-align:left">주제</th><th style="width:50%;text-align:left">교재 범위</th></tr>{rows}</table>',
             f"{t['label']}과정 · 과정 개요"))
     # method slide
     tp = " · ".join(f"{a} {b}분" for a, b in C["time_plan"])
     add("method", sec("method", "",
-        '<p class="eyebrow">수업 방법</p><h2>손코딩 → 코랩 → 비교하기</h2>'
+        '<p class="eyebrow">수업 방법</p><h2>예제 → 실행 → 문제 → 답 확인</h2>'
         '<div class="steps">'
-        '<div class="step"><p class="n">1</p><h3>손코딩</h3><p class="txt">정답을 가리고 종이에 먼저 코드를 쓰고 결과를 예측한다 (교재의 회색 칸)</p></div>'
+        '<div class="step"><p class="n">1</p><h3>예제 읽기</h3><p class="txt">코드를 보고 실행 결과를 먼저 예측한다. 한 줄씩 읽기로 뜻을 확인한다</p></div>'
         '<div class="step"><p class="n">2</p><h3>코랩 실행</h3><p class="txt">구글 코랩 새 노트에 직접 입력해 실행하고 에러 메시지를 읽는다</p></div>'
-        '<div class="step"><p class="n">3</p><h3>비교·수정</h3><p class="txt">정답 코드와 비교해 다른 점을 찾고, 다른 방법으로도 풀어 본다</p></div>'
-        '<div class="step"><p class="n">4</p><h3>교실 연결</h3><p class="txt">초등 교과 단원과 연결해 ‘내가 가르친다면?’을 토의한다</p></div>'
+        '<div class="step"><p class="n">3</p><h3>문제 풀기</h3><p class="txt">배운 내용으로 문제를 직접 코드로 작성해 실행한다</p></div>'
+        '<div class="step"><p class="n">4</p><h3>답 확인</h3><p class="txt">답 슬라이드의 코드·결과와 비교하고, 다른 방법으로도 풀어 본다</p></div>'
         '</div>'
         f'<p class="next">매 차시 {total_h}시간 운영: {E(tp)}</p>',
-        f"{t['label']}과정 · 수업 방법", "교재 머리말의 학습법(손코딩→코랩→정답 비교)을 매 차시 반복한다."))
+        f"{t['label']}과정 · 수업 방법", "매 차시 예제 → 실행 → 문제 → 답 확인 순서로 진행한다."))
     sections["s0"] = {"description": f"{C['title']} 과정 소개와 수업 방법", "start": "cover"}
 
     for s in S:
@@ -445,18 +445,26 @@ def build_deck(mod, outdir):
                 notes.append(f"[문제 {k} 예시 답안]\n{p['sol']}\n→ 결과: {out}")
             more = f" ({pi}/{len(chunks)})" if len(chunks) > 1 else ""
             add(sid, sec(sid, "",
-                f'<p class="eyebrow">{no:02d}차시 · 문제 풀이{more}</p><h2>손코딩 → 코랩으로 풀어 보기</h2>'
+                f'<p class="eyebrow">{no:02d}차시 · 문제 풀이{more}</p><h2>직접 풀어 보기</h2>'
                 f'<div class="probs">{items}</div>', foot, "\n\n".join(notes)))
+        # answers: 문제마다 답 슬라이드 (코드 + 실행 결과)
+        for k, p in enumerate(probs, 1):
+            sid = f"{tag}-a{k}"
+            out, _ = run(p["sol"], p.get("inputs"))
+            body = (f'<p class="eyebrow">{no:02d}차시 · 문제 {k} 답</p>'
+                    f'<p class="desc" style="color:var(--ink);font-weight:600">{E(p["q"])}</p>' + code_block(p["sol"], out, p.get("inputs")))
+            add(sid, sec(sid, "alt", body, foot, f"[문제 {k}] {p['q']}\n\n예시 답안:\n{p['sol']}\n\n실행 결과:\n{out}"))
         # wrap
         sid = f"{tag}-wrap"
+        goals_li = "".join(f"<li>{E(g)}</li>" for g in s["goals"])
         nxt = next((x for x in S if x["no"] == no + 1), None)
         nxt_txt = f"다음 차시: {nxt['no']:02d}. {nxt['title']}" if nxt else "과정을 마칩니다. 수고했습니다!"
         add(sid, sec(sid, "alt",
-            f'<p class="eyebrow">{no:02d}차시 · 정리</p><h2>교실로 연결하기</h2>'
-            f'<div class="wrapgrid"><div class="wcard"><h3>초등 수업 연계</h3><p class="txt">{E(s["link"])}</p></div>'
+            f'<p class="eyebrow">{no:02d}차시 · 정리</p><h2>오늘 배운 내용</h2>'
+            f'<div class="wrapgrid"><div class="wcard"><h3>학습 목표 확인</h3><ul class="pts">{goals_li}</ul></div>'
             f'<div class="wcard"><h3>과제</h3><p class="txt">{E(s["hw"])}</p></div></div>'
             f'<p class="next">{E(nxt_txt)}</p>', foot,
-            "정리: 학습 목표를 다시 확인하고, ‘내가 초등 교사라면 이 내용을 어떻게 가르칠까?’를 짝과 1분간 이야기한다."))
+            "정리: 학습 목표를 하나씩 읽으며 스스로 할 수 있는지 확인하고, 과제를 안내한다."))
 
     proj = os.path.join(outdir, "project")
     os.makedirs(os.path.join(proj, "slides"), exist_ok=True)
@@ -513,7 +521,7 @@ def build_notebooks(mod, outdir):
         head = (f"# [{lab} {no:02d}차시] {s['title']}\n\n"
                 f"- 교재: {s['book']}\n- 시간: {C['hours']}시간\n\n**학습 목표**\n" +
                 "\n".join(f"1. {g}" for g in s["goals"]) +
-                "\n\n> 학습법: 정답을 보기 전에 **손코딩 → 결과 예측 → 실행 → 비교** 순서로 진행하세요.")
+                "\n\n> 학습법: 예제는 **결과 예측 → 실행 → 확인**, 문제는 **직접 작성 → 실행 → 해설과 비교** 순서로 진행하세요.")
         for kind in ("실습", "해설"):
             sol = kind == "해설"
             cells = [md(head)]
@@ -547,8 +555,8 @@ def build_notebooks(mod, outdir):
                     if x:
                         cells.append(md(x))
                 else:
-                    cells.append(codecell("# 손코딩한 코드를 여기에 입력하고 실행해 보세요\n"))
-            cells.append(md(f"## 4. 교실로 연결하기\n- **초등 수업 연계**: {s['link']}\n- **과제**: {s['hw']}"))
+                    cells.append(codecell("# 여기에 코드를 작성하고 실행해 보세요\n"))
+            cells.append(md(f"## 4. 과제\n{s['hw']}"))
             fname = f"{C['id']}{no:02d}_{kind}.ipynb"
             write_nb(os.path.join(outdir, fname), cells)
 
@@ -562,10 +570,10 @@ def build_guide(mod, path):
          "- 실습 환경: 구글 코랩 (VS Code·아나콘다도 가능)", "",
          "## 차시별 시간 운영", "", "| 단계 | 시간 |", "|---|---|"]
     L += [f"| {a} | {b}분 |" for a, b in C["time_plan"]]
-    L += ["", "## 과정 개요", "", "| 차시 | 주제 | 교재 연계 | 예제 | 문제 |", "|---|---|---|---|---|"]
+    L += ["", "## 과정 개요", "", "| 차시 | 주제 | 교재 범위 | 예제 | 문제 |", "|---|---|---|---|---|"]
     L += [f"| {s['no']:02d} | {s['title']} | {s['book']} | {len(s['examples'])} | {len(s['problems'])} |" for s in S]
     L += ["", "## 평가 (예시)", "", "| 항목 | 비율 |", "|---|---|",
-          "| 출석·수업 참여(손코딩 노트) | 20% |", "| 차시 과제 | 30% |",
+          "| 출석·수업 참여(실습 노트) | 20% |", "| 차시 과제 | 30% |",
           "| 중간 프로젝트 | 20% |", "| 최종 프로젝트(발표·지도안) | 30% |", ""]
     for s in S:
         no = s["no"]
@@ -597,7 +605,7 @@ def build_guide(mod, path):
             x = md_explain(p["sol"], p.get("inputs"), seen)
             if x:
                 L += [x, ""]
-        L += ["### 교실로 연결하기", "", f"- 초등 수업 연계: {s['link']}", f"- 과제: {s['hw']}", ""]
+        L += ["### 과제", "", s["hw"], ""]
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(L))
 

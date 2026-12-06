@@ -1,0 +1,22 @@
+<section id="a08-a3" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">택배 요금: 2kg 이하 4000원, 5kg 이하 5000원, 10kg 이하 6500원, 초과 시 접수 불가. 제주는 +3000원. 함수로 구현하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">def</span> parcel(kg, jeju=<span class="kw">False</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> kg &lt;= <span class="nu">2</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;fee = <span class="nu">4000</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> kg &lt;= <span class="nu">5</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;fee = <span class="nu">5000</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> kg &lt;= <span class="nu">10</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;fee = <span class="nu">6500</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'접수 불가'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> fee + <span class="nu">3000</span> <span class="kw">if</span> jeju <span class="kw">else</span> fee<br>&#160;<br><span class="bi">print</span>(parcel(<span class="nu">1.5</span>), parcel(<span class="nu">5</span>, <span class="kw">True</span>), parcel(<span class="nu">12</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">4000 8000 접수 불가</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>[문제 3] 택배 요금: 2kg 이하 4000원, 5kg 이하 5000원, 10kg 이하 6500원, 초과 시 접수 불가. 제주는 +3000원. 함수로 구현하라.
+
+예시 답안:
+def parcel(kg, jeju=False):
+    if kg &lt;= 2:
+        fee = 4000
+    elif kg &lt;= 5:
+        fee = 5000
+    elif kg &lt;= 10:
+        fee = 6500
+    else:
+        return &#x27;접수 불가&#x27;
+    return fee + 3000 if jeju else fee
+
+print(parcel(1.5), parcel(5, True), parcel(12))
+
+실행 결과:
+4000 8000 접수 불가</aside>
+</section>

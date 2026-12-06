@@ -1,0 +1,16 @@
+<section id="a13-a6" class="alt" data-transition="fade">
+<p class="eyebrow">13차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">리스트를 받아 원소마다 함수를 적용하는 my_map(f, xs)를 직접 만들고 len, str.upper에 적용하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> my_map(f, xs):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> [f(x) <span class="kw">for</span> x <span class="kw">in</span> xs]<br>&#160;<br><span class="bi">print</span>(my_map(<span class="bi">len</span>, [<span class="st">'a'</span>, <span class="st">'bcd'</span>, <span class="st">'ef'</span>]))<br><span class="bi">print</span>(my_map(<span class="bi">str</span>.upper, [<span class="st">'hi'</span>, <span class="st">'py'</span>]))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[1, 3, 2]<br>['HI', 'PY']</p></div></div>
+<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<aside>[문제 6] 리스트를 받아 원소마다 함수를 적용하는 my_map(f, xs)를 직접 만들고 len, str.upper에 적용하라.
+
+예시 답안:
+def my_map(f, xs):
+    return [f(x) for x in xs]
+
+print(my_map(len, [&#x27;a&#x27;, &#x27;bcd&#x27;, &#x27;ef&#x27;]))
+print(my_map(str.upper, [&#x27;hi&#x27;, &#x27;py&#x27;]))
+
+실행 결과:
+[1, 3, 2]
+[&#x27;HI&#x27;, &#x27;PY&#x27;]</aside>
+</section>

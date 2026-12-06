@@ -1,0 +1,16 @@
+<section id="b08-a2" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">연도를 입력받아 윤년/평년을 출력하라. (입력 예: 2028)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">y = <span class="bi">int</span>(<span class="bi">input</span>(<span class="st">'연도: '</span>))<br><span class="kw">if</span> (y % <span class="nu">4</span> == <span class="nu">0</span> <span class="kw">and</span> y % <span class="nu">100</span> != <span class="nu">0</span>) <span class="kw">or</span> y % <span class="nu">400</span> == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(y, <span class="st">'윤년'</span>)<br><span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(y, <span class="st">'평년'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">연도: 2028<br>2028 윤년</p><p class="inp">입력 예시: 2028</p></div></div>
+<p class="foot">기초 08차시 · 조건문 if · elif · else</p>
+<aside>[문제 2] 연도를 입력받아 윤년/평년을 출력하라. (입력 예: 2028)
+
+예시 답안:
+y = int(input(&#x27;연도: &#x27;))
+if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0:
+    print(y, &#x27;윤년&#x27;)
+else:
+    print(y, &#x27;평년&#x27;)
+
+실행 결과:
+연도: 2028
+2028 윤년</aside>
+</section>

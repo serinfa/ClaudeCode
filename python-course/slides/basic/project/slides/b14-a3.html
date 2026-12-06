@@ -1,0 +1,24 @@
+<section id="b14-a3" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">점수를 받아 학점(A/B/C/F)을 돌려주는 grade(score)를 만들고 [95, 83, 71, 40]에 적용하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">def</span> grade(score):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> score &gt;= <span class="nu">90</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'A'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> score &gt;= <span class="nu">80</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'B'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> score &gt;= <span class="nu">70</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'C'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'F'</span><br>&#160;<br><span class="kw">for</span> s <span class="kw">in</span> [<span class="nu">95</span>, <span class="nu">83</span>, <span class="nu">71</span>, <span class="nu">40</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(s, grade(s))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">95 A<br>83 B<br>71 C<br>40 F</p></div></div>
+<p class="foot">기초 14차시 · 사용자 정의 함수와 변수의 범위</p>
+<aside>[문제 3] 점수를 받아 학점(A/B/C/F)을 돌려주는 grade(score)를 만들고 [95, 83, 71, 40]에 적용하라.
+
+예시 답안:
+def grade(score):
+    if score &gt;= 90:
+        return &#x27;A&#x27;
+    elif score &gt;= 80:
+        return &#x27;B&#x27;
+    elif score &gt;= 70:
+        return &#x27;C&#x27;
+    return &#x27;F&#x27;
+
+for s in [95, 83, 71, 40]:
+    print(s, grade(s))
+
+실행 결과:
+95 A
+83 B
+71 C
+40 F</aside>
+</section>

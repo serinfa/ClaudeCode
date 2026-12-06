@@ -1,0 +1,17 @@
+<section id="a14-a2" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">global을 쓰지 않고, 매개변수와 return만으로 ‘방문자 수 세기’를 다시 작성하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> visit(count):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> count + <span class="nu">1</span><br>&#160;<br>visitors = <span class="nu">0</span><br><span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;visitors = visit(visitors)<br><span class="bi">print</span>(visitors)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>[문제 2] global을 쓰지 않고, 매개변수와 return만으로 ‘방문자 수 세기’를 다시 작성하라.
+
+예시 답안:
+def visit(count):
+    return count + 1
+
+visitors = 0
+for _ in range(3):
+    visitors = visit(visitors)
+print(visitors)
+
+실행 결과:
+3</aside>
+</section>

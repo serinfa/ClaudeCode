@@ -1,0 +1,22 @@
+<section id="a08-a2" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">두 수와 연산자(+,-,*,/)를 받아 계산하는 계산기 함수를 만들고, 0으로 나누기와 잘못된 연산자를 처리하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">def</span> calc(a, op, b):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> op == <span class="st">'+'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> a + b<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> op == <span class="st">'-'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> a - b<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> op == <span class="st">'*'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> a * b<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> op == <span class="st">'/'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> a / b <span class="kw">if</span> b != <span class="nu">0</span> <span class="kw">else</span> <span class="st">'0으로 나눌 수 없음'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'알 수 없는 연산자'</span><br>&#160;<br><span class="bi">print</span>(calc(<span class="nu">8</span>, <span class="st">'+'</span>, <span class="nu">2</span>), calc(<span class="nu">8</span>, <span class="st">'/'</span>, <span class="nu">0</span>), calc(<span class="nu">8</span>, <span class="st">'%'</span>, <span class="nu">2</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">10 0으로 나눌 수 없음 알 수 없는 연산자</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>[문제 2] 두 수와 연산자(+,-,*,/)를 받아 계산하는 계산기 함수를 만들고, 0으로 나누기와 잘못된 연산자를 처리하라.
+
+예시 답안:
+def calc(a, op, b):
+    if op == &#x27;+&#x27;:
+        return a + b
+    elif op == &#x27;-&#x27;:
+        return a - b
+    elif op == &#x27;*&#x27;:
+        return a * b
+    elif op == &#x27;/&#x27;:
+        return a / b if b != 0 else &#x27;0으로 나눌 수 없음&#x27;
+    return &#x27;알 수 없는 연산자&#x27;
+
+print(calc(8, &#x27;+&#x27;, 2), calc(8, &#x27;/&#x27;, 0), calc(8, &#x27;%&#x27;, 2))
+
+실행 결과:
+10 0으로 나눌 수 없음 알 수 없는 연산자</aside>
+</section>

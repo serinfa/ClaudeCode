@@ -1,0 +1,19 @@
+<section id="b08-a3" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">세 변 a, b, c로 삼각형을 만들 수 있는지, 있다면 정삼각형·이등변·일반 삼각형인지 판별하라. (5, 5, 8)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">a, b, c = <span class="nu">5</span>, <span class="nu">5</span>, <span class="nu">8</span><br><span class="kw">if</span> a + b &lt;= c <span class="kw">or</span> b + c &lt;= a <span class="kw">or</span> a + c &lt;= b:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'삼각형을 만들 수 없음'</span>)<br><span class="kw">elif</span> a == b == c:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'정삼각형'</span>)<br><span class="kw">elif</span> a == b <span class="kw">or</span> b == c <span class="kw">or</span> a == c:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'이등변삼각형'</span>)<br><span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'일반 삼각형'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">이등변삼각형</p></div></div>
+<p class="foot">기초 08차시 · 조건문 if · elif · else</p>
+<aside>[문제 3] 세 변 a, b, c로 삼각형을 만들 수 있는지, 있다면 정삼각형·이등변·일반 삼각형인지 판별하라. (5, 5, 8)
+
+예시 답안:
+a, b, c = 5, 5, 8
+if a + b &lt;= c or b + c &lt;= a or a + c &lt;= b:
+    print(&#x27;삼각형을 만들 수 없음&#x27;)
+elif a == b == c:
+    print(&#x27;정삼각형&#x27;)
+elif a == b or b == c or a == c:
+    print(&#x27;이등변삼각형&#x27;)
+else:
+    print(&#x27;일반 삼각형&#x27;)
+
+실행 결과:
+이등변삼각형</aside>
+</section>

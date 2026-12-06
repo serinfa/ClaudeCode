@@ -1,0 +1,10 @@
+<section id="a14-e5" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 예제 5</p><h2>재귀로 자릿수 합</h2><p class="desc">끝자리 + 나머지 자릿수의 합</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> digit_sum(n):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n &lt; <span class="nu">10</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> n<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> n % <span class="nu">10</span> + digit_sum(n // <span class="nu">10</span>)<br>&#160;<br><span class="bi">print</span>(digit_sum(<span class="nu">2026</span>), digit_sum(<span class="nu">98765</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">10 35</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>끝자리 + 나머지 자릿수의 합
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+10 35</aside>
+</section>

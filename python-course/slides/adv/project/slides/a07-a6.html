@@ -1,0 +1,20 @@
+<section id="a07-a6" class="alt" data-transition="fade">
+<p class="eyebrow">07차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">assert를 사용해 위 days_in_month 함수의 테스트 4개를 작성하라. (모두 통과하면 ‘테스트 통과’ 출력)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> days_in_month(y, m):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> m == <span class="nu">2</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">29</span> <span class="kw">if</span> (y % <span class="nu">4</span> == <span class="nu">0</span> <span class="kw">and</span> y % <span class="nu">100</span> != <span class="nu">0</span>) <span class="kw">or</span> y % <span class="nu">400</span> == <span class="nu">0</span> <span class="kw">else</span> <span class="nu">28</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">30</span> <span class="kw">if</span> m <span class="kw">in</span> [<span class="nu">4</span>, <span class="nu">6</span>, <span class="nu">9</span>, <span class="nu">11</span>] <span class="kw">else</span> <span class="nu">31</span><br>&#160;<br><span class="kw">assert</span> days_in_month(<span class="nu">2000</span>, <span class="nu">2</span>) == <span class="nu">29</span><br><span class="kw">assert</span> days_in_month(<span class="nu">1900</span>, <span class="nu">2</span>) == <span class="nu">28</span><br><span class="kw">assert</span> days_in_month(<span class="nu">2026</span>, <span class="nu">9</span>) == <span class="nu">30</span><br><span class="kw">assert</span> days_in_month(<span class="nu">2026</span>, <span class="nu">12</span>) == <span class="nu">31</span><br><span class="bi">print</span>(<span class="st">'테스트 통과'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">테스트 통과</p></div></div>
+<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
+<aside>[문제 6] assert를 사용해 위 days_in_month 함수의 테스트 4개를 작성하라. (모두 통과하면 ‘테스트 통과’ 출력)
+
+예시 답안:
+def days_in_month(y, m):
+    if m == 2:
+        return 29 if (y % 4 == 0 and y % 100 != 0) or y % 400 == 0 else 28
+    return 30 if m in [4, 6, 9, 11] else 31
+
+assert days_in_month(2000, 2) == 29
+assert days_in_month(1900, 2) == 28
+assert days_in_month(2026, 9) == 30
+assert days_in_month(2026, 12) == 31
+print(&#x27;테스트 통과&#x27;)
+
+실행 결과:
+테스트 통과</aside>
+</section>

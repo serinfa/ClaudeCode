@@ -1,0 +1,13 @@
+<section id="a05-a4" class="alt" data-transition="fade">
+<p class="eyebrow">05차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">2차원 리스트 [[1,2,3],[4,5,6]]의 행과 열을 바꾼(전치) 리스트를 만들어라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">m = [[<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>], [<span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">6</span>]]<br>t = [[m[r][c] <span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(m))] <span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(m[<span class="nu">0</span>]))]<br><span class="bi">print</span>(t)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[[1, 4], [2, 5], [3, 6]]</p></div></div>
+<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>[문제 4] 2차원 리스트 [[1,2,3],[4,5,6]]의 행과 열을 바꾼(전치) 리스트를 만들어라.
+
+예시 답안:
+m = [[1, 2, 3], [4, 5, 6]]
+t = [[m[r][c] for r in range(len(m))] for c in range(len(m[0]))]
+print(t)
+
+실행 결과:
+[[1, 4], [2, 5], [3, 6]]</aside>
+</section>

@@ -1,0 +1,22 @@
+<section id="b15-a3" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">위 점수 딕셔너리로 등급별 인원(90↑ A, 80↑ B, 70↑ C, 그 외 D)을 딕셔너리로 세어라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">scores = {<span class="st">'하늘'</span>: <span class="nu">85</span>, <span class="st">'바다'</span>: <span class="nu">92</span>, <span class="st">'별'</span>: <span class="nu">70</span>, <span class="st">'달'</span>: <span class="nu">64</span>}<br>count = {<span class="st">'A'</span>: <span class="nu">0</span>, <span class="st">'B'</span>: <span class="nu">0</span>, <span class="st">'C'</span>: <span class="nu">0</span>, <span class="st">'D'</span>: <span class="nu">0</span>}<br><span class="kw">for</span> sc <span class="kw">in</span> scores.values():<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> sc &gt;= <span class="nu">90</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count[<span class="st">'A'</span>] += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> sc &gt;= <span class="nu">80</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count[<span class="st">'B'</span>] += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> sc &gt;= <span class="nu">70</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count[<span class="st">'C'</span>] += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count[<span class="st">'D'</span>] += <span class="nu">1</span><br><span class="bi">print</span>(count)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">{'A': 1, 'B': 1, 'C': 1, 'D': 1}</p></div></div>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>[문제 3] 위 점수 딕셔너리로 등급별 인원(90↑ A, 80↑ B, 70↑ C, 그 외 D)을 딕셔너리로 세어라.
+
+예시 답안:
+scores = {&#x27;하늘&#x27;: 85, &#x27;바다&#x27;: 92, &#x27;별&#x27;: 70, &#x27;달&#x27;: 64}
+count = {&#x27;A&#x27;: 0, &#x27;B&#x27;: 0, &#x27;C&#x27;: 0, &#x27;D&#x27;: 0}
+for sc in scores.values():
+    if sc &gt;= 90:
+        count[&#x27;A&#x27;] += 1
+    elif sc &gt;= 80:
+        count[&#x27;B&#x27;] += 1
+    elif sc &gt;= 70:
+        count[&#x27;C&#x27;] += 1
+    else:
+        count[&#x27;D&#x27;] += 1
+print(count)
+
+실행 결과:
+{&#x27;A&#x27;: 1, &#x27;B&#x27;: 1, &#x27;C&#x27;: 1, &#x27;D&#x27;: 1}</aside>
+</section>

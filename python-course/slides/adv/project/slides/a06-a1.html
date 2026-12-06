@@ -1,0 +1,14 @@
+<section id="a06-a1" class="alt" data-transition="fade">
+<p class="eyebrow">06차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">문장 'the cat and the hat and the bat'에서 단어별 빈도를 딕셔너리로 세어라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">cnt = {}<br><span class="kw">for</span> w <span class="kw">in</span> <span class="st">'the cat and the hat and the bat'</span>.split():<br>&#160;&#160;&#160;&#160;cnt[w] = cnt.get(w, <span class="nu">0</span>) + <span class="nu">1</span><br><span class="bi">print</span>(cnt)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">{'the': 3, 'cat': 1, 'and': 2, 'hat': 1, 'bat': 1}</p></div></div>
+<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<aside>[문제 1] 문장 &#x27;the cat and the hat and the bat&#x27;에서 단어별 빈도를 딕셔너리로 세어라.
+
+예시 답안:
+cnt = {}
+for w in &#x27;the cat and the hat and the bat&#x27;.split():
+    cnt[w] = cnt.get(w, 0) + 1
+print(cnt)
+
+실행 결과:
+{&#x27;the&#x27;: 3, &#x27;cat&#x27;: 1, &#x27;and&#x27;: 2, &#x27;hat&#x27;: 1, &#x27;bat&#x27;: 1}</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="a12-a2" class="alt" data-transition="fade">
+<p class="eyebrow">12차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">map을 사용해 '3 14 15 92 65'를 정수 리스트로 바꾸고 filter로 10 이상만 남겨라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">nums = <span class="bi">list</span>(<span class="bi">map</span>(<span class="bi">int</span>, <span class="st">'3 14 15 92 65'</span>.split()))<br><span class="bi">print</span>(nums, <span class="bi">list</span>(<span class="bi">filter</span>(<span class="kw">lambda</span> x: x &gt;= <span class="nu">10</span>, nums)))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[3, 14, 15, 92, 65] [14, 15, 92, 65]</p></div></div>
+<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<aside>[문제 2] map을 사용해 &#x27;3 14 15 92 65&#x27;를 정수 리스트로 바꾸고 filter로 10 이상만 남겨라.
+
+예시 답안:
+nums = list(map(int, &#x27;3 14 15 92 65&#x27;.split()))
+print(nums, list(filter(lambda x: x &gt;= 10, nums)))
+
+실행 결과:
+[3, 14, 15, 92, 65] [14, 15, 92, 65]</aside>
+</section>

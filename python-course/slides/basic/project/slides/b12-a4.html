@@ -1,0 +1,18 @@
+<section id="b12-a4" class="alt" data-transition="fade">
+<p class="eyebrow">12차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">주사위 두 개를 던져 눈의 합이 7이 되는 경우를 모두 (a, b)로 출력하고 개수를 세라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">cnt = <span class="nu">0</span><br><span class="kw">for</span> a <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">7</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> b <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">7</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> a + b == <span class="nu">7</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>((a, b), end=<span class="st">' '</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cnt += <span class="nu">1</span><br><span class="bi">print</span>(<span class="st">'\n경우의 수:'</span>, cnt)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">(1, 6) (2, 5) (3, 4) (4, 3) (5, 2) (6, 1) <br>경우의 수: 6</p></div></div>
+<p class="foot">기초 12차시 · 반복 응용: 중첩 반복과 패턴</p>
+<aside>[문제 4] 주사위 두 개를 던져 눈의 합이 7이 되는 경우를 모두 (a, b)로 출력하고 개수를 세라.
+
+예시 답안:
+cnt = 0
+for a in range(1, 7):
+    for b in range(1, 7):
+        if a + b == 7:
+            print((a, b), end=&#x27; &#x27;)
+            cnt += 1
+print(&#x27;\n경우의 수:&#x27;, cnt)
+
+실행 결과:
+(1, 6) (2, 5) (3, 4) (4, 3) (5, 2) (6, 1) 
+경우의 수: 6</aside>
+</section>

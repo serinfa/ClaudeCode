@@ -1,0 +1,22 @@
+<section id="a11-a4" class="alt" data-transition="fade">
+<p class="eyebrow">11차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">버블 정렬에서 한 바퀴 동안 교환이 없으면 멈추도록 개선하고, 비교 횟수를 세어라. ([1, 2, 3, 5, 4])</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">a = [<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>, <span class="nu">5</span>, <span class="nu">4</span>]<br>comp = <span class="nu">0</span><br><span class="kw">for</span> end <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(a) - <span class="nu">1</span>, <span class="nu">0</span>, -<span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;swapped = <span class="kw">False</span><br>&#160;&#160;&#160;&#160;<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(end):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;comp += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> a[i] &gt; a[i + <span class="nu">1</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;a[i], a[i + <span class="nu">1</span>] = a[i + <span class="nu">1</span>], a[i]<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;swapped = <span class="kw">True</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="kw">not</span> swapped:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br><span class="bi">print</span>(a, <span class="st">'비교'</span>, comp, <span class="st">'번'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">[1, 2, 3, 4, 5] 비교 7 번</p></div></div>
+<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
+<aside>[문제 4] 버블 정렬에서 한 바퀴 동안 교환이 없으면 멈추도록 개선하고, 비교 횟수를 세어라. ([1, 2, 3, 5, 4])
+
+예시 답안:
+a = [1, 2, 3, 5, 4]
+comp = 0
+for end in range(len(a) - 1, 0, -1):
+    swapped = False
+    for i in range(end):
+        comp += 1
+        if a[i] &gt; a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+            swapped = True
+    if not swapped:
+        break
+print(a, &#x27;비교&#x27;, comp, &#x27;번&#x27;)
+
+실행 결과:
+[1, 2, 3, 4, 5] 비교 7 번</aside>
+</section>

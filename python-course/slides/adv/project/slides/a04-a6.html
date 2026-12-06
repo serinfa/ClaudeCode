@@ -1,0 +1,19 @@
+<section id="a04-a6" class="alt" data-transition="fade">
+<p class="eyebrow">04차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">튜플 t = (1, 2, 3)의 원소를 바꾸려 하면 어떤 에러가 나는가? 확인하고 리스트로 바꿔 수정하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">t = (<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>)<br><span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;t[<span class="nu">0</span>] = <span class="nu">9</span><br><span class="kw">except</span> TypeError <span class="kw">as</span> e:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'에러:'</span>, e)<br>lst = <span class="bi">list</span>(t)<br>lst[<span class="nu">0</span>] = <span class="nu">9</span><br><span class="bi">print</span>(lst)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">에러: 'tuple' object does not support item assignment<br>[9, 2, 3]</p></div></div>
+<p class="foot">심화 04차시 · 변수 심화: 자료형, 참조, 입력 처리</p>
+<aside>[문제 6] 튜플 t = (1, 2, 3)의 원소를 바꾸려 하면 어떤 에러가 나는가? 확인하고 리스트로 바꿔 수정하라.
+
+예시 답안:
+t = (1, 2, 3)
+try:
+    t[0] = 9
+except TypeError as e:
+    print(&#x27;에러:&#x27;, e)
+lst = list(t)
+lst[0] = 9
+print(lst)
+
+실행 결과:
+에러: &#x27;tuple&#x27; object does not support item assignment
+[9, 2, 3]</aside>
+</section>

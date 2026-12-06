@@ -1,0 +1,18 @@
+<section id="b15-a1" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">점수 리스트를 받아 평균을 돌려주는 average(nums)와 최고점-최저점 차를 돌려주는 spread(nums)를 만들어라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> average(nums):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">sum</span>(nums) / <span class="bi">len</span>(nums)<br>&#160;<br><span class="kw">def</span> spread(nums):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">max</span>(nums) - <span class="bi">min</span>(nums)<br>&#160;<br>math = [<span class="nu">85</span>, <span class="nu">92</span>, <span class="nu">70</span>, <span class="nu">64</span>, <span class="nu">99</span>]<br><span class="bi">print</span>(average(math), spread(math))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">82.0 35</p></div></div>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>[문제 1] 점수 리스트를 받아 평균을 돌려주는 average(nums)와 최고점-최저점 차를 돌려주는 spread(nums)를 만들어라.
+
+예시 답안:
+def average(nums):
+    return sum(nums) / len(nums)
+
+def spread(nums):
+    return max(nums) - min(nums)
+
+math = [85, 92, 70, 64, 99]
+print(average(math), spread(math))
+
+실행 결과:
+82.0 35</aside>
+</section>
