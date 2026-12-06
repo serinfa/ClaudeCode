@@ -1,15 +1,19 @@
 <section id="a06-a4" class="alt" data-transition="fade">
-<p class="eyebrow">06차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">딕셔너리 {'하늘':85,'바다':92,'별':70}을 점수 높은 순으로 정렬해 출력하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">d = {<span class="st">'하늘'</span>: <span class="nu">85</span>, <span class="st">'바다'</span>: <span class="nu">92</span>, <span class="st">'별'</span>: <span class="nu">70</span>}<br><span class="kw">for</span> k, v <span class="kw">in</span> <span class="bi">sorted</span>(d.items(), key=<span class="kw">lambda</span> x: x[<span class="nu">1</span>], reverse=<span class="kw">True</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(k, v)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">바다 92<br>하늘 85<br>별 70</p></div></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
-<aside>[문제 4] 딕셔너리 {&#x27;하늘&#x27;:85,&#x27;바다&#x27;:92,&#x27;별&#x27;:70}을 점수 높은 순으로 정렬해 출력하라.
+<p class="eyebrow">06차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">문자열 'Python Is Fun'에서 대문자 개수, 소문자 개수, 공백 개수를 for 한 번으로 세어라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">up = low = sp = <span class="nu">0</span><br><span class="kw">for</span> ch <span class="kw">in</span> <span class="st">'Python Is Fun'</span>:<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> ch.isupper():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;up += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> ch.islower():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;low += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> ch == <span class="st">' '</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;sp += <span class="nu">1</span><br><span class="bi">print</span>(up, low, sp)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3 8 2</p></div></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
+<aside>[문제 4] 문자열 &#x27;Python Is Fun&#x27;에서 대문자 개수, 소문자 개수, 공백 개수를 for 한 번으로 세어라.
 
 예시 답안:
-d = {&#x27;하늘&#x27;: 85, &#x27;바다&#x27;: 92, &#x27;별&#x27;: 70}
-for k, v in sorted(d.items(), key=lambda x: x[1], reverse=True):
-    print(k, v)
+up = low = sp = 0
+for ch in &#x27;Python Is Fun&#x27;:
+    if ch.isupper():
+        up += 1
+    elif ch.islower():
+        low += 1
+    elif ch == &#x27; &#x27;:
+        sp += 1
+print(up, low, sp)
 
 실행 결과:
-바다 92
-하늘 85
-별 70</aside>
+3 8 2</aside>
 </section>

@@ -1,9 +1,5 @@
 <section id="a15-c1" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 개념 1</p><h2>CSV 자료 다루기</h2><div class="cols"><ul class="pts"><li>CSV: 쉼표로 구분한 표 자료 (엑셀에서 저장 가능)</li><li>줄 단위 split('\n') → 칸 단위 split(',')</li><li>첫 줄은 제목(헤더) → zip으로 딕셔너리 만들기</li><li>코랩에서는 open('파일.csv')로 실제 파일도 읽을 수 있다</li></ul><div class="side mini"><div class="codebox"><p class="code s28">csv = <span class="st">'''이름,국어,수학</span><br><span class="st">하늘,90,85</span><br><span class="st">바다,78,92'''</span><br>lines = csv.split(<span class="st">'\n'</span>)<br>header = lines[<span class="nu">0</span>].split(<span class="st">','</span>)<br><span class="kw">for</span> line <span class="kw">in</span> lines[<span class="nu">1</span>:]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="bi">dict</span>(<span class="bi">zip</span>(header, line.split(<span class="st">','</span>))))</p></div><div class="outbox"><p class="out">{'이름': '하늘', '국어': '90', '수학': '85'}<br>{'이름': '바다', '국어': '78', '수학': '92'}</p></div></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
-<aside>핵심: CSV: 쉼표로 구분한 표 자료 (엑셀에서 저장 가능) / 줄 단위 split(&#x27;\n&#x27;) → 칸 단위 split(&#x27;,&#x27;) / 첫 줄은 제목(헤더) → zip으로 딕셔너리 만들기 / 코랩에서는 open(&#x27;파일.csv&#x27;)로 실제 파일도 읽을 수 있다
-
-실행 결과:
-{&#x27;이름&#x27;: &#x27;하늘&#x27;, &#x27;국어&#x27;: &#x27;90&#x27;, &#x27;수학&#x27;: &#x27;85&#x27;}
-{&#x27;이름&#x27;: &#x27;바다&#x27;, &#x27;국어&#x27;: &#x27;78&#x27;, &#x27;수학&#x27;: &#x27;92&#x27;}</aside>
+<p class="eyebrow">15차시 · 개념 1</p><h2>앱 만드는 순서</h2><div class="grid4"><div class="card"><p class="txt">1. 화면 그리기: 어떤 위젯을 어디에 둘지 종이에 먼저 그린다</p></div><div class="card"><p class="txt">2. 자료 정하기: 앱이 기억할 값(점수, 목록)을 변수로 정한다</p></div><div class="card"><p class="txt">3. 기능 함수: 버튼마다 할 일을 함수로 만들고 command로 연결한다</p></div><div class="card"><p class="txt">4. 시험하기: 빈 칸·글자·0·큰 수를 넣어 보고 안내 문구를 더한다</p></div></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>핵심: 1. 화면 그리기: 어떤 위젯을 어디에 둘지 종이에 먼저 그린다 / 2. 자료 정하기: 앱이 기억할 값(점수, 목록)을 변수로 정한다 / 3. 기능 함수: 버튼마다 할 일을 함수로 만들고 command로 연결한다 / 4. 시험하기: 빈 칸·글자·0·큰 수를 넣어 보고 안내 문구를 더한다</aside>
 </section>

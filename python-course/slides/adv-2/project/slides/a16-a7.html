@@ -1,13 +1,7 @@
 <section id="a16-a7" class="alt" data-transition="fade">
-<p class="eyebrow">16차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">[주제 G] 사회: 도시별 강수량 사전에서 평균보다 많은 도시를 많은 순으로 출력하라. {'가시': 120, '나시': 85, '다시': 150, '라시': 95}</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">rain = {<span class="st">'가시'</span>: <span class="nu">120</span>, <span class="st">'나시'</span>: <span class="nu">85</span>, <span class="st">'다시'</span>: <span class="nu">150</span>, <span class="st">'라시'</span>: <span class="nu">95</span>}<br>avg = <span class="bi">sum</span>(rain.values()) / <span class="bi">len</span>(rain)<br><span class="bi">print</span>([c <span class="kw">for</span> c, r <span class="kw">in</span> <span class="bi">sorted</span>(rain.items(), key=<span class="kw">lambda</span> x: -x[<span class="nu">1</span>]) <span class="kw">if</span> r &gt; avg])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">['다시', '가시']</p></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
-<aside>[문제 7] [주제 G] 사회: 도시별 강수량 사전에서 평균보다 많은 도시를 많은 순으로 출력하라. {&#x27;가시&#x27;: 120, &#x27;나시&#x27;: 85, &#x27;다시&#x27;: 150, &#x27;라시&#x27;: 95}
+<p class="eyebrow">16차시 · 문제 7 답 · 코드 1/2</p><h2>문제 7 답</h2><p class="desc" style="color:var(--ink);font-weight:600">발표자 뽑기 앱에 ‘다시 시작’ 버튼을 더해 명단을 처음 상태로 되돌려라.</p><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br><span class="kw">import</span> random<br>&#160;<br>ALL = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>, <span class="st">'달'</span>]<br>names = ALL.copy()<br>&#160;<br><span class="kw">def</span> pick():<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> names:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;n = random.choice(names)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;names.remove(n)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;label.config(text=<span class="st">f'</span>{n}<span class="st"> 차례!'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;label.config(text=<span class="st">'모두 발표했어요!'</span>)</p></div>
+<p class="foot">심화 16차시 · 종합 프로젝트: 나만의 앱 만들기와 발표</p>
+<aside>발표자 뽑기 앱에 ‘다시 시작’ 버튼을 더해 명단을 처음 상태로 되돌려라.
 
-예시 답안:
-rain = {&#x27;가시&#x27;: 120, &#x27;나시&#x27;: 85, &#x27;다시&#x27;: 150, &#x27;라시&#x27;: 95}
-avg = sum(rain.values()) / len(rain)
-print([c for c, r in sorted(rain.items(), key=lambda x: -x[1]) if r &gt; avg])
-
-실행 결과:
-[&#x27;다시&#x27;, &#x27;가시&#x27;]</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

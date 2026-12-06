@@ -1,12 +1,13 @@
 <section id="a01-e1" class="" data-transition="fade">
-<p class="eyebrow">01차시 · 예제 1</p><h2>sep와 end 활용</h2><p class="desc">한 줄에 이어 출력하기</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="bi">print</span>(<span class="st">'2026'</span>, <span class="st">'12'</span>, <span class="st">'06'</span>, sep=<span class="st">'.'</span>)<br><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">6</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(i, end=<span class="st">' '</span>)<br><span class="bi">print</span>()<br><span class="bi">print</span>(<span class="st">'A'</span>, <span class="st">'B'</span>, <span class="st">'C'</span>, sep=<span class="st">' → '</span>, end=<span class="st">'!\n'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">2026.12.06<br>1 2 3 4 5 <br>A → B → C!</p></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>한 줄에 이어 출력하기
+<p class="eyebrow">01차시 · 예제 1</p><h2>영수증 출력</h2><p class="desc">폭을 고정한 표 서식</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">items = [(<span class="st">'연필'</span>, <span class="nu">500</span>, <span class="nu">12</span>), (<span class="st">'공책'</span>, <span class="nu">1200</span>, <span class="nu">5</span>), (<span class="st">'지우개'</span>, <span class="nu">800</span>, <span class="nu">3</span>)]<br><span class="bi">print</span>(<span class="st">f"</span>{<span class="st">'품목'</span>:<span class="st">&lt;6</span>}{<span class="st">'단가'</span>:<span class="st">&gt;8</span>}{<span class="st">'수량'</span>:<span class="st">&gt;6</span>}{<span class="st">'금액'</span>:<span class="st">&gt;10</span>}<span class="st">"</span>)<br><span class="kw">for</span> name, p, q <span class="kw">in</span> items:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{name:<span class="st">&lt;6</span>}{p:<span class="st">&gt;8,</span>}{q:<span class="st">&gt;6</span>}{p * q:<span class="st">&gt;10,</span>}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">품목&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;단가&#160;&#160;&#160;&#160;수량&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;금액<br>연필&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;500&#160;&#160;&#160;&#160;12&#160;&#160;&#160;&#160;&#160;6,000<br>공책&#160;&#160;&#160;&#160;&#160;&#160;&#160;1,200&#160;&#160;&#160;&#160;&#160;5&#160;&#160;&#160;&#160;&#160;6,000<br>지우개&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;800&#160;&#160;&#160;&#160;&#160;3&#160;&#160;&#160;&#160;&#160;2,400</p></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>폭을 고정한 표 서식
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-2026.12.06
-1 2 3 4 5 
-A → B → C!</aside>
+품목          단가    수량        금액
+연필         500    12     6,000
+공책       1,200     5     6,000
+지우개        800     3     2,400</aside>
 </section>

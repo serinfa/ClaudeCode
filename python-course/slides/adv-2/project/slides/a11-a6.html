@@ -1,20 +1,15 @@
 <section id="a11-a6" class="alt" data-transition="fade">
-<p class="eyebrow">11차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">중첩 반복에서 break는 안쪽만 빠져나온다. 3×3 표에서 값 5를 찾으면 두 반복을 모두 멈추도록 플래그 변수를 사용하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">t = [[<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>], [<span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">6</span>], [<span class="nu">7</span>, <span class="nu">8</span>, <span class="nu">9</span>]]<br>found = <span class="kw">False</span><br><span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> t[r][c] == <span class="nu">5</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;found = <span class="kw">True</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> found:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br><span class="bi">print</span>(r, c)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1 1</p></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>[문제 6] 중첩 반복에서 break는 안쪽만 빠져나온다. 3×3 표에서 값 5를 찾으면 두 반복을 모두 멈추도록 플래그 변수를 사용하라.
+<p class="eyebrow">11차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">pandas로 이름·키 표({'이름': ['하늘','바다','별'], '키': [152, 147, 158]})를 만들고 키 평균과 키가 가장 큰 사람을 출력하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> pandas <span class="kw">as</span> pd<br>df = pd.DataFrame({<span class="st">'이름'</span>: [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>], <span class="st">'키'</span>: [<span class="nu">152</span>, <span class="nu">147</span>, <span class="nu">158</span>]})<br><span class="bi">print</span>(<span class="bi">round</span>(df[<span class="st">'키'</span>].mean(), <span class="nu">1</span>))<br><span class="bi">print</span>(df.loc[df[<span class="st">'키'</span>].idxmax(), <span class="st">'이름'</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">152.3<br>별</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>[문제 6] pandas로 이름·키 표({&#x27;이름&#x27;: [&#x27;하늘&#x27;,&#x27;바다&#x27;,&#x27;별&#x27;], &#x27;키&#x27;: [152, 147, 158]})를 만들고 키 평균과 키가 가장 큰 사람을 출력하라.
 
 예시 답안:
-t = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-found = False
-for r in range(3):
-    for c in range(3):
-        if t[r][c] == 5:
-            found = True
-            break
-    if found:
-        break
-print(r, c)
+import pandas as pd
+df = pd.DataFrame({&#x27;이름&#x27;: [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;], &#x27;키&#x27;: [152, 147, 158]})
+print(round(df[&#x27;키&#x27;].mean(), 1))
+print(df.loc[df[&#x27;키&#x27;].idxmax(), &#x27;이름&#x27;])
 
 실행 결과:
-1 1</aside>
+152.3
+별</aside>
 </section>

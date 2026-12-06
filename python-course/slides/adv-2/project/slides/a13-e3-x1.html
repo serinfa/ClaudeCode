@@ -1,15 +1,15 @@
 <section id="a13-e3-x1" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 예제 3 코드 풀이 (1/2)</p><h2>하향식 설계: 성적 보고서</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">if</td><td>약속된 말</td><td>‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다</td></tr><tr><td style="color:var(--accent)">&gt;=</td><td>비교 기호</td><td>‘왼쪽이 크거나 같니?’ (이상)</td></tr><tr><td style="color:var(--accent)">else</td><td>약속된 말</td><td>‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다</td></tr><tr><td style="color:var(--accent)">average</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: xs · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">xs</td><td>받는 상자</td><td>average(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">grade</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: a · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">a</td><td>받는 상자</td><td>grade(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">report</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: name, xs · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">name</td><td>받는 상자</td><td>이름 · report(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">main</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: 없음 · 화면에 보여 주기만 하고 돌려주는 값은 없음</td></tr></table>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<p class="eyebrow">13차시 · 예제 3 코드 풀이 (1/2)</p><h2>전사와 마법사</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">+</td><td>계산 기호</td><td>더하기. 글자끼리는 이어 붙이기: '파이' + '썬' → '파이썬'</td></tr><tr><td style="color:var(--accent)">sum()</td><td>명령어</td><td>‘모두 더해 줘’. sum([1, 2, 3]) → 6</td></tr><tr><td style="color:var(--accent)">컴프리헨션</td><td>한 줄 리스트</td><td>[무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다</td></tr><tr><td style="color:var(--accent)">Hero</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Hero(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">self</td><td>받는 상자</td><td>메서드를 부른 그 객체 자신이 들어온다</td></tr><tr><td style="color:var(--accent)">name</td><td>받는 상자</td><td>이름 · __init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">attack</td><td>메서드</td><td>Hero 객체.attack(…)으로 부르는 메서드 · 받는 값: 없음 (self만)</td></tr><tr><td style="color:var(--accent)">Warrior</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Hero을(를) 물려받음 · Warrior(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">Wizard</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Hero을(를) 물려받음 · Wizard(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">party</td><td>변수(상자)</td><td>처음에 넣은 값: [Warrior('철수'), W…</td></tr></table>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
 <aside>코드 풀이
-- if (약속된 말): ‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다
-- &gt;= (비교 기호): ‘왼쪽이 크거나 같니?’ (이상)
-- else (약속된 말): ‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다
-- average (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: xs · 결과를 return으로 돌려줌
-- xs (받는 상자): average(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- grade (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: a · 결과를 return으로 돌려줌
-- a (받는 상자): grade(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- report (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: name, xs · 결과를 return으로 돌려줌
-- name (받는 상자): 이름 · report(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- main (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: 없음 · 화면에 보여 주기만 하고 돌려주는 값은 없음</aside>
+- + (계산 기호): 더하기. 글자끼리는 이어 붙이기: &#x27;파이&#x27; + &#x27;썬&#x27; → &#x27;파이썬&#x27;
+- sum() (명령어): ‘모두 더해 줘’. sum([1, 2, 3]) → 6
+- 컴프리헨션 (한 줄 리스트): [무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다
+- Hero (내가 만든 설계도): class로 만든 클래스 · Hero(…)으로 객체를 만든다
+- self (받는 상자): 메서드를 부른 그 객체 자신이 들어온다
+- name (받는 상자): 이름 · __init__(…)에 넣어 준 값이 들어온다
+- attack (메서드): Hero 객체.attack(…)으로 부르는 메서드 · 받는 값: 없음 (self만)
+- Warrior (내가 만든 설계도): class로 만든 클래스 · Hero을(를) 물려받음 · Warrior(…)으로 객체를 만든다
+- Wizard (내가 만든 설계도): class로 만든 클래스 · Hero을(를) 물려받음 · Wizard(…)으로 객체를 만든다
+- party (변수(상자)): 처음에 넣은 값: [Warrior(&#x27;철수&#x27;), W…</aside>
 </section>

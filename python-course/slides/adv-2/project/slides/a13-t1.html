@@ -1,10 +1,10 @@
 <section id="a13-t1" class="alt" data-transition="fade">
-<p class="eyebrow">13차시 · 용어 정리</p><h2>사용자 정의 함수 심화: 설계와 분해에서 쓰는 말</h2><table class="tg"><tr class="hd"><th style="width:20%">용어</th><th style="width:48%">뜻</th><th style="width:32%">예</th></tr><tr><td class="tn">매개변수</td><td>함수를 만들 때 괄호 안에 쓰는 이름. 넘겨받은 값을 담는 변수다</td><td class="tx">def f(a, b):</td></tr><tr><td class="tn">인자</td><td>함수를 부를 때 실제로 넘기는 값</td><td class="tx">f(1, 2)</td></tr><tr><td class="tn">키워드 인자</td><td>이름=값 형태로 넘기는 인자. 순서와 상관없이 매개변수 이름으로 짝을 맞춘다</td><td class="tx">f(b=2, a=1)</td></tr><tr><td class="tn">docstring</td><td>함수 첫 줄에 쓰는 설명 문자열. help(함수)나 함수.__doc__으로 읽는다</td><td class="tx">"""평균을 돌려준다"""</td></tr><tr><td class="tn">분해</td><td>큰 작업을 작은 작업으로 나누는 것. 작은 작업마다 함수를 하나씩 만든다</td><td class="tx">load → average → report</td></tr></table>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<p class="eyebrow">13차시 · 용어 정리</p><h2>클래스 II: 상속과 객체 설계에서 쓰는 말</h2><table class="tg"><tr class="hd"><th style="width:20%">용어</th><th style="width:48%">뜻</th><th style="width:32%">예</th></tr><tr><td class="tn">상속</td><td>부모 클래스의 속성과 메서드를 자식 클래스가 물려받는 것</td><td class="tx">class Dog(Animal):</td></tr><tr><td class="tn">부모·자식 클래스</td><td>물려주는 쪽이 부모(상위), 물려받는 쪽이 자식(하위) 클래스</td><td class="tx">Animal → Dog</td></tr><tr><td class="tn">오버라이딩</td><td>부모에게 받은 메서드를 자식에서 같은 이름으로 다시 만드는 것</td><td class="tx">def speak(self): return '야옹'</td></tr><tr><td class="tn">super()</td><td>자식 클래스 안에서 부모 클래스를 가리키는 명령</td><td class="tx">super().__init__(name)</td></tr><tr><td class="tn">클래스 변수</td><td>모든 객체가 함께 쓰는 변수. 클래스 바로 아래에 쓴다</td><td class="tx">Student.count</td></tr></table>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
 <aside>용어 정리
-- 매개변수: 함수를 만들 때 괄호 안에 쓰는 이름. 넘겨받은 값을 담는 변수다 (예: def f(a, b):)
-- 인자: 함수를 부를 때 실제로 넘기는 값 (예: f(1, 2))
-- 키워드 인자: 이름=값 형태로 넘기는 인자. 순서와 상관없이 매개변수 이름으로 짝을 맞춘다 (예: f(b=2, a=1))
-- docstring: 함수 첫 줄에 쓰는 설명 문자열. help(함수)나 함수.__doc__으로 읽는다 (예: &quot;&quot;&quot;평균을 돌려준다&quot;&quot;&quot;)
-- 분해: 큰 작업을 작은 작업으로 나누는 것. 작은 작업마다 함수를 하나씩 만든다 (예: load → average → report)</aside>
+- 상속: 부모 클래스의 속성과 메서드를 자식 클래스가 물려받는 것 (예: class Dog(Animal):)
+- 부모·자식 클래스: 물려주는 쪽이 부모(상위), 물려받는 쪽이 자식(하위) 클래스 (예: Animal → Dog)
+- 오버라이딩: 부모에게 받은 메서드를 자식에서 같은 이름으로 다시 만드는 것 (예: def speak(self): return &#x27;야옹&#x27;)
+- super(): 자식 클래스 안에서 부모 클래스를 가리키는 명령 (예: super().__init__(name))
+- 클래스 변수: 모든 객체가 함께 쓰는 변수. 클래스 바로 아래에 쓴다 (예: Student.count)</aside>
 </section>

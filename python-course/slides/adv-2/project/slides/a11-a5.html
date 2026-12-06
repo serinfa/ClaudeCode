@@ -1,18 +1,15 @@
 <section id="a11-a5" class="alt" data-transition="fade">
-<p class="eyebrow">11차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">학생 (이름, 키) 리스트를 키 순서로 선택 정렬하라. [('하늘',138),('바다',129),('별',145),('달',133)]</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">kids = [(<span class="st">'하늘'</span>, <span class="nu">138</span>), (<span class="st">'바다'</span>, <span class="nu">129</span>), (<span class="st">'별'</span>, <span class="nu">145</span>), (<span class="st">'달'</span>, <span class="nu">133</span>)]<br><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(kids) - <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;m = i<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> j <span class="kw">in</span> <span class="bi">range</span>(i + <span class="nu">1</span>, <span class="bi">len</span>(kids)):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> kids[j][<span class="nu">1</span>] &lt; kids[m][<span class="nu">1</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;m = j<br>&#160;&#160;&#160;&#160;kids[i], kids[m] = kids[m], kids[i]<br><span class="bi">print</span>(kids)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[('바다', 129), ('달', 133), ('하늘', 138), ('별', 145)]</p></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>[문제 5] 학생 (이름, 키) 리스트를 키 순서로 선택 정렬하라. [(&#x27;하늘&#x27;,138),(&#x27;바다&#x27;,129),(&#x27;별&#x27;,145),(&#x27;달&#x27;,133)]
+<p class="eyebrow">11차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">3×3 배열 [[1,2,3],[4,5,6],[7,8,9]]의 행 합계와 열 합계를 각각 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">import</span> numpy <span class="kw">as</span> np<br>m = np.array([[<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>], [<span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">6</span>], [<span class="nu">7</span>, <span class="nu">8</span>, <span class="nu">9</span>]])<br><span class="bi">print</span>(m.<span class="bi">sum</span>(axis=<span class="nu">1</span>))<br><span class="bi">print</span>(m.<span class="bi">sum</span>(axis=<span class="nu">0</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[ 6 15 24]<br>[12 15 18]</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>[문제 5] 3×3 배열 [[1,2,3],[4,5,6],[7,8,9]]의 행 합계와 열 합계를 각각 출력하라.
 
 예시 답안:
-kids = [(&#x27;하늘&#x27;, 138), (&#x27;바다&#x27;, 129), (&#x27;별&#x27;, 145), (&#x27;달&#x27;, 133)]
-for i in range(len(kids) - 1):
-    m = i
-    for j in range(i + 1, len(kids)):
-        if kids[j][1] &lt; kids[m][1]:
-            m = j
-    kids[i], kids[m] = kids[m], kids[i]
-print(kids)
+import numpy as np
+m = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+print(m.sum(axis=1))
+print(m.sum(axis=0))
 
 실행 결과:
-[(&#x27;바다&#x27;, 129), (&#x27;달&#x27;, 133), (&#x27;하늘&#x27;, 138), (&#x27;별&#x27;, 145)]</aside>
+[ 6 15 24]
+[12 15 18]</aside>
 </section>

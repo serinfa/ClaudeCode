@@ -1,16 +1,7 @@
 <section id="a14-a7" class="alt" data-transition="fade">
-<p class="eyebrow">14차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">리스트의 합을 재귀로 구하는 rsum(a)를 만들어라. (빈 리스트면 0)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> rsum(a):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="kw">not</span> a:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> a[<span class="nu">0</span>] + rsum(a[<span class="nu">1</span>:])<br>&#160;<br><span class="bi">print</span>(rsum([<span class="nu">3</span>, <span class="nu">5</span>, <span class="nu">7</span>, <span class="nu">9</span>]))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">24</p></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
-<aside>[문제 7] 리스트의 합을 재귀로 구하는 rsum(a)를 만들어라. (빈 리스트면 0)
+<p class="eyebrow">14차시 · 문제 7 답 · 코드 1/2</p><h2>문제 7 답</h2><p class="desc" style="color:var(--ink);font-weight:600">아이디·비밀번호(*로 가림) 입력 칸과 로그인 버튼을 만들고, python/1234면 ‘로그인 성공’, 아니면 ‘다시 입력하세요’를 보여라.</p><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">def</span> login():<br>&#160;&#160;&#160;&#160;ok = uid.get() == <span class="st">'python'</span> <span class="kw">and</span> pw.get() == <span class="st">'1234'</span><br>&#160;&#160;&#160;&#160;msg.config(text=<span class="st">'로그인 성공'</span> <span class="kw">if</span> ok <span class="kw">else</span> <span class="st">'다시 입력하세요'</span>)<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'로그인'</span>)<br>uid, pw = tk.Entry(root), tk.Entry(root, show=<span class="st">'*'</span>)<br>tk.Label(root, text=<span class="st">'아이디'</span>).grid(row=<span class="nu">0</span>, column=<span class="nu">0</span>)<br>uid.grid(row=<span class="nu">0</span>, column=<span class="nu">1</span>, padx=<span class="nu">5</span>, pady=<span class="nu">5</span>)<br>tk.Label(root, text=<span class="st">'비밀번호'</span>).grid(row=<span class="nu">1</span>, column=<span class="nu">0</span>)<br>pw.grid(row=<span class="nu">1</span>, column=<span class="nu">1</span>, padx=<span class="nu">5</span>)<br>tk.Button(root, text=<span class="st">'로그인'</span>, command=login).grid(row=<span class="nu">2</span>, column=<span class="nu">1</span>)<br>msg = tk.Label(root, text=<span class="st">''</span>)<br>msg.grid(row=<span class="nu">3</span>, column=<span class="nu">0</span>, columnspan=<span class="nu">2</span>, pady=<span class="nu">5</span>)</p></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>아이디·비밀번호(*로 가림) 입력 칸과 로그인 버튼을 만들고, python/1234면 ‘로그인 성공’, 아니면 ‘다시 입력하세요’를 보여라.
 
-예시 답안:
-def rsum(a):
-    if not a:
-        return 0
-    return a[0] + rsum(a[1:])
-
-print(rsum([3, 5, 7, 9]))
-
-실행 결과:
-24</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

@@ -1,11 +1,11 @@
 <section id="a02-e6" class="alt" data-transition="fade">
-<p class="eyebrow">02차시 · 예제 6</p><h2>제목 형식 바꾸기</h2><p class="desc">공백 정리 → 단어마다 첫 글자 대문자 → 하이픈 연결</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">title = <span class="st">'&#160;&#160;python&#160;&#160;is&#160;&#160;&#160;FUN '</span><br>words = title.split()<br><span class="bi">print</span>(<span class="st">' '</span>.join(w.capitalize() <span class="kw">for</span> w <span class="kw">in</span> words))<br><span class="bi">print</span>(<span class="st">'-'</span>.join(words).lower())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">Python Is Fun<br>python-is-fun</p></div></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
-<aside>공백 정리 → 단어마다 첫 글자 대문자 → 하이픈 연결
+<p class="eyebrow">02차시 · 예제 6</p><h2>가로·세로 한 줄 입력</h2><p class="desc">예시 입력: 12 7</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">w, h = <span class="bi">map</span>(<span class="bi">int</span>, <span class="bi">input</span>(<span class="st">'가로 세로: '</span>).split())<br><span class="bi">print</span>(<span class="st">f'넓이 </span>{w * h}<span class="st">, 둘레 </span>{<span class="nu">2</span> * (w + h)}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">가로 세로: 12 7<br>넓이 84, 둘레 38</p><p class="inp">입력 예시: 12 7</p></div></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
+<aside>예시 입력: 12 7
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-Python Is Fun
-python-is-fun</aside>
+가로 세로: 12 7
+넓이 84, 둘레 38</aside>
 </section>

@@ -1,12 +1,7 @@
 <section id="a15-e3" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 예제 3</p><h2>출결 요약</h2><p class="desc">날짜별 결석자 명단으로 개인별 결석 일수</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">absent = {<span class="st">'12/01'</span>: [<span class="st">'바다'</span>], <span class="st">'12/02'</span>: [], <span class="st">'12/03'</span>: [<span class="st">'바다'</span>, <span class="st">'별'</span>], <span class="st">'12/04'</span>: [<span class="st">'달'</span>]}<br>count = {}<br><span class="kw">for</span> day, names <span class="kw">in</span> absent.items():<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> n <span class="kw">in</span> names:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;count[n] = count.get(n, <span class="nu">0</span>) + <span class="nu">1</span><br><span class="kw">for</span> n, c <span class="kw">in</span> <span class="bi">sorted</span>(count.items(), key=<span class="kw">lambda</span> x: -x[<span class="nu">1</span>]):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(n, c, <span class="st">'일'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">바다 2 일<br>별 1 일<br>달 1 일</p></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
-<aside>날짜별 결석자 명단으로 개인별 결석 일수
+<p class="eyebrow">15차시 · 예제 3 · 코드 1/2</p><h2>할 일 목록 앱</h2><p class="desc">Entry로 추가하고, Listbox에서 고른 항목을 지운다</p><div class="codebox"><p class="code s26"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">def</span> add():<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> entry.get():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;box.insert(<span class="st">'end'</span>, entry.get())<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;entry.delete(<span class="nu">0</span>, <span class="st">'end'</span>)<br>&#160;<br><span class="kw">def</span> remove():<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">reversed</span>(box.curselection()):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;box.delete(i)</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>Entry로 추가하고, Listbox에서 고른 항목을 지운다
 
-먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
-
-실행 결과:
-바다 2 일
-별 1 일
-달 1 일</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

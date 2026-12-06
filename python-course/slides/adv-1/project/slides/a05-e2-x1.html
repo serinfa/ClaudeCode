@@ -1,14 +1,9 @@
 <section id="a05-e2-x1" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 예제 2 코드 풀이</p><h2>과목별(열) 평균</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">enumerate()</td><td>명령어</td><td>‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)</td></tr><tr><td style="color:var(--accent)">round()</td><td>명령어</td><td>‘반올림해 줘’. round(3.141, 2) → 3.14 (뒤의 2는 소수 둘째 자리까지)</td></tr><tr><td style="color:var(--accent)">/</td><td>계산 기호</td><td>나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0</td></tr><tr><td style="color:var(--accent)">len()</td><td>명령어</td><td>‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len('abc') → 3</td></tr><tr><td style="color:var(--accent)">scores</td><td>변수(상자)</td><td>점수 목록 · 처음에 넣은 값: [[90, 85, 77], [7… → 실행이 끝나면 [[90, 85, 77], [72, 9… (리스트)</td></tr><tr><td style="color:var(--accent)">c</td><td>반복 상자</td><td>enumerate(['국어', '수학', …에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">subject</td><td>반복 상자</td><td>과목 이름 · enumerate(['국어', '수학', …에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">col</td><td>변수(상자)</td><td>한 열 · 처음에 넣은 값: [row[c] for row i… → 실행이 끝나면 [77, 88, 99] (리스트)</td></tr><tr><td style="color:var(--accent)">row</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · scores에서 하나씩 꺼낸 값이 들어온다</td></tr></table>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<p class="eyebrow">05차시 · 예제 2 코드 풀이</p><h2>가위바위보 판정</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">win</td><td>변수(상자)</td><td>이기는 경우 목록 · 처음에 넣은 값: [('가위', '보'), ('바… → 실행이 끝나면 [('가위', '보'), ('바위', … (리스트)</td></tr><tr><td style="color:var(--accent)">me</td><td>반복 상자</td><td>내 선택 · [('가위', '보'), ('보', '가위…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">you</td><td>반복 상자</td><td>상대 선택 · [('가위', '보'), ('보', '가위…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">r</td><td>변수(상자)</td><td>처음에 넣은 값: '비김' (글자)</td></tr></table>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
 <aside>코드 풀이
-- enumerate() (명령어): ‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)
-- round() (명령어): ‘반올림해 줘’. round(3.141, 2) → 3.14 (뒤의 2는 소수 둘째 자리까지)
-- / (계산 기호): 나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0
-- len() (명령어): ‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len(&#x27;abc&#x27;) → 3
-- scores (변수(상자)): 점수 목록 · 처음에 넣은 값: [[90, 85, 77], [7… → 실행이 끝나면 [[90, 85, 77], [72, 9… (리스트)
-- c (반복 상자): enumerate([&#x27;국어&#x27;, &#x27;수학&#x27;, …에서 하나씩 꺼낸 값이 차례로 들어온다
-- subject (반복 상자): 과목 이름 · enumerate([&#x27;국어&#x27;, &#x27;수학&#x27;, …에서 하나씩 꺼낸 값이 차례로 들어온다
-- col (변수(상자)): 한 열 · 처음에 넣은 값: [row[c] for row i… → 실행이 끝나면 [77, 88, 99] (리스트)
-- row (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · scores에서 하나씩 꺼낸 값이 들어온다</aside>
+- win (변수(상자)): 이기는 경우 목록 · 처음에 넣은 값: [(&#x27;가위&#x27;, &#x27;보&#x27;), (&#x27;바… → 실행이 끝나면 [(&#x27;가위&#x27;, &#x27;보&#x27;), (&#x27;바위&#x27;, … (리스트)
+- me (반복 상자): 내 선택 · [(&#x27;가위&#x27;, &#x27;보&#x27;), (&#x27;보&#x27;, &#x27;가위…에서 하나씩 꺼낸 값이 차례로 들어온다
+- you (반복 상자): 상대 선택 · [(&#x27;가위&#x27;, &#x27;보&#x27;), (&#x27;보&#x27;, &#x27;가위…에서 하나씩 꺼낸 값이 차례로 들어온다
+- r (변수(상자)): 처음에 넣은 값: &#x27;비김&#x27; (글자)</aside>
 </section>

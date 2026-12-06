@@ -1,16 +1,14 @@
 <section id="a01-a3" class="alt" data-transition="fade">
-<p class="eyebrow">01차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">원주율 3.141592653을 소수 첫째·셋째·다섯째 자리까지 각각 f-문자열로 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">pi = <span class="nu">3.141592653</span><br><span class="bi">print</span>(<span class="st">f'</span>{pi:<span class="st">.1f</span>}<span class="st">'</span>)<br><span class="bi">print</span>(<span class="st">f'</span>{pi:<span class="st">.3f</span>}<span class="st">'</span>)<br><span class="bi">print</span>(<span class="st">f'</span>{pi:<span class="st">.5f</span>}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">3.1<br>3.142<br>3.14159</p></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>[문제 3] 원주율 3.141592653을 소수 첫째·셋째·다섯째 자리까지 각각 f-문자열로 출력하라.
+<p class="eyebrow">01차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">다음 코드의 에러 종류를 예측하고 고쳐라: print("총 " + 3 + "명")</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="cm"># TypeError: str과 int는 + 로 연결할 수 없다</span><br><span class="bi">print</span>(<span class="st">'총 '</span> + <span class="bi">str</span>(<span class="nu">3</span>) + <span class="st">'명'</span>)<br><span class="bi">print</span>(<span class="st">f'총 </span>{<span class="nu">3</span>}<span class="st">명'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">총 3명<br>총 3명</p></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>[문제 3] 다음 코드의 에러 종류를 예측하고 고쳐라: print(&quot;총 &quot; + 3 + &quot;명&quot;)
 
 예시 답안:
-pi = 3.141592653
-print(f&#x27;{pi:.1f}&#x27;)
-print(f&#x27;{pi:.3f}&#x27;)
-print(f&#x27;{pi:.5f}&#x27;)
+# TypeError: str과 int는 + 로 연결할 수 없다
+print(&#x27;총 &#x27; + str(3) + &#x27;명&#x27;)
+print(f&#x27;총 {3}명&#x27;)
 
 실행 결과:
-3.1
-3.142
-3.14159</aside>
+총 3명
+총 3명</aside>
 </section>

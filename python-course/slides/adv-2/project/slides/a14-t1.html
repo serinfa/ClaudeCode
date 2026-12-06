@@ -1,10 +1,10 @@
 <section id="a14-t1" class="alt" data-transition="fade">
-<p class="eyebrow">14차시 · 용어 정리</p><h2>변수의 범위와 재귀 함수에서 쓰는 말</h2><table class="tg"><tr class="hd"><th style="width:20%">용어</th><th style="width:48%">뜻</th><th style="width:32%">예</th></tr><tr><td class="tn">범위 (scope)</td><td>변수 이름이 통하는 영역. 함수 안의 이름은 함수 밖에서 보이지 않는다</td><td class="tx">def f(): x = 1  (밖에서 x 없음)</td></tr><tr><td class="tn">지역 변수</td><td>함수 안에서 만든 변수. 함수가 끝나면 사라진다</td><td class="tx">def f(): t = 0</td></tr><tr><td class="tn">전역 변수</td><td>함수 밖, 파일 맨 위 수준에서 만든 변수. 어디서든 읽을 수 있다</td><td class="tx">count = 0</td></tr><tr><td class="tn">재귀</td><td>함수가 자기 자신을 다시 부르는 것. 같은 모양의 더 작은 문제로 줄여 간다</td><td class="tx">fact(n) = n × fact(n-1)</td></tr><tr><td class="tn">종료 조건 (base case)</td><td>재귀를 멈추는 가장 작은 경우. 없으면 RecursionError가 난다</td><td class="tx">if n == 0: return 1</td></tr></table>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<p class="eyebrow">14차시 · 용어 정리</p><h2>윈도우 창 I: tkinter 기초에서 쓰는 말</h2><table class="tg"><tr class="hd"><th style="width:20%">용어</th><th style="width:48%">뜻</th><th style="width:32%">예</th></tr><tr><td class="tn">GUI</td><td>그래픽 사용자 인터페이스. 글자 대신 창·버튼·그림으로 프로그램을 쓰게 하는 방식</td><td class="tx">계산기 앱, 메모장</td></tr><tr><td class="tn">위젯 (widget)</td><td>창에 올리는 부품. 라벨, 버튼, 입력 칸, 목록 상자 등</td><td class="tx">tk.Button(root, text='확인')</td></tr><tr><td class="tn">이벤트</td><td>사용자가 한 행동. 버튼 클릭, 키 입력, 마우스 움직임 등</td><td class="tx">버튼 클릭 → 함수 실행</td></tr><tr><td class="tn">콜백 함수</td><td>이벤트가 일어나면 실행되도록 미리 연결해 둔 함수</td><td class="tx">command=greet</td></tr><tr><td class="tn">이벤트 반복 (mainloop)</td><td>창을 띄워 두고 이벤트가 올 때마다 처리하는 무한 반복</td><td class="tx">root.mainloop()</td></tr></table>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
 <aside>용어 정리
-- 범위 (scope): 변수 이름이 통하는 영역. 함수 안의 이름은 함수 밖에서 보이지 않는다 (예: def f(): x = 1  (밖에서 x 없음))
-- 지역 변수: 함수 안에서 만든 변수. 함수가 끝나면 사라진다 (예: def f(): t = 0)
-- 전역 변수: 함수 밖, 파일 맨 위 수준에서 만든 변수. 어디서든 읽을 수 있다 (예: count = 0)
-- 재귀: 함수가 자기 자신을 다시 부르는 것. 같은 모양의 더 작은 문제로 줄여 간다 (예: fact(n) = n × fact(n-1))
-- 종료 조건 (base case): 재귀를 멈추는 가장 작은 경우. 없으면 RecursionError가 난다 (예: if n == 0: return 1)</aside>
+- GUI: 그래픽 사용자 인터페이스. 글자 대신 창·버튼·그림으로 프로그램을 쓰게 하는 방식 (예: 계산기 앱, 메모장)
+- 위젯 (widget): 창에 올리는 부품. 라벨, 버튼, 입력 칸, 목록 상자 등 (예: tk.Button(root, text=&#x27;확인&#x27;))
+- 이벤트: 사용자가 한 행동. 버튼 클릭, 키 입력, 마우스 움직임 등 (예: 버튼 클릭 → 함수 실행)
+- 콜백 함수: 이벤트가 일어나면 실행되도록 미리 연결해 둔 함수 (예: command=greet)
+- 이벤트 반복 (mainloop): 창을 띄워 두고 이벤트가 올 때마다 처리하는 무한 반복 (예: root.mainloop())</aside>
 </section>

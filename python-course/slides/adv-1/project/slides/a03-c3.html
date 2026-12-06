@@ -1,10 +1,10 @@
 <section id="a03-c3" class="" data-transition="fade">
-<p class="eyebrow">03차시 · 개념 3</p><h2>실수 오차 다루기</h2><div class="cols"><ul class="pts"><li>0.1은 2진법으로 무한소수 → 근삿값으로 저장</li><li>실수끼리 == 비교 대신 abs(a - b) &lt; 1e-9</li><li>fractions.Fraction: 분수를 정확하게 계산</li><li>돈 계산은 원 단위 정수로 처리하는 것이 안전</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">from</span> fractions <span class="kw">import</span> Fraction<br><span class="bi">print</span>(<span class="nu">0.1</span> + <span class="nu">0.2</span>)<br><span class="bi">print</span>(<span class="bi">abs</span>((<span class="nu">0.1</span> + <span class="nu">0.2</span>) - <span class="nu">0.3</span>) &lt; <span class="nu">1e-9</span>)<br><span class="bi">print</span>(Fraction(<span class="nu">1</span>, <span class="nu">10</span>) + Fraction(<span class="nu">2</span>, <span class="nu">10</span>))</p></div><div class="outbox"><p class="out">0.30000000000000004<br>True<br>3/10</p></div></div></div>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
-<aside>핵심: 0.1은 2진법으로 무한소수 → 근삿값으로 저장 / 실수끼리 == 비교 대신 abs(a - b) &lt; 1e-9 / fractions.Fraction: 분수를 정확하게 계산 / 돈 계산은 원 단위 정수로 처리하는 것이 안전
+<p class="eyebrow">03차시 · 개념 3</p><h2>리스트 컴프리헨션</h2><div class="cols"><ul class="pts"><li>[식 for x in 반복가능 if 조건]</li><li>변환: [x * 2 for x in nums]</li><li>선택: [x for x in nums if x % 2 == 0]</li><li>2차원 생성: [[0] * 3 for _ in range(3)]</li></ul><div class="side mini"><div class="codebox"><p class="code s28">nums = <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">11</span>)<br><span class="bi">print</span>([x * x <span class="kw">for</span> x <span class="kw">in</span> nums])<br><span class="bi">print</span>([x <span class="kw">for</span> x <span class="kw">in</span> nums <span class="kw">if</span> x % <span class="nu">3</span> == <span class="nu">0</span>])<br>grid = [[r * c <span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">4</span>)] <span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">4</span>)]<br><span class="bi">print</span>(grid)</p></div><div class="outbox"><p class="out">[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]<br>[3, 6, 9]<br>[[1, 2, 3], [2, 4, 6], [3, 6, 9]]</p></div></div></div>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>핵심: [식 for x in 반복가능 if 조건] / 변환: [x * 2 for x in nums] / 선택: [x for x in nums if x % 2 == 0] / 2차원 생성: [[0] * 3 for _ in range(3)]
 
 실행 결과:
-0.30000000000000004
-True
-3/10</aside>
+[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+[3, 6, 9]
+[[1, 2, 3], [2, 4, 6], [3, 6, 9]]</aside>
 </section>

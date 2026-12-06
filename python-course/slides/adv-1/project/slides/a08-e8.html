@@ -1,15 +1,11 @@
 <section id="a08-e8" class="alt" data-transition="fade">
-<p class="eyebrow">08차시 · 예제 8</p><h2>입력 검증 루프</h2><p class="desc">올바른 값이 들어올 때까지 다시 묻는다 (입력 예: abc, 150, 85)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">while</span> <span class="kw">True</span>:<br>&#160;&#160;&#160;&#160;s = <span class="bi">input</span>(<span class="st">'점수(0~100): '</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="kw">not</span> s.isdigit():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'숫자를 입력하세요'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> <span class="kw">not</span> <span class="nu">0</span> &lt;= <span class="bi">int</span>(s) &lt;= <span class="nu">100</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'범위를 벗어났어요'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br><span class="bi">print</span>(<span class="st">'입력 완료:'</span>, <span class="bi">int</span>(s))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">점수(0~100): abc<br>숫자를 입력하세요<br>점수(0~100): 150<br>범위를 벗어났어요<br>점수(0~100): 85<br>입력 완료: 85</p><p class="inp">입력 예시: abc / 150 / 85</p></div></div>
-<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
-<aside>올바른 값이 들어올 때까지 다시 묻는다 (입력 예: abc, 150, 85)
+<p class="eyebrow">08차시 · 예제 8</p><h2>분해해서 만든 성적 보고</h2><p class="desc">작은 함수 세 개를 main에서 차례로 부른다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> load():<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> {<span class="st">'하늘'</span>: [<span class="nu">90</span>, <span class="nu">80</span>], <span class="st">'바다'</span>: [<span class="nu">70</span>, <span class="nu">95</span>]}<br>&#160;<br><span class="kw">def</span> average(nums):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">sum</span>(nums) / <span class="bi">len</span>(nums)<br>&#160;<br><span class="kw">def</span> report(data):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> name, nums <span class="kw">in</span> data.items():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{name}<span class="st">: </span>{average(nums):<span class="st">.1f</span>}<span class="st">'</span>)<br>&#160;<br><span class="kw">def</span> main():<br>&#160;&#160;&#160;&#160;report(load())<br>&#160;<br>main()</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">하늘: 85.0<br>바다: 82.5</p></div></div>
+<p class="foot">심화 08차시 · 함수 I: 사용자 정의 함수와 설계</p>
+<aside>작은 함수 세 개를 main에서 차례로 부른다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-점수(0~100): abc
-숫자를 입력하세요
-점수(0~100): 150
-범위를 벗어났어요
-점수(0~100): 85
-입력 완료: 85</aside>
+하늘: 85.0
+바다: 82.5</aside>
 </section>

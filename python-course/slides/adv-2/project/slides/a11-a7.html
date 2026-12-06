@@ -1,18 +1,15 @@
 <section id="a11-a7" class="alt" data-transition="fade">
-<p class="eyebrow">11차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">2~50 중 소수를 for-else로 판별해 리스트로 모아라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">primes = []<br><span class="kw">for</span> n <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">2</span>, <span class="nu">51</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> d <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">2</span>, n):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> n % d == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;primes.append(n)<br><span class="bi">print</span>(primes)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]</p></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>[문제 7] 2~50 중 소수를 for-else로 판별해 리스트로 모아라.
+<p class="eyebrow">11차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">국어·수학 점수 표에 ‘평균’ 열을 추가하고 평균 85 이상인 학생 이름만 출력하라. (하늘 90/85, 바다 78/92, 별 88/86)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> pandas <span class="kw">as</span> pd<br>df = pd.DataFrame({<span class="st">'이름'</span>: [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="st">'국어'</span>: [<span class="nu">90</span>, <span class="nu">78</span>, <span class="nu">88</span>], <span class="st">'수학'</span>: [<span class="nu">85</span>, <span class="nu">92</span>, <span class="nu">86</span>]})<br>df[<span class="st">'평균'</span>] = (df[<span class="st">'국어'</span>] + df[<span class="st">'수학'</span>]) / <span class="nu">2</span><br><span class="bi">print</span>(df[df[<span class="st">'평균'</span>] &gt;= <span class="nu">85</span>][<span class="st">'이름'</span>].tolist())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">['하늘', '바다', '별']</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>[문제 7] 국어·수학 점수 표에 ‘평균’ 열을 추가하고 평균 85 이상인 학생 이름만 출력하라. (하늘 90/85, 바다 78/92, 별 88/86)
 
 예시 답안:
-primes = []
-for n in range(2, 51):
-    for d in range(2, n):
-        if n % d == 0:
-            break
-    else:
-        primes.append(n)
-print(primes)
+import pandas as pd
+df = pd.DataFrame({&#x27;이름&#x27;: [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;],
+                   &#x27;국어&#x27;: [90, 78, 88], &#x27;수학&#x27;: [85, 92, 86]})
+df[&#x27;평균&#x27;] = (df[&#x27;국어&#x27;] + df[&#x27;수학&#x27;]) / 2
+print(df[df[&#x27;평균&#x27;] &gt;= 85][&#x27;이름&#x27;].tolist())
 
 실행 결과:
-[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]</aside>
+[&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;]</aside>
 </section>

@@ -1,10 +1,9 @@
 <section id="a08-c1" class="" data-transition="fade">
-<p class="eyebrow">08차시 · 개념 1</p><h2>예외 처리 try ~ except</h2><div class="cols"><ul class="pts"><li>try: 실행해 볼 코드 / except 에러종류: 실패했을 때</li><li>int('열') → ValueError, 10 / 0 → ZeroDivisionError</li><li>else: 성공했을 때, finally: 항상</li><li>에러를 숨기지 말고 사용자에게 친절한 안내를</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">for</span> text <span class="kw">in</span> [<span class="st">'12'</span>, <span class="st">'열둘'</span>, <span class="st">'0'</span>]:<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;n = <span class="bi">int</span>(text)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="nu">100</span> / n)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ValueError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(text, <span class="st">'→ 숫자가 아니에요'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ZeroDivisionError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'0으로 나눌 수 없어요'</span>)</p></div><div class="outbox"><p class="out">8.333333333333334<br>열둘 → 숫자가 아니에요<br>0으로 나눌 수 없어요</p></div></div></div>
-<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
-<aside>핵심: try: 실행해 볼 코드 / except 에러종류: 실패했을 때 / int(&#x27;열&#x27;) → ValueError, 10 / 0 → ZeroDivisionError / else: 성공했을 때, finally: 항상 / 에러를 숨기지 말고 사용자에게 친절한 안내를
+<p class="eyebrow">08차시 · 개념 1</p><h2>매개변수의 종류</h2><div class="cols"><ul class="pts"><li>위치 인자: f(1, 2) / 키워드 인자: f(b=2, a=1)</li><li>기본값: def f(a, b=10) — 기본값 매개변수는 뒤에</li><li>가변 인자: def total(*nums) → 튜플로 받음</li><li>**opts → 딕셔너리로 받음</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">def</span> total(*nums, unit=<span class="st">'점'</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'</span>{<span class="bi">sum</span>(nums)}{unit}<span class="st">'</span><br>&#160;<br><span class="bi">print</span>(total(<span class="nu">80</span>, <span class="nu">90</span>, <span class="nu">75</span>))<br><span class="bi">print</span>(total(<span class="nu">3</span>, <span class="nu">4</span>, unit=<span class="st">'개'</span>))</p></div><div class="outbox"><p class="out">245점<br>7개</p></div></div></div>
+<p class="foot">심화 08차시 · 함수 I: 사용자 정의 함수와 설계</p>
+<aside>핵심: 위치 인자: f(1, 2) / 키워드 인자: f(b=2, a=1) / 기본값: def f(a, b=10) — 기본값 매개변수는 뒤에 / 가변 인자: def total(*nums) → 튜플로 받음 / **opts → 딕셔너리로 받음
 
 실행 결과:
-8.333333333333334
-열둘 → 숫자가 아니에요
-0으로 나눌 수 없어요</aside>
+245점
+7개</aside>
 </section>

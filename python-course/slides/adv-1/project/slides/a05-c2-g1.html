@@ -1,14 +1,13 @@
 <section id="a05-c2-g1" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 개념 2 문법 자세히</p><h2>2차원 리스트</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">[[…], […]]</td><td>리스트 안의 리스트 = 표</td><td class="tx">len([[1, 2, 3], [4, 5, 6]]) → 2</td></tr><tr><td class="tf">t[행][열]</td><td>행 번호 먼저, 그다음 열 번호</td><td class="tx">[[1, 2, 3], [4, 5, 6]][1][2] → 6</td></tr><tr><td class="tf">for row in t:</td><td>한 행씩 꺼낸다 (row는 리스트)</td><td class="tx">for row in seats: print(row)</td></tr><tr><td class="tf">len(t) / len(t[0])</td><td>행 수 / 열 수</td><td class="tx">len([[1, 2, 3], [4, 5, 6]][0]) → 3</td></tr><tr><td class="tf">[[0] * 3 for _ in range(2)]</td><td>행마다 새 리스트를 만든다</td><td class="tx">[[0] * 3 for _ in range(2)] → [[0, 0, 0], [0, 0, 0]]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· [[0] * 3] * 3은 같은 행을 세 번 가리킨다: 한 칸을 바꾸면 세 행이 다 바뀐다</p><p>· t[2][1]과 t[1][2]는 다른 칸</p></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<p class="eyebrow">05차시 · 개념 2 문법 자세히</p><h2>경계값 테스트</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">경계값 3개</td><td>경계, 경계 - 1, 경계 + 1을 모두 넣어 본다</td><td class="tx">age &lt; 8 → 7, 8, 9 확인</td></tr><tr><td class="tf">&lt; 와 &lt;=</td><td>미만은 &lt;, 이하는 &lt;=. 문제의 말과 기호를 맞춘다</td><td class="tx">8 &lt; 8, 8 &lt;= 8 → False, True</td></tr><tr><td class="tf">assert 조건</td><td>조건이 거짓이면 AssertionError로 알려 준다</td><td class="tx">assert fare(8) == 450</td></tr><tr><td class="tf">assert 조건, 메시지</td><td>실패할 때 보여 줄 설명을 덧붙인다</td><td class="tx">assert x &gt; 0, '양수여야 함'</td></tr><tr><td class="tf">테스트 표</td><td>입력과 기대 결과를 먼저 표로 쓰고 코드를 짠다</td><td class="tx">7 → 0원, 8 → 450원</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· assert는 테스트용: 사용자 입력 검사에는 if와 안내 문구를 쓴다</p></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
 <aside>문법 자세히
-- [[…], […]]: 리스트 안의 리스트 = 표 (예: len([[1, 2, 3], [4, 5, 6]]) → 2)
-- t[행][열]: 행 번호 먼저, 그다음 열 번호 (예: [[1, 2, 3], [4, 5, 6]][1][2] → 6)
-- for row in t:: 한 행씩 꺼낸다 (row는 리스트) (예: for row in seats: print(row))
-- len(t) / len(t[0]): 행 수 / 열 수 (예: len([[1, 2, 3], [4, 5, 6]][0]) → 3)
-- [[0] * 3 for _ in range(2)]: 행마다 새 리스트를 만든다 (예: [[0] * 3 for _ in range(2)] → [[0, 0, 0], [0, 0, 0]])
+- 경계값 3개: 경계, 경계 - 1, 경계 + 1을 모두 넣어 본다 (예: age &lt; 8 → 7, 8, 9 확인)
+- &lt; 와 &lt;=: 미만은 &lt;, 이하는 &lt;=. 문제의 말과 기호를 맞춘다 (예: 8 &lt; 8, 8 &lt;= 8 → False, True)
+- assert 조건: 조건이 거짓이면 AssertionError로 알려 준다 (예: assert fare(8) == 450)
+- assert 조건, 메시지: 실패할 때 보여 줄 설명을 덧붙인다 (예: assert x &gt; 0, &#x27;양수여야 함&#x27;)
+- 테스트 표: 입력과 기대 결과를 먼저 표로 쓰고 코드를 짠다 (예: 7 → 0원, 8 → 450원)
 
 자주 하는 실수:
-- [[0] * 3] * 3은 같은 행을 세 번 가리킨다: 한 칸을 바꾸면 세 행이 다 바뀐다
-- t[2][1]과 t[1][2]는 다른 칸</aside>
+- assert는 테스트용: 사용자 입력 검사에는 if와 안내 문구를 쓴다</aside>
 </section>

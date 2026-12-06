@@ -1,15 +1,16 @@
 <section id="a10-a4" class="alt" data-transition="fade">
-<p class="eyebrow">10차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">연 3% 복리로 100만 원을 예금하면 몇 년 뒤 원금의 2배를 넘는가? (원 단위 버림)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">money, year = <span class="nu">1000000</span>, <span class="nu">0</span><br><span class="kw">while</span> money &lt; <span class="nu">2000000</span>:<br>&#160;&#160;&#160;&#160;money = <span class="bi">int</span>(money * <span class="nu">1.03</span>)<br>&#160;&#160;&#160;&#160;year += <span class="nu">1</span><br><span class="bi">print</span>(year, money)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">24 2032780</p></div></div>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
-<aside>[문제 4] 연 3% 복리로 100만 원을 예금하면 몇 년 뒤 원금의 2배를 넘는가? (원 단위 버림)
+<p class="eyebrow">10차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">math 모듈로 반지름 5인 원의 넓이(소수 둘째 자리), 12와 18의 최대공약수, 7!을 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">import</span> math<br><span class="bi">print</span>(<span class="bi">round</span>(math.pi * <span class="nu">5</span> ** <span class="nu">2</span>, <span class="nu">2</span>))<br><span class="bi">print</span>(math.gcd(<span class="nu">12</span>, <span class="nu">18</span>))<br><span class="bi">print</span>(math.factorial(<span class="nu">7</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">78.54<br>6<br>5040</p></div></div>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
+<aside>[문제 4] math 모듈로 반지름 5인 원의 넓이(소수 둘째 자리), 12와 18의 최대공약수, 7!을 구하라.
 
 예시 답안:
-money, year = 1000000, 0
-while money &lt; 2000000:
-    money = int(money * 1.03)
-    year += 1
-print(year, money)
+import math
+print(round(math.pi * 5 ** 2, 2))
+print(math.gcd(12, 18))
+print(math.factorial(7))
 
 실행 결과:
-24 2032780</aside>
+78.54
+6
+5040</aside>
 </section>

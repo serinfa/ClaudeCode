@@ -1,13 +1,15 @@
 <section id="a06-a9" class="alt" data-transition="fade">
-<p class="eyebrow">06차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">이름 입력이 빈 문자열이면 ‘익명’을 쓰도록 or를 사용해 두 경우를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">for</span> name <span class="kw">in</span> [<span class="st">'하늘'</span>, <span class="st">''</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(name <span class="kw">or</span> <span class="st">'익명'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">하늘<br>익명</p></div></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
-<aside>[문제 9] 이름 입력이 빈 문자열이면 ‘익명’을 쓰도록 or를 사용해 두 경우를 출력하라.
+<p class="eyebrow">06차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">연 3% 복리로 100만 원을 예금하면 몇 년 뒤 원금의 2배를 넘는가? (원 단위 버림)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">money, year = <span class="nu">1000000</span>, <span class="nu">0</span><br><span class="kw">while</span> money &lt; <span class="nu">2000000</span>:<br>&#160;&#160;&#160;&#160;money = <span class="bi">int</span>(money * <span class="nu">1.03</span>)<br>&#160;&#160;&#160;&#160;year += <span class="nu">1</span><br><span class="bi">print</span>(year, money)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">24 2032780</p></div></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
+<aside>[문제 9] 연 3% 복리로 100만 원을 예금하면 몇 년 뒤 원금의 2배를 넘는가? (원 단위 버림)
 
 예시 답안:
-for name in [&#x27;하늘&#x27;, &#x27;&#x27;]:
-    print(name or &#x27;익명&#x27;)
+money, year = 1000000, 0
+while money &lt; 2000000:
+    money = int(money * 1.03)
+    year += 1
+print(year, money)
 
 실행 결과:
-하늘
-익명</aside>
+24 2032780</aside>
 </section>

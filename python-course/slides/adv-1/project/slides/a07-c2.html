@@ -1,9 +1,8 @@
 <section id="a07-c2" class="" data-transition="fade">
-<p class="eyebrow">07차시 · 개념 2</p><h2>elif 순서와 중첩</h2><div class="cols"><ul class="pts"><li>elif 는 위에서부터 첫 번째 참만 실행 → 순서가 중요</li><li>score &gt;= 60 을 먼저 검사하면 90점도 ‘D’가 되는 버그</li><li>독립적인 조건 → if 여러 개 / 배타적 조건 → elif</li><li>조건 표현식: 결과 = A if 조건 else B</li></ul><div class="side mini"><div class="codebox"><p class="code s28">score = <span class="nu">95</span><br><span class="kw">if</span> score &gt;= <span class="nu">60</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'D'</span>)&#160;&#160;&#160;<span class="cm"># 버그: 여기서 끝남</span><br><span class="kw">elif</span> score &gt;= <span class="nu">90</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'A'</span>)<br>msg = <span class="st">'합격'</span> <span class="kw">if</span> score &gt;= <span class="nu">70</span> <span class="kw">else</span> <span class="st">'불합격'</span><br><span class="bi">print</span>(msg)</p></div><div class="outbox"><p class="out">D<br>합격</p></div></div></div>
-<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
-<aside>핵심: elif 는 위에서부터 첫 번째 참만 실행 → 순서가 중요 / score &gt;= 60 을 먼저 검사하면 90점도 ‘D’가 되는 버그 / 독립적인 조건 → if 여러 개 / 배타적 조건 → elif / 조건 표현식: 결과 = A if 조건 else B
+<p class="eyebrow">07차시 · 개념 2</p><h2>탐색 알고리즘</h2><div class="cols"><ul class="pts"><li>선형 탐색: 처음부터 하나씩 비교 → 최대 n번</li><li>찾으면 break 로 즉시 종료</li><li>이분 탐색: 정렬된 자료에서 절반씩 → 최대 log₂n번</li><li>자료가 많을수록 차이가 커진다</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">def</span> linear_search(lst, target):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> i, x <span class="kw">in</span> <span class="bi">enumerate</span>(lst):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> x == target:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> i<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> -<span class="nu">1</span><br>&#160;<br><span class="bi">print</span>(linear_search([<span class="nu">5</span>, <span class="nu">3</span>, <span class="nu">9</span>, <span class="nu">1</span>], <span class="nu">9</span>))</p></div><div class="outbox"><p class="out">2</p></div></div></div>
+<p class="foot">심화 07차시 · break · continue와 기초 알고리즘</p>
+<aside>핵심: 선형 탐색: 처음부터 하나씩 비교 → 최대 n번 / 찾으면 break 로 즉시 종료 / 이분 탐색: 정렬된 자료에서 절반씩 → 최대 log₂n번 / 자료가 많을수록 차이가 커진다
 
 실행 결과:
-D
-합격</aside>
+2</aside>
 </section>

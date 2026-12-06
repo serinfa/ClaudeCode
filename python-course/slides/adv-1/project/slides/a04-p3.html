@@ -1,21 +1,22 @@
 <section id="a04-p3" class="" data-transition="fade">
-<p class="eyebrow">04차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>a = [1, 2, 3]에 b = a, c = a[:]를 만든 뒤 a에 4를 추가했을 때 b, c와 a is b, a is c를 출력하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>[10, 20, 30, 40, 50]을 first, *middle, last로 나누어 출력하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>'키 몸무게' 형식 한 줄 '152 45'를 받아 두 정수로 나누고 BMI를 소수 첫째 자리까지 구하라.</p></div></div></div>
-<p class="foot">심화 04차시 · 변수 심화: 자료형, 참조, 입력 처리</p>
+<p class="eyebrow">04차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>문장 'to be or not to be'의 단어 빈도를 딕셔너리로 세고 많이 나온 순으로 정렬하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>두 반의 방과후 신청자 {'하늘','바다','별'}과 {'별','달','해'}에서 한 반에만 있는 학생(대칭차집합 ^)을 구하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>이름 입력이 빈 문자열이면 ‘익명’을 쓰도록 or를 사용해 두 경우를 출력하라.</p></div></div></div>
+<p class="foot">심화 04차시 · 딕셔너리·집합·불리언 심화</p>
 <aside>[문제 7 예시 답안]
-a = [1, 2, 3]
-b = a
-c = a[:]
-a.append(4)
-print(b, c, a is b, a is c)
-→ 결과: [1, 2, 3, 4] [1, 2, 3] True False
+cnt = {}
+for w in &#x27;to be or not to be&#x27;.split():
+    cnt[w] = cnt.get(w, 0) + 1
+print(sorted(cnt.items(), key=lambda x: -x[1]))
+→ 결과: [(&#x27;to&#x27;, 2), (&#x27;be&#x27;, 2), (&#x27;or&#x27;, 1), (&#x27;not&#x27;, 1)]
 
 [문제 8 예시 답안]
-first, *middle, last = [10, 20, 30, 40, 50]
-print(first, middle, last)
-→ 결과: 10 [20, 30, 40] 50
+a = {&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;}
+b = {&#x27;별&#x27;, &#x27;달&#x27;, &#x27;해&#x27;}
+print(sorted(a ^ b))
+→ 결과: [&#x27;달&#x27;, &#x27;바다&#x27;, &#x27;하늘&#x27;, &#x27;해&#x27;]
 
 [문제 9 예시 답안]
-h, w = map(int, &#x27;152 45&#x27;.split())
-print(round(w / (h / 100) ** 2, 1))
-→ 결과: 19.5</aside>
+for name in [&#x27;하늘&#x27;, &#x27;&#x27;]:
+    print(name or &#x27;익명&#x27;)
+→ 결과: 하늘
+익명</aside>
 </section>

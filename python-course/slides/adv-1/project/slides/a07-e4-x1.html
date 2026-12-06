@@ -1,10 +1,14 @@
 <section id="a07-e4-x1" class="" data-transition="fade">
-<p class="eyebrow">07차시 · 예제 4 코드 풀이</p><h2>조건 표현식</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">range()</td><td>명령어</td><td>‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)</td></tr><tr><td style="color:var(--accent)">%</td><td>계산 기호</td><td>나눗셈의 나머지. 19 % 5 → 4. (n % 2 == 0이면 n은 짝수)</td></tr><tr><td style="color:var(--accent)">키워드 인자</td><td>옵션 정하기</td><td>명령(이름=값): 명령에 옵션을 정해 준다. 예: sep='-'(사이 글자), reverse=True(큰 것부터)</td></tr><tr><td style="color:var(--accent)">n</td><td>반복 상자</td><td>range(1, 7)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">kind</td><td>변수(상자)</td><td>종류 · 처음에 넣은 값: '짝수' if n % 2 == … → 실행이 끝나면 '짝수' (글자)</td></tr></table>
-<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
+<p class="eyebrow">07차시 · 예제 4 코드 풀이 (1/2)</p><h2>탐색 횟수 비교</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">list()</td><td>명령어</td><td>‘리스트로 바꿔 줘’. 안에 든 값들을 [ ] 모양으로 펼쳐 보여 준다</td></tr><tr><td style="color:var(--accent)">.index()</td><td>리스트 명령</td><td>‘이 값은 몇 번 자리야?’</td></tr><tr><td style="color:var(--accent)">while</td><td>약속된 말</td><td>‘~인 동안 계속 반복해’. 조건이 맞는 동안 아래 줄을 되풀이한다</td></tr><tr><td style="color:var(--accent)">&lt;=</td><td>비교 기호</td><td>‘왼쪽이 작거나 같니?’ (이하)</td></tr><tr><td style="color:var(--accent)">//</td><td>계산 기호</td><td>나눗셈의 몫. 19 // 5 → 3</td></tr><tr><td style="color:var(--accent)">data</td><td>변수(상자)</td><td>자료 · 처음에 넣은 값: list(range(1, 102… → 실행이 끝나면 [1, 2, 3, 4, 5, 6, 7,… (리스트)</td></tr><tr><td style="color:var(--accent)">t1</td><td>변수(상자)</td><td>처음에 넣은 값: data.index(1000) … → 실행이 끝나면 1000 (정수)</td></tr><tr><td style="color:var(--accent)">lo</td><td>변수(상자)</td><td>탐색 범위의 아래 끝 · (0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 992 (정수)</td></tr><tr><td style="color:var(--accent)">hi</td><td>변수(상자)</td><td>탐색 범위의 위 끝 · (0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 1006 (정수)</td></tr></table>
+<p class="foot">심화 07차시 · break · continue와 기초 알고리즘</p>
 <aside>코드 풀이
-- range() (명령어): ‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)
-- % (계산 기호): 나눗셈의 나머지. 19 % 5 → 4. (n % 2 == 0이면 n은 짝수)
-- 키워드 인자 (옵션 정하기): 명령(이름=값): 명령에 옵션을 정해 준다. 예: sep=&#x27;-&#x27;(사이 글자), reverse=True(큰 것부터)
-- n (반복 상자): range(1, 7)에서 하나씩 꺼낸 값이 차례로 들어온다
-- kind (변수(상자)): 종류 · 처음에 넣은 값: &#x27;짝수&#x27; if n % 2 == … → 실행이 끝나면 &#x27;짝수&#x27; (글자)</aside>
+- list() (명령어): ‘리스트로 바꿔 줘’. 안에 든 값들을 [ ] 모양으로 펼쳐 보여 준다
+- .index() (리스트 명령): ‘이 값은 몇 번 자리야?’
+- while (약속된 말): ‘~인 동안 계속 반복해’. 조건이 맞는 동안 아래 줄을 되풀이한다
+- &lt;= (비교 기호): ‘왼쪽이 작거나 같니?’ (이하)
+- // (계산 기호): 나눗셈의 몫. 19 // 5 → 3
+- data (변수(상자)): 자료 · 처음에 넣은 값: list(range(1, 102… → 실행이 끝나면 [1, 2, 3, 4, 5, 6, 7,… (리스트)
+- t1 (변수(상자)): 처음에 넣은 값: data.index(1000) … → 실행이 끝나면 1000 (정수)
+- lo (변수(상자)): 탐색 범위의 아래 끝 · (0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 992 (정수)
+- hi (변수(상자)): 탐색 범위의 위 끝 · (0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 1006 (정수)</aside>
 </section>

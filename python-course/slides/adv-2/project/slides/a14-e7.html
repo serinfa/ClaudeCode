@@ -1,10 +1,7 @@
 <section id="a14-e7" class="" data-transition="fade">
-<p class="eyebrow">14차시 · 예제 7</p><h2>재귀로 피보나치</h2><p class="desc">종료 조건 두 개, 호출 두 번</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> fib(n):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n &lt;= <span class="nu">1</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> n<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> fib(n - <span class="nu">1</span>) + fib(n - <span class="nu">2</span>)<br>&#160;<br><span class="bi">print</span>([fib(i) <span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">10</span>)])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</p></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
-<aside>종료 조건 두 개, 호출 두 번
+<p class="eyebrow">14차시 · 예제 7</p><h2>버튼 여러 개를 for로</h2><p class="desc">lambda c=c: 로 버튼마다 다른 색을 기억시킨다</p><div class="run side gui"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'배경색 바꾸기'</span>)<br>root.geometry(<span class="st">'380x140'</span>)<br><span class="kw">for</span> c <span class="kw">in</span> [<span class="st">'pink'</span>, <span class="st">'lightblue'</span>, <span class="st">'lightgreen'</span>, <span class="st">'white'</span>]:<br>&#160;&#160;&#160;&#160;b = tk.Button(root, text=c, width=<span class="nu">8</span>,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;command=<span class="kw">lambda</span> c=c: root.config(bg=c))<br>&#160;&#160;&#160;&#160;b.pack(side=<span class="st">'left'</span>, padx=<span class="nu">5</span>, pady=<span class="nu">50</span>)<br>root.mainloop()</p></div><div class="outbox shot"><p class="lbl">실행 화면</p><img src="/_blob/02836453d7493386656da171505c337b" alt="실행 화면: 14차시 버튼 여러 개를 for로" style="width:636px;height:285px;object-fit:contain"></div></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>lambda c=c: 로 버튼마다 다른 색을 기억시킨다
 
-먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
-
-실행 결과:
-[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

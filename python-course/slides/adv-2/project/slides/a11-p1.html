@@ -1,30 +1,32 @@
 <section id="a11-p1" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>리스트 [3, 8, 15, 4, 22, 9]에서 처음으로 10보다 큰 수와 그 위치를 찾고 즉시 멈춰라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>for-else를 사용해 명단에 ‘별’이 있으면 ‘출석’, 없으면 ‘결석’을 출력하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>1~50 중 3의 배수와 5의 배수는 continue로 건너뛰고 나머지 수의 합을 구하라.</p></div></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
+<p class="eyebrow">11차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>calc.py 모듈에 add(a, b)와 sub(a, b)를 만들고 from calc import add, sub로 불러와 add(3, 4), sub(10, 7)을 출력하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>hello2.py에 함수 hello()와 if __name__ == '__main__': 시험 코드를 넣고, import했을 때 시험 코드가 실행되지 않음을 확인하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>numpy 배열 [3, 8, 1, 9, 4]의 합, 평균, 최댓값과 그 위치(argmax)를 출력하라.</p></div></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
 <aside>[문제 1 예시 답안]
-nums = [3, 8, 15, 4, 22, 9]
-for i, x in enumerate(nums):
-    if x &gt; 10:
-        print(x, i)
-        break
-→ 결과: 15 2
+with open(&#x27;calc.py&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    f.write(&#x27;def add(a, b):\n    return a + b\n&#x27;)
+    f.write(&#x27;def sub(a, b):\n    return a - b\n&#x27;)
+
+from calc import add, sub
+print(add(3, 4), sub(10, 7))
+→ 결과: 7 3
 
 [문제 2 예시 답안]
-roster = [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;달&#x27;]
-for n in roster:
-    if n == &#x27;별&#x27;:
-        print(&#x27;출석&#x27;)
-        break
-else:
-    print(&#x27;결석&#x27;)
-→ 결과: 결석
+code = &#x27;&#x27;&#x27;def hello():
+    return &#x27;안녕&#x27;
+
+if __name__ == &#x27;__main__&#x27;:
+    print(&#x27;시험 실행&#x27;)
+&#x27;&#x27;&#x27;
+with open(&#x27;hello2.py&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    f.write(code)
+
+import hello2
+print(hello2.hello())  # &#x27;시험 실행&#x27;은 나오지 않는다
+→ 결과: 안녕
 
 [문제 3 예시 답안]
-total = 0
-for i in range(1, 51):
-    if i % 3 == 0 or i % 5 == 0:
-        continue
-    total += i
-print(total)
-→ 결과: 682</aside>
+import numpy as np
+a = np.array([3, 8, 1, 9, 4])
+print(a.sum(), a.mean(), a.max(), a.argmax())
+→ 결과: 25 5.0 9 3</aside>
 </section>

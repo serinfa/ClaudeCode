@@ -1,18 +1,25 @@
 <section id="a13-a3" class="alt" data-transition="fade">
-<p class="eyebrow">13차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">docstring과 assert 테스트 3개를 포함한 is_leap(year) 함수를 작성하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> is_leap(year):<br>&#160;&#160;&#160;&#160;<span class="st">"""윤년이면 True. 예: is_leap(2024) → True"""</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> (year % <span class="nu">4</span> == <span class="nu">0</span> <span class="kw">and</span> year % <span class="nu">100</span> != <span class="nu">0</span>) <span class="kw">or</span> year % <span class="nu">400</span> == <span class="nu">0</span><br>&#160;<br><span class="kw">assert</span> is_leap(<span class="nu">2024</span>)<br><span class="kw">assert</span> <span class="kw">not</span> is_leap(<span class="nu">1900</span>)<br><span class="kw">assert</span> is_leap(<span class="nu">2000</span>)<br><span class="bi">print</span>(<span class="st">'모든 테스트 통과'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">모든 테스트 통과</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>[문제 3] docstring과 assert 테스트 3개를 포함한 is_leap(year) 함수를 작성하라.
+<p class="eyebrow">13차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">Vehicle(name, speed)의 describe()를 Bike와 Car가 각각 오버라이딩해 ‘자전거 ○○: 시속 15km’, ‘자동차 ○○: 시속 80km’로 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Vehicle:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, name, speed):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.name, self.speed = name, speed<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> describe(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'</span>{self.name}<span class="st">: 시속 </span>{self.speed}<span class="st">km'</span><br><span class="kw">class</span> Bike(Vehicle):<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> describe(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'자전거 '</span> + super().describe()<br><span class="kw">class</span> Car(Vehicle):<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> describe(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'자동차 '</span> + super().describe()<br>&#160;<br><span class="kw">for</span> v <span class="kw">in</span> [Bike(<span class="st">'씽씽'</span>, <span class="nu">15</span>), Car(<span class="st">'붕붕'</span>, <span class="nu">80</span>)]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(v.describe())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">자전거 씽씽: 시속 15km<br>자동차 붕붕: 시속 80km</p></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>[문제 3] Vehicle(name, speed)의 describe()를 Bike와 Car가 각각 오버라이딩해 ‘자전거 ○○: 시속 15km’, ‘자동차 ○○: 시속 80km’로 출력하라.
 
 예시 답안:
-def is_leap(year):
-    &quot;&quot;&quot;윤년이면 True. 예: is_leap(2024) → True&quot;&quot;&quot;
-    return (year % 4 == 0 and year % 100 != 0) or year % 400 == 0
+class Vehicle:
+    def __init__(self, name, speed):
+        self.name, self.speed = name, speed
+    def describe(self):
+        return f&#x27;{self.name}: 시속 {self.speed}km&#x27;
+class Bike(Vehicle):
+    def describe(self):
+        return &#x27;자전거 &#x27; + super().describe()
+class Car(Vehicle):
+    def describe(self):
+        return &#x27;자동차 &#x27; + super().describe()
 
-assert is_leap(2024)
-assert not is_leap(1900)
-assert is_leap(2000)
-print(&#x27;모든 테스트 통과&#x27;)
+for v in [Bike(&#x27;씽씽&#x27;, 15), Car(&#x27;붕붕&#x27;, 80)]:
+    print(v.describe())
 
 실행 결과:
-모든 테스트 통과</aside>
+자전거 씽씽: 시속 15km
+자동차 붕붕: 시속 80km</aside>
 </section>

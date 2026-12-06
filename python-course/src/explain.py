@@ -10,15 +10,19 @@ import io
 import keyword
 import tokenize
 
-from glossary import G, VAR_MEANING
+from glossary import G, G_GUI, VAR_MEANING
+from runner import is_gui, sandbox
 
 G.setdefault("키워드 인자", ("옵션 정하기", "명령(이름=값): 명령에 옵션을 정해 준다. 예: sep='-'(사이 글자), reverse=True(큰 것부터)"))
 G.setdefault("*나머지", ("나머지 모으기", "*이름: 남은 값을 모두 모아 하나의 리스트로 받는다"))
 
-MODULES = {"math", "random", "fractions", "datetime"}
+MODULES = {"math", "random", "fractions", "datetime", "collections", "json", "csv", "os", "statistics",
+           "importlib", "numpy", "pandas", "tkinter", "messagebox"}
 
 
 def _final_namespace(code, inputs):
+    if is_gui(code):  # 창을 띄우는 코드는 실행하지 않는다
+        return {}
     vals = list(inputs or [])
     ns = {"__name__": "__main__"}
     old = builtins.input
@@ -30,7 +34,7 @@ def _final_namespace(code, inputs):
 
     builtins.input = fake
     try:
-        with contextlib.redirect_stdout(io.StringIO()):
+        with sandbox(), contextlib.redirect_stdout(io.StringIO()):
             exec(compile(code, "<cell>", "exec"), ns)
     except Exception:  # noqa: BLE001 - 에러를 보여 주는 예제도 있다
         pass
@@ -41,6 +45,8 @@ def _final_namespace(code, inputs):
 
 def _short(v, n=22):
     s = repr(v)
+    if " object at 0x" in s or s.startswith("<"):
+        return None
     if isinstance(v, (range, type(len))) or callable(v):
         return None
     return s if len(s) <= n else s[: n - 1] + "…"
@@ -95,7 +101,7 @@ def _term_rows(code):
                 add(pos, t.string)
             elif t.string in G and t.string in dir(builtins):
                 add(pos, t.string)
-            elif t.string in ("Fraction", "date", "timedelta"):
+            elif t.string in ("Fraction", "date", "timedelta", "Counter", "defaultdict", "open", "super"):
                 add(pos, t.string)
         elif t.type == tokenize.OP:
             s = t.string
@@ -135,7 +141,8 @@ def _term_rows(code):
 
 def _display(key):
     if (key in dir(builtins) and callable(getattr(builtins, key)) and key not in ("True", "False", "None")) \
-            or key in ("Fraction", "date", "timedelta") or (key.startswith(("math.", "random.")) and key != "math.pi"):
+            or key in ("Fraction", "date", "timedelta") or (key.startswith(("math.", "random.", "tk.", "np.", "pd.", "json.", "csv.", "os.", "messagebox."))
+                and key != "math.pi") or key in ("Counter", "defaultdict", "open", "super"):
         return key + "()"
     if key.startswith("."):
         return key + "()"
@@ -187,6 +194,28 @@ def _var_rows(code, ns):
 
     for n in ast.walk(tree):
         pos = (getattr(n, "lineno", 0), getattr(n, "col_offset", 0))
+        if isinstance(n, ast.ClassDef):
+            bases = ", ".join(ast.unparse(b) for b in n.bases)
+            add(pos, n.name, "내가 만든 설계도",
+                f"class로 만든 클래스" + (f" · {bases}을(를) 물려받음" if bases else "") +
+                f" · {n.name}(…)으로 객체를 만든다")
+            continue
+        if isinstance(n, ast.FunctionDef) and isinstance(parents.get(n), ast.ClassDef):
+            cls = parents[n].name
+            args = [a.arg for a in n.args.args[1:]]
+            special = {"__init__": "객체를 만들 때 저절로 실행되는 준비 메서드",
+                       "__str__": "print(객체)가 보여 줄 글자를 돌려주는 특별 메서드",
+                       "__lt__": "객체 < 객체 비교를 정하는 특별 메서드"}
+            desc = special.get(n.name, f"{cls} 객체.{n.name}(…)으로 부르는 메서드")
+            add(pos, n.name, "메서드", f"{desc} · 받는 값: {', '.join(args) or '없음 (self만)'}")
+            for a in n.args.args:
+                m = VAR_MEANING.get(a.arg)
+                if a.arg == "self":
+                    add((a.lineno, a.col_offset), "self", "받는 상자", "메서드를 부른 그 객체 자신이 들어온다")
+                else:
+                    add((a.lineno, a.col_offset), a.arg, "받는 상자",
+                        f"{f'{m} · ' if m else ''}{n.name}(…)에 넣어 준 값이 들어온다")
+            continue
         if isinstance(n, ast.FunctionDef):
             args = [a.arg for a in n.args.args] + ([("*" + n.args.vararg.arg)] if n.args.vararg else [])
             has_ret = any(isinstance(x, ast.Return) and x.value is not None for x in ast.walk(n))
@@ -248,6 +277,8 @@ def explain(code, inputs=None, seen=None):
                 continue
             seen.add(key)
         kind, desc = G[key]
+        if key in G_GUI and is_gui(code):
+            desc += G_GUI[key]
         rows.append((_display(key), kind, desc))
     var_rows = _var_rows(code, ns)
     return rows, var_rows

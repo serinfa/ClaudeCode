@@ -1,10 +1,12 @@
 <section id="a09-e8" class="alt" data-transition="fade">
-<p class="eyebrow">09차시 · 예제 8</p><h2>이동 평균</h2><p class="desc">슬라이싱으로 연속 3개씩 평균을 구한다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">temps = [<span class="nu">12</span>, <span class="nu">15</span>, <span class="nu">14</span>, <span class="nu">18</span>, <span class="nu">20</span>, <span class="nu">17</span>]<br>avg3 = []<br><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(temps) - <span class="nu">2</span>):<br>&#160;&#160;&#160;&#160;avg3.append(<span class="bi">round</span>(<span class="bi">sum</span>(temps[i:i + <span class="nu">3</span>]) / <span class="nu">3</span>, <span class="nu">1</span>))<br><span class="bi">print</span>(avg3)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[13.7, 15.7, 17.3, 18.3]</p></div></div>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
-<aside>슬라이싱으로 연속 3개씩 평균을 구한다
+<p class="eyebrow">09차시 · 예제 8</p><h2>모두 제출했나? any / all</h2><p class="desc">과제 제출 현황 점검</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">submitted = {<span class="st">'하늘'</span>: <span class="kw">True</span>, <span class="st">'바다'</span>: <span class="kw">False</span>, <span class="st">'별'</span>: <span class="kw">True</span>}<br><span class="bi">print</span>(<span class="st">'전원 제출:'</span>, <span class="bi">all</span>(submitted.values()))<br><span class="bi">print</span>(<span class="st">'제출자 있음:'</span>, <span class="bi">any</span>(submitted.values()))<br><span class="bi">print</span>(<span class="st">'미제출:'</span>, [k <span class="kw">for</span> k, v <span class="kw">in</span> submitted.items() <span class="kw">if</span> <span class="kw">not</span> v])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">전원 제출: False<br>제출자 있음: True<br>미제출: ['바다']</p></div></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
+<aside>과제 제출 현황 점검
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-[13.7, 15.7, 17.3, 18.3]</aside>
+전원 제출: False
+제출자 있음: True
+미제출: [&#x27;바다&#x27;]</aside>
 </section>

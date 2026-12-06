@@ -1,11 +1,15 @@
 <section id="a13-e2-x1" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 예제 2 코드 풀이</p><h2>키워드 인자와 기본값</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">date()</td><td>날짜 도구</td><td>date(2026, 3, 2) → 2026년 3월 2일. 날짜끼리 빼면 며칠 차이인지 나온다</td></tr><tr><td style="color:var(--accent)">notice</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: event, date, item, place · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">event</td><td>받는 상자</td><td>notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">date</td><td>받는 상자</td><td>notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">item</td><td>받는 상자</td><td>notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">place</td><td>받는 상자</td><td>notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr></table>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<p class="eyebrow">13차시 · 예제 2 코드 풀이 (1/2)</p><h2>적금 계좌</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">int()</td><td>명령어</td><td>‘정수(소수점 없는 수)로 바꿔 줘’. int('12') → 12. 입력받은 글자를 계산에 쓸 때 꼭 필요</td></tr><tr><td style="color:var(--accent)">Account</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Account(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">self</td><td>받는 상자</td><td>메서드를 부른 그 객체 자신이 들어온다</td></tr><tr><td style="color:var(--accent)">owner</td><td>받는 상자</td><td>__init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">balance</td><td>받는 상자</td><td>__init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">deposit</td><td>메서드</td><td>Account 객체.deposit(…)으로 부르는 메서드 · 받는 값: m</td></tr><tr><td style="color:var(--accent)">m</td><td>받는 상자</td><td>deposit(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">Saving</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Account을(를) 물려받음 · Saving(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">rate</td><td>받는 상자</td><td>__init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">add_interest</td><td>메서드</td><td>Saving 객체.add_interest(…)으로 부르는 메서드 · 받는 값: 없음 (self만)</td></tr></table>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
 <aside>코드 풀이
-- date() (날짜 도구): date(2026, 3, 2) → 2026년 3월 2일. 날짜끼리 빼면 며칠 차이인지 나온다
-- notice (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: event, date, item, place · 결과를 return으로 돌려줌
-- event (받는 상자): notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- date (받는 상자): notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- item (받는 상자): notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- place (받는 상자): notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</aside>
+- int() (명령어): ‘정수(소수점 없는 수)로 바꿔 줘’. int(&#x27;12&#x27;) → 12. 입력받은 글자를 계산에 쓸 때 꼭 필요
+- Account (내가 만든 설계도): class로 만든 클래스 · Account(…)으로 객체를 만든다
+- self (받는 상자): 메서드를 부른 그 객체 자신이 들어온다
+- owner (받는 상자): __init__(…)에 넣어 준 값이 들어온다
+- balance (받는 상자): __init__(…)에 넣어 준 값이 들어온다
+- deposit (메서드): Account 객체.deposit(…)으로 부르는 메서드 · 받는 값: m
+- m (받는 상자): deposit(…)에 넣어 준 값이 들어온다
+- Saving (내가 만든 설계도): class로 만든 클래스 · Account을(를) 물려받음 · Saving(…)으로 객체를 만든다
+- rate (받는 상자): __init__(…)에 넣어 준 값이 들어온다
+- add_interest (메서드): Saving 객체.add_interest(…)으로 부르는 메서드 · 받는 값: 없음 (self만)</aside>
 </section>

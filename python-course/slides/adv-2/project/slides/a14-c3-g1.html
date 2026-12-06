@@ -1,14 +1,14 @@
 <section id="a14-c3-g1" class="" data-transition="fade">
-<p class="eyebrow">14차시 · 개념 3 문법 자세히</p><h2>재귀 함수</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">종료 조건</td><td>더 줄일 수 없는 가장 작은 경우. 바로 값을 돌려준다</td><td class="tx">if n == 0: return 1</td></tr><tr><td class="tf">재귀 호출</td><td>같은 함수를 더 작은 입력으로 부른다</td><td class="tx">return n * fact(n - 1)</td></tr><tr><td class="tf">호출 쌓기</td><td>fact(3) → 3 × fact(2) → 3 × 2 × fact(1) …</td><td class="tx">math.factorial(3) → 6</td></tr><tr><td class="tf">RecursionError</td><td>너무 깊이(기본 약 1000번) 부르면 멈춘다</td><td class="tx">fact(5000) → RecursionError</td></tr><tr><td class="tf">반복문으로 바꾸기</td><td>대부분의 재귀는 for·while로도 쓸 수 있다</td><td class="tx">math.prod(range(1, 6)) → 120</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 종료 조건이 없거나 입력이 줄지 않으면 RecursionError</p><p>· fact(-1)처럼 종료 조건을 건너뛰는 입력에 주의</p></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<p class="eyebrow">14차시 · 개념 3 문법 자세히</p><h2>배치: pack과 grid</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">위젯.pack()</td><td>들어온 순서대로 위에서 아래로 놓는다</td><td class="tx">label.pack(pady=10)</td></tr><tr><td class="tf">pack(side='left')</td><td>왼쪽부터 옆으로 나란히 놓는다</td><td class="tx">btn.pack(side='left')</td></tr><tr><td class="tf">위젯.grid(row=r, column=c)</td><td>r행 c열 칸에 놓는다 (0부터 센다)</td><td class="tx">entry.grid(row=0, column=1)</td></tr><tr><td class="tf">padx=, pady=</td><td>위젯 바깥 좌우·위아래 여백(픽셀)</td><td class="tx">pack(padx=20, pady=10)</td></tr><tr><td class="tf">columnspan=n</td><td>grid에서 가로로 n칸을 차지한다</td><td class="tx">btn.grid(row=2, column=0, columnspan=2)</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 같은 창 안에서 pack과 grid를 섞으면 프로그램이 멈출 수 있다</p><p>· show='*'는 입력한 글자를 *로 가려 보여 준다 (비밀번호 칸)</p></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
 <aside>문법 자세히
-- 종료 조건: 더 줄일 수 없는 가장 작은 경우. 바로 값을 돌려준다 (예: if n == 0: return 1)
-- 재귀 호출: 같은 함수를 더 작은 입력으로 부른다 (예: return n * fact(n - 1))
-- 호출 쌓기: fact(3) → 3 × fact(2) → 3 × 2 × fact(1) … (예: math.factorial(3) → 6)
-- RecursionError: 너무 깊이(기본 약 1000번) 부르면 멈춘다 (예: fact(5000) → RecursionError)
-- 반복문으로 바꾸기: 대부분의 재귀는 for·while로도 쓸 수 있다 (예: math.prod(range(1, 6)) → 120)
+- 위젯.pack(): 들어온 순서대로 위에서 아래로 놓는다 (예: label.pack(pady=10))
+- pack(side=&#x27;left&#x27;): 왼쪽부터 옆으로 나란히 놓는다 (예: btn.pack(side=&#x27;left&#x27;))
+- 위젯.grid(row=r, column=c): r행 c열 칸에 놓는다 (0부터 센다) (예: entry.grid(row=0, column=1))
+- padx=, pady=: 위젯 바깥 좌우·위아래 여백(픽셀) (예: pack(padx=20, pady=10))
+- columnspan=n: grid에서 가로로 n칸을 차지한다 (예: btn.grid(row=2, column=0, columnspan=2))
 
 자주 하는 실수:
-- 종료 조건이 없거나 입력이 줄지 않으면 RecursionError
-- fact(-1)처럼 종료 조건을 건너뛰는 입력에 주의</aside>
+- 같은 창 안에서 pack과 grid를 섞으면 프로그램이 멈출 수 있다
+- show=&#x27;*&#x27;는 입력한 글자를 *로 가려 보여 준다 (비밀번호 칸)</aside>
 </section>

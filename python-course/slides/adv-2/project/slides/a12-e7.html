@@ -1,10 +1,13 @@
 <section id="a12-e7" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 예제 7</p><h2>여러 기준 정렬</h2><p class="desc">key가 튜플이면 첫 값, 같으면 둘째 값으로 비교한다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">students = [(<span class="st">'하늘'</span>, <span class="nu">90</span>), (<span class="st">'바다'</span>, <span class="nu">85</span>), (<span class="st">'별'</span>, <span class="nu">90</span>), (<span class="st">'달'</span>, <span class="nu">85</span>)]<br><span class="bi">print</span>(<span class="bi">sorted</span>(students, key=<span class="kw">lambda</span> x: (-x[<span class="nu">1</span>], x[<span class="nu">0</span>])))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[('별', 90), ('하늘', 90), ('달', 85), ('바다', 85)]</p></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>key가 튜플이면 첫 값, 같으면 둘째 값으로 비교한다
+<p class="eyebrow">12차시 · 예제 7</p><h2>게임 캐릭터</h2><p class="desc">메서드 안에서 다른 속성을 바꾸고 상태를 알려 준다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Hero:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, name, hp=<span class="nu">100</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.name, self.hp = name, hp<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> hit(self, damage):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.hp = <span class="bi">max</span>(<span class="nu">0</span>, self.hp - damage)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{self.name}<span class="st"> -</span>{damage}<span class="st"> → HP </span>{self.hp}<span class="st">'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> alive(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> self.hp &gt; <span class="nu">0</span><br>&#160;<br>h = Hero(<span class="st">'용사'</span>, <span class="nu">50</span>)<br><span class="kw">for</span> dmg <span class="kw">in</span> [<span class="nu">20</span>, <span class="nu">15</span>, <span class="nu">30</span>]:<br>&#160;&#160;&#160;&#160;h.hit(dmg)<br><span class="bi">print</span>(<span class="st">'살아 있음:'</span>, h.alive())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">용사 -20 → HP 30<br>용사 -15 → HP 15<br>용사 -30 → HP 0<br>살아 있음: False</p></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>메서드 안에서 다른 속성을 바꾸고 상태를 알려 준다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-[(&#x27;별&#x27;, 90), (&#x27;하늘&#x27;, 90), (&#x27;달&#x27;, 85), (&#x27;바다&#x27;, 85)]</aside>
+용사 -20 → HP 30
+용사 -15 → HP 15
+용사 -30 → HP 0
+살아 있음: False</aside>
 </section>

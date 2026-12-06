@@ -1,17 +1,7 @@
 <section id="a14-e3" class="" data-transition="fade">
-<p class="eyebrow">14차시 · 예제 3</p><h2>하노이 탑</h2><p class="desc">원판 n개 = (n-1)개 옮기기 + 1개 + (n-1)개</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> hanoi(n, a, b, c):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="nu">1</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a}<span class="st"> → </span>{c}<span class="st">'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">1</span><br>&#160;&#160;&#160;&#160;m = hanoi(n - <span class="nu">1</span>, a, c, b)<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a}<span class="st"> → </span>{c}<span class="st">'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> m + <span class="nu">1</span> + hanoi(n - <span class="nu">1</span>, b, a, c)<br>&#160;<br><span class="bi">print</span>(<span class="st">'이동 횟수:'</span>, hanoi(<span class="nu">3</span>, <span class="st">'A'</span>, <span class="st">'B'</span>, <span class="st">'C'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">A → C<br>A → B<br>C → B<br>A → C<br>B → A<br>B → C<br>A → C<br>이동 횟수: 7</p></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
-<aside>원판 n개 = (n-1)개 옮기기 + 1개 + (n-1)개
+<p class="eyebrow">14차시 · 예제 3</p><h2>두 수 더하기</h2><p class="desc">Entry 두 개의 글자를 int()로 바꿔 더한다 (grid 배치)</p><div class="run side gui"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">def</span> add():<br>&#160;&#160;&#160;&#160;s = <span class="bi">int</span>(a.get()) + <span class="bi">int</span>(b.get())<br>&#160;&#160;&#160;&#160;out.config(text=<span class="st">f'합: </span>{s}<span class="st">'</span>)<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'덧셈기'</span>)<br>a, b = tk.Entry(root, width=<span class="nu">8</span>), tk.Entry(root, width=<span class="nu">8</span>)<br>a.grid(row=<span class="nu">0</span>, column=<span class="nu">0</span>, padx=<span class="nu">5</span>, pady=<span class="nu">10</span>)<br>b.grid(row=<span class="nu">0</span>, column=<span class="nu">1</span>, padx=<span class="nu">5</span>)<br>btn = tk.Button(root, text=<span class="st">'더하기'</span>, command=add)<br>btn.grid(row=<span class="nu">0</span>, column=<span class="nu">2</span>, padx=<span class="nu">5</span>)<br>out = tk.Label(root, text=<span class="st">''</span>)<br>out.grid(row=<span class="nu">1</span>, column=<span class="nu">0</span>, columnspan=<span class="nu">3</span>, pady=<span class="nu">5</span>)<br>root.mainloop()</p></div><div class="outbox shot"><p class="lbl">실행 화면</p><img src="/_blob/ed188fe517f5029abc8d874b081b2903" alt="실행 화면: 14차시 두 수 더하기" style="width:636px;height:267px;object-fit:contain"></div></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>Entry 두 개의 글자를 int()로 바꿔 더한다 (grid 배치)
 
-먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
-
-실행 결과:
-A → C
-A → B
-C → B
-A → C
-B → A
-B → C
-A → C
-이동 횟수: 7</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

@@ -1,13 +1,13 @@
 <section id="a03-a4" class="alt" data-transition="fade">
-<p class="eyebrow">03차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">Fraction으로 1/2 + 1/4 + 1/8 + 1/16 을 계산하고 1에 얼마나 부족한지 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">from</span> fractions <span class="kw">import</span> Fraction <span class="kw">as</span> F<br>s = F(<span class="nu">1</span>, <span class="nu">2</span>) + F(<span class="nu">1</span>, <span class="nu">4</span>) + F(<span class="nu">1</span>, <span class="nu">8</span>) + F(<span class="nu">1</span>, <span class="nu">16</span>)<br><span class="bi">print</span>(s, <span class="nu">1</span> - s)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">15/16 1/16</p></div></div>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
-<aside>[문제 4] Fraction으로 1/2 + 1/4 + 1/8 + 1/16 을 계산하고 1에 얼마나 부족한지 구하라.
+<p class="eyebrow">03차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">2차원 리스트 [[1,2,3],[4,5,6]]의 행과 열을 바꾼(전치) 리스트를 만들어라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">m = [[<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>], [<span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">6</span>]]<br>t = [[m[r][c] <span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(m))] <span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(m[<span class="nu">0</span>]))]<br><span class="bi">print</span>(t)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[[1, 4], [2, 5], [3, 6]]</p></div></div>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>[문제 4] 2차원 리스트 [[1,2,3],[4,5,6]]의 행과 열을 바꾼(전치) 리스트를 만들어라.
 
 예시 답안:
-from fractions import Fraction as F
-s = F(1, 2) + F(1, 4) + F(1, 8) + F(1, 16)
-print(s, 1 - s)
+m = [[1, 2, 3], [4, 5, 6]]
+t = [[m[r][c] for r in range(len(m))] for c in range(len(m[0]))]
+print(t)
 
 실행 결과:
-15/16 1/16</aside>
+[[1, 4], [2, 5], [3, 6]]</aside>
 </section>

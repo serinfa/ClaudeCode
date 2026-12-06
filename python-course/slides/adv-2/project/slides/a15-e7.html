@@ -1,11 +1,7 @@
 <section id="a15-e7" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 예제 7</p><h2>CSV로 과목 평균</h2><p class="desc">헤더로 열 위치를 찾아 숫자로 바꿔 평균을 낸다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">csv = <span class="st">'이름,국어,수학\n하늘,90,85\n바다,78,92\n별,84,70'</span><br>lines = csv.split(<span class="st">'\n'</span>)<br>header = lines[<span class="nu">0</span>].split(<span class="st">','</span>)<br>rows = [line.split(<span class="st">','</span>) <span class="kw">for</span> line <span class="kw">in</span> lines[<span class="nu">1</span>:]]<br><span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="bi">len</span>(header)):<br>&#160;&#160;&#160;&#160;vals = [<span class="bi">int</span>(r[c]) <span class="kw">for</span> r <span class="kw">in</span> rows]<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(header[c], <span class="bi">round</span>(<span class="bi">sum</span>(vals) / <span class="bi">len</span>(vals), <span class="nu">1</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">국어 84.0<br>수학 82.3</p></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
-<aside>헤더로 열 위치를 찾아 숫자로 바꿔 평균을 낸다
+<p class="eyebrow">15차시 · 예제 7 · 코드 1/2</p><h2>메모장</h2><p class="desc">Text 위젯의 글을 파일에 저장하고 다시 불러온다</p><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">def</span> save():<br>&#160;&#160;&#160;&#160;<span class="kw">with</span> open(<span class="st">'memo.txt'</span>, <span class="st">'w'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;f.write(text.get(<span class="st">'1.0'</span>, <span class="st">'end'</span>))<br>&#160;&#160;&#160;&#160;status.config(text=<span class="st">'저장했습니다'</span>)<br>&#160;<br><span class="kw">def</span> load():<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">with</span> open(<span class="st">'memo.txt'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;text.delete(<span class="st">'1.0'</span>, <span class="st">'end'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;text.insert(<span class="st">'1.0'</span>, f.read())<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;status.config(text=<span class="st">'불러왔습니다'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> FileNotFoundError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;status.config(text=<span class="st">'저장된 메모가 없습니다'</span>)</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>Text 위젯의 글을 파일에 저장하고 다시 불러온다
 
-먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
-
-실행 결과:
-국어 84.0
-수학 82.3</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

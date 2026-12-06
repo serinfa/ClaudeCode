@@ -1,18 +1,31 @@
 <section id="a08-a4" class="alt" data-transition="fade">
-<p class="eyebrow">08차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">문자열이 올바른 시각 'HH:MM'(00~23, 00~59)인지 검사하는 함수를 만들어라. ('09:30', '24:00', '12:61', '9시')</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> valid_time(s):<br>&#160;&#160;&#160;&#160;parts = s.split(<span class="st">':'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="bi">len</span>(parts) != <span class="nu">2</span> <span class="kw">or</span> <span class="kw">not</span> (parts[<span class="nu">0</span>].isdigit() <span class="kw">and</span> parts[<span class="nu">1</span>].isdigit()):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">False</span><br>&#160;&#160;&#160;&#160;h, m = <span class="bi">int</span>(parts[<span class="nu">0</span>]), <span class="bi">int</span>(parts[<span class="nu">1</span>])<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">0</span> &lt;= h &lt;= <span class="nu">23</span> <span class="kw">and</span> <span class="nu">0</span> &lt;= m &lt;= <span class="nu">59</span><br>&#160;<br><span class="bi">print</span>([valid_time(t) <span class="kw">for</span> t <span class="kw">in</span> [<span class="st">'09:30'</span>, <span class="st">'24:00'</span>, <span class="st">'12:61'</span>, <span class="st">'9시'</span>]])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[True, False, False, False]</p></div></div>
-<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
-<aside>[문제 4] 문자열이 올바른 시각 &#x27;HH:MM&#x27;(00~23, 00~59)인지 검사하는 함수를 만들어라. (&#x27;09:30&#x27;, &#x27;24:00&#x27;, &#x27;12:61&#x27;, &#x27;9시&#x27;)
+<p class="eyebrow">08차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">‘구구단 퀴즈’를 make_question(), check(answer, correct), main() 세 함수로 분해해 구현하라. (seed 4, 3문제, 입력 예: 정답, 오답, 정답)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">import</span> random<br>random.seed(<span class="nu">4</span>)<br><span class="kw">def</span> make_question():<br>&#160;&#160;&#160;&#160;a, b = random.randint(<span class="nu">2</span>, <span class="nu">9</span>), random.randint(<span class="nu">2</span>, <span class="nu">9</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'</span>{a}<span class="st"> × </span>{b}<span class="st"> = '</span>, a * b<br>&#160;<br><span class="kw">def</span> check(answer, correct):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> answer == correct<br>&#160;<br><span class="kw">def</span> main(n=<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;score = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(n):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;q, c = make_question()<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> check(<span class="bi">int</span>(<span class="bi">input</span>(q)), c):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;score += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{score}<span class="st">/</span>{n}<span class="st">'</span>)<br>&#160;<br>main()</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">5 × 6 = 8<br>3 × 8 = 1<br>9 × 4 = 18<br>0/3</p><p class="inp">입력 예시: 8 / 1 / 18</p></div></div>
+<p class="foot">심화 08차시 · 함수 I: 사용자 정의 함수와 설계</p>
+<aside>[문제 4] ‘구구단 퀴즈’를 make_question(), check(answer, correct), main() 세 함수로 분해해 구현하라. (seed 4, 3문제, 입력 예: 정답, 오답, 정답)
 
 예시 답안:
-def valid_time(s):
-    parts = s.split(&#x27;:&#x27;)
-    if len(parts) != 2 or not (parts[0].isdigit() and parts[1].isdigit()):
-        return False
-    h, m = int(parts[0]), int(parts[1])
-    return 0 &lt;= h &lt;= 23 and 0 &lt;= m &lt;= 59
+import random
+random.seed(4)
+def make_question():
+    a, b = random.randint(2, 9), random.randint(2, 9)
+    return f&#x27;{a} × {b} = &#x27;, a * b
 
-print([valid_time(t) for t in [&#x27;09:30&#x27;, &#x27;24:00&#x27;, &#x27;12:61&#x27;, &#x27;9시&#x27;]])
+def check(answer, correct):
+    return answer == correct
+
+def main(n=3):
+    score = 0
+    for _ in range(n):
+        q, c = make_question()
+        if check(int(input(q)), c):
+            score += 1
+    print(f&#x27;{score}/{n}&#x27;)
+
+main()
 
 실행 결과:
-[True, False, False, False]</aside>
+5 × 6 = 8
+3 × 8 = 1
+9 × 4 = 18
+0/3</aside>
 </section>

@@ -1,32 +1,31 @@
 <section id="a09-p1" class="" data-transition="fade">
-<p class="eyebrow">09차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>리스트 [12, 7, 25, 3, 18]에서 max() 없이 최댓값과 그 인덱스를 함께 구하라. (enumerate 사용)</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>이름 리스트와 생일 리스트를 zip으로 묶어 딕셔너리를 만들어라. ['하늘','바다'], ['03-28','11-02']</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>1부터 n까지 홀수의 합이 n² 이 됨을 n = 1~8 에 대해 확인하라. (1, 1+3, 1+3+5, …)</p></div></div></div>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<p class="eyebrow">09차시 · 문제 풀이 (1/4)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>global을 쓰지 않고, 매개변수와 return만으로 ‘방문자 수 세기’를 다시 작성하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>1부터 n까지의 합을 재귀 함수 rsum(n)으로 구하라. (rsum(100))</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>문자열을 뒤집는 재귀 함수 rev(s)를 만들어라. (첫 글자를 맨 뒤로)</p></div></div></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
 <aside>[문제 1 예시 답안]
-nums = [12, 7, 25, 3, 18]
-best_i, best = 0, nums[0]
-for i, x in enumerate(nums):
-    if x &gt; best:
-        best_i, best = i, x
-print(best, best_i)
-→ 결과: 25 2
+def visit(count):
+    return count + 1
+
+visitors = 0
+for _ in range(3):
+    visitors = visit(visitors)
+print(visitors)
+→ 결과: 3
 
 [문제 2 예시 답안]
-names = [&#x27;하늘&#x27;, &#x27;바다&#x27;]
-bdays = [&#x27;03-28&#x27;, &#x27;11-02&#x27;]
-print(dict(zip(names, bdays)))
-→ 결과: {&#x27;하늘&#x27;: &#x27;03-28&#x27;, &#x27;바다&#x27;: &#x27;11-02&#x27;}
+def rsum(n):
+    if n == 1:
+        return 1
+    return n + rsum(n - 1)
+
+print(rsum(100))
+→ 결과: 5050
 
 [문제 3 예시 답안]
-total = 0
-for n in range(1, 9):
-    total += 2 * n - 1
-    print(n, total, total == n * n)
-→ 결과: 1 1 True
-2 4 True
-3 9 True
-4 16 True
-5 25 True
-6 36 True
-7 49 True
-8 64 True</aside>
+def rev(s):
+    if len(s) &lt;= 1:
+        return s
+    return rev(s[1:]) + s[0]
+
+print(rev(&#x27;파이썬 교실&#x27;))
+→ 결과: 실교 썬이파</aside>
 </section>

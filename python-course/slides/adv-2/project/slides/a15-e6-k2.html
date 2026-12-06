@@ -1,0 +1,7 @@
+<section id="a15-e6-k2" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 6 · 코드 2/2</p><h2>그림판</h2><div class="codebox"><p class="code s24">root = tk.Tk()<br>root.title(<span class="st">'그림판'</span>)<br>cv = tk.Canvas(root, width=<span class="nu">360</span>, height=<span class="nu">200</span>, bg=<span class="st">'white'</span>)<br>cv.pack()<br>cv.bind(<span class="st">'&lt;B1-Motion&gt;'</span>, draw)<br>bar = tk.Frame(root)<br>bar.pack(pady=<span class="nu">5</span>)<br><span class="kw">for</span> c <span class="kw">in</span> [<span class="st">'black'</span>, <span class="st">'red'</span>, <span class="st">'blue'</span>]:<br>&#160;&#160;&#160;&#160;b = tk.Button(bar, text=c, command=<span class="kw">lambda</span> c=c: set_color(c))<br>&#160;&#160;&#160;&#160;b.pack(side=<span class="st">'left'</span>, padx=<span class="nu">2</span>)<br>clear = tk.Button(bar, text=<span class="st">'지우기'</span>, command=<span class="kw">lambda</span>: cv.delete(<span class="st">'all'</span>))<br>clear.pack(side=<span class="st">'left'</span>, padx=<span class="nu">2</span>)<br>root.mainloop()</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>마우스를 누른 채 움직이면(&lt;B1-Motion&gt;) 작은 원을 찍어 선을 그린다
+
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
+</section>

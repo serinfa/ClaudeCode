@@ -1,21 +1,16 @@
 <section id="a09-a3" class="alt" data-transition="fade">
-<p class="eyebrow">09차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">1부터 n까지 홀수의 합이 n² 이 됨을 n = 1~8 에 대해 확인하라. (1, 1+3, 1+3+5, …)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">total = <span class="nu">0</span><br><span class="kw">for</span> n <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">9</span>):<br>&#160;&#160;&#160;&#160;total += <span class="nu">2</span> * n - <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(n, total, total == n * n)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1 1 True<br>2 4 True<br>3 9 True<br>4 16 True<br>5 25 True<br>6 36 True<br>7 49 True<br>8 64 True</p></div></div>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
-<aside>[문제 3] 1부터 n까지 홀수의 합이 n² 이 됨을 n = 1~8 에 대해 확인하라. (1, 1+3, 1+3+5, …)
+<p class="eyebrow">09차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">문자열을 뒤집는 재귀 함수 rev(s)를 만들어라. (첫 글자를 맨 뒤로)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> rev(s):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="bi">len</span>(s) &lt;= <span class="nu">1</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> s<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> rev(s[<span class="nu">1</span>:]) + s[<span class="nu">0</span>]<br>&#160;<br><span class="bi">print</span>(rev(<span class="st">'파이썬 교실'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">실교 썬이파</p></div></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
+<aside>[문제 3] 문자열을 뒤집는 재귀 함수 rev(s)를 만들어라. (첫 글자를 맨 뒤로)
 
 예시 답안:
-total = 0
-for n in range(1, 9):
-    total += 2 * n - 1
-    print(n, total, total == n * n)
+def rev(s):
+    if len(s) &lt;= 1:
+        return s
+    return rev(s[1:]) + s[0]
+
+print(rev(&#x27;파이썬 교실&#x27;))
 
 실행 결과:
-1 1 True
-2 4 True
-3 9 True
-4 16 True
-5 25 True
-6 36 True
-7 49 True
-8 64 True</aside>
+실교 썬이파</aside>
 </section>

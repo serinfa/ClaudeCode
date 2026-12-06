@@ -1,16 +1,16 @@
 <section id="a10-a8" class="alt" data-transition="fade">
-<p class="eyebrow">10차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">센티넬 'end'가 나올 때까지 리스트 ['사과', '배', 'end', '귤']의 값을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">items = [<span class="st">'사과'</span>, <span class="st">'배'</span>, <span class="st">'end'</span>, <span class="st">'귤'</span>]<br>i = <span class="nu">0</span><br><span class="kw">while</span> items[i] != <span class="st">'end'</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(items[i])<br>&#160;&#160;&#160;&#160;i += <span class="nu">1</span></p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">사과<br>배</p></div></div>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
-<aside>[문제 8] 센티넬 &#x27;end&#x27;가 나올 때까지 리스트 [&#x27;사과&#x27;, &#x27;배&#x27;, &#x27;end&#x27;, &#x27;귤&#x27;]의 값을 출력하라.
+<p class="eyebrow">10차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">사전 {'사과': 3, '배': 5, '귤': 10}을 fruit.json에 저장한 뒤 불러와 개수의 합을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">import</span> json<br>fruit = {<span class="st">'사과'</span>: <span class="nu">3</span>, <span class="st">'배'</span>: <span class="nu">5</span>, <span class="st">'귤'</span>: <span class="nu">10</span>}<br><span class="kw">with</span> open(<span class="st">'fruit.json'</span>, <span class="st">'w'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;json.dump(fruit, f, ensure_ascii=<span class="kw">False</span>)<br><span class="kw">with</span> open(<span class="st">'fruit.json'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="bi">sum</span>(json.load(f).values()))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">18</p></div></div>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
+<aside>[문제 8] 사전 {&#x27;사과&#x27;: 3, &#x27;배&#x27;: 5, &#x27;귤&#x27;: 10}을 fruit.json에 저장한 뒤 불러와 개수의 합을 출력하라.
 
 예시 답안:
-items = [&#x27;사과&#x27;, &#x27;배&#x27;, &#x27;end&#x27;, &#x27;귤&#x27;]
-i = 0
-while items[i] != &#x27;end&#x27;:
-    print(items[i])
-    i += 1
+import json
+fruit = {&#x27;사과&#x27;: 3, &#x27;배&#x27;: 5, &#x27;귤&#x27;: 10}
+with open(&#x27;fruit.json&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    json.dump(fruit, f, ensure_ascii=False)
+with open(&#x27;fruit.json&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    print(sum(json.load(f).values()))
 
 실행 결과:
-사과
-배</aside>
+18</aside>
 </section>

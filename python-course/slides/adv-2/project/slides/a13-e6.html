@@ -1,11 +1,11 @@
 <section id="a13-e6" class="alt" data-transition="fade">
-<p class="eyebrow">13차시 · 예제 6</p><h2>함수를 값처럼 넘기기</h2><p class="desc">같은 함수를 map()과 컴프리헨션에 각각 넘긴다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> to_grade(s):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'A'</span> <span class="kw">if</span> s &gt;= <span class="nu">90</span> <span class="kw">else</span> <span class="st">'B'</span> <span class="kw">if</span> s &gt;= <span class="nu">80</span> <span class="kw">else</span> <span class="st">'C'</span><br>&#160;<br>scores = [<span class="nu">95</span>, <span class="nu">83</span>, <span class="nu">71</span>]<br><span class="bi">print</span>(<span class="bi">list</span>(<span class="bi">map</span>(to_grade, scores)))<br><span class="bi">print</span>([to_grade(s) <span class="kw">for</span> s <span class="kw">in</span> scores])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">['A', 'B', 'C']<br>['A', 'B', 'C']</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>같은 함수를 map()과 컴프리헨션에 각각 넘긴다
+<p class="eyebrow">13차시 · 예제 6</p><h2>크기 비교와 정렬</h2><p class="desc">__lt__를 만들면 sorted()와 max()가 객체를 비교할 수 있다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Card:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, name, score):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.name, self.score = name, score<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __lt__(self, other):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> self.score &lt; other.score<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __str__(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'</span>{self.name}<span class="st">:</span>{self.score}<span class="st">'</span><br>&#160;<br>cards = [Card(<span class="st">'하늘'</span>, <span class="nu">88</span>), Card(<span class="st">'바다'</span>, <span class="nu">95</span>), Card(<span class="st">'별'</span>, <span class="nu">72</span>)]<br><span class="bi">print</span>(*<span class="bi">sorted</span>(cards))<br><span class="bi">print</span>(<span class="bi">max</span>(cards))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">별:72 하늘:88 바다:95<br>바다:95</p></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>__lt__를 만들면 sorted()와 max()가 객체를 비교할 수 있다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]</aside>
+별:72 하늘:88 바다:95
+바다:95</aside>
 </section>

@@ -1,23 +1,41 @@
 <section id="a05-p2" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>2차원 리스트 [[1,2,3],[4,5,6]]의 행과 열을 바꾼(전치) 리스트를 만들어라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>['사과','배','사과','귤','배','사과']에서 중복을 제거하되 처음 나온 순서를 유지하라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>9×9 곱셈표를 2차원 리스트로 만들고 7단(인덱스 6)의 행을 출력하라.</p></div></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<p class="eyebrow">05차시 · 문제 풀이 (2/4)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>연·월을 받아 그 달의 날수를 돌려주는 days_in_month(y, m)을 만들어라. (윤년 2월 29일)</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>점수를 받아 학점을 돌려주는 grade(s)를 만들고 경계값 59, 60, 89, 90을 assert로 검사하라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>정수를 입력받아 숫자가 아니면 ‘다시 입력’ 후 재입력, 맞으면 짝/홀을 출력하라. (입력 예: 다섯, 5)</p><p class="pin">입력 예시: 다섯 / 5</p></div></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
 <aside>[문제 4 예시 답안]
-m = [[1, 2, 3], [4, 5, 6]]
-t = [[m[r][c] for r in range(len(m))] for c in range(len(m[0]))]
-print(t)
-→ 결과: [[1, 4], [2, 5], [3, 6]]
+def days_in_month(y, m):
+    if m == 2:
+        leap = (y % 4 == 0 and y % 100 != 0) or y % 400 == 0
+        return 29 if leap else 28
+    elif m in [4, 6, 9, 11]:
+        return 30
+    return 31
+
+print(days_in_month(2024, 2), days_in_month(2026, 2), days_in_month(2026, 4))
+→ 결과: 29 28 30
 
 [문제 5 예시 답안]
-items = [&#x27;사과&#x27;, &#x27;배&#x27;, &#x27;사과&#x27;, &#x27;귤&#x27;, &#x27;배&#x27;, &#x27;사과&#x27;]
-uniq = []
-for x in items:
-    if x not in uniq:
-        uniq.append(x)
-print(uniq)
-→ 결과: [&#x27;사과&#x27;, &#x27;배&#x27;, &#x27;귤&#x27;]
+def grade(s):
+    if s &gt;= 90:
+        return &#x27;A&#x27;
+    elif s &gt;= 60:
+        return &#x27;P&#x27;
+    return &#x27;F&#x27;
+
+assert grade(59) == &#x27;F&#x27; and grade(60) == &#x27;P&#x27;
+assert grade(89) == &#x27;P&#x27; and grade(90) == &#x27;A&#x27;
+print(&#x27;모든 테스트 통과&#x27;)
+→ 결과: 모든 테스트 통과
 
 [문제 6 예시 답안]
-table = [[r * c for c in range(1, 10)] for r in range(1, 10)]
-print(table[6])
-→ 결과: [7, 14, 21, 28, 35, 42, 49, 56, 63]</aside>
+while True:
+    try:
+        n = int(input(&#x27;정수: &#x27;))
+        break
+    except ValueError:
+        print(&#x27;다시 입력&#x27;)
+print(&#x27;짝수&#x27; if n % 2 == 0 else &#x27;홀수&#x27;)
+→ 결과: 정수: 다섯
+다시 입력
+정수: 5
+홀수</aside>
 </section>

@@ -1,12 +1,11 @@
 <section id="a08-e4-x1" class="" data-transition="fade">
-<p class="eyebrow">08차시 · 예제 4 코드 풀이</p><h2>자료로 분리한 등급 규칙</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">컴프리헨션</td><td>한 줄 리스트</td><td>[무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다</td></tr><tr><td style="color:var(--accent)">rules</td><td>변수(상자)</td><td>규칙 목록 · 처음에 넣은 값: [(90, '매우 잘함'), (… → 실행이 끝나면 [(90, '매우 잘함'), (80, … (리스트)</td></tr><tr><td style="color:var(--accent)">level</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: score · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">score</td><td>받는 상자</td><td>점수 · level(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">cut</td><td>반복 상자</td><td>rules에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">name</td><td>반복 상자</td><td>이름 · rules에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">s</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · [95, 82, 71, 30]에서 하나씩 꺼낸 값이 들어온다</td></tr></table>
-<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<p class="eyebrow">08차시 · 예제 4 코드 풀이</p><h2>함수도 값이다</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">-</td><td>계산 기호</td><td>빼기 (수 앞에 붙으면 음수: -7)</td></tr><tr><td style="color:var(--accent)">double</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: x · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">x</td><td>받는 상자</td><td>double(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">square</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: x · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">neg</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: x · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">f</td><td>반복 상자</td><td>[double, square, neg]에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
+<p class="foot">심화 08차시 · 함수 I: 사용자 정의 함수와 설계</p>
 <aside>코드 풀이
-- 컴프리헨션 (한 줄 리스트): [무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다
-- rules (변수(상자)): 규칙 목록 · 처음에 넣은 값: [(90, &#x27;매우 잘함&#x27;), (… → 실행이 끝나면 [(90, &#x27;매우 잘함&#x27;), (80, … (리스트)
-- level (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: score · 결과를 return으로 돌려줌
-- score (받는 상자): 점수 · level(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- cut (반복 상자): rules에서 하나씩 꺼낸 값이 차례로 들어온다
-- name (반복 상자): 이름 · rules에서 하나씩 꺼낸 값이 차례로 들어온다
-- s (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · [95, 82, 71, 30]에서 하나씩 꺼낸 값이 들어온다</aside>
+- - (계산 기호): 빼기 (수 앞에 붙으면 음수: -7)
+- double (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: x · 결과를 return으로 돌려줌
+- x (받는 상자): double(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- square (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: x · 결과를 return으로 돌려줌
+- neg (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: x · 결과를 return으로 돌려줌
+- f (반복 상자): [double, square, neg]에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
 </section>

@@ -1,8 +1,9 @@
 <section id="a11-c1" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 개념 1</p><h2>흐름 제어</h2><div class="cols"><ul class="pts"><li>break: 가장 가까운 반복문 하나만 빠져나간다</li><li>continue: 아래 코드를 건너뛰고 다음 반복</li><li>for ~ else: break 없이 끝까지 돌았을 때 else 실행</li><li>‘찾았다/못 찾았다’ 처리에 for-else가 깔끔</li></ul><div class="side mini"><div class="codebox"><p class="code s28">names = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>]<br><span class="kw">for</span> n <span class="kw">in</span> names:<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="st">'달'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'찾음'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br><span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'명단에 없음'</span>)</p></div><div class="outbox"><p class="out">명단에 없음</p></div></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>핵심: break: 가장 가까운 반복문 하나만 빠져나간다 / continue: 아래 코드를 건너뛰고 다음 반복 / for ~ else: break 없이 끝까지 돌았을 때 else 실행 / ‘찾았다/못 찾았다’ 처리에 for-else가 깔끔
+<p class="eyebrow">11차시 · 개념 1</p><h2>모듈 만들고 불러오기</h2><div class="cols"><ul class="pts"><li>파이썬 파일(.py) 하나가 모듈이다</li><li>import 파일이름(.py 빼고) → 모듈.함수()로 쓴다</li><li>from 모듈 import 함수 → 함수 이름만으로 쓴다</li><li>코랩에서는 셀 첫 줄에 %%writefile 파일.py를 써서 모듈 파일을 만든다</li></ul><div class="side mini"><div class="codebox"><p class="code s26">code = <span class="st">'''PI = 3.14</span><br><span class="st">def circle(r):</span><br>&#160;&#160;&#160;&#160;<span class="st">return PI * r * r</span><br><span class="st">'''</span><br><span class="kw">with</span> open(<span class="st">'geo.py'</span>, <span class="st">'w'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;f.write(code)<br>&#160;<br><span class="kw">import</span> geo<br><span class="bi">print</span>(geo.circle(<span class="nu">2</span>))<br><span class="kw">from</span> geo <span class="kw">import</span> circle, PI<br><span class="bi">print</span>(circle(<span class="nu">10</span>), PI)</p></div><div class="outbox"><p class="out">12.56<br>314.0 3.14</p></div></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>핵심: 파이썬 파일(.py) 하나가 모듈이다 / import 파일이름(.py 빼고) → 모듈.함수()로 쓴다 / from 모듈 import 함수 → 함수 이름만으로 쓴다 / 코랩에서는 셀 첫 줄에 %%writefile 파일.py를 써서 모듈 파일을 만든다
 
 실행 결과:
-명단에 없음</aside>
+12.56
+314.0 3.14</aside>
 </section>

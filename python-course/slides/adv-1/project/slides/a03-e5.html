@@ -1,11 +1,10 @@
 <section id="a03-e5" class="" data-transition="fade">
-<p class="eyebrow">03차시 · 예제 5</p><h2>2진수 덧셈 확인</h2><p class="desc">int(문자열, 2)로 10진수로 바꿔 더하고 bin()으로 되돌린다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">a, b = <span class="st">'1011'</span>, <span class="st">'110'</span><br>s = <span class="bi">int</span>(a, <span class="nu">2</span>) + <span class="bi">int</span>(b, <span class="nu">2</span>)<br><span class="bi">print</span>(<span class="bi">int</span>(a, <span class="nu">2</span>), <span class="st">'+'</span>, <span class="bi">int</span>(b, <span class="nu">2</span>), <span class="st">'='</span>, s)<br><span class="bi">print</span>(<span class="st">'2진수:'</span>, <span class="bi">bin</span>(s)[<span class="nu">2</span>:])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">11 + 6 = 17<br>2진수: 10001</p></div></div>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
-<aside>int(문자열, 2)로 10진수로 바꿔 더하고 bin()으로 되돌린다
+<p class="eyebrow">03차시 · 예제 5</p><h2>행과 열 바꾸기 (전치)</h2><p class="desc">중첩 컴프리헨션으로 2×3 표를 3×2로 바꾼다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">m = [[<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>], [<span class="nu">4</span>, <span class="nu">5</span>, <span class="nu">6</span>]]<br>t = [[row[i] <span class="kw">for</span> row <span class="kw">in</span> m] <span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>)]<br><span class="bi">print</span>(t)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[[1, 4], [2, 5], [3, 6]]</p></div></div>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>중첩 컴프리헨션으로 2×3 표를 3×2로 바꾼다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-11 + 6 = 17
-2진수: 10001</aside>
+[[1, 4], [2, 5], [3, 6]]</aside>
 </section>

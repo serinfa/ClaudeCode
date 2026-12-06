@@ -1,11 +1,12 @@
 <section id="a02-a9" class="alt" data-transition="fade">
-<p class="eyebrow">02차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">한글은 받침 28가지마다 다음 모음으로 넘어간다. ‘가’부터 28칸 간격으로 5글자를 chr로 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="bi">print</span>([<span class="bi">chr</span>(<span class="bi">ord</span>(<span class="st">'가'</span>) + <span class="nu">28</span> * i) <span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">5</span>)])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">['가', '개', '갸', '걔', '거']</p></div></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
-<aside>[문제 9] 한글은 받침 28가지마다 다음 모음으로 넘어간다. ‘가’부터 28칸 간격으로 5글자를 chr로 출력하라.
+<p class="eyebrow">02차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">생년월일 '2015-03-28'을 split('-')과 map(int, …)으로 연·월·일 정수로 나누고 2026년 기준 나이를 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">y, m, d = <span class="bi">map</span>(<span class="bi">int</span>, <span class="st">'2015-03-28'</span>.split(<span class="st">'-'</span>))<br><span class="bi">print</span>(y, m, d, <span class="nu">2026</span> - y)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">2015 3 28 11</p></div></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
+<aside>[문제 9] 생년월일 &#x27;2015-03-28&#x27;을 split(&#x27;-&#x27;)과 map(int, …)으로 연·월·일 정수로 나누고 2026년 기준 나이를 구하라.
 
 예시 답안:
-print([chr(ord(&#x27;가&#x27;) + 28 * i) for i in range(5)])
+y, m, d = map(int, &#x27;2015-03-28&#x27;.split(&#x27;-&#x27;))
+print(y, m, d, 2026 - y)
 
 실행 결과:
-[&#x27;가&#x27;, &#x27;개&#x27;, &#x27;갸&#x27;, &#x27;걔&#x27;, &#x27;거&#x27;]</aside>
+2015 3 28 11</aside>
 </section>

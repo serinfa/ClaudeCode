@@ -1,12 +1,13 @@
 <section id="a02-e1" class="" data-transition="fade">
-<p class="eyebrow">02차시 · 예제 1</p><h2>문장 분석기</h2><p class="desc">단어 수, 글자 수(공백 제외), 특정 낱말 개수</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">text = <span class="st">'나는 파이썬이 좋다 파이썬은 쉽고 파이썬은 재밌다'</span><br>words = text.split()<br><span class="bi">print</span>(<span class="st">'단어 수:'</span>, <span class="bi">len</span>(words))<br><span class="bi">print</span>(<span class="st">'글자 수:'</span>, <span class="bi">len</span>(text.replace(<span class="st">' '</span>, <span class="st">''</span>)))<br><span class="bi">print</span>(<span class="st">'파이썬 등장:'</span>, text.count(<span class="st">'파이썬'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">단어 수: 7<br>글자 수: 21<br>파이썬 등장: 3</p></div></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
-<aside>단어 수, 글자 수(공백 제외), 특정 낱말 개수
+<p class="eyebrow">02차시 · 예제 1</p><h2>자릿수 분해</h2><p class="desc">// 와 % 로 각 자리 숫자 꺼내기</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">n = <span class="nu">4827</span><br><span class="bi">print</span>(<span class="st">'천:'</span>, n // <span class="nu">1000</span>)<br><span class="bi">print</span>(<span class="st">'백:'</span>, n // <span class="nu">100</span> % <span class="nu">10</span>)<br><span class="bi">print</span>(<span class="st">'십:'</span>, n // <span class="nu">10</span> % <span class="nu">10</span>)<br><span class="bi">print</span>(<span class="st">'일:'</span>, n % <span class="nu">10</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">천: 4<br>백: 8<br>십: 2<br>일: 7</p></div></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
+<aside>// 와 % 로 각 자리 숫자 꺼내기
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-단어 수: 7
-글자 수: 21
-파이썬 등장: 3</aside>
+천: 4
+백: 8
+십: 2
+일: 7</aside>
 </section>

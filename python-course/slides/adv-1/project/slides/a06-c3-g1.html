@@ -1,13 +1,14 @@
 <section id="a06-c3-g1" class="" data-transition="fade">
-<p class="eyebrow">06차시 · 개념 3 문법 자세히</p><h2>불리언 심화 (교재 표 1.2.1)</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">거짓으로 보는 값</td><td>False, 0, 0.0, '', [], (), {}, None</td><td class="tx">bool(0.0), bool(''), bool(None) → False, False, False</td></tr><tr><td class="tf">참으로 보는 값</td><td>그 밖의 모든 값. '0'도 글자가 있으니 참</td><td class="tx">bool('0'), bool([0]) → True, True</td></tr><tr><td class="tf">if 리스트:</td><td>비어 있지 않으면 참</td><td class="tx">if nums: → 원소가 있을 때만 실행</td></tr><tr><td class="tf">A or B</td><td>A가 참이면 A, 아니면 B를 돌려준다 (기본값 패턴)</td><td class="tx">'' or '이름 없음' → '이름 없음'</td></tr><tr><td class="tf">A and B</td><td>A가 거짓이면 B는 계산하지 않고 A를 돌려준다</td><td class="tx">[] and 1 / 0 → []</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 0이 정상 값일 때 x or 기본값을 쓰면 0이 기본값으로 바뀐다</p></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<p class="eyebrow">06차시 · 개념 3 문법 자세히</p><h2>while 설계 3요소</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">① 초기값</td><td>반복 전에 조건에 쓸 변수를 준비한다</td><td class="tx">n = 1</td></tr><tr><td class="tf">② while 조건:</td><td>조건이 참인 동안 반복한다</td><td class="tx">while n &lt; 100:</td></tr><tr><td class="tf">③ 갱신</td><td>반복 안에서 변수를 바꿔 언젠가 조건이 거짓이 되게 한다</td><td class="tx">n *= 2</td></tr><tr><td class="tf">0회 반복</td><td>처음부터 조건이 거짓이면 한 번도 실행하지 않는다</td><td class="tx">n = 200 → 반복 없음</td></tr><tr><td class="tf">반복 후 값</td><td>반복이 끝난 뒤 변수에는 조건을 처음 벗어난 값이 남는다</td><td class="tx">n → 128</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 갱신을 빠뜨리면 무한 루프: 코랩에서는 ■(중지) 버튼으로 멈춘다</p><p>· 조건 방향(&lt; 와 &gt;)을 거꾸로 쓰면 0회 반복이 된다</p></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
 <aside>문법 자세히
-- 거짓으로 보는 값: False, 0, 0.0, &#x27;&#x27;, [], (), {}, None (예: bool(0.0), bool(&#x27;&#x27;), bool(None) → False, False, False)
-- 참으로 보는 값: 그 밖의 모든 값. &#x27;0&#x27;도 글자가 있으니 참 (예: bool(&#x27;0&#x27;), bool([0]) → True, True)
-- if 리스트:: 비어 있지 않으면 참 (예: if nums: → 원소가 있을 때만 실행)
-- A or B: A가 참이면 A, 아니면 B를 돌려준다 (기본값 패턴) (예: &#x27;&#x27; or &#x27;이름 없음&#x27; → &#x27;이름 없음&#x27;)
-- A and B: A가 거짓이면 B는 계산하지 않고 A를 돌려준다 (예: [] and 1 / 0 → [])
+- ① 초기값: 반복 전에 조건에 쓸 변수를 준비한다 (예: n = 1)
+- ② while 조건:: 조건이 참인 동안 반복한다 (예: while n &lt; 100:)
+- ③ 갱신: 반복 안에서 변수를 바꿔 언젠가 조건이 거짓이 되게 한다 (예: n *= 2)
+- 0회 반복: 처음부터 조건이 거짓이면 한 번도 실행하지 않는다 (예: n = 200 → 반복 없음)
+- 반복 후 값: 반복이 끝난 뒤 변수에는 조건을 처음 벗어난 값이 남는다 (예: n → 128)
 
 자주 하는 실수:
-- 0이 정상 값일 때 x or 기본값을 쓰면 0이 기본값으로 바뀐다</aside>
+- 갱신을 빠뜨리면 무한 루프: 코랩에서는 ■(중지) 버튼으로 멈춘다
+- 조건 방향(&lt; 와 &gt;)을 거꾸로 쓰면 0회 반복이 된다</aside>
 </section>

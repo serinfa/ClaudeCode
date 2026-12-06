@@ -1,14 +1,12 @@
 <section id="a01-e6" class="alt" data-transition="fade">
-<p class="eyebrow">01차시 · 예제 6</p><h2>진행 막대 출력</h2><p class="desc">문자열 반복과 너비 지정으로 진행 상황을 그린다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">for</span> p <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">0</span>, <span class="nu">101</span>, <span class="nu">25</span>):<br>&#160;&#160;&#160;&#160;bar = <span class="st">'#'</span> * (p // <span class="nu">5</span>)<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'[</span>{bar:<span class="st">&lt;20</span>}<span class="st">] </span>{p:<span class="st">3</span>}<span class="st">%'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;]&#160;&#160;&#160;0%<br>[#####&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;]&#160;&#160;25%<br>[##########&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;]&#160;&#160;50%<br>[###############&#160;&#160;&#160;&#160;&#160;]&#160;&#160;75%<br>[####################] 100%</p></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>문자열 반복과 너비 지정으로 진행 상황을 그린다
+<p class="eyebrow">01차시 · 예제 6</p><h2>문장 분석기</h2><p class="desc">단어 수, 글자 수(공백 제외), 특정 낱말 개수</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">text = <span class="st">'나는 파이썬이 좋다 파이썬은 쉽고 파이썬은 재밌다'</span><br>words = text.split()<br><span class="bi">print</span>(<span class="st">'단어 수:'</span>, <span class="bi">len</span>(words))<br><span class="bi">print</span>(<span class="st">'글자 수:'</span>, <span class="bi">len</span>(text.replace(<span class="st">' '</span>, <span class="st">''</span>)))<br><span class="bi">print</span>(<span class="st">'파이썬 등장:'</span>, text.count(<span class="st">'파이썬'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">단어 수: 7<br>글자 수: 21<br>파이썬 등장: 3</p></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>단어 수, 글자 수(공백 제외), 특정 낱말 개수
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-[                    ]   0%
-[#####               ]  25%
-[##########          ]  50%
-[###############     ]  75%
-[####################] 100%</aside>
+단어 수: 7
+글자 수: 21
+파이썬 등장: 3</aside>
 </section>

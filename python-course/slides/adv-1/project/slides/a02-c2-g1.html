@@ -1,13 +1,14 @@
 <section id="a02-c2-g1" class="" data-transition="fade">
-<p class="eyebrow">02차시 · 개념 2 문법 자세히</p><h2>문자열은 바꿀 수 없다</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">s[번호] = 값</td><td>문자열 글자는 바꿀 수 없다 → TypeError</td><td class="tx">'python'[0] = 'P' → TypeError</td></tr><tr><td class="tf">s.upper()</td><td>원본은 그대로, 새 문자열을 돌려준다</td><td class="tx">s = 'py'; s.upper(); s → 'py'</td></tr><tr><td class="tf">s = s.메서드()</td><td>바꾼 결과를 쓰려면 다시 대입한다</td><td class="tx">s = s.upper() → s는 'PY'</td></tr><tr><td class="tf">새 문자열 만들기</td><td>슬라이싱과 +로 고친 문자열을 새로 만든다</td><td class="tx">'P' + 'python'[1:] → 'Python'</td></tr><tr><td class="tf">리스트와 비교</td><td>리스트는 가변이라 원소를 바꿀 수 있다</td><td class="tx">a = [1, 2]; a[0] = 9 → [9, 2]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· s.replace(...)만 쓰고 대입하지 않으면 s는 바뀌지 않는다</p></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
+<p class="eyebrow">02차시 · 개념 2 문법 자세히</p><h2>실수 오차 다루기</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">a == b (실수)</td><td>실수는 근삿값이라 같아 보여도 False가 될 수 있다</td><td class="tx">0.1 + 0.2 == 0.3 → False</td></tr><tr><td class="tf">abs(a - b) &lt; 1e-9</td><td>차이가 아주 작으면 같다고 본다</td><td class="tx">abs(0.1 + 0.2 - 0.3) &lt; 1e-9 → True</td></tr><tr><td class="tf">round(값, 자릿수)</td><td>보여 줄 자릿수로 반올림. 비교 전에 쓰기도 한다</td><td class="tx">round(0.1 + 0.2, 2) → 0.3</td></tr><tr><td class="tf">Fraction(분자, 분모)</td><td>분수를 오차 없이 계산한다</td><td class="tx">Fraction(1, 10) + Fraction(2, 10) → Fraction(3, 10)</td></tr><tr><td class="tf">1e-9</td><td>1 × 10⁻⁹ = 0.000000001을 짧게 쓴 표기</td><td class="tx">1e-9 == 0.000000001 → True</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 돈 계산은 0.1원 단위 실수 대신 원(정수) 단위로</p><p>· Fraction(0.1)은 이미 오차가 있다. Fraction(1, 10) 또는 Fraction('0.1')로</p></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
 <aside>문법 자세히
-- s[번호] = 값: 문자열 글자는 바꿀 수 없다 → TypeError (예: &#x27;python&#x27;[0] = &#x27;P&#x27; → TypeError)
-- s.upper(): 원본은 그대로, 새 문자열을 돌려준다 (예: s = &#x27;py&#x27;; s.upper(); s → &#x27;py&#x27;)
-- s = s.메서드(): 바꾼 결과를 쓰려면 다시 대입한다 (예: s = s.upper() → s는 &#x27;PY&#x27;)
-- 새 문자열 만들기: 슬라이싱과 +로 고친 문자열을 새로 만든다 (예: &#x27;P&#x27; + &#x27;python&#x27;[1:] → &#x27;Python&#x27;)
-- 리스트와 비교: 리스트는 가변이라 원소를 바꿀 수 있다 (예: a = [1, 2]; a[0] = 9 → [9, 2])
+- a == b (실수): 실수는 근삿값이라 같아 보여도 False가 될 수 있다 (예: 0.1 + 0.2 == 0.3 → False)
+- abs(a - b) &lt; 1e-9: 차이가 아주 작으면 같다고 본다 (예: abs(0.1 + 0.2 - 0.3) &lt; 1e-9 → True)
+- round(값, 자릿수): 보여 줄 자릿수로 반올림. 비교 전에 쓰기도 한다 (예: round(0.1 + 0.2, 2) → 0.3)
+- Fraction(분자, 분모): 분수를 오차 없이 계산한다 (예: Fraction(1, 10) + Fraction(2, 10) → Fraction(3, 10))
+- 1e-9: 1 × 10⁻⁹ = 0.000000001을 짧게 쓴 표기 (예: 1e-9 == 0.000000001 → True)
 
 자주 하는 실수:
-- s.replace(...)만 쓰고 대입하지 않으면 s는 바뀌지 않는다</aside>
+- 돈 계산은 0.1원 단위 실수 대신 원(정수) 단위로
+- Fraction(0.1)은 이미 오차가 있다. Fraction(1, 10) 또는 Fraction(&#x27;0.1&#x27;)로</aside>
 </section>

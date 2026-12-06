@@ -1,7 +1,15 @@
 <section id="a12-e5-x1" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 예제 5 코드 풀이</p><h2>단어 길이순 정렬</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">min()</td><td>명령어</td><td>‘가장 작은 것은?’ min([3, 9, 5]) → 3</td></tr><tr><td style="color:var(--accent)">words</td><td>변수(상자)</td><td>단어(장) · 처음에 넣은 값: ['사과', '바나나', '키위… → 실행이 끝나면 ['사과', '바나나', '키위', '… (리스트)</td></tr></table>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<p class="eyebrow">12차시 · 예제 5 코드 풀이 (1/2)</p><h2>주사위 클래스</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">import</td><td>약속된 말</td><td>‘도구 상자를 가져와’. import math → 수학 도구 상자를 쓸 수 있게 된다</td></tr><tr><td style="color:var(--accent)">random</td><td>도구 상자</td><td>무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다</td></tr><tr><td style="color:var(--accent)">random.randint()</td><td>랜덤 도구</td><td>‘a부터 b까지 중 아무 수 하나’. randint(1, 6) → 주사위 던지기</td></tr><tr><td style="color:var(--accent)">random.seed()</td><td>랜덤 도구</td><td>무작위 결과를 매번 똑같이 나오게 고정한다 (수업에서 결과를 맞춰 보려고)</td></tr><tr><td style="color:var(--accent)">range()</td><td>명령어</td><td>‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)</td></tr><tr><td style="color:var(--accent)">Dice</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Dice(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">self</td><td>받는 상자</td><td>메서드를 부른 그 객체 자신이 들어온다</td></tr><tr><td style="color:var(--accent)">sides</td><td>받는 상자</td><td>__init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">roll</td><td>메서드</td><td>Dice 객체.roll(…)으로 부르는 메서드 · 받는 값: 없음 (self만)</td></tr><tr><td style="color:var(--accent)">d6</td><td>변수(상자)</td><td>(Dice(), Dice(20))의 값을 나눠 담음</td></tr></table>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
 <aside>코드 풀이
-- min() (명령어): ‘가장 작은 것은?’ min([3, 9, 5]) → 3
-- words (변수(상자)): 단어(장) · 처음에 넣은 값: [&#x27;사과&#x27;, &#x27;바나나&#x27;, &#x27;키위… → 실행이 끝나면 [&#x27;사과&#x27;, &#x27;바나나&#x27;, &#x27;키위&#x27;, &#x27;… (리스트)</aside>
+- import (약속된 말): ‘도구 상자를 가져와’. import math → 수학 도구 상자를 쓸 수 있게 된다
+- random (도구 상자): 무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다
+- random.randint() (랜덤 도구): ‘a부터 b까지 중 아무 수 하나’. randint(1, 6) → 주사위 던지기
+- random.seed() (랜덤 도구): 무작위 결과를 매번 똑같이 나오게 고정한다 (수업에서 결과를 맞춰 보려고)
+- range() (명령어): ‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)
+- Dice (내가 만든 설계도): class로 만든 클래스 · Dice(…)으로 객체를 만든다
+- self (받는 상자): 메서드를 부른 그 객체 자신이 들어온다
+- sides (받는 상자): __init__(…)에 넣어 준 값이 들어온다
+- roll (메서드): Dice 객체.roll(…)으로 부르는 메서드 · 받는 값: 없음 (self만)
+- d6 (변수(상자)): (Dice(), Dice(20))의 값을 나눠 담음</aside>
 </section>

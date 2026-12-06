@@ -1,31 +1,45 @@
 <section id="a07-p3" class="" data-transition="fade">
-<p class="eyebrow">07차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>점수를 받아 학점을 돌려주는 grade(s)를 만들고 경계값 59, 60, 89, 90을 assert로 검사하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>조건 표현식 한 줄로 n = 0, 7, -3 각각에 ‘양수/0/음수’를 출력하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>잘못된 순서의 elif(&gt;= 60을 먼저 검사)를 고쳐 95점이 ‘A’가 나오게 하라.</p></div></div></div>
-<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
+<p class="eyebrow">07차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>2~50 중 소수를 for-else로 판별해 리스트로 모아라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>정렬된 [3, 8, 15, 21, 30, 42, 57]에서 30을 선형 탐색할 때와 이분 탐색할 때의 비교 횟수를 각각 세어라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>버블 정렬에 교환이 없으면 멈추는 조기 종료를 넣고 [1, 2, 4, 3, 5]가 몇 바퀴 만에 끝나는지 출력하라.</p></div></div></div>
+<p class="foot">심화 07차시 · break · continue와 기초 알고리즘</p>
 <aside>[문제 7 예시 답안]
-def grade(s):
-    if s &gt;= 90:
-        return &#x27;A&#x27;
-    elif s &gt;= 60:
-        return &#x27;P&#x27;
-    return &#x27;F&#x27;
-
-assert grade(59) == &#x27;F&#x27; and grade(60) == &#x27;P&#x27;
-assert grade(89) == &#x27;P&#x27; and grade(90) == &#x27;A&#x27;
-print(&#x27;모든 테스트 통과&#x27;)
-→ 결과: 모든 테스트 통과
+primes = []
+for n in range(2, 51):
+    for d in range(2, n):
+        if n % d == 0:
+            break
+    else:
+        primes.append(n)
+print(primes)
+→ 결과: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
 
 [문제 8 예시 답안]
-for n in [0, 7, -3]:
-    print(n, &#x27;양수&#x27; if n &gt; 0 else &#x27;0&#x27; if n == 0 else &#x27;음수&#x27;)
-→ 결과: 0 0
-7 양수
--3 음수
+a = [3, 8, 15, 21, 30, 42, 57]
+linear = a.index(30) + 1
+lo, hi, steps = 0, len(a) - 1, 0
+while lo &lt;= hi:
+    steps += 1
+    mid = (lo + hi) // 2
+    if a[mid] == 30:
+        break
+    if a[mid] &lt; 30:
+        lo = mid + 1
+    else:
+        hi = mid - 1
+print(linear, steps)
+→ 결과: 5 3
 
 [문제 9 예시 답안]
-score = 95
-if score &gt;= 90:
-    print(&#x27;A&#x27;)
-elif score &gt;= 60:
-    print(&#x27;D&#x27;)
-→ 결과: A</aside>
+a = [1, 2, 4, 3, 5]
+rounds = 0
+for end in range(len(a) - 1, 0, -1):
+    rounds += 1
+    swapped = False
+    for i in range(end):
+        if a[i] &gt; a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+            swapped = True
+    if not swapped:
+        break
+print(a, rounds, &#x27;바퀴&#x27;)
+→ 결과: [1, 2, 3, 4, 5] 2 바퀴</aside>
 </section>

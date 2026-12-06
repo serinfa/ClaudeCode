@@ -1,11 +1,15 @@
 <section id="a13-e6-x1" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 예제 6 코드 풀이</p><h2>함수를 값처럼 넘기기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">list()</td><td>명령어</td><td>‘리스트로 바꿔 줘’. 안에 든 값들을 [ ] 모양으로 펼쳐 보여 준다</td></tr><tr><td style="color:var(--accent)">map()</td><td>명령어</td><td>‘모두에게 같은 일을 해 줘’. map(int, …) → 모두 정수로 바꾸기</td></tr><tr><td style="color:var(--accent)">컴프리헨션</td><td>한 줄 리스트</td><td>[무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다</td></tr><tr><td style="color:var(--accent)">to_grade</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: s · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">s</td><td>받는 상자</td><td>to_grade(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">scores</td><td>변수(상자)</td><td>점수 목록 · 처음에 넣은 값: [95, 83, 71] (리스트)</td></tr></table>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<p class="eyebrow">13차시 · 예제 6 코드 풀이</p><h2>크기 비교와 정렬</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">&lt;</td><td>비교 기호</td><td>‘왼쪽이 더 작니?’ (미만)</td></tr><tr><td style="color:var(--accent)">*나머지</td><td>나머지 모으기</td><td>*이름: 남은 값을 모두 모아 하나의 리스트로 받는다</td></tr><tr><td style="color:var(--accent)">sorted()</td><td>명령어</td><td>‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로</td></tr><tr><td style="color:var(--accent)">max()</td><td>명령어</td><td>‘가장 큰 것은?’ max([3, 9, 5]) → 9</td></tr><tr><td style="color:var(--accent)">Card</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Card(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">self</td><td>받는 상자</td><td>메서드를 부른 그 객체 자신이 들어온다</td></tr><tr><td style="color:var(--accent)">name</td><td>받는 상자</td><td>이름 · __init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">score</td><td>받는 상자</td><td>점수 · __init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">other</td><td>받는 상자</td><td>__lt__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">cards</td><td>변수(상자)</td><td>단어 카드 · 처음에 넣은 값: [Card('하늘', 88), …</td></tr></table>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
 <aside>코드 풀이
-- list() (명령어): ‘리스트로 바꿔 줘’. 안에 든 값들을 [ ] 모양으로 펼쳐 보여 준다
-- map() (명령어): ‘모두에게 같은 일을 해 줘’. map(int, …) → 모두 정수로 바꾸기
-- 컴프리헨션 (한 줄 리스트): [무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다
-- to_grade (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: s · 결과를 return으로 돌려줌
-- s (받는 상자): to_grade(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- scores (변수(상자)): 점수 목록 · 처음에 넣은 값: [95, 83, 71] (리스트)</aside>
+- &lt; (비교 기호): ‘왼쪽이 더 작니?’ (미만)
+- *나머지 (나머지 모으기): *이름: 남은 값을 모두 모아 하나의 리스트로 받는다
+- sorted() (명령어): ‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로
+- max() (명령어): ‘가장 큰 것은?’ max([3, 9, 5]) → 9
+- Card (내가 만든 설계도): class로 만든 클래스 · Card(…)으로 객체를 만든다
+- self (받는 상자): 메서드를 부른 그 객체 자신이 들어온다
+- name (받는 상자): 이름 · __init__(…)에 넣어 준 값이 들어온다
+- score (받는 상자): 점수 · __init__(…)에 넣어 준 값이 들어온다
+- other (받는 상자): __lt__(…)에 넣어 준 값이 들어온다
+- cards (변수(상자)): 단어 카드 · 처음에 넣은 값: [Card(&#x27;하늘&#x27;, 88), …</aside>
 </section>

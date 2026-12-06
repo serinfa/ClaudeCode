@@ -1,34 +1,7 @@
 <section id="a15-a6" class="alt" data-transition="fade">
-<p class="eyebrow">15차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">메뉴(1 성적표, 2 결석 요약, 0 종료)를 while True로 구성한 업무 도우미의 뼈대를 만들어라. (입력 예: 1, 2, 9, 0)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> score_report():<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'[성적표 출력]'</span>)<br>&#160;<br><span class="kw">def</span> absent_report():<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'[결석 요약 출력]'</span>)<br>&#160;<br><span class="kw">while</span> <span class="kw">True</span>:<br>&#160;&#160;&#160;&#160;m = <span class="bi">input</span>(<span class="st">'메뉴(1/2/0): '</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> m == <span class="st">'1'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;score_report()<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> m == <span class="st">'2'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;absent_report()<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> m == <span class="st">'0'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'종료'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'잘못된 메뉴'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">메뉴(1/2/0): 1<br>[성적표 출력]<br>메뉴(1/2/0): 2<br>[결석 요약 출력]<br>메뉴(1/2/0): 9<br>잘못된 메뉴<br>메뉴(1/2/0): 0<br>종료</p><p class="inp">입력 예시: 1 / 2 / 9 / 0</p></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
-<aside>[문제 6] 메뉴(1 성적표, 2 결석 요약, 0 종료)를 while True로 구성한 업무 도우미의 뼈대를 만들어라. (입력 예: 1, 2, 9, 0)
+<p class="eyebrow">15차시 · 문제 6 답</p><h2>문제 6 답</h2><p class="desc" style="color:var(--ink);font-weight:600">Canvas에 신호등(검은 직사각형 안에 빨강·노랑·초록 원 세 개)을 그려라.</p><div class="run side gui"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'신호등'</span>)<br>cv = tk.Canvas(root, width=<span class="nu">140</span>, height=<span class="nu">320</span>, bg=<span class="st">'white'</span>)<br>cv.pack()<br>cv.create_rectangle(<span class="nu">30</span>, <span class="nu">10</span>, <span class="nu">110</span>, <span class="nu">310</span>, fill=<span class="st">'black'</span>)<br><span class="kw">for</span> i, c <span class="kw">in</span> <span class="bi">enumerate</span>([<span class="st">'red'</span>, <span class="st">'yellow'</span>, <span class="st">'green'</span>]):<br>&#160;&#160;&#160;&#160;y = <span class="nu">20</span> + i * <span class="nu">100</span><br>&#160;&#160;&#160;&#160;cv.create_oval(<span class="nu">40</span>, y, <span class="nu">100</span>, y + <span class="nu">80</span>, fill=c)<br>root.mainloop()</p></div><div class="outbox shot"><p class="lbl">실행 화면</p><img src="/_blob/11478235b9a373a9f401bf08643941e6" alt="실행 화면: 15차시 문제 6" style="width:228px;height:560px;object-fit:contain"></div></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>Canvas에 신호등(검은 직사각형 안에 빨강·노랑·초록 원 세 개)을 그려라.
 
-예시 답안:
-def score_report():
-    print(&#x27;[성적표 출력]&#x27;)
-
-def absent_report():
-    print(&#x27;[결석 요약 출력]&#x27;)
-
-while True:
-    m = input(&#x27;메뉴(1/2/0): &#x27;)
-    if m == &#x27;1&#x27;:
-        score_report()
-    elif m == &#x27;2&#x27;:
-        absent_report()
-    elif m == &#x27;0&#x27;:
-        print(&#x27;종료&#x27;)
-        break
-    else:
-        print(&#x27;잘못된 메뉴&#x27;)
-
-실행 결과:
-메뉴(1/2/0): 1
-[성적표 출력]
-메뉴(1/2/0): 2
-[결석 요약 출력]
-메뉴(1/2/0): 9
-잘못된 메뉴
-메뉴(1/2/0): 0
-종료</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

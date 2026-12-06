@@ -1,28 +1,46 @@
 <section id="a13-p1" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>가변 인자로 여러 수를 받아 (최댓값, 최솟값, 평균)을 튜플로 돌려주는 stats(*nums)를 만들어라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>기본값을 활용해 power(base, exp=2)를 만들고 power(5), power(2, 10), power(exp=3, base=4)를 호출하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>docstring과 assert 테스트 3개를 포함한 is_leap(year) 함수를 작성하라.</p></div></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<p class="eyebrow">13차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>Animal(name)을 상속한 Cow 클래스를 만들고 speak()가 ‘음메’를 돌려주게 하라. Cow('얼룩이')의 이름과 소리를 출력하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>Shape를 상속한 Square(side) 클래스의 area()를 만들고 한 변 4인 정사각형의 넓이를 출력하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>Vehicle(name, speed)의 describe()를 Bike와 Car가 각각 오버라이딩해 ‘자전거 ○○: 시속 15km’, ‘자동차 ○○: 시속 80km’로 출력하라.</p></div></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
 <aside>[문제 1 예시 답안]
-def stats(*nums):
-    return max(nums), min(nums), sum(nums) / len(nums)
+class Animal:
+    def __init__(self, name):
+        self.name = name
+class Cow(Animal):
+    def speak(self):
+        return &#x27;음메&#x27;
 
-print(stats(4, 9, 2, 7))
-→ 결과: (9, 2, 5.5)
+c = Cow(&#x27;얼룩이&#x27;)
+print(c.name, c.speak())
+→ 결과: 얼룩이 음메
 
 [문제 2 예시 답안]
-def power(base, exp=2):
-    return base ** exp
+class Shape:
+    def area(self):
+        return 0
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+    def area(self):
+        return self.side ** 2
 
-print(power(5), power(2, 10), power(exp=3, base=4))
-→ 결과: 25 1024 64
+print(Square(4).area())
+→ 결과: 16
 
 [문제 3 예시 답안]
-def is_leap(year):
-    &quot;&quot;&quot;윤년이면 True. 예: is_leap(2024) → True&quot;&quot;&quot;
-    return (year % 4 == 0 and year % 100 != 0) or year % 400 == 0
+class Vehicle:
+    def __init__(self, name, speed):
+        self.name, self.speed = name, speed
+    def describe(self):
+        return f&#x27;{self.name}: 시속 {self.speed}km&#x27;
+class Bike(Vehicle):
+    def describe(self):
+        return &#x27;자전거 &#x27; + super().describe()
+class Car(Vehicle):
+    def describe(self):
+        return &#x27;자동차 &#x27; + super().describe()
 
-assert is_leap(2024)
-assert not is_leap(1900)
-assert is_leap(2000)
-print(&#x27;모든 테스트 통과&#x27;)
-→ 결과: 모든 테스트 통과</aside>
+for v in [Bike(&#x27;씽씽&#x27;, 15), Car(&#x27;붕붕&#x27;, 80)]:
+    print(v.describe())
+→ 결과: 자전거 씽씽: 시속 15km
+자동차 붕붕: 시속 80km</aside>
 </section>

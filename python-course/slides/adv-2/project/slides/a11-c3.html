@@ -1,10 +1,5 @@
 <section id="a11-c3" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 개념 3</p><h2>정렬 알고리즘</h2><div class="cols"><ul class="pts"><li>버블 정렬: 이웃끼리 비교해 큰 값을 뒤로 보낸다</li><li>선택 정렬: 가장 작은 값을 골라 앞으로</li><li>한 바퀴 돌 때 교환이 없으면 break (조기 종료)</li><li>sorted()의 원리를 손으로 따라가 보기</li></ul><div class="side mini"><div class="codebox"><p class="code s28">a = [<span class="nu">5</span>, <span class="nu">2</span>, <span class="nu">4</span>, <span class="nu">1</span>]<br><span class="kw">for</span> end <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(a) - <span class="nu">1</span>, <span class="nu">0</span>, -<span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(end):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> a[i] &gt; a[i + <span class="nu">1</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;a[i], a[i + <span class="nu">1</span>] = a[i + <span class="nu">1</span>], a[i]<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(a)</p></div><div class="outbox"><p class="out">[2, 4, 1, 5]<br>[2, 1, 4, 5]<br>[1, 2, 4, 5]</p></div></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>핵심: 버블 정렬: 이웃끼리 비교해 큰 값을 뒤로 보낸다 / 선택 정렬: 가장 작은 값을 골라 앞으로 / 한 바퀴 돌 때 교환이 없으면 break (조기 종료) / sorted()의 원리를 손으로 따라가 보기
-
-실행 결과:
-[2, 4, 1, 5]
-[2, 1, 4, 5]
-[1, 2, 4, 5]</aside>
+<p class="eyebrow">11차시 · 개념 3</p><h2>pip와 외부 라이브러리</h2><div class="grid4"><div class="card"><p class="txt">기본으로 없는 라이브러리는 PyPI(파이썬 패키지 저장소)에서 내려받는다</p></div><div class="card"><p class="txt">명령 창(터미널)에서 pip install 이름</p></div><div class="card"><p class="txt">코랩은 셀에 !pip install 이름. numpy·pandas·matplotlib는 이미 설치되어 있다</p></div><div class="card"><p class="txt">설치는 컴퓨터마다 한 번, import는 프로그램마다</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>핵심: 기본으로 없는 라이브러리는 PyPI(파이썬 패키지 저장소)에서 내려받는다 / 명령 창(터미널)에서 pip install 이름 / 코랩은 셀에 !pip install 이름. numpy·pandas·matplotlib는 이미 설치되어 있다 / 설치는 컴퓨터마다 한 번, import는 프로그램마다</aside>
 </section>

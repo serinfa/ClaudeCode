@@ -1,13 +1,13 @@
 <section id="a09-c3-g1" class="" data-transition="fade">
-<p class="eyebrow">09차시 · 개념 3 문법 자세히</p><h2>중첩 반복의 비용</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">for i … for j …</td><td>바깥이 n번, 안쪽이 m번 → 모두 n × m번</td><td class="tx">len([1 for i in range(10) for j in range(10)]) → 100</td></tr><tr><td class="tf">range(1, i + 1)</td><td>안쪽 범위가 바깥 변수에 따라 늘어난다</td><td class="tx">len([1 for i in range(1, 11) for j in range(1, i + 1)]) → 55</td></tr><tr><td class="tf">n(n+1)/2</td><td>1 + 2 + … + n의 공식</td><td class="tx">10 * 11 // 2 → 55</td></tr><tr><td class="tf">count += 1</td><td>실행 횟수를 직접 세어 확인한다</td><td class="tx">count → 55</td></tr><tr><td class="tf">n이 두 배면</td><td>중첩 반복은 실행 횟수가 약 네 배</td><td class="tx">100 * 100 // (50 * 50) → 4</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 안쪽 반복의 변수 이름을 바깥과 같게 쓰면 값이 덮어써진다</p></div>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<p class="eyebrow">09차시 · 개념 3 문법 자세히</p><h2>key와 lambda</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">lambda 매개변수: 식</td><td>이름 없는 한 줄 함수. 식의 값을 돌려준다</td><td class="tx">(lambda x: x * 10)(3) → 30</td></tr><tr><td class="tf">sorted(자료, key=함수)</td><td>함수의 결과를 기준으로 정렬</td><td class="tx">sorted(['banana', 'Kiwi', 'fig'], key=len) → ['fig', 'Kiwi', 'banana']</td></tr><tr><td class="tf">key=str.lower</td><td>대소문자 구분 없이 정렬</td><td class="tx">sorted(['banana', 'Kiwi', 'apple'], key=str.lower) → ['apple', 'banana', 'Kiwi']</td></tr><tr><td class="tf">max(d, key=d.get)</td><td>값이 가장 큰 키</td><td class="tx">max({'a': 3, 'b': 7}, key={'a': 3, 'b': 7}.get) → 'b'</td></tr><tr><td class="tf">reverse=True</td><td>내림차순 정렬</td><td class="tx">sorted([3, 1, 2], reverse=True) → [3, 2, 1]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· key=len()처럼 괄호를 붙이면 안 된다. 함수 이름만 넘긴다</p></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
 <aside>문법 자세히
-- for i … for j …: 바깥이 n번, 안쪽이 m번 → 모두 n × m번 (예: len([1 for i in range(10) for j in range(10)]) → 100)
-- range(1, i + 1): 안쪽 범위가 바깥 변수에 따라 늘어난다 (예: len([1 for i in range(1, 11) for j in range(1, i + 1)]) → 55)
-- n(n+1)/2: 1 + 2 + … + n의 공식 (예: 10 * 11 // 2 → 55)
-- count += 1: 실행 횟수를 직접 세어 확인한다 (예: count → 55)
-- n이 두 배면: 중첩 반복은 실행 횟수가 약 네 배 (예: 100 * 100 // (50 * 50) → 4)
+- lambda 매개변수: 식: 이름 없는 한 줄 함수. 식의 값을 돌려준다 (예: (lambda x: x * 10)(3) → 30)
+- sorted(자료, key=함수): 함수의 결과를 기준으로 정렬 (예: sorted([&#x27;banana&#x27;, &#x27;Kiwi&#x27;, &#x27;fig&#x27;], key=len) → [&#x27;fig&#x27;, &#x27;Kiwi&#x27;, &#x27;banana&#x27;])
+- key=str.lower: 대소문자 구분 없이 정렬 (예: sorted([&#x27;banana&#x27;, &#x27;Kiwi&#x27;, &#x27;apple&#x27;], key=str.lower) → [&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;Kiwi&#x27;])
+- max(d, key=d.get): 값이 가장 큰 키 (예: max({&#x27;a&#x27;: 3, &#x27;b&#x27;: 7}, key={&#x27;a&#x27;: 3, &#x27;b&#x27;: 7}.get) → &#x27;b&#x27;)
+- reverse=True: 내림차순 정렬 (예: sorted([3, 1, 2], reverse=True) → [3, 2, 1])
 
 자주 하는 실수:
-- 안쪽 반복의 변수 이름을 바깥과 같게 쓰면 값이 덮어써진다</aside>
+- key=len()처럼 괄호를 붙이면 안 된다. 함수 이름만 넘긴다</aside>
 </section>

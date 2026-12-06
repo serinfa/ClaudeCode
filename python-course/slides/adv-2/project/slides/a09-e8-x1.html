@@ -1,13 +1,14 @@
 <section id="a09-e8-x1" class="" data-transition="fade">
-<p class="eyebrow">09차시 · 예제 8 코드 풀이</p><h2>이동 평균</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">len()</td><td>명령어</td><td>‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len('abc') → 3</td></tr><tr><td style="color:var(--accent)">-</td><td>계산 기호</td><td>빼기 (수 앞에 붙으면 음수: -7)</td></tr><tr><td style="color:var(--accent)">round()</td><td>명령어</td><td>‘반올림해 줘’. round(3.141, 2) → 3.14 (뒤의 2는 소수 둘째 자리까지)</td></tr><tr><td style="color:var(--accent)">sum()</td><td>명령어</td><td>‘모두 더해 줘’. sum([1, 2, 3]) → 6</td></tr><tr><td style="color:var(--accent)">슬라이싱</td><td>잘라 내기</td><td>묶음[시작:끝] → 시작부터 끝 바로 앞까지 잘라 낸다. [::-1]은 거꾸로</td></tr><tr><td style="color:var(--accent)">temps</td><td>변수(상자)</td><td>처음에 넣은 값: [12, 15, 14, 18, … → 실행이 끝나면 [12, 15, 14, 18, 20, … (리스트)</td></tr><tr><td style="color:var(--accent)">avg3</td><td>변수(상자)</td><td>처음에 넣은 값: [] → 실행이 끝나면 [13.7, 15.7, 17.3, 18… (리스트)</td></tr><tr><td style="color:var(--accent)">i</td><td>반복 상자</td><td>반복 번호(인덱스) · range(len(temps) - 2)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<p class="eyebrow">09차시 · 예제 8 코드 풀이</p><h2>모두 제출했나? any / all</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">딕셔너리</td><td>묶음: 사전</td><td>{이름표: 값} 쌍으로 담는 사전. 이름표로 값을 찾는다</td></tr><tr><td style="color:var(--accent)">True</td><td>참·거짓</td><td>참(맞다)</td></tr><tr><td style="color:var(--accent)">False</td><td>참·거짓</td><td>거짓(틀리다)</td></tr><tr><td style="color:var(--accent)">.values()</td><td>사전 명령</td><td>‘값(Value)만 모두 보여 줘’</td></tr><tr><td style="color:var(--accent)">.items()</td><td>사전 명령</td><td>‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다</td></tr><tr><td style="color:var(--accent)">not</td><td>조건 잇기</td><td>‘반대로’. True는 False로, False는 True로 뒤집는다</td></tr><tr><td style="color:var(--accent)">submitted</td><td>변수(상자)</td><td>제출 여부 · 처음에 넣은 값: {'하늘': True, '바다'… → 실행이 끝나면 {'하늘': True, '바다': Fa… (사전)</td></tr><tr><td style="color:var(--accent)">k</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · submitted.items()에서 하나씩 꺼낸 값이 들어온다</td></tr><tr><td style="color:var(--accent)">v</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · submitted.items()에서 하나씩 꺼낸 값이 들어온다</td></tr></table>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
 <aside>코드 풀이
-- len() (명령어): ‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len(&#x27;abc&#x27;) → 3
-- - (계산 기호): 빼기 (수 앞에 붙으면 음수: -7)
-- round() (명령어): ‘반올림해 줘’. round(3.141, 2) → 3.14 (뒤의 2는 소수 둘째 자리까지)
-- sum() (명령어): ‘모두 더해 줘’. sum([1, 2, 3]) → 6
-- 슬라이싱 (잘라 내기): 묶음[시작:끝] → 시작부터 끝 바로 앞까지 잘라 낸다. [::-1]은 거꾸로
-- temps (변수(상자)): 처음에 넣은 값: [12, 15, 14, 18, … → 실행이 끝나면 [12, 15, 14, 18, 20, … (리스트)
-- avg3 (변수(상자)): 처음에 넣은 값: [] → 실행이 끝나면 [13.7, 15.7, 17.3, 18… (리스트)
-- i (반복 상자): 반복 번호(인덱스) · range(len(temps) - 2)에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
+- 딕셔너리 (묶음: 사전): {이름표: 값} 쌍으로 담는 사전. 이름표로 값을 찾는다
+- True (참·거짓): 참(맞다)
+- False (참·거짓): 거짓(틀리다)
+- .values() (사전 명령): ‘값(Value)만 모두 보여 줘’
+- .items() (사전 명령): ‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다
+- not (조건 잇기): ‘반대로’. True는 False로, False는 True로 뒤집는다
+- submitted (변수(상자)): 제출 여부 · 처음에 넣은 값: {&#x27;하늘&#x27;: True, &#x27;바다&#x27;… → 실행이 끝나면 {&#x27;하늘&#x27;: True, &#x27;바다&#x27;: Fa… (사전)
+- k (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · submitted.items()에서 하나씩 꺼낸 값이 들어온다
+- v (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · submitted.items()에서 하나씩 꺼낸 값이 들어온다</aside>
 </section>

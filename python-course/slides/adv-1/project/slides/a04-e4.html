@@ -1,16 +1,12 @@
 <section id="a04-e4" class="alt" data-transition="fade">
-<p class="eyebrow">04차시 · 예제 4</p><h2>자료형 확인하기</h2><p class="desc">type()으로 변수에 담긴 값의 종류</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">for</span> v <span class="kw">in</span> [<span class="nu">3</span>, <span class="nu">3.0</span>, <span class="st">'3'</span>, [<span class="nu">3</span>], (<span class="nu">3</span>,), {<span class="st">'n'</span>: <span class="nu">3</span>}, <span class="kw">True</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="bi">repr</span>(v), <span class="bi">type</span>(v).__name__)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3 int<br>3.0 float<br>'3' str<br>[3] list<br>(3,) tuple<br>{'n': 3} dict<br>True bool</p></div></div>
-<p class="foot">심화 04차시 · 변수 심화: 자료형, 참조, 입력 처리</p>
-<aside>type()으로 변수에 담긴 값의 종류
+<p class="eyebrow">04차시 · 예제 4</p><h2>중첩 딕셔너리</h2><p class="desc">학생별 상세 정보</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">cls = {<br>&#160;&#160;&#160;&#160;<span class="st">'하늘'</span>: {<span class="st">'번호'</span>: <span class="nu">1</span>, <span class="st">'취미'</span>: [<span class="st">'축구'</span>, <span class="st">'독서'</span>]},<br>&#160;&#160;&#160;&#160;<span class="st">'바다'</span>: {<span class="st">'번호'</span>: <span class="nu">2</span>, <span class="st">'취미'</span>: [<span class="st">'그림'</span>]},<br>}<br><span class="bi">print</span>(cls[<span class="st">'하늘'</span>][<span class="st">'취미'</span>][<span class="nu">1</span>])<br><span class="kw">for</span> name, info <span class="kw">in</span> cls.items():<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(info[<span class="st">'번호'</span>], name, <span class="st">', '</span>.join(info[<span class="st">'취미'</span>]))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">독서<br>1 하늘 축구, 독서<br>2 바다 그림</p></div></div>
+<p class="foot">심화 04차시 · 딕셔너리·집합·불리언 심화</p>
+<aside>학생별 상세 정보
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-3 int
-3.0 float
-&#x27;3&#x27; str
-[3] list
-(3,) tuple
-{&#x27;n&#x27;: 3} dict
-True bool</aside>
+독서
+1 하늘 축구, 독서
+2 바다 그림</aside>
 </section>

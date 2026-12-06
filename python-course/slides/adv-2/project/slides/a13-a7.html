@@ -1,14 +1,28 @@
 <section id="a13-a7" class="alt" data-transition="fade">
-<p class="eyebrow">13차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">최댓값·최솟값·평균을 한 번에 돌려주는 stats(*nums)를 만들고 stats(4, 8, 15)를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> stats(*nums):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">max</span>(nums), <span class="bi">min</span>(nums), <span class="bi">sum</span>(nums) / <span class="bi">len</span>(nums)<br>&#160;<br><span class="bi">print</span>(stats(<span class="nu">4</span>, <span class="nu">8</span>, <span class="nu">15</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">(15, 4, 9.0)</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>[문제 7] 최댓값·최솟값·평균을 한 번에 돌려주는 stats(*nums)를 만들고 stats(4, 8, 15)를 출력하라.
+<p class="eyebrow">13차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">도서관 예제에 반납 메서드 give_back(title)을 추가해 ‘모모’를 빌리고 반납한 뒤 다시 빌려지는지 확인하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Book:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, title):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.title, self.out = title, <span class="kw">False</span><br><span class="kw">class</span> Library:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, titles):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.books = {t: Book(t) <span class="kw">for</span> t <span class="kw">in</span> titles}<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> lend(self, t):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;ok = <span class="kw">not</span> self.books[t].out<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.books[t].out = <span class="kw">True</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'대출 완료'</span> <span class="kw">if</span> ok <span class="kw">else</span> <span class="st">'대출 불가'</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> give_back(self, t):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.books[t].out = <span class="kw">False</span><br>&#160;<br>lib = Library([<span class="st">'모모'</span>])<br><span class="bi">print</span>(lib.lend(<span class="st">'모모'</span>), lib.lend(<span class="st">'모모'</span>))<br>lib.give_back(<span class="st">'모모'</span>)<br><span class="bi">print</span>(lib.lend(<span class="st">'모모'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">대출 완료 대출 불가<br>대출 완료</p></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>[문제 7] 도서관 예제에 반납 메서드 give_back(title)을 추가해 ‘모모’를 빌리고 반납한 뒤 다시 빌려지는지 확인하라.
 
 예시 답안:
-def stats(*nums):
-    return max(nums), min(nums), sum(nums) / len(nums)
+class Book:
+    def __init__(self, title):
+        self.title, self.out = title, False
+class Library:
+    def __init__(self, titles):
+        self.books = {t: Book(t) for t in titles}
+    def lend(self, t):
+        ok = not self.books[t].out
+        self.books[t].out = True
+        return &#x27;대출 완료&#x27; if ok else &#x27;대출 불가&#x27;
+    def give_back(self, t):
+        self.books[t].out = False
 
-print(stats(4, 8, 15))
+lib = Library([&#x27;모모&#x27;])
+print(lib.lend(&#x27;모모&#x27;), lib.lend(&#x27;모모&#x27;))
+lib.give_back(&#x27;모모&#x27;)
+print(lib.lend(&#x27;모모&#x27;))
 
 실행 결과:
-(15, 4, 9.0)</aside>
+대출 완료 대출 불가
+대출 완료</aside>
 </section>

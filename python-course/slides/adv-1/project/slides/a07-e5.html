@@ -1,13 +1,12 @@
 <section id="a07-e5" class="" data-transition="fade">
-<p class="eyebrow">07차시 · 예제 5</p><h2>삼각형 판별</h2><p class="desc">정렬해 두면 조건이 단순해진다. 여러 입력으로 테스트</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">def</span> triangle(a, b, c):<br>&#160;&#160;&#160;&#160;a, b, c = <span class="bi">sorted</span>([a, b, c])<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> a + b &lt;= c:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'삼각형 아님'</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> a == c:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'정삼각형'</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> a == b <span class="kw">or</span> b == c:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'이등변삼각형'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'일반 삼각형'</span><br>&#160;<br><span class="kw">for</span> t <span class="kw">in</span> [(<span class="nu">3</span>, <span class="nu">3</span>, <span class="nu">3</span>), (<span class="nu">3</span>, <span class="nu">4</span>, <span class="nu">5</span>), (<span class="nu">2</span>, <span class="nu">2</span>, <span class="nu">3</span>), (<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">5</span>)]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(t, triangle(*t))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">(3, 3, 3) 정삼각형<br>(3, 4, 5) 일반 삼각형<br>(2, 2, 3) 이등변삼각형<br>(1, 2, 5) 삼각형 아님</p></div></div>
-<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
-<aside>정렬해 두면 조건이 단순해진다. 여러 입력으로 테스트
+<p class="eyebrow">07차시 · 예제 5</p><h2>버블 정렬 한 단계씩</h2><p class="desc">이웃한 두 수를 비교해 큰 수를 뒤로 보낸다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">a = [<span class="nu">5</span>, <span class="nu">3</span>, <span class="nu">8</span>, <span class="nu">1</span>]<br><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(a) - <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> j <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(a) - <span class="nu">1</span> - i):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> a[j] &gt; a[j + <span class="nu">1</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;a[j], a[j + <span class="nu">1</span>] = a[j + <span class="nu">1</span>], a[j]<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{i + <span class="nu">1</span>}<span class="st">회전: </span>{a}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">1회전: [3, 5, 1, 8]<br>2회전: [3, 1, 5, 8]<br>3회전: [1, 3, 5, 8]</p></div></div>
+<p class="foot">심화 07차시 · break · continue와 기초 알고리즘</p>
+<aside>이웃한 두 수를 비교해 큰 수를 뒤로 보낸다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-(3, 3, 3) 정삼각형
-(3, 4, 5) 일반 삼각형
-(2, 2, 3) 이등변삼각형
-(1, 2, 5) 삼각형 아님</aside>
+1회전: [3, 5, 1, 8]
+2회전: [3, 1, 5, 8]
+3회전: [1, 3, 5, 8]</aside>
 </section>

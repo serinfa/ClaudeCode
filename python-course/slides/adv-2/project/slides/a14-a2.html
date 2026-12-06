@@ -1,17 +1,7 @@
 <section id="a14-a2" class="alt" data-transition="fade">
-<p class="eyebrow">14차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">global을 쓰지 않고, 매개변수와 return만으로 ‘방문자 수 세기’를 다시 작성하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> visit(count):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> count + <span class="nu">1</span><br>&#160;<br>visitors = <span class="nu">0</span><br><span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;visitors = visit(visitors)<br><span class="bi">print</span>(visitors)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3</p></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
-<aside>[문제 2] global을 쓰지 않고, 매개변수와 return만으로 ‘방문자 수 세기’를 다시 작성하라.
+<p class="eyebrow">14차시 · 문제 2 답 · 코드</p><h2>문제 2 답</h2><p class="desc" style="color:var(--ink);font-weight:600">‘좋아요’ 버튼을 누를 때마다 라벨이 ‘좋아요 3개’처럼 늘어나는 창을 만들어라.</p><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br>likes = <span class="nu">0</span><br><span class="kw">def</span> like():<br>&#160;&#160;&#160;&#160;<span class="kw">global</span> likes<br>&#160;&#160;&#160;&#160;likes += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;label.config(text=<span class="st">f'좋아요 </span>{likes}<span class="st">개'</span>)<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'좋아요'</span>)<br>label = tk.Label(root, text=<span class="st">'좋아요 0개'</span>, font=(<span class="st">'맑은 고딕'</span>, <span class="nu">16</span>))<br>label.pack(padx=<span class="nu">40</span>, pady=<span class="nu">10</span>)<br>tk.Button(root, text=<span class="st">'♥ 좋아요'</span>, command=like).pack(pady=(<span class="nu">0</span>, <span class="nu">10</span>))<br>root.mainloop()</p></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>‘좋아요’ 버튼을 누를 때마다 라벨이 ‘좋아요 3개’처럼 늘어나는 창을 만들어라.
 
-예시 답안:
-def visit(count):
-    return count + 1
-
-visitors = 0
-for _ in range(3):
-    visitors = visit(visitors)
-print(visitors)
-
-실행 결과:
-3</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

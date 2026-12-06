@@ -1,13 +1,15 @@
 <section id="a16-e2" class="alt" data-transition="fade">
-<p class="eyebrow">16차시 · 예제 2</p><h2>받아올림 덧셈 학습기</h2><p class="desc">수학: 자리별 계산 과정을 보여 주기</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">def</span> show_add(a, b):<br>&#160;&#160;&#160;&#160;carry, digits = <span class="nu">0</span>, []<br>&#160;&#160;&#160;&#160;<span class="kw">while</span> a <span class="kw">or</span> b <span class="kw">or</span> carry:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;s = a % <span class="nu">10</span> + b % <span class="nu">10</span> + carry<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;digits.append(s % <span class="nu">10</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a % <span class="nu">10</span>}<span class="st"> + </span>{b % <span class="nu">10</span>}<span class="st"> + 올림 </span>{carry}<span class="st"> = </span>{s}<span class="st">'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;carry = s // <span class="nu">10</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;a, b = a // <span class="nu">10</span>, b // <span class="nu">10</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">int</span>(<span class="st">''</span>.join(<span class="bi">map</span>(<span class="bi">str</span>, digits[::-<span class="nu">1</span>])))<br>&#160;<br><span class="bi">print</span>(<span class="st">'답:'</span>, show_add(<span class="nu">478</span>, <span class="nu">365</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">8 + 5 + 올림 0 = 13<br>7 + 6 + 올림 1 = 14<br>4 + 3 + 올림 1 = 8<br>답: 843</p></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
-<aside>수학: 자리별 계산 과정을 보여 주기
+<p class="eyebrow">16차시 · 예제 2</p><h2>영어 단어 플래시카드</h2><p class="desc">영어: 틀린 단어만 다시 묻기 (예시 입력: 사과, 고양이, 포도, 개)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">cards = {<span class="st">'apple'</span>: <span class="st">'사과'</span>, <span class="st">'dog'</span>: <span class="st">'개'</span>, <span class="st">'grape'</span>: <span class="st">'포도'</span>}<br>queue = <span class="bi">list</span>(cards)<br><span class="kw">while</span> queue:<br>&#160;&#160;&#160;&#160;w = queue.pop(<span class="nu">0</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="bi">input</span>(<span class="st">f'</span>{w}<span class="st">? '</span>) != cards[w]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'&#160;&#160;다시!'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;queue.append(w)<br><span class="bi">print</span>(<span class="st">'모두 맞혔어요!'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">apple? 사과<br>dog? 고양이<br>&#160;&#160;다시!<br>grape? 포도<br>dog? 개<br>모두 맞혔어요!</p><p class="inp">입력 예시: 사과 / 고양이 / 포도 / 개</p></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트: 나만의 앱 만들기와 발표</p>
+<aside>영어: 틀린 단어만 다시 묻기 (예시 입력: 사과, 고양이, 포도, 개)
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-8 + 5 + 올림 0 = 13
-7 + 6 + 올림 1 = 14
-4 + 3 + 올림 1 = 8
-답: 843</aside>
+apple? 사과
+dog? 고양이
+  다시!
+grape? 포도
+dog? 개
+모두 맞혔어요!</aside>
 </section>

@@ -1,16 +1,7 @@
 <section id="a14-a6" class="alt" data-transition="fade">
-<p class="eyebrow">14차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">리스트 안의 리스트까지 모두 더하는 재귀 함수 deep_sum을 만들어라. [1, [2, 3], [4, [5, 6]]]</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> deep_sum(x):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="bi">isinstance</span>(x, <span class="bi">list</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">sum</span>(deep_sum(e) <span class="kw">for</span> e <span class="kw">in</span> x)<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> x<br>&#160;<br><span class="bi">print</span>(deep_sum([<span class="nu">1</span>, [<span class="nu">2</span>, <span class="nu">3</span>], [<span class="nu">4</span>, [<span class="nu">5</span>, <span class="nu">6</span>]]]))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">21</p></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
-<aside>[문제 6] 리스트 안의 리스트까지 모두 더하는 재귀 함수 deep_sum을 만들어라. [1, [2, 3], [4, [5, 6]]]
+<p class="eyebrow">14차시 · 문제 6 답</p><h2>문제 6 답</h2><p class="desc" style="color:var(--ink);font-weight:600">라디오버튼 세 개(강아지·고양이·토끼) 중 하나를 고르면 라벨에 ‘고른 동물: 고양이’가 나오게 하라.</p><div class="run side gui"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">def</span> pick():<br>&#160;&#160;&#160;&#160;label.config(text=<span class="st">'고른 동물: '</span> + animal.get())<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'동물 고르기'</span>)<br>animal = tk.StringVar()<br><span class="kw">for</span> a <span class="kw">in</span> [<span class="st">'강아지'</span>, <span class="st">'고양이'</span>, <span class="st">'토끼'</span>]:<br>&#160;&#160;&#160;&#160;tk.Radiobutton(root, text=a, value=a, variable=animal,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;command=pick).pack(anchor=<span class="st">'w'</span>, padx=<span class="nu">40</span>)<br>label = tk.Label(root, text=<span class="st">'고른 동물: '</span>)<br>label.pack(pady=<span class="nu">10</span>)<br>root.mainloop()</p></div><div class="outbox shot"><p class="lbl">실행 화면</p><img src="/_blob/5398e555f3f1058b64cc37a881dd5362" alt="실행 화면: 14차시 문제 6" style="width:395px;height:372px;object-fit:contain"></div></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>라디오버튼 세 개(강아지·고양이·토끼) 중 하나를 고르면 라벨에 ‘고른 동물: 고양이’가 나오게 하라.
 
-예시 답안:
-def deep_sum(x):
-    if isinstance(x, list):
-        return sum(deep_sum(e) for e in x)
-    return x
-
-print(deep_sum([1, [2, 3], [4, [5, 6]]]))
-
-실행 결과:
-21</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

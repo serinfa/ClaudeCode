@@ -1,13 +1,13 @@
 <section id="a09-e7" class="" data-transition="fade">
-<p class="eyebrow">09차시 · 예제 7</p><h2>달리기 기록 순위</h2><p class="desc">sorted + enumerate로 순위표를 만든다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">records = {<span class="st">'하늘'</span>: <span class="nu">9.8</span>, <span class="st">'바다'</span>: <span class="nu">10.4</span>, <span class="st">'별'</span>: <span class="nu">9.5</span>, <span class="st">'달'</span>: <span class="nu">11.0</span>}<br>ranked = <span class="bi">sorted</span>(records.items(), key=<span class="kw">lambda</span> x: x[<span class="nu">1</span>])<br><span class="kw">for</span> rank, (name, sec) <span class="kw">in</span> <span class="bi">enumerate</span>(ranked, start=<span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{rank}<span class="st">위 </span>{name}<span class="st"> </span>{sec}<span class="st">초'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1위 별 9.5초<br>2위 하늘 9.8초<br>3위 바다 10.4초<br>4위 달 11.0초</p></div></div>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
-<aside>sorted + enumerate로 순위표를 만든다
+<p class="eyebrow">09차시 · 예제 7</p><h2>학생 정렬 여러 기준</h2><p class="desc">점수 내림차순, 같으면 이름순</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">kids = [(<span class="st">'하늘'</span>, <span class="nu">90</span>), (<span class="st">'바다'</span>, <span class="nu">85</span>), (<span class="st">'별'</span>, <span class="nu">90</span>), (<span class="st">'달'</span>, <span class="nu">78</span>)]<br><span class="kw">for</span> name, s <span class="kw">in</span> <span class="bi">sorted</span>(kids, key=<span class="kw">lambda</span> k: (-k[<span class="nu">1</span>], k[<span class="nu">0</span>])):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(name, s)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">별 90<br>하늘 90<br>바다 85<br>달 78</p></div></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
+<aside>점수 내림차순, 같으면 이름순
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-1위 별 9.5초
-2위 하늘 9.8초
-3위 바다 10.4초
-4위 달 11.0초</aside>
+별 90
+하늘 90
+바다 85
+달 78</aside>
 </section>

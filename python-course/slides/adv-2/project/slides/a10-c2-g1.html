@@ -1,13 +1,14 @@
 <section id="a10-c2-g1" class="" data-transition="fade">
-<p class="eyebrow">10차시 · 개념 2 문법 자세히</p><h2>센티넬과 while True</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">while True:</td><td>조건 없이 계속 반복한다. 끝은 break로 정한다</td><td class="tx">while True:</td></tr><tr><td class="tf">if x == 센티넬: break</td><td>약속된 값이 오면 반복을 끝낸다</td><td class="tx">if x == 'q': break</td></tr><tr><td class="tf">for vs while</td><td>횟수를 알면 for, 조건으로 끝나면 while</td><td class="tx">for i in range(5) / while x != 'q'</td></tr><tr><td class="tf">최대 횟수 안전장치</td><td>while 시도 &lt; 최대: 처럼 횟수에도 한계를 둔다</td><td class="tx">while tries &lt; 5:</td></tr><tr><td class="tf">break 위치</td><td>검사 후 처리: 센티넬은 합계에 넣지 않는다</td><td class="tx">if x == 'q': break → total += x</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· break 없이 while True를 쓰면 영원히 끝나지 않는다</p></div>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
+<p class="eyebrow">10차시 · 개념 2 문법 자세히</p><h2>collections: Counter와 defaultdict</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">from collections import Counter</td><td>collections 모듈에서 Counter만 가져온다</td><td class="tx">from collections import Counter</td></tr><tr><td class="tf">Counter(자료)</td><td>값마다 개수를 세어 {값: 개수} 모양으로 돌려준다</td><td class="tx">Counter('banana') → Counter({'a': 3, 'n': 2, 'b': 1})</td></tr><tr><td class="tf">c.most_common(n)</td><td>많이 나온 순서로 (값, 개수) 튜플 n개를 리스트로 돌려준다</td><td class="tx">Counter('banana').most_common(1) → [('a', 3)]</td></tr><tr><td class="tf">c[없는 값]</td><td>사전과 달리 에러 대신 0을 돌려준다</td><td class="tx">Counter('ab')['z'] → 0</td></tr><tr><td class="tf">defaultdict(list)</td><td>없는 키를 쓰면 빈 리스트를 먼저 만들어 준다</td><td class="tx">g = defaultdict(list); g['A'].append(1) → {'A': [1]}</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· Counter를 쓰려면 먼저 from collections import Counter</p><p>· most_common()은 사전이 아니라 리스트를 돌려준다</p></div>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
 <aside>문법 자세히
-- while True:: 조건 없이 계속 반복한다. 끝은 break로 정한다 (예: while True:)
-- if x == 센티넬: break: 약속된 값이 오면 반복을 끝낸다 (예: if x == &#x27;q&#x27;: break)
-- for vs while: 횟수를 알면 for, 조건으로 끝나면 while (예: for i in range(5) / while x != &#x27;q&#x27;)
-- 최대 횟수 안전장치: while 시도 &lt; 최대: 처럼 횟수에도 한계를 둔다 (예: while tries &lt; 5:)
-- break 위치: 검사 후 처리: 센티넬은 합계에 넣지 않는다 (예: if x == &#x27;q&#x27;: break → total += x)
+- from collections import Counter: collections 모듈에서 Counter만 가져온다 (예: from collections import Counter)
+- Counter(자료): 값마다 개수를 세어 {값: 개수} 모양으로 돌려준다 (예: Counter(&#x27;banana&#x27;) → Counter({&#x27;a&#x27;: 3, &#x27;n&#x27;: 2, &#x27;b&#x27;: 1}))
+- c.most_common(n): 많이 나온 순서로 (값, 개수) 튜플 n개를 리스트로 돌려준다 (예: Counter(&#x27;banana&#x27;).most_common(1) → [(&#x27;a&#x27;, 3)])
+- c[없는 값]: 사전과 달리 에러 대신 0을 돌려준다 (예: Counter(&#x27;ab&#x27;)[&#x27;z&#x27;] → 0)
+- defaultdict(list): 없는 키를 쓰면 빈 리스트를 먼저 만들어 준다 (예: g = defaultdict(list); g[&#x27;A&#x27;].append(1) → {&#x27;A&#x27;: [1]})
 
 자주 하는 실수:
-- break 없이 while True를 쓰면 영원히 끝나지 않는다</aside>
+- Counter를 쓰려면 먼저 from collections import Counter
+- most_common()은 사전이 아니라 리스트를 돌려준다</aside>
 </section>

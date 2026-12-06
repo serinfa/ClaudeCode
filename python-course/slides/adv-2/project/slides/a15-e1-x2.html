@@ -1,10 +1,14 @@
 <section id="a15-e1-x2" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 예제 1 코드 풀이 (2/2)</p><h2>CSV 성적 자료 읽기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">head</td><td>변수(상자)</td><td>제목 줄 · 함수 load 안에서만 쓰는 상자 · 처음에 넣은 값: rows[0]</td></tr><tr><td style="color:var(--accent)">h</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · zip(head, r)에서 하나씩 꺼낸 값이 들어온다</td></tr><tr><td style="color:var(--accent)">v</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · zip(head, r)에서 하나씩 꺼낸 값이 들어온다</td></tr><tr><td style="color:var(--accent)">r</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · rows[1:]에서 하나씩 꺼낸 값이 들어온다</td></tr><tr><td style="color:var(--accent)">data</td><td>변수(상자)</td><td>자료 · 처음에 넣은 값: load(CSV) → 실행이 끝나면 [{'이름': '하늘', '국어': 9… (리스트)</td></tr></table>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<p class="eyebrow">15차시 · 예제 1 코드 풀이 (2/3)</p><h2>사칙연산 계산기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">except</td><td>약속된 말</td><td>‘에러가 나면 이렇게 해’. try에서 에러가 나면 프로그램이 멈추지 않고 이 줄을 실행</td></tr><tr><td style="color:var(--accent)">tk.Entry()</td><td>명령어</td><td>한 줄 입력 칸을 만든다</td></tr><tr><td style="color:var(--accent)">.grid()</td><td>메서드</td><td>위젯을 row(행)·column(열) 칸에 놓는다</td></tr><tr><td style="color:var(--accent)">for</td><td>약속된 말</td><td>‘하나씩 꺼내며 반복해’. for 상자 in 묶음: → 묶음에서 하나씩 꺼내 상자에 넣고 아래 줄을 반복</td></tr><tr><td style="color:var(--accent)">in</td><td>약속된 말</td><td>‘~ 안에서’ 또는 ‘~ 안에 있니?’. 3 in [1, 2, 3] → True</td></tr><tr><td style="color:var(--accent)">enumerate()</td><td>명령어</td><td>‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)</td></tr><tr><td style="color:var(--accent)">tk</td><td>별명</td><td>tkinter을(를) 짧게 부르는 별명 (as)</td></tr><tr><td style="color:var(--accent)">ops</td><td>변수(상자)</td><td>처음에 넣은 값: {'+': lambda x, y…</td></tr><tr><td style="color:var(--accent)">calc</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: op · 화면에 보여 주기만 하고 돌려주는 값은 없음</td></tr></table>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
 <aside>코드 풀이
-- head (변수(상자)): 제목 줄 · 함수 load 안에서만 쓰는 상자 · 처음에 넣은 값: rows[0]
-- h (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · zip(head, r)에서 하나씩 꺼낸 값이 들어온다
-- v (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · zip(head, r)에서 하나씩 꺼낸 값이 들어온다
-- r (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · rows[1:]에서 하나씩 꺼낸 값이 들어온다
-- data (변수(상자)): 자료 · 처음에 넣은 값: load(CSV) → 실행이 끝나면 [{&#x27;이름&#x27;: &#x27;하늘&#x27;, &#x27;국어&#x27;: 9… (리스트)</aside>
+- except (약속된 말): ‘에러가 나면 이렇게 해’. try에서 에러가 나면 프로그램이 멈추지 않고 이 줄을 실행
+- tk.Entry() (명령어): 한 줄 입력 칸을 만든다
+- .grid() (메서드): 위젯을 row(행)·column(열) 칸에 놓는다
+- for (약속된 말): ‘하나씩 꺼내며 반복해’. for 상자 in 묶음: → 묶음에서 하나씩 꺼내 상자에 넣고 아래 줄을 반복
+- in (약속된 말): ‘~ 안에서’ 또는 ‘~ 안에 있니?’. 3 in [1, 2, 3] → True
+- enumerate() (명령어): ‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)
+- tk (별명): tkinter을(를) 짧게 부르는 별명 (as)
+- ops (변수(상자)): 처음에 넣은 값: {&#x27;+&#x27;: lambda x, y…
+- calc (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: op · 화면에 보여 주기만 하고 돌려주는 값은 없음</aside>
 </section>

@@ -1,16 +1,26 @@
 <section id="a13-a8" class="alt" data-transition="fade">
-<p class="eyebrow">13차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">docstring이 있는 함수 c_to_f(c)를 만들고 __doc__과 assert c_to_f(100) == 212로 확인하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> c_to_f(c):<br>&#160;&#160;&#160;&#160;<span class="st">"""섭씨를 화씨로 바꾼다. 예: c_to_f(100) → 212"""</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> c * <span class="nu">9</span> / <span class="nu">5</span> + <span class="nu">32</span><br>&#160;<br><span class="kw">assert</span> c_to_f(<span class="nu">100</span>) == <span class="nu">212</span><br><span class="bi">print</span>(c_to_f.__doc__)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">섭씨를 화씨로 바꾼다. 예: c_to_f(100) → 212</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>[문제 8] docstring이 있는 함수 c_to_f(c)를 만들고 __doc__과 assert c_to_f(100) == 212로 확인하라.
+<p class="eyebrow">13차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">Person을 상속한 Teacher와 Student의 role()이 각각 ‘가르친다’, ‘배운다’를 돌려주게 하고, 섞인 리스트를 for로 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Person:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, name):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.name = name<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> role(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'...'</span><br><span class="kw">class</span> Teacher(Person):<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> role(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'가르친다'</span><br><span class="kw">class</span> Student(Person):<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> role(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'배운다'</span><br>&#160;<br><span class="kw">for</span> p <span class="kw">in</span> [Teacher(<span class="st">'김선생'</span>), Student(<span class="st">'하늘'</span>), Student(<span class="st">'바다'</span>)]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(p.name, p.role())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">김선생 가르친다<br>하늘 배운다<br>바다 배운다</p></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>[문제 8] Person을 상속한 Teacher와 Student의 role()이 각각 ‘가르친다’, ‘배운다’를 돌려주게 하고, 섞인 리스트를 for로 출력하라.
 
 예시 답안:
-def c_to_f(c):
-    &quot;&quot;&quot;섭씨를 화씨로 바꾼다. 예: c_to_f(100) → 212&quot;&quot;&quot;
-    return c * 9 / 5 + 32
+class Person:
+    def __init__(self, name):
+        self.name = name
+    def role(self):
+        return &#x27;...&#x27;
+class Teacher(Person):
+    def role(self):
+        return &#x27;가르친다&#x27;
+class Student(Person):
+    def role(self):
+        return &#x27;배운다&#x27;
 
-assert c_to_f(100) == 212
-print(c_to_f.__doc__)
+for p in [Teacher(&#x27;김선생&#x27;), Student(&#x27;하늘&#x27;), Student(&#x27;바다&#x27;)]:
+    print(p.name, p.role())
 
 실행 결과:
-섭씨를 화씨로 바꾼다. 예: c_to_f(100) → 212</aside>
+김선생 가르친다
+하늘 배운다
+바다 배운다</aside>
 </section>

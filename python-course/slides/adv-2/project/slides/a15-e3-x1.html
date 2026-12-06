@@ -1,14 +1,14 @@
 <section id="a15-e3-x1" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 예제 3 코드 풀이</p><h2>출결 요약</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">.items()</td><td>사전 명령</td><td>‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다</td></tr><tr><td style="color:var(--accent)">.get()</td><td>사전 명령</td><td>‘이 이름표의 값을 찾아 줘’. 이름표가 없으면 에러 대신 None(없음)을 준다</td></tr><tr><td style="color:var(--accent)">lambda</td><td>약속된 말</td><td>lambda x: 식 → 이름 없이 그 자리에서 만드는 한 줄짜리 함수</td></tr><tr><td style="color:var(--accent)">absent</td><td>변수(상자)</td><td>결석 기록 · 처음에 넣은 값: {'12/01': ['바다'],… → 실행이 끝나면 {'12/01': ['바다'], '12… (사전)</td></tr><tr><td style="color:var(--accent)">count</td><td>변수(상자)</td><td>개수 세기 · 처음에 넣은 값: {} → 실행이 끝나면 {'바다': 2, '별': 1, '달'… (사전)</td></tr><tr><td style="color:var(--accent)">day</td><td>반복 상자</td><td>날짜 · absent.items()에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">names</td><td>반복 상자</td><td>이름 목록 · absent.items()에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">n</td><td>반복 상자</td><td>sorted(count.items(), k…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">c</td><td>반복 상자</td><td>sorted(count.items(), k…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<p class="eyebrow">15차시 · 예제 3 코드 풀이 (1/2)</p><h2>할 일 목록 앱</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">.insert()</td><td>리스트 명령</td><td>‘이 자리에 끼워 넣어 줘’. insert(0, 값) → 맨 앞에 넣기 · 입력 칸·목록 상자에서는 그 자리에 글자를 넣는다</td></tr><tr><td style="color:var(--accent)">.delete()</td><td>메서드</td><td>입력 칸·목록 상자·Canvas의 내용을 지운다 (0, 'end' → 전부)</td></tr><tr><td style="color:var(--accent)">.curselection()</td><td>메서드</td><td>목록 상자에서 고른 줄 번호들을 돌려준다</td></tr><tr><td style="color:var(--accent)">tk.Listbox()</td><td>명령어</td><td>여러 항목을 줄줄이 보여 주는 목록 상자를 만든다</td></tr><tr><td style="color:var(--accent)">tk</td><td>별명</td><td>tkinter을(를) 짧게 부르는 별명 (as)</td></tr><tr><td style="color:var(--accent)">add</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: 없음 · 화면에 보여 주기만 하고 돌려주는 값은 없음</td></tr><tr><td style="color:var(--accent)">remove</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: 없음 · 화면에 보여 주기만 하고 돌려주는 값은 없음</td></tr><tr><td style="color:var(--accent)">i</td><td>반복 상자</td><td>반복 번호(인덱스) · reversed(box.curselecti…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">root</td><td>변수(상자)</td><td>기본 창 · 처음에 넣은 값: tk.Tk()</td></tr></table>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
 <aside>코드 풀이
-- .items() (사전 명령): ‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다
-- .get() (사전 명령): ‘이 이름표의 값을 찾아 줘’. 이름표가 없으면 에러 대신 None(없음)을 준다
-- lambda (약속된 말): lambda x: 식 → 이름 없이 그 자리에서 만드는 한 줄짜리 함수
-- absent (변수(상자)): 결석 기록 · 처음에 넣은 값: {&#x27;12/01&#x27;: [&#x27;바다&#x27;],… → 실행이 끝나면 {&#x27;12/01&#x27;: [&#x27;바다&#x27;], &#x27;12… (사전)
-- count (변수(상자)): 개수 세기 · 처음에 넣은 값: {} → 실행이 끝나면 {&#x27;바다&#x27;: 2, &#x27;별&#x27;: 1, &#x27;달&#x27;… (사전)
-- day (반복 상자): 날짜 · absent.items()에서 하나씩 꺼낸 값이 차례로 들어온다
-- names (반복 상자): 이름 목록 · absent.items()에서 하나씩 꺼낸 값이 차례로 들어온다
-- n (반복 상자): sorted(count.items(), k…에서 하나씩 꺼낸 값이 차례로 들어온다
-- c (반복 상자): sorted(count.items(), k…에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
+- .insert() (리스트 명령): ‘이 자리에 끼워 넣어 줘’. insert(0, 값) → 맨 앞에 넣기 · 입력 칸·목록 상자에서는 그 자리에 글자를 넣는다
+- .delete() (메서드): 입력 칸·목록 상자·Canvas의 내용을 지운다 (0, &#x27;end&#x27; → 전부)
+- .curselection() (메서드): 목록 상자에서 고른 줄 번호들을 돌려준다
+- tk.Listbox() (명령어): 여러 항목을 줄줄이 보여 주는 목록 상자를 만든다
+- tk (별명): tkinter을(를) 짧게 부르는 별명 (as)
+- add (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: 없음 · 화면에 보여 주기만 하고 돌려주는 값은 없음
+- remove (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: 없음 · 화면에 보여 주기만 하고 돌려주는 값은 없음
+- i (반복 상자): 반복 번호(인덱스) · reversed(box.curselecti…에서 하나씩 꺼낸 값이 차례로 들어온다
+- root (변수(상자)): 기본 창 · 처음에 넣은 값: tk.Tk()</aside>
 </section>

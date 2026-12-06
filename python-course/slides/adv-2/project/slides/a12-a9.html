@@ -1,13 +1,24 @@
 <section id="a12-a9" class="alt" data-transition="fade">
-<p class="eyebrow">12차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">2026년 3월 2일부터 2026년 7월 17일까지 며칠인지, 7월 17일은 무슨 요일인지 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">from</span> datetime <span class="kw">import</span> date<br>d1, d2 = date(<span class="nu">2026</span>, <span class="nu">3</span>, <span class="nu">2</span>), date(<span class="nu">2026</span>, <span class="nu">7</span>, <span class="nu">17</span>)<br><span class="bi">print</span>((d2 - d1).days, <span class="st">'월화수목금토일'</span>[d2.weekday()])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">137 금</p></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>[문제 9] 2026년 3월 2일부터 2026년 7월 17일까지 며칠인지, 7월 17일은 무슨 요일인지 구하라.
+<p class="eyebrow">12차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">push(값), pop(), is_empty()가 있는 Stack 클래스를 만들어 1, 2, 3을 넣고 두 번 꺼낸 값과 남은 상태를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Stack:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.items = []<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> push(self, v):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.items.append(v)<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> pop(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> self.items.pop()<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> is_empty(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">len</span>(self.items) == <span class="nu">0</span><br>&#160;<br>s = Stack()<br><span class="kw">for</span> v <span class="kw">in</span> [<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">3</span>]:<br>&#160;&#160;&#160;&#160;s.push(v)<br><span class="bi">print</span>(s.pop(), s.pop(), s.is_empty(), s.items)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">3 2 False [1]</p></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>[문제 9] push(값), pop(), is_empty()가 있는 Stack 클래스를 만들어 1, 2, 3을 넣고 두 번 꺼낸 값과 남은 상태를 출력하라.
 
 예시 답안:
-from datetime import date
-d1, d2 = date(2026, 3, 2), date(2026, 7, 17)
-print((d2 - d1).days, &#x27;월화수목금토일&#x27;[d2.weekday()])
+class Stack:
+    def __init__(self):
+        self.items = []
+    def push(self, v):
+        self.items.append(v)
+    def pop(self):
+        return self.items.pop()
+    def is_empty(self):
+        return len(self.items) == 0
+
+s = Stack()
+for v in [1, 2, 3]:
+    s.push(v)
+print(s.pop(), s.pop(), s.is_empty(), s.items)
 
 실행 결과:
-137 금</aside>
+3 2 False [1]</aside>
 </section>

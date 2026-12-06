@@ -1,11 +1,11 @@
 <section id="a12-e5" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 예제 5</p><h2>단어 길이순 정렬</h2><p class="desc">key=len으로 비교 기준을 바꾼다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">words = [<span class="st">'사과'</span>, <span class="st">'바나나'</span>, <span class="st">'키위'</span>, <span class="st">'파인애플'</span>, <span class="st">'배'</span>]<br><span class="bi">print</span>(<span class="bi">sorted</span>(words, key=<span class="bi">len</span>))<br><span class="bi">print</span>(<span class="bi">max</span>(words, key=<span class="bi">len</span>), <span class="bi">min</span>(words, key=<span class="bi">len</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">['배', '사과', '키위', '바나나', '파인애플']<br>파인애플 배</p></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>key=len으로 비교 기준을 바꾼다
+<p class="eyebrow">12차시 · 예제 5</p><h2>주사위 클래스</h2><p class="desc">면의 수가 다른 주사위를 같은 설계도로 만든다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">import</span> random<br>&#160;<br><span class="kw">class</span> Dice:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, sides=<span class="nu">6</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.sides = sides<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> roll(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> random.randint(<span class="nu">1</span>, self.sides)<br>&#160;<br>random.seed(<span class="nu">1</span>)<br>d6, d20 = Dice(), Dice(<span class="nu">20</span>)<br><span class="bi">print</span>([d6.roll() <span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">5</span>)])<br><span class="bi">print</span>([d20.roll() <span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">5</span>)])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">[2, 5, 1, 3, 1]<br>[16, 15, 16, 13, 7]</p></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>면의 수가 다른 주사위를 같은 설계도로 만든다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-[&#x27;배&#x27;, &#x27;사과&#x27;, &#x27;키위&#x27;, &#x27;바나나&#x27;, &#x27;파인애플&#x27;]
-파인애플 배</aside>
+[2, 5, 1, 3, 1]
+[16, 15, 16, 13, 7]</aside>
 </section>

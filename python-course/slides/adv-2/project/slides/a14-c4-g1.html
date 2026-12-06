@@ -1,0 +1,14 @@
+<section id="a14-c4-g1" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 개념 4 문법 자세히</p><h2>이벤트: 버튼에 함수 연결</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">command=함수</td><td>버튼을 누르면 그 함수를 실행한다. 괄호를 붙이지 않는다</td><td class="tx">tk.Button(root, command=greet)</td></tr><tr><td class="tf">entry.get()</td><td>입력 칸에 적힌 글자를 문자열로 가져온다</td><td class="tx">int(entry.get())</td></tr><tr><td class="tf">entry.insert(0, 글자)</td><td>입력 칸 맨 앞에 글자를 넣는다</td><td class="tx">entry.insert(0, '하늘')</td></tr><tr><td class="tf">entry.delete(0, 'end')</td><td>입력 칸을 비운다</td><td class="tx">entry.delete(0, 'end')</td></tr><tr><td class="tf">위젯.config(속성=값)</td><td>이미 만든 위젯의 글자·색 등을 바꾼다</td><td class="tx">label.config(text='완료', fg='red')</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· command=greet()처럼 괄호를 붙이면 창을 만들 때 한 번 실행되고 버튼은 아무 일도 안 한다</p><p>· entry.get()은 항상 글자다. 계산하려면 int()·float()로 바꾼다</p></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>문법 자세히
+- command=함수: 버튼을 누르면 그 함수를 실행한다. 괄호를 붙이지 않는다 (예: tk.Button(root, command=greet))
+- entry.get(): 입력 칸에 적힌 글자를 문자열로 가져온다 (예: int(entry.get()))
+- entry.insert(0, 글자): 입력 칸 맨 앞에 글자를 넣는다 (예: entry.insert(0, &#x27;하늘&#x27;))
+- entry.delete(0, &#x27;end&#x27;): 입력 칸을 비운다 (예: entry.delete(0, &#x27;end&#x27;))
+- 위젯.config(속성=값): 이미 만든 위젯의 글자·색 등을 바꾼다 (예: label.config(text=&#x27;완료&#x27;, fg=&#x27;red&#x27;))
+
+자주 하는 실수:
+- command=greet()처럼 괄호를 붙이면 창을 만들 때 한 번 실행되고 버튼은 아무 일도 안 한다
+- entry.get()은 항상 글자다. 계산하려면 int()·float()로 바꾼다</aside>
+</section>

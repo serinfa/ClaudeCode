@@ -1,17 +1,13 @@
 <section id="a01-a6" class="alt" data-transition="fade">
-<p class="eyebrow">01차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">급식 메뉴 3개와 칼로리를 폭을 맞춘 표로 출력하라. (밥 300, 김치찌개 250, 계란말이 180)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">menu = [(<span class="st">'밥'</span>, <span class="nu">300</span>), (<span class="st">'김치찌개'</span>, <span class="nu">250</span>), (<span class="st">'계란말이'</span>, <span class="nu">180</span>)]<br><span class="kw">for</span> name, kcal <span class="kw">in</span> menu:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{name:<span class="st">&lt;6</span>}{kcal:<span class="st">&gt;5</span>}<span class="st"> kcal'</span>)<br><span class="bi">print</span>(<span class="st">f"</span>{<span class="st">'합계'</span>:<span class="st">&lt;6</span>}{<span class="bi">sum</span>(k <span class="kw">for</span> _, k <span class="kw">in</span> menu):<span class="st">&gt;5</span>}<span class="st"> kcal"</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">밥&#160;&#160;&#160;&#160;&#160;&#160;&#160;300 kcal<br>김치찌개&#160;&#160;&#160;&#160;250 kcal<br>계란말이&#160;&#160;&#160;&#160;180 kcal<br>합계&#160;&#160;&#160;&#160;&#160;&#160;730 kcal</p></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>[문제 6] 급식 메뉴 3개와 칼로리를 폭을 맞춘 표로 출력하라. (밥 300, 김치찌개 250, 계란말이 180)
+<p class="eyebrow">01차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">'  Hello Python World  '의 앞뒤 공백을 없애고 단어 리스트로 나눈 뒤 단어 개수를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">s = <span class="st">'&#160;&#160;Hello Python World&#160;&#160;'</span><br>words = s.strip().split()<br><span class="bi">print</span>(words, <span class="bi">len</span>(words))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">['Hello', 'Python', 'World'] 3</p></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>[문제 6] &#x27;  Hello Python World  &#x27;의 앞뒤 공백을 없애고 단어 리스트로 나눈 뒤 단어 개수를 출력하라.
 
 예시 답안:
-menu = [(&#x27;밥&#x27;, 300), (&#x27;김치찌개&#x27;, 250), (&#x27;계란말이&#x27;, 180)]
-for name, kcal in menu:
-    print(f&#x27;{name:&lt;6}{kcal:&gt;5} kcal&#x27;)
-print(f&quot;{&#x27;합계&#x27;:&lt;6}{sum(k for _, k in menu):&gt;5} kcal&quot;)
+s = &#x27;  Hello Python World  &#x27;
+words = s.strip().split()
+print(words, len(words))
 
 실행 결과:
-밥       300 kcal
-김치찌개    250 kcal
-계란말이    180 kcal
-합계      730 kcal</aside>
+[&#x27;Hello&#x27;, &#x27;Python&#x27;, &#x27;World&#x27;] 3</aside>
 </section>

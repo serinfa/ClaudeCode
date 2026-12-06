@@ -1,50 +1,39 @@
 <section id="a13-p2" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>‘구구단 퀴즈’를 make_question(), check(answer, correct), main() 세 함수로 분해해 구현하라. (seed 4, 3문제, 입력 예: 정답, 오답, 정답)</p><p class="pin">입력 예시: 8 / 1 / 18</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>문자열과 반복 횟수를 받아 꾸민 제목을 돌려주는 banner(text, ch='*', width=20)를 만들어라. (가운데 정렬)</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>리스트를 받아 원소마다 함수를 적용하는 my_map(f, xs)를 직접 만들고 len, str.upper에 적용하라.</p></div></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<p class="eyebrow">13차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>Person(name)을 상속한 Student(name, school)를 super().__init__으로 만들고 intro()가 ‘하늘, 한빛중학교’를 돌려주게 하라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>클래스 변수로 만들어진 Robot 수를 세어라. Robot을 3개 만든 뒤 Robot.count를 출력하라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>Product(name, price)에 __lt__를 만들어 가격 순으로 정렬한 상품 이름을 출력하라. (가방 25000, 연필 500, 공책 1200)</p></div></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
 <aside>[문제 4 예시 답안]
-import random
-random.seed(4)
-def make_question():
-    a, b = random.randint(2, 9), random.randint(2, 9)
-    return f&#x27;{a} × {b} = &#x27;, a * b
+class Person:
+    def __init__(self, name):
+        self.name = name
+class Student(Person):
+    def __init__(self, name, school):
+        super().__init__(name)
+        self.school = school
+    def intro(self):
+        return f&#x27;{self.name}, {self.school}&#x27;
 
-def check(answer, correct):
-    return answer == correct
-
-def main(n=3):
-    score = 0
-    for _ in range(n):
-        q, c = make_question()
-        if check(int(input(q)), c):
-            score += 1
-    print(f&#x27;{score}/{n}&#x27;)
-
-main()
-→ 결과: 5 × 6 = 8
-3 × 8 = 1
-9 × 4 = 18
-0/3
+print(Student(&#x27;하늘&#x27;, &#x27;한빛중학교&#x27;).intro())
+→ 결과: 하늘, 한빛중학교
 
 [문제 5 예시 답안]
-def banner(text, ch=&#x27;*&#x27;, width=20):
-    line = ch * width
-    return f&#x27;{line}\n{text:^{width}}\n{line}&#x27;
+class Robot:
+    count = 0
+    def __init__(self, name):
+        self.name = name
+        Robot.count += 1
 
-print(banner(&#x27;우리 반&#x27;))
-print(banner(&#x27;공지&#x27;, ch=&#x27;=&#x27;, width=10))
-→ 결과: ********************
-        우리 반        
-********************
-==========
-    공지    
-==========
+robots = [Robot(n) for n in [&#x27;R1&#x27;, &#x27;R2&#x27;, &#x27;R3&#x27;]]
+print(Robot.count)
+→ 결과: 3
 
 [문제 6 예시 답안]
-def my_map(f, xs):
-    return [f(x) for x in xs]
+class Product:
+    def __init__(self, name, price):
+        self.name, self.price = name, price
+    def __lt__(self, other):
+        return self.price &lt; other.price
 
-print(my_map(len, [&#x27;a&#x27;, &#x27;bcd&#x27;, &#x27;ef&#x27;]))
-print(my_map(str.upper, [&#x27;hi&#x27;, &#x27;py&#x27;]))
-→ 결과: [1, 3, 2]
-[&#x27;HI&#x27;, &#x27;PY&#x27;]</aside>
+items = [Product(&#x27;가방&#x27;, 25000), Product(&#x27;연필&#x27;, 500), Product(&#x27;공책&#x27;, 1200)]
+print([p.name for p in sorted(items)])
+→ 결과: [&#x27;연필&#x27;, &#x27;공책&#x27;, &#x27;가방&#x27;]</aside>
 </section>

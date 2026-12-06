@@ -1,0 +1,13 @@
+<section id="a15-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 개념 2 문법 자세히</p><h2>클래스로 앱 만들기</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">class 앱(…): def __init__(self, root):</td><td>창(root)을 받아 위젯을 만든다</td><td class="tx">app = CounterApp(root)</td></tr><tr><td class="tf">self.위젯 = tk.Label(…)</td><td>나중에 메서드에서 바꿀 위젯은 self에 저장한다</td><td class="tx">self.label.config(text='1')</td></tr><tr><td class="tf">command=self.메서드</td><td>버튼을 누르면 그 객체의 메서드가 실행된다 (괄호 없이)</td><td class="tx">command=self.up</td></tr><tr><td class="tf">font=('', 크기)</td><td>글꼴 이름을 비우면 기본 글꼴에 크기만 정한다</td><td class="tx">font=('', 28)</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· command=self.up()처럼 괄호를 붙이면 안 된다</p><p>· self를 빼고 label = …로 저장하면 다른 메서드에서 찾을 수 없다</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>문법 자세히
+- class 앱(…): def __init__(self, root):: 창(root)을 받아 위젯을 만든다 (예: app = CounterApp(root))
+- self.위젯 = tk.Label(…): 나중에 메서드에서 바꿀 위젯은 self에 저장한다 (예: self.label.config(text=&#x27;1&#x27;))
+- command=self.메서드: 버튼을 누르면 그 객체의 메서드가 실행된다 (괄호 없이) (예: command=self.up)
+- font=(&#x27;&#x27;, 크기): 글꼴 이름을 비우면 기본 글꼴에 크기만 정한다 (예: font=(&#x27;&#x27;, 28))
+
+자주 하는 실수:
+- command=self.up()처럼 괄호를 붙이면 안 된다
+- self를 빼고 label = …로 저장하면 다른 메서드에서 찾을 수 없다</aside>
+</section>

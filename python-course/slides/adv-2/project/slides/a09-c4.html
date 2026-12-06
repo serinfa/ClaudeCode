@@ -1,0 +1,10 @@
+<section id="a09-c4" class="" data-transition="fade">
+<p class="eyebrow">09차시 · 개념 4</p><h2>map · filter · any · all</h2><div class="cols"><ul class="pts"><li>map(함수, 자료): 모든 원소에 적용</li><li>filter(함수, 자료): 참인 원소만</li><li>any: 하나라도 참? / all: 모두 참?</li><li>컴프리헨션으로도 같은 일 가능 — 읽기 쉬운 쪽을 선택</li></ul><div class="side mini"><div class="codebox"><p class="code s28">nums = [<span class="nu">3</span>, <span class="nu">8</span>, <span class="nu">12</span>, <span class="nu">5</span>]<br><span class="bi">print</span>(<span class="bi">list</span>(<span class="bi">map</span>(<span class="kw">lambda</span> x: x * <span class="nu">10</span>, nums)))<br><span class="bi">print</span>(<span class="bi">list</span>(<span class="bi">filter</span>(<span class="kw">lambda</span> x: x % <span class="nu">2</span> == <span class="nu">0</span>, nums)))<br><span class="bi">print</span>(<span class="bi">any</span>(x &gt; <span class="nu">10</span> <span class="kw">for</span> x <span class="kw">in</span> nums), <span class="bi">all</span>(x &gt; <span class="nu">0</span> <span class="kw">for</span> x <span class="kw">in</span> nums))</p></div><div class="outbox"><p class="out">[30, 80, 120, 50]<br>[8, 12]<br>True True</p></div></div></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
+<aside>핵심: map(함수, 자료): 모든 원소에 적용 / filter(함수, 자료): 참인 원소만 / any: 하나라도 참? / all: 모두 참? / 컴프리헨션으로도 같은 일 가능 — 읽기 쉬운 쪽을 선택
+
+실행 결과:
+[30, 80, 120, 50]
+[8, 12]
+True True</aside>
+</section>

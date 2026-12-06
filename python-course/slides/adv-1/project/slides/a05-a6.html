@@ -1,12 +1,20 @@
 <section id="a05-a6" class="alt" data-transition="fade">
-<p class="eyebrow">05차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">9×9 곱셈표를 2차원 리스트로 만들고 7단(인덱스 6)의 행을 출력하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">table = [[r * c <span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">10</span>)] <span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">10</span>)]<br><span class="bi">print</span>(table[<span class="nu">6</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[7, 14, 21, 28, 35, 42, 49, 56, 63]</p></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
-<aside>[문제 6] 9×9 곱셈표를 2차원 리스트로 만들고 7단(인덱스 6)의 행을 출력하라.
+<p class="eyebrow">05차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">정수를 입력받아 숫자가 아니면 ‘다시 입력’ 후 재입력, 맞으면 짝/홀을 출력하라. (입력 예: 다섯, 5)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">while</span> <span class="kw">True</span>:<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;n = <span class="bi">int</span>(<span class="bi">input</span>(<span class="st">'정수: '</span>))<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ValueError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'다시 입력'</span>)<br><span class="bi">print</span>(<span class="st">'짝수'</span> <span class="kw">if</span> n % <span class="nu">2</span> == <span class="nu">0</span> <span class="kw">else</span> <span class="st">'홀수'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">정수: 다섯<br>다시 입력<br>정수: 5<br>홀수</p><p class="inp">입력 예시: 다섯 / 5</p></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
+<aside>[문제 6] 정수를 입력받아 숫자가 아니면 ‘다시 입력’ 후 재입력, 맞으면 짝/홀을 출력하라. (입력 예: 다섯, 5)
 
 예시 답안:
-table = [[r * c for c in range(1, 10)] for r in range(1, 10)]
-print(table[6])
+while True:
+    try:
+        n = int(input(&#x27;정수: &#x27;))
+        break
+    except ValueError:
+        print(&#x27;다시 입력&#x27;)
+print(&#x27;짝수&#x27; if n % 2 == 0 else &#x27;홀수&#x27;)
 
 실행 결과:
-[7, 14, 21, 28, 35, 42, 49, 56, 63]</aside>
+정수: 다섯
+다시 입력
+정수: 5
+홀수</aside>
 </section>

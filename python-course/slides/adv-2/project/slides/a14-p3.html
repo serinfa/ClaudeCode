@@ -1,31 +1,56 @@
 <section id="a14-p3" class="" data-transition="fade">
-<p class="eyebrow">14차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>리스트의 합을 재귀로 구하는 rsum(a)를 만들어라. (빈 리스트면 0)</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>global 없이 카운터를 늘리는 함수 inc(c)를 만들어 세 번 호출한 결과를 출력하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>최대공약수를 재귀 gcd(a, b)로 구현하라. (b가 0이면 a, 아니면 gcd(b, a % b))</p></div></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<p class="eyebrow">14차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>아이디·비밀번호(*로 가림) 입력 칸과 로그인 버튼을 만들고, python/1234면 ‘로그인 성공’, 아니면 ‘다시 입력하세요’를 보여라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>버튼을 누르면 운세 목록(‘대박’, ‘좋음’, ‘보통’, ‘조심’) 중 하나를 random.choice로 골라 크게 보여 주는 창을 만들어라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>0~100 슬라이더(Scale)를 움직이면 ‘점수: 85점 (B)’처럼 점수와 등급(90 A, 80 B, 70 C, 나머지 D)을 보여 주는 창을 만들어라.</p></div></div></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
 <aside>[문제 7 예시 답안]
-def rsum(a):
-    if not a:
-        return 0
-    return a[0] + rsum(a[1:])
+import tkinter as tk
 
-print(rsum([3, 5, 7, 9]))
-→ 결과: 24
+def login():
+    ok = uid.get() == &#x27;python&#x27; and pw.get() == &#x27;1234&#x27;
+    msg.config(text=&#x27;로그인 성공&#x27; if ok else &#x27;다시 입력하세요&#x27;)
+
+root = tk.Tk()
+root.title(&#x27;로그인&#x27;)
+uid, pw = tk.Entry(root), tk.Entry(root, show=&#x27;*&#x27;)
+tk.Label(root, text=&#x27;아이디&#x27;).grid(row=0, column=0)
+uid.grid(row=0, column=1, padx=5, pady=5)
+tk.Label(root, text=&#x27;비밀번호&#x27;).grid(row=1, column=0)
+pw.grid(row=1, column=1, padx=5)
+tk.Button(root, text=&#x27;로그인&#x27;, command=login).grid(row=2, column=1)
+msg = tk.Label(root, text=&#x27;&#x27;)
+msg.grid(row=3, column=0, columnspan=2, pady=5)
+root.mainloop()
+→ 결과: 
 
 [문제 8 예시 답안]
-def inc(c):
-    return c + 1
+import tkinter as tk
+import random
 
-count = 0
-for _ in range(3):
-    count = inc(count)
-print(count)
-→ 결과: 3
+def draw():
+    label.config(text=random.choice([&#x27;대박&#x27;, &#x27;좋음&#x27;, &#x27;보통&#x27;, &#x27;조심&#x27;]))
+
+root = tk.Tk()
+root.title(&#x27;오늘의 운세&#x27;)
+label = tk.Label(root, text=&#x27;?&#x27;, font=(&#x27;맑은 고딕&#x27;, 32))
+label.pack(padx=60, pady=10)
+tk.Button(root, text=&#x27;운세 뽑기&#x27;, command=draw).pack(pady=(0, 10))
+root.mainloop()
+→ 결과: 
 
 [문제 9 예시 답안]
-def gcd(a, b):
-    if b == 0:
-        return a
-    return gcd(b, a % b)
+import tkinter as tk
 
-print(gcd(84, 36), gcd(17, 5))
-→ 결과: 12 1</aside>
+def show(v):
+    s = int(v)
+    g = &#x27;A&#x27; if s &gt;= 90 else &#x27;B&#x27; if s &gt;= 80 else &#x27;C&#x27; if s &gt;= 70 else &#x27;D&#x27;
+    label.config(text=f&#x27;점수: {s}점 ({g})&#x27;)
+
+root = tk.Tk()
+root.title(&#x27;등급 보기&#x27;)
+label = tk.Label(root, text=&#x27;점수: 0점 (D)&#x27;, font=(&#x27;맑은 고딕&#x27;, 16))
+label.pack(pady=10)
+scale = tk.Scale(root, from_=0, to=100, orient=&#x27;horizontal&#x27;,
+                 length=250, command=show)
+scale.pack(padx=20, pady=(0, 10))
+root.mainloop()
+→ 결과: </aside>
 </section>

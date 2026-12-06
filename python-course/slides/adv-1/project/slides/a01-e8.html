@@ -1,11 +1,11 @@
 <section id="a01-e8" class="alt" data-transition="fade">
-<p class="eyebrow">01차시 · 예제 8</p><h2>에러 메시지 따라가기</h2><p class="desc">함수 안에서 난 에러는 호출한 줄부터 거꾸로 따라간다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> ratio(a, b):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> a / b<br>&#160;<br><span class="bi">print</span>(ratio(<span class="nu">6</span>, <span class="nu">3</span>))<br><span class="bi">print</span>(ratio(<span class="nu">1</span>, <span class="nu">0</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">2.0<br>ZeroDivisionError: division by zero</p></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>함수 안에서 난 에러는 호출한 줄부터 거꾸로 따라간다
+<p class="eyebrow">01차시 · 예제 8</p><h2>회문 판별 (공백·대소문자 무시)</h2><p class="desc">정리 → 뒤집기 → 비교</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">s = <span class="st">'Never odd or even'</span><br>clean = s.replace(<span class="st">' '</span>, <span class="st">''</span>).lower()<br><span class="bi">print</span>(clean)<br><span class="bi">print</span>(clean == clean[::-<span class="nu">1</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">neveroddoreven<br>True</p></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>정리 → 뒤집기 → 비교
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-2.0
-ZeroDivisionError: division by zero</aside>
+neveroddoreven
+True</aside>
 </section>

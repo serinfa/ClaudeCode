@@ -1,0 +1,16 @@
+<section id="a05-p4" class="" data-transition="fade">
+<p class="eyebrow">05차시 · 문제 풀이 (4/4)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">10</p><div class="ptxt"><p>['3', 'x', '0', '5']의 각 값으로 12를 나누되 ValueError·ZeroDivisionError를 각각 안내하라.</p></div></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
+<aside>[문제 10 예시 답안]
+for t in [&#x27;3&#x27;, &#x27;x&#x27;, &#x27;0&#x27;, &#x27;5&#x27;]:
+    try:
+        print(12 / int(t))
+    except ValueError:
+        print(t, &#x27;숫자 아님&#x27;)
+    except ZeroDivisionError:
+        print(&#x27;0으로 나눌 수 없음&#x27;)
+→ 결과: 4.0
+x 숫자 아님
+0으로 나눌 수 없음
+2.4</aside>
+</section>

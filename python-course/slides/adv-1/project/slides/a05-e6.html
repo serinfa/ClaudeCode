@@ -1,15 +1,15 @@
 <section id="a05-e6" class="alt" data-transition="fade">
-<p class="eyebrow">05차시 · 예제 6</p><h2>빙고판 만들기</h2><p class="desc">2차원 컴프리헨션으로 5×5 판을 만들고 대각선을 꺼낸다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">board = [[r * <span class="nu">5</span> + c + <span class="nu">1</span> <span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">5</span>)] <span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">5</span>)]<br><span class="kw">for</span> row <span class="kw">in</span> board:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">' '</span>.join(<span class="st">f'</span>{x:<span class="st">2</span>}<span class="st">'</span> <span class="kw">for</span> x <span class="kw">in</span> row))<br><span class="bi">print</span>(<span class="st">'대각선:'</span>, [board[i][i] <span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">5</span>)])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">&#160;1&#160;&#160;2&#160;&#160;3&#160;&#160;4&#160;&#160;5<br>&#160;6&#160;&#160;7&#160;&#160;8&#160;&#160;9 10<br>11 12 13 14 15<br>16 17 18 19 20<br>21 22 23 24 25<br>대각선: [1, 7, 13, 19, 25]</p></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
-<aside>2차원 컴프리헨션으로 5×5 판을 만들고 대각선을 꺼낸다
+<p class="eyebrow">05차시 · 예제 6</p><h2>올바른 점수가 들어올 때까지</h2><p class="desc">예시 입력: 백점, 120, 85</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">while</span> <span class="kw">True</span>:<br>&#160;&#160;&#160;&#160;text = <span class="bi">input</span>(<span class="st">'점수(0~100): '</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;score = <span class="bi">int</span>(text)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ValueError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'숫자로 입력하세요'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">continue</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="nu">0</span> &lt;= score &lt;= <span class="nu">100</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'0~100 사이로 입력하세요'</span>)<br><span class="bi">print</span>(<span class="st">'입력 완료:'</span>, score)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">점수(0~100): 백점<br>숫자로 입력하세요<br>점수(0~100): 120<br>0~100 사이로 입력하세요<br>점수(0~100): 85<br>입력 완료: 85</p><p class="inp">입력 예시: 백점 / 120 / 85</p></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
+<aside>예시 입력: 백점, 120, 85
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
- 1  2  3  4  5
- 6  7  8  9 10
-11 12 13 14 15
-16 17 18 19 20
-21 22 23 24 25
-대각선: [1, 7, 13, 19, 25]</aside>
+점수(0~100): 백점
+숫자로 입력하세요
+점수(0~100): 120
+0~100 사이로 입력하세요
+점수(0~100): 85
+입력 완료: 85</aside>
 </section>

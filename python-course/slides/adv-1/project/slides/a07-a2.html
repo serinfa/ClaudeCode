@@ -1,20 +1,17 @@
 <section id="a07-a2" class="alt" data-transition="fade">
-<p class="eyebrow">07차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">아래 코드의 버그를 찾아 고쳐라: if s &gt;= 70: C / elif s &gt;= 80: B / elif s &gt;= 90: A</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> grade(s):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> s &gt;= <span class="nu">90</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'A'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> s &gt;= <span class="nu">80</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'B'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> s &gt;= <span class="nu">70</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'C'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'F'</span><br>&#160;<br><span class="bi">print</span>([grade(s) <span class="kw">for</span> s <span class="kw">in</span> [<span class="nu">95</span>, <span class="nu">85</span>, <span class="nu">75</span>, <span class="nu">65</span>]])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">['A', 'B', 'C', 'F']</p></div></div>
-<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
-<aside>[문제 2] 아래 코드의 버그를 찾아 고쳐라: if s &gt;= 70: C / elif s &gt;= 80: B / elif s &gt;= 90: A
+<p class="eyebrow">07차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">for-else를 사용해 명단에 ‘별’이 있으면 ‘출석’, 없으면 ‘결석’을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">roster = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'달'</span>]<br><span class="kw">for</span> n <span class="kw">in</span> roster:<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="st">'별'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'출석'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br><span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'결석'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">결석</p></div></div>
+<p class="foot">심화 07차시 · break · continue와 기초 알고리즘</p>
+<aside>[문제 2] for-else를 사용해 명단에 ‘별’이 있으면 ‘출석’, 없으면 ‘결석’을 출력하라.
 
 예시 답안:
-def grade(s):
-    if s &gt;= 90:
-        return &#x27;A&#x27;
-    elif s &gt;= 80:
-        return &#x27;B&#x27;
-    elif s &gt;= 70:
-        return &#x27;C&#x27;
-    return &#x27;F&#x27;
-
-print([grade(s) for s in [95, 85, 75, 65]])
+roster = [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;달&#x27;]
+for n in roster:
+    if n == &#x27;별&#x27;:
+        print(&#x27;출석&#x27;)
+        break
+else:
+    print(&#x27;결석&#x27;)
 
 실행 결과:
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;F&#x27;]</aside>
+결석</aside>
 </section>

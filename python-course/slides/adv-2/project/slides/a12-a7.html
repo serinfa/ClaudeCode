@@ -1,14 +1,20 @@
 <section id="a12-a7" class="alt" data-transition="fade">
-<p class="eyebrow">12차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">단어 리스트 ['b', 'Ab', 'aa', 'C']를 대소문자 무시, 길이 순으로 각각 정렬하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">w = [<span class="st">'b'</span>, <span class="st">'Ab'</span>, <span class="st">'aa'</span>, <span class="st">'C'</span>]<br><span class="bi">print</span>(<span class="bi">sorted</span>(w, key=<span class="bi">str</span>.lower))<br><span class="bi">print</span>(<span class="bi">sorted</span>(w, key=<span class="bi">len</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">['aa', 'Ab', 'b', 'C']<br>['b', 'C', 'Ab', 'aa']</p></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>[문제 7] 단어 리스트 [&#x27;b&#x27;, &#x27;Ab&#x27;, &#x27;aa&#x27;, &#x27;C&#x27;]를 대소문자 무시, 길이 순으로 각각 정렬하라.
+<p class="eyebrow">12차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">섭씨 온도 c를 속성으로 가진 Temp 클래스에 to_f()(화씨 = 섭씨 × 9/5 + 32)를 만들고 0, 36.5, 100도를 변환하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">class</span> Temp:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, c):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.c = c<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> to_f(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> self.c * <span class="nu">9</span> / <span class="nu">5</span> + <span class="nu">32</span><br>&#160;<br><span class="kw">for</span> c <span class="kw">in</span> [<span class="nu">0</span>, <span class="nu">36.5</span>, <span class="nu">100</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(c, <span class="st">'→'</span>, Temp(c).to_f())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">0 → 32.0<br>36.5 → 97.7<br>100 → 212.0</p></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>[문제 7] 섭씨 온도 c를 속성으로 가진 Temp 클래스에 to_f()(화씨 = 섭씨 × 9/5 + 32)를 만들고 0, 36.5, 100도를 변환하라.
 
 예시 답안:
-w = [&#x27;b&#x27;, &#x27;Ab&#x27;, &#x27;aa&#x27;, &#x27;C&#x27;]
-print(sorted(w, key=str.lower))
-print(sorted(w, key=len))
+class Temp:
+    def __init__(self, c):
+        self.c = c
+    def to_f(self):
+        return self.c * 9 / 5 + 32
+
+for c in [0, 36.5, 100]:
+    print(c, &#x27;→&#x27;, Temp(c).to_f())
 
 실행 결과:
-[&#x27;aa&#x27;, &#x27;Ab&#x27;, &#x27;b&#x27;, &#x27;C&#x27;]
-[&#x27;b&#x27;, &#x27;C&#x27;, &#x27;Ab&#x27;, &#x27;aa&#x27;]</aside>
+0 → 32.0
+36.5 → 97.7
+100 → 212.0</aside>
 </section>

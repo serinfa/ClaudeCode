@@ -1,15 +1,10 @@
 <section id="a10-e1-x1" class="" data-transition="fade">
-<p class="eyebrow">10차시 · 예제 1 코드 풀이 (1/2)</p><h2>이분 탐색 업다운</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">&lt;=</td><td>비교 기호</td><td>‘왼쪽이 작거나 같니?’ (이하)</td></tr><tr><td style="color:var(--accent)">+</td><td>계산 기호</td><td>더하기. 글자끼리는 이어 붙이기: '파이' + '썬' → '파이썬'</td></tr><tr><td style="color:var(--accent)">//</td><td>계산 기호</td><td>나눗셈의 몫. 19 // 5 → 3</td></tr><tr><td style="color:var(--accent)">elif</td><td>약속된 말</td><td>‘아니면 혹시 ~라면’. 앞 조건이 틀렸을 때 다음 조건을 검사한다</td></tr><tr><td style="color:var(--accent)">else</td><td>약속된 말</td><td>‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다</td></tr><tr><td style="color:var(--accent)">-</td><td>계산 기호</td><td>빼기 (수 앞에 붙으면 음수: -7)</td></tr><tr><td style="color:var(--accent)">f-문자열</td><td>글자 끼우기</td><td>f'…{상자}…' → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지</td></tr><tr><td style="color:var(--accent)">secret</td><td>변수(상자)</td><td>숨긴 정답 · 처음에 넣은 값: 73 (정수)</td></tr><tr><td style="color:var(--accent)">lo</td><td>변수(상자)</td><td>탐색 범위의 아래 끝 · (1, 100, 0)의 값을 나눠 담음 → 실행이 끝나면 72 (정수)</td></tr><tr><td style="color:var(--accent)">hi</td><td>변수(상자)</td><td>탐색 범위의 위 끝 · (1, 100, 0)의 값을 나눠 담음 → 실행이 끝나면 74 (정수)</td></tr></table>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
+<p class="eyebrow">10차시 · 예제 1 코드 풀이</p><h2>방학까지 D-day와 요일</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">timedelta()</td><td>날짜 도구</td><td>timedelta(days=7) → ‘7일’이라는 기간. 날짜에 더하거나 뺀다</td></tr><tr><td style="color:var(--accent)">+</td><td>계산 기호</td><td>더하기. 글자끼리는 이어 붙이기: '파이' + '썬' → '파이썬'</td></tr><tr><td style="color:var(--accent)">start</td><td>변수(상자)</td><td>시작 날짜 · 처음에 넣은 값: date(2026, 12, 6) → 실행이 끝나면 datetime.date(2026, 1… (날짜 date)</td></tr><tr><td style="color:var(--accent)">vacation</td><td>변수(상자)</td><td>방학식 날짜 · 처음에 넣은 값: date(2027, 1, 8) → 실행이 끝나면 datetime.date(2027, 1… (날짜 date)</td></tr><tr><td style="color:var(--accent)">days</td><td>변수(상자)</td><td>처음에 넣은 값: '월화수목금토일' (글자)</td></tr></table>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
 <aside>코드 풀이
-- &lt;= (비교 기호): ‘왼쪽이 작거나 같니?’ (이하)
+- timedelta() (날짜 도구): timedelta(days=7) → ‘7일’이라는 기간. 날짜에 더하거나 뺀다
 - + (계산 기호): 더하기. 글자끼리는 이어 붙이기: &#x27;파이&#x27; + &#x27;썬&#x27; → &#x27;파이썬&#x27;
-- // (계산 기호): 나눗셈의 몫. 19 // 5 → 3
-- elif (약속된 말): ‘아니면 혹시 ~라면’. 앞 조건이 틀렸을 때 다음 조건을 검사한다
-- else (약속된 말): ‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다
-- - (계산 기호): 빼기 (수 앞에 붙으면 음수: -7)
-- f-문자열 (글자 끼우기): f&#x27;…{상자}…&#x27; → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지
-- secret (변수(상자)): 숨긴 정답 · 처음에 넣은 값: 73 (정수)
-- lo (변수(상자)): 탐색 범위의 아래 끝 · (1, 100, 0)의 값을 나눠 담음 → 실행이 끝나면 72 (정수)
-- hi (변수(상자)): 탐색 범위의 위 끝 · (1, 100, 0)의 값을 나눠 담음 → 실행이 끝나면 74 (정수)</aside>
+- start (변수(상자)): 시작 날짜 · 처음에 넣은 값: date(2026, 12, 6) → 실행이 끝나면 datetime.date(2026, 1… (날짜 date)
+- vacation (변수(상자)): 방학식 날짜 · 처음에 넣은 값: date(2027, 1, 8) → 실행이 끝나면 datetime.date(2027, 1… (날짜 date)
+- days (변수(상자)): 처음에 넣은 값: &#x27;월화수목금토일&#x27; (글자)</aside>
 </section>

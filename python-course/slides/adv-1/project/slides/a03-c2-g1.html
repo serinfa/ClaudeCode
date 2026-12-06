@@ -1,14 +1,14 @@
 <section id="a03-c2-g1" class="" data-transition="fade">
-<p class="eyebrow">03차시 · 개념 2 문법 자세히</p><h2>2진법과 컴퓨터</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">bin(n) / oct(n) / hex(n)</td><td>10진수를 2·8·16진수 문자열로 바꾼다. 앞에 0b, 0o, 0x가 붙는다</td><td class="tx">bin(13), hex(255) → '0b1101', '0xff'</td></tr><tr><td class="tf">int(문자열, 진법)</td><td>n진법 문자열을 10진수로 바꾼다</td><td class="tx">int('1101', 2), int('ff', 16) → 13, 255</td></tr><tr><td class="tf">bin(n)[2:]</td><td>앞의 '0b'를 잘라 숫자만 남긴다</td><td class="tx">bin(13)[2:] → '1101'</td></tr><tr><td class="tf">자릿값</td><td>2진수는 오른쪽부터 1, 2, 4, 8 … 자리</td><td class="tx">1*8 + 1*4 + 0*2 + 1*1 → 13</td></tr><tr><td class="tf">0b1101 (리터럴)</td><td>코드에 2진수로 바로 적은 정수</td><td class="tx">0b1101 + 1 → 14</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· int('1101')은 천백일. 2진수로 읽으려면 int('1101', 2)</p><p>· bin()의 결과는 숫자가 아니라 문자열이다</p></div>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
+<p class="eyebrow">03차시 · 개념 2 문법 자세히</p><h2>2차원 리스트</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">[[…], […]]</td><td>리스트 안의 리스트 = 표</td><td class="tx">len([[1, 2, 3], [4, 5, 6]]) → 2</td></tr><tr><td class="tf">t[행][열]</td><td>행 번호 먼저, 그다음 열 번호</td><td class="tx">[[1, 2, 3], [4, 5, 6]][1][2] → 6</td></tr><tr><td class="tf">for row in t:</td><td>한 행씩 꺼낸다 (row는 리스트)</td><td class="tx">for row in seats: print(row)</td></tr><tr><td class="tf">len(t) / len(t[0])</td><td>행 수 / 열 수</td><td class="tx">len([[1, 2, 3], [4, 5, 6]][0]) → 3</td></tr><tr><td class="tf">[[0] * 3 for _ in range(2)]</td><td>행마다 새 리스트를 만든다</td><td class="tx">[[0] * 3 for _ in range(2)] → [[0, 0, 0], [0, 0, 0]]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· [[0] * 3] * 3은 같은 행을 세 번 가리킨다: 한 칸을 바꾸면 세 행이 다 바뀐다</p><p>· t[2][1]과 t[1][2]는 다른 칸</p></div>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
 <aside>문법 자세히
-- bin(n) / oct(n) / hex(n): 10진수를 2·8·16진수 문자열로 바꾼다. 앞에 0b, 0o, 0x가 붙는다 (예: bin(13), hex(255) → &#x27;0b1101&#x27;, &#x27;0xff&#x27;)
-- int(문자열, 진법): n진법 문자열을 10진수로 바꾼다 (예: int(&#x27;1101&#x27;, 2), int(&#x27;ff&#x27;, 16) → 13, 255)
-- bin(n)[2:]: 앞의 &#x27;0b&#x27;를 잘라 숫자만 남긴다 (예: bin(13)[2:] → &#x27;1101&#x27;)
-- 자릿값: 2진수는 오른쪽부터 1, 2, 4, 8 … 자리 (예: 1*8 + 1*4 + 0*2 + 1*1 → 13)
-- 0b1101 (리터럴): 코드에 2진수로 바로 적은 정수 (예: 0b1101 + 1 → 14)
+- [[…], […]]: 리스트 안의 리스트 = 표 (예: len([[1, 2, 3], [4, 5, 6]]) → 2)
+- t[행][열]: 행 번호 먼저, 그다음 열 번호 (예: [[1, 2, 3], [4, 5, 6]][1][2] → 6)
+- for row in t:: 한 행씩 꺼낸다 (row는 리스트) (예: for row in seats: print(row))
+- len(t) / len(t[0]): 행 수 / 열 수 (예: len([[1, 2, 3], [4, 5, 6]][0]) → 3)
+- [[0] * 3 for _ in range(2)]: 행마다 새 리스트를 만든다 (예: [[0] * 3 for _ in range(2)] → [[0, 0, 0], [0, 0, 0]])
 
 자주 하는 실수:
-- int(&#x27;1101&#x27;)은 천백일. 2진수로 읽으려면 int(&#x27;1101&#x27;, 2)
-- bin()의 결과는 숫자가 아니라 문자열이다</aside>
+- [[0] * 3] * 3은 같은 행을 세 번 가리킨다: 한 칸을 바꾸면 세 행이 다 바뀐다
+- t[2][1]과 t[1][2]는 다른 칸</aside>
 </section>

@@ -1,17 +1,18 @@
 <section id="a16-a4" class="alt" data-transition="fade">
-<p class="eyebrow">16차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">[주제 D] 사회: 지역별 인구 딕셔너리(가상)로 인구가 많은 순 정렬과 전체 대비 비율(%)을 출력하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">pop = {<span class="st">'가동'</span>: <span class="nu">32000</span>, <span class="st">'나동'</span>: <span class="nu">18500</span>, <span class="st">'다동'</span>: <span class="nu">41200</span>, <span class="st">'라동'</span>: <span class="nu">9800</span>}<br>total = <span class="bi">sum</span>(pop.values())<br><span class="kw">for</span> name, p <span class="kw">in</span> <span class="bi">sorted</span>(pop.items(), key=<span class="kw">lambda</span> x: -x[<span class="nu">1</span>]):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{name}<span class="st"> </span>{p:<span class="st">&gt;7,</span>}<span class="st">명 </span>{p / total * <span class="nu">100</span>:<span class="st">5.1f</span>}<span class="st">%'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">다동&#160;&#160;41,200명&#160;&#160;40.6%<br>가동&#160;&#160;32,000명&#160;&#160;31.5%<br>나동&#160;&#160;18,500명&#160;&#160;18.2%<br>라동&#160;&#160;&#160;9,800명&#160;&#160;&#160;9.7%</p></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
-<aside>[문제 4] [주제 D] 사회: 지역별 인구 딕셔너리(가상)로 인구가 많은 순 정렬과 전체 대비 비율(%)을 출력하라.
+<p class="eyebrow">16차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">[주제 F] 과학: 물체의 무게(kg)를 받아 달에서의 무게(지구의 1/6)를 소수 첫째 자리로 돌려주는 함수를 만들고 잘못된 값은 안내하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> moon_weight(kg):<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;kg = <span class="bi">float</span>(kg)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ValueError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'숫자를 입력하세요'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">round</span>(kg / <span class="nu">6</span>, <span class="nu">1</span>)<br>&#160;<br><span class="bi">print</span>(moon_weight(<span class="st">'60'</span>), moon_weight(<span class="st">'육십'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">10.0 숫자를 입력하세요</p></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트: 나만의 앱 만들기와 발표</p>
+<aside>[문제 4] [주제 F] 과학: 물체의 무게(kg)를 받아 달에서의 무게(지구의 1/6)를 소수 첫째 자리로 돌려주는 함수를 만들고 잘못된 값은 안내하라.
 
 예시 답안:
-pop = {&#x27;가동&#x27;: 32000, &#x27;나동&#x27;: 18500, &#x27;다동&#x27;: 41200, &#x27;라동&#x27;: 9800}
-total = sum(pop.values())
-for name, p in sorted(pop.items(), key=lambda x: -x[1]):
-    print(f&#x27;{name} {p:&gt;7,}명 {p / total * 100:5.1f}%&#x27;)
+def moon_weight(kg):
+    try:
+        kg = float(kg)
+    except ValueError:
+        return &#x27;숫자를 입력하세요&#x27;
+    return round(kg / 6, 1)
+
+print(moon_weight(&#x27;60&#x27;), moon_weight(&#x27;육십&#x27;))
 
 실행 결과:
-다동  41,200명  40.6%
-가동  32,000명  31.5%
-나동  18,500명  18.2%
-라동   9,800명   9.7%</aside>
+10.0 숫자를 입력하세요</aside>
 </section>

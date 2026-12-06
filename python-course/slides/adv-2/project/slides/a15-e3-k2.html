@@ -1,0 +1,7 @@
+<section id="a15-e3-k2" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 3 · 코드 2/2</p><h2>할 일 목록 앱</h2><div class="codebox"><p class="code s26">root = tk.Tk()<br>root.title(<span class="st">'할 일 목록'</span>)<br>entry = tk.Entry(root, width=<span class="nu">22</span>)<br>entry.grid(row=<span class="nu">0</span>, column=<span class="nu">0</span>, padx=<span class="nu">5</span>, pady=<span class="nu">5</span>)<br>tk.Button(root, text=<span class="st">'추가'</span>, command=add).grid(row=<span class="nu">0</span>, column=<span class="nu">1</span>, padx=<span class="nu">5</span>)<br>box = tk.Listbox(root, width=<span class="nu">30</span>, height=<span class="nu">6</span>)<br>box.grid(row=<span class="nu">1</span>, column=<span class="nu">0</span>, columnspan=<span class="nu">2</span>, padx=<span class="nu">5</span>)<br>del_btn = tk.Button(root, text=<span class="st">'고른 항목 지우기'</span>, command=remove)<br>del_btn.grid(row=<span class="nu">2</span>, column=<span class="nu">0</span>, columnspan=<span class="nu">2</span>, pady=<span class="nu">5</span>)<br>root.mainloop()</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>Entry로 추가하고, Listbox에서 고른 항목을 지운다
+
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
+</section>

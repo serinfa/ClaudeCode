@@ -1,10 +1,10 @@
 <section id="a06-e7" class="" data-transition="fade">
-<p class="eyebrow">06차시 · 예제 7</p><h2>단어 첫 글자로 묶기</h2><p class="desc">setdefault로 키마다 리스트를 만들어 모은다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">words = [<span class="st">'apple'</span>, <span class="st">'avocado'</span>, <span class="st">'banana'</span>, <span class="st">'blueberry'</span>, <span class="st">'cherry'</span>]<br>groups = {}<br><span class="kw">for</span> w <span class="kw">in</span> words:<br>&#160;&#160;&#160;&#160;groups.setdefault(w[<span class="nu">0</span>], []).append(w)<br><span class="bi">print</span>(groups)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">{'a': ['apple', 'avocado'], 'b': ['banana', 'blueberry'], 'c': ['cherry']}</p></div></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
-<aside>setdefault로 키마다 리스트를 만들어 모은다
+<p class="eyebrow">06차시 · 예제 7</p><h2>종이 접기 두께</h2><p class="desc">0.1mm 종이를 몇 번 접으면 1m를 넘을까?</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">thick, n = <span class="nu">0.1</span>, <span class="nu">0</span><br><span class="kw">while</span> thick &lt; <span class="nu">1000</span>:<br>&#160;&#160;&#160;&#160;thick *= <span class="nu">2</span><br>&#160;&#160;&#160;&#160;n += <span class="nu">1</span><br><span class="bi">print</span>(<span class="st">f'</span>{n}<span class="st">번 접으면 </span>{thick / <span class="nu">10</span>:<span class="st">.1f</span>}<span class="st">cm'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">14번 접으면 163.8cm</p></div></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
+<aside>0.1mm 종이를 몇 번 접으면 1m를 넘을까?
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-{&#x27;a&#x27;: [&#x27;apple&#x27;, &#x27;avocado&#x27;], &#x27;b&#x27;: [&#x27;banana&#x27;, &#x27;blueberry&#x27;], &#x27;c&#x27;: [&#x27;cherry&#x27;]}</aside>
+14번 접으면 163.8cm</aside>
 </section>

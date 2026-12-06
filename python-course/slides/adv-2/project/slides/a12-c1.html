@@ -1,11 +1,9 @@
 <section id="a12-c1" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 개념 1</p><h2>key와 lambda</h2><div class="cols"><ul class="pts"><li>lambda x: 식 → 이름 없는 한 줄 함수</li><li>sorted(자료, key=lambda x: x[1]) : 두 번째 값 기준 정렬</li><li>max(dict, key=dict.get) : 값이 가장 큰 Key</li><li>len, str.lower 같은 함수도 key로 쓸 수 있다</li></ul><div class="side mini"><div class="codebox"><p class="code s28">words = [<span class="st">'banana'</span>, <span class="st">'Kiwi'</span>, <span class="st">'apple'</span>, <span class="st">'fig'</span>]<br><span class="bi">print</span>(<span class="bi">sorted</span>(words))<br><span class="bi">print</span>(<span class="bi">sorted</span>(words, key=<span class="bi">str</span>.lower))<br><span class="bi">print</span>(<span class="bi">sorted</span>(words, key=<span class="bi">len</span>))<br><span class="bi">print</span>(<span class="bi">max</span>(words, key=<span class="bi">len</span>))</p></div><div class="outbox"><p class="out">['Kiwi', 'apple', 'banana', 'fig']<br>['apple', 'banana', 'fig', 'Kiwi']<br>['fig', 'Kiwi', 'apple', 'banana']<br>banana</p></div></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>핵심: lambda x: 식 → 이름 없는 한 줄 함수 / sorted(자료, key=lambda x: x[1]) : 두 번째 값 기준 정렬 / max(dict, key=dict.get) : 값이 가장 큰 Key / len, str.lower 같은 함수도 key로 쓸 수 있다
+<p class="eyebrow">12차시 · 개념 1</p><h2>클래스와 객체</h2><div class="cols"><ul class="pts"><li>클래스 = 설계도(붕어빵 틀), 객체 = 설계도로 만든 실제 물건(붕어빵)</li><li>class 이름: 으로 만든다. 이름은 대문자로 시작하는 것이 관례</li><li>객체 = 클래스이름() 으로 찍어 낸다</li><li>객체마다 자기 값(속성)을 따로 가진다</li></ul><div class="side mini"><div class="codebox"><p class="code s26"><span class="kw">class</span> Dog:<br>&#160;&#160;&#160;&#160;<span class="kw">pass</span><br>&#160;<br>a = Dog()<br>b = Dog()<br>a.name = <span class="st">'바둑이'</span><br>b.name = <span class="st">'초코'</span><br><span class="bi">print</span>(a.name, b.name)<br><span class="bi">print</span>(<span class="bi">type</span>(a).__name__, <span class="bi">isinstance</span>(b, Dog))</p></div><div class="outbox"><p class="out">바둑이 초코<br>Dog True</p></div></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>핵심: 클래스 = 설계도(붕어빵 틀), 객체 = 설계도로 만든 실제 물건(붕어빵) / class 이름: 으로 만든다. 이름은 대문자로 시작하는 것이 관례 / 객체 = 클래스이름() 으로 찍어 낸다 / 객체마다 자기 값(속성)을 따로 가진다
 
 실행 결과:
-[&#x27;Kiwi&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;fig&#x27;]
-[&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;fig&#x27;, &#x27;Kiwi&#x27;]
-[&#x27;fig&#x27;, &#x27;Kiwi&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27;]
-banana</aside>
+바둑이 초코
+Dog True</aside>
 </section>

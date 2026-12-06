@@ -1,11 +1,12 @@
 <section id="a05-e4" class="alt" data-transition="fade">
-<p class="eyebrow">05차시 · 예제 4</p><h2>좌석 자리 바꾸기</h2><p class="desc">shuffle 후 2차원으로 재배치</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> random<br>random.seed(<span class="nu">5</span>)<br>kids = [<span class="st">'가'</span>, <span class="st">'나'</span>, <span class="st">'다'</span>, <span class="st">'라'</span>, <span class="st">'마'</span>, <span class="st">'바'</span>]<br>random.shuffle(kids)<br>seats = [kids[i:i + <span class="nu">3</span>] <span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">0</span>, <span class="nu">6</span>, <span class="nu">3</span>)]<br><span class="kw">for</span> row <span class="kw">in</span> seats:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(row)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">['나', '가', '라']<br>['바', '다', '마']</p></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
-<aside>shuffle 후 2차원으로 재배치
+<p class="eyebrow">05차시 · 예제 4</p><h2>BMI 판정표</h2><p class="desc">경계값을 포함한 여러 자료로 if-elif를 검사한다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">for</span> h, w <span class="kw">in</span> [(<span class="nu">150</span>, <span class="nu">40</span>), (<span class="nu">160</span>, <span class="nu">70</span>), (<span class="nu">170</span>, <span class="nu">60</span>)]:<br>&#160;&#160;&#160;&#160;bmi = w / (h / <span class="nu">100</span>) ** <span class="nu">2</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> bmi &lt; <span class="nu">18.5</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;state = <span class="st">'저체중'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> bmi &lt; <span class="nu">23</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;state = <span class="st">'정상'</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;state = <span class="st">'과체중'</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{h}<span class="st">cm </span>{w}<span class="st">kg → BMI </span>{bmi:<span class="st">.1f</span>}<span class="st"> </span>{state}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">150cm 40kg → BMI 17.8 저체중<br>160cm 70kg → BMI 27.3 과체중<br>170cm 60kg → BMI 20.8 정상</p></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
+<aside>경계값을 포함한 여러 자료로 if-elif를 검사한다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-[&#x27;나&#x27;, &#x27;가&#x27;, &#x27;라&#x27;]
-[&#x27;바&#x27;, &#x27;다&#x27;, &#x27;마&#x27;]</aside>
+150cm 40kg → BMI 17.8 저체중
+160cm 70kg → BMI 27.3 과체중
+170cm 60kg → BMI 20.8 정상</aside>
 </section>

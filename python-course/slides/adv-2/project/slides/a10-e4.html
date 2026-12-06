@@ -1,10 +1,12 @@
 <section id="a10-e4" class="alt" data-transition="fade">
-<p class="eyebrow">10차시 · 예제 4</p><h2>자릿수 뒤집기</h2><p class="desc">% 와 // 로 숫자를 거꾸로</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">n = <span class="nu">12345</span><br>rev = <span class="nu">0</span><br><span class="kw">while</span> n &gt; <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;rev = rev * <span class="nu">10</span> + n % <span class="nu">10</span><br>&#160;&#160;&#160;&#160;n //= <span class="nu">10</span><br><span class="bi">print</span>(rev)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">54321</p></div></div>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
-<aside>% 와 // 로 숫자를 거꾸로
+<p class="eyebrow">10차시 · 예제 4</p><h2>단어 빈도 순위</h2><p class="desc">Counter와 most_common으로 많이 나온 단어 3개</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">from</span> collections <span class="kw">import</span> Counter<br>text = <span class="st">'나는 학교에 간다 나는 책을 읽는다 나는 즐겁다 학교에'</span><br>c = Counter(text.split())<br><span class="kw">for</span> rank, (word, n) <span class="kw">in</span> <span class="bi">enumerate</span>(c.most_common(<span class="nu">3</span>), <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(rank, word, n)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1 나는 3<br>2 학교에 2<br>3 간다 1</p></div></div>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
+<aside>Counter와 most_common으로 많이 나온 단어 3개
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-54321</aside>
+1 나는 3
+2 학교에 2
+3 간다 1</aside>
 </section>

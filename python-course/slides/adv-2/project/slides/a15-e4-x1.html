@@ -1,15 +1,15 @@
 <section id="a15-e4-x1" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 예제 4 코드 풀이 (1/2)</p><h2>균형 모둠 편성</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">divmod()</td><td>명령어</td><td>‘몫과 나머지를 한 번에’. divmod(19, 5) → (3, 4)</td></tr><tr><td style="color:var(--accent)">.append()</td><td>리스트 명령</td><td>‘맨 뒤에 하나 추가해 줘’. 책장 끝에 책 한 권을 더 꽂는 것</td></tr><tr><td style="color:var(--accent)">sum()</td><td>명령어</td><td>‘모두 더해 줘’. sum([1, 2, 3]) → 6</td></tr><tr><td style="color:var(--accent)">len()</td><td>명령어</td><td>‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len('abc') → 3</td></tr><tr><td style="color:var(--accent)">kids</td><td>변수(상자)</td><td>학생 목록 · 처음에 넣은 값: {'가': 95, '나': 88… → 실행이 끝나면 {'가': 95, '나': 88, '다… (사전)</td></tr><tr><td style="color:var(--accent)">ranked</td><td>변수(상자)</td><td>점수순 이름 · 처음에 넣은 값: sorted(kids, key=… → 실행이 끝나면 ['가', '나', '다', '라', … (리스트)</td></tr><tr><td style="color:var(--accent)">groups</td><td>변수(상자)</td><td>모둠 · 처음에 넣은 값: {1: [], 2: [], 3:… → 실행이 끝나면 {1: ['가', '바'], 2: ['… (사전)</td></tr><tr><td style="color:var(--accent)">i</td><td>반복 상자</td><td>반복 번호(인덱스) · enumerate(ranked)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">name</td><td>반복 상자</td><td>이름 · enumerate(ranked)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">r</td><td>변수(상자)</td><td>divmod(i, 3)의 값을 나눠 담음 → 실행이 끝나면 1 (정수)</td></tr></table>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<p class="eyebrow">15차시 · 예제 4 코드 풀이 (1/2)</p><h2>가위바위보 게임</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">random</td><td>도구 상자</td><td>무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다</td></tr><tr><td style="color:var(--accent)">집합</td><td>묶음: 집합</td><td>{값, …}: 같은 값은 하나만 남고, 순서가 없다</td></tr><tr><td style="color:var(--accent)">random.choice()</td><td>랜덤 도구</td><td>‘리스트에서 아무거나 하나 뽑아 줘’ (제비뽑기)</td></tr><tr><td style="color:var(--accent)">==</td><td>비교 기호</td><td>‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)</td></tr><tr><td style="color:var(--accent)">리스트</td><td>묶음: 리스트</td><td>[ ] 안에 여러 값을 순서대로 담는 책장. 넣고 빼고 바꿀 수 있다</td></tr><tr><td style="color:var(--accent)">tk</td><td>별명</td><td>tkinter을(를) 짧게 부르는 별명 (as)</td></tr><tr><td style="color:var(--accent)">WIN</td><td>변수(상자)</td><td>처음에 넣은 값: {('가위', '보'), ('바…</td></tr><tr><td style="color:var(--accent)">play</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: me · 화면에 보여 주기만 하고 돌려주는 값은 없음</td></tr><tr><td style="color:var(--accent)">me</td><td>받는 상자</td><td>내 선택 · play(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">com</td><td>변수(상자)</td><td>함수 play 안에서만 쓰는 상자 · 처음에 넣은 값: random.choice(['가…</td></tr></table>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
 <aside>코드 풀이
-- divmod() (명령어): ‘몫과 나머지를 한 번에’. divmod(19, 5) → (3, 4)
-- .append() (리스트 명령): ‘맨 뒤에 하나 추가해 줘’. 책장 끝에 책 한 권을 더 꽂는 것
-- sum() (명령어): ‘모두 더해 줘’. sum([1, 2, 3]) → 6
-- len() (명령어): ‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len(&#x27;abc&#x27;) → 3
-- kids (변수(상자)): 학생 목록 · 처음에 넣은 값: {&#x27;가&#x27;: 95, &#x27;나&#x27;: 88… → 실행이 끝나면 {&#x27;가&#x27;: 95, &#x27;나&#x27;: 88, &#x27;다… (사전)
-- ranked (변수(상자)): 점수순 이름 · 처음에 넣은 값: sorted(kids, key=… → 실행이 끝나면 [&#x27;가&#x27;, &#x27;나&#x27;, &#x27;다&#x27;, &#x27;라&#x27;, … (리스트)
-- groups (변수(상자)): 모둠 · 처음에 넣은 값: {1: [], 2: [], 3:… → 실행이 끝나면 {1: [&#x27;가&#x27;, &#x27;바&#x27;], 2: [&#x27;… (사전)
-- i (반복 상자): 반복 번호(인덱스) · enumerate(ranked)에서 하나씩 꺼낸 값이 차례로 들어온다
-- name (반복 상자): 이름 · enumerate(ranked)에서 하나씩 꺼낸 값이 차례로 들어온다
-- r (변수(상자)): divmod(i, 3)의 값을 나눠 담음 → 실행이 끝나면 1 (정수)</aside>
+- random (도구 상자): 무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다
+- 집합 (묶음: 집합): {값, …}: 같은 값은 하나만 남고, 순서가 없다
+- random.choice() (랜덤 도구): ‘리스트에서 아무거나 하나 뽑아 줘’ (제비뽑기)
+- == (비교 기호): ‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)
+- 리스트 (묶음: 리스트): [ ] 안에 여러 값을 순서대로 담는 책장. 넣고 빼고 바꿀 수 있다
+- tk (별명): tkinter을(를) 짧게 부르는 별명 (as)
+- WIN (변수(상자)): 처음에 넣은 값: {(&#x27;가위&#x27;, &#x27;보&#x27;), (&#x27;바…
+- play (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: me · 화면에 보여 주기만 하고 돌려주는 값은 없음
+- me (받는 상자): 내 선택 · play(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- com (변수(상자)): 함수 play 안에서만 쓰는 상자 · 처음에 넣은 값: random.choice([&#x27;가…</aside>
 </section>

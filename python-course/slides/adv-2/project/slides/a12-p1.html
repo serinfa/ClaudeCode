@@ -1,18 +1,38 @@
 <section id="a12-p1" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>단어 리스트 ['사과','바나나','귤','파인애플']를 글자 수가 긴 순서로 정렬하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>map을 사용해 '3 14 15 92 65'를 정수 리스트로 바꾸고 filter로 10 이상만 남겨라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>딕셔너리 {'하늘':138,'바다':129,'별':145}에서 키가 가장 큰/작은 학생 이름을 max/min의 key로 구하라.</p></div></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<p class="eyebrow">12차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>name과 age 속성을 가진 Cat 클래스를 만들고, speak()가 ‘야옹, 나는 나비(2살)’를 돌려주게 하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>반지름 r을 받는 Circle 클래스에 area()와 circumference()를 만들고 r=3일 때 소수 둘째 자리까지 출력하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>Rect 클래스에 정사각형인지 알려 주는 is_square()를 추가하고 Rect(3, 4), Rect(5, 5)로 확인하라.</p></div></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
 <aside>[문제 1 예시 답안]
-words = [&#x27;사과&#x27;, &#x27;바나나&#x27;, &#x27;귤&#x27;, &#x27;파인애플&#x27;]
-print(sorted(words, key=len, reverse=True))
-→ 결과: [&#x27;파인애플&#x27;, &#x27;바나나&#x27;, &#x27;사과&#x27;, &#x27;귤&#x27;]
+class Cat:
+    def __init__(self, name, age):
+        self.name, self.age = name, age
+    def speak(self):
+        return f&#x27;야옹, 나는 {self.name}({self.age}살)&#x27;
+
+print(Cat(&#x27;나비&#x27;, 2).speak())
+→ 결과: 야옹, 나는 나비(2살)
 
 [문제 2 예시 답안]
-nums = list(map(int, &#x27;3 14 15 92 65&#x27;.split()))
-print(nums, list(filter(lambda x: x &gt;= 10, nums)))
-→ 결과: [3, 14, 15, 92, 65] [14, 15, 92, 65]
+import math
+
+class Circle:
+    def __init__(self, r):
+        self.r = r
+    def area(self):
+        return math.pi * self.r ** 2
+    def circumference(self):
+        return 2 * math.pi * self.r
+
+c = Circle(3)
+print(round(c.area(), 2), round(c.circumference(), 2))
+→ 결과: 28.27 18.85
 
 [문제 3 예시 답안]
-h = {&#x27;하늘&#x27;: 138, &#x27;바다&#x27;: 129, &#x27;별&#x27;: 145}
-print(max(h, key=h.get), min(h, key=h.get))
-→ 결과: 별 바다</aside>
+class Rect:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+    def is_square(self):
+        return self.w == self.h
+
+print(Rect(3, 4).is_square(), Rect(5, 5).is_square())
+→ 결과: False True</aside>
 </section>

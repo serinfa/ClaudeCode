@@ -884,3 +884,17 @@ from extra2_adv import P2 as _P2  # noqa: E402
 
 for _s in S:
     _s["problems"] += _P2.get(_s["no"], [])
+
+# ---------------------------------------------------------------- 새 16차시 구성 (plan_adv.py)
+# 위의 S는 교재 1부를 따라 만든 원래 16차시 자료다. plan_adv.py가 그중 일부를 합쳐 1–9차시를 만들고,
+# 10–16차시에 라이브러리 · 클래스 · 윈도우 창(tkinter) · 앱 만들기를 넣는다.
+import grammar_adv as _ga  # noqa: E402
+from plan_adv import assemble as _assemble  # noqa: E402
+
+S_ORIGINAL = S
+S, TERMS, GRAM = _assemble(S_ORIGINAL, _ga.TERMS, _ga.GRAM)
+COURSE["subtitle"] = "16차시 × 3시간 · 『기초 정수론과 파이썬』 제1부 심화 + 라이브러리 · 클래스 · 윈도우 앱"
+COURSE["source"] = "『기초 정수론과 파이썬』 1부 + 라이브러리 · 클래스 · 윈도우 앱"
+COURSE["env"] = "구글 코랩 (14–16차시 윈도우 창 앱은 내 컴퓨터의 IDLE·VS Code)"
+COURSE["guide_extra"] = ["- 구성: 1–9차시는 교재 1부를 심화하고, 10–16차시는 교재 밖으로 넓혀 라이브러리(표준·numpy·pandas), "
+                         "클래스, 윈도우 창(tkinter)과 앱 만들기를 다룬다."]

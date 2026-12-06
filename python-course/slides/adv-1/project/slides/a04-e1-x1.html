@@ -1,10 +1,13 @@
 <section id="a04-e1-x1" class="" data-transition="fade">
-<p class="eyebrow">04차시 · 예제 1 코드 풀이</p><h2>가로·세로 한 줄 입력</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">input()</td><td>명령어</td><td>‘키보드로 입력받아 줘’. 괄호 안 글은 안내문. 입력한 것은 숫자라도 글자로 들어온다</td></tr><tr><td style="color:var(--accent)">f-문자열</td><td>글자 끼우기</td><td>f'…{상자}…' → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지</td></tr><tr><td style="color:var(--accent)">*</td><td>계산 기호</td><td>곱하기. 글자 * 수는 반복: '-' * 3 → '---'</td></tr><tr><td style="color:var(--accent)">w</td><td>변수(상자)</td><td>map(int, input('가…의 값을 나눠 담음 → 실행이 끝나면 12 (정수)</td></tr><tr><td style="color:var(--accent)">h</td><td>변수(상자)</td><td>map(int, input('가…의 값을 나눠 담음 → 실행이 끝나면 7 (정수)</td></tr></table>
-<p class="foot">심화 04차시 · 변수 심화: 자료형, 참조, 입력 처리</p>
+<p class="eyebrow">04차시 · 예제 1 코드 풀이 (1/2)</p><h2>급식 메뉴 투표 결과</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">.split()</td><td>글자 명령</td><td>‘잘라서 리스트로’. 'a b c'.split() → ['a', 'b', 'c'] (괄호 안 글자로 자를 수도 있다)</td></tr><tr><td style="color:var(--accent)">sorted()</td><td>명령어</td><td>‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로</td></tr><tr><td style="color:var(--accent)">.items()</td><td>사전 명령</td><td>‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다</td></tr><tr><td style="color:var(--accent)">키워드 인자</td><td>옵션 정하기</td><td>명령(이름=값): 명령에 옵션을 정해 준다. 예: sep='-'(사이 글자), reverse=True(큰 것부터)</td></tr><tr><td style="color:var(--accent)">lambda</td><td>약속된 말</td><td>lambda x: 식 → 이름 없이 그 자리에서 만드는 한 줄짜리 함수</td></tr><tr><td style="color:var(--accent)">f-문자열</td><td>글자 끼우기</td><td>f'…{상자}…' → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지</td></tr><tr><td style="color:var(--accent)">*</td><td>계산 기호</td><td>곱하기. 글자 * 수는 반복: '-' * 3 → '---'</td></tr><tr><td style="color:var(--accent)">max()</td><td>명령어</td><td>‘가장 큰 것은?’ max([3, 9, 5]) → 9</td></tr></table>
+<p class="foot">심화 04차시 · 딕셔너리·집합·불리언 심화</p>
 <aside>코드 풀이
-- input() (명령어): ‘키보드로 입력받아 줘’. 괄호 안 글은 안내문. 입력한 것은 숫자라도 글자로 들어온다
+- .split() (글자 명령): ‘잘라서 리스트로’. &#x27;a b c&#x27;.split() → [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;] (괄호 안 글자로 자를 수도 있다)
+- sorted() (명령어): ‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로
+- .items() (사전 명령): ‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다
+- 키워드 인자 (옵션 정하기): 명령(이름=값): 명령에 옵션을 정해 준다. 예: sep=&#x27;-&#x27;(사이 글자), reverse=True(큰 것부터)
+- lambda (약속된 말): lambda x: 식 → 이름 없이 그 자리에서 만드는 한 줄짜리 함수
 - f-문자열 (글자 끼우기): f&#x27;…{상자}…&#x27; → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지
 - * (계산 기호): 곱하기. 글자 * 수는 반복: &#x27;-&#x27; * 3 → &#x27;---&#x27;
-- w (변수(상자)): map(int, input(&#x27;가…의 값을 나눠 담음 → 실행이 끝나면 12 (정수)
-- h (변수(상자)): map(int, input(&#x27;가…의 값을 나눠 담음 → 실행이 끝나면 7 (정수)</aside>
+- max() (명령어): ‘가장 큰 것은?’ max([3, 9, 5]) → 9</aside>
 </section>

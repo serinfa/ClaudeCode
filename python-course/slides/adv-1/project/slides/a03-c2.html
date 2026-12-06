@@ -1,10 +1,10 @@
 <section id="a03-c2" class="" data-transition="fade">
-<p class="eyebrow">03차시 · 개념 2</p><h2>2진법과 컴퓨터</h2><div class="cols"><ul class="pts"><li>컴퓨터는 0과 1(2진법)로 수를 저장한다 (교재 2장 02)</li><li>bin(13) → '0b1101', hex(255) → '0xff'</li><li>int('1101', 2) → 13 : n진법 문자열을 10진수로</li><li>자릿값: 1101₂ = 1×8 + 1×4 + 0×2 + 1×1</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="bi">print</span>(<span class="bi">bin</span>(<span class="nu">13</span>), <span class="bi">hex</span>(<span class="nu">255</span>))<br><span class="bi">print</span>(<span class="bi">int</span>(<span class="st">'1101'</span>, <span class="nu">2</span>), <span class="bi">int</span>(<span class="st">'ff'</span>, <span class="nu">16</span>))<br><span class="bi">print</span>(<span class="nu">1</span>*<span class="nu">8</span> + <span class="nu">1</span>*<span class="nu">4</span> + <span class="nu">0</span>*<span class="nu">2</span> + <span class="nu">1</span>*<span class="nu">1</span>)</p></div><div class="outbox"><p class="out">0b1101 0xff<br>13 255<br>13</p></div></div></div>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
-<aside>핵심: 컴퓨터는 0과 1(2진법)로 수를 저장한다 (교재 2장 02) / bin(13) → &#x27;0b1101&#x27;, hex(255) → &#x27;0xff&#x27; / int(&#x27;1101&#x27;, 2) → 13 : n진법 문자열을 10진수로 / 자릿값: 1101₂ = 1×8 + 1×4 + 0×2 + 1×1
+<p class="eyebrow">03차시 · 개념 2</p><h2>2차원 리스트</h2><div class="cols"><ul class="pts"><li>리스트 안에 리스트 = 행과 열이 있는 표</li><li>table[행][열] 로 접근</li><li>중첩 for 로 전체를 순회</li><li>주의: [[0]*3]*3 은 같은 행을 3번 참조 → 컴프리헨션 사용</li></ul><div class="side mini"><div class="codebox"><p class="code s28">seats = [[<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[<span class="st">'달'</span>, <span class="st">'해'</span>, <span class="st">'산'</span>]]<br><span class="bi">print</span>(seats[<span class="nu">1</span>][<span class="nu">2</span>])<br><span class="kw">for</span> row <span class="kw">in</span> seats:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">' | '</span>.join(row))</p></div><div class="outbox"><p class="out">산<br>하늘 | 바다 | 별<br>달 | 해 | 산</p></div></div></div>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>핵심: 리스트 안에 리스트 = 행과 열이 있는 표 / table[행][열] 로 접근 / 중첩 for 로 전체를 순회 / 주의: [[0]*3]*3 은 같은 행을 3번 참조 → 컴프리헨션 사용
 
 실행 결과:
-0b1101 0xff
-13 255
-13</aside>
+산
+하늘 | 바다 | 별
+달 | 해 | 산</aside>
 </section>

@@ -1,10 +1,11 @@
 <section id="a10-e4-x1" class="" data-transition="fade">
-<p class="eyebrow">10차시 · 예제 4 코드 풀이</p><h2>자릿수 뒤집기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">&gt;</td><td>비교 기호</td><td>‘왼쪽이 더 크니?’ (초과)</td></tr><tr><td style="color:var(--accent)">*</td><td>계산 기호</td><td>곱하기. 글자 * 수는 반복: '-' * 3 → '---'</td></tr><tr><td style="color:var(--accent)">//=</td><td>줄임 기호</td><td>x //= 10은 x = x // 10을 줄여 쓴 것 (끝자리 하나 떼기)</td></tr><tr><td style="color:var(--accent)">n</td><td>변수(상자)</td><td>처음에 넣은 값: 12345 → 실행이 끝나면 0 (정수)</td></tr><tr><td style="color:var(--accent)">rev</td><td>변수(상자)</td><td>뒤집은 수 · 처음에 넣은 값: 0 → 실행이 끝나면 54321 (정수)</td></tr></table>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
+<p class="eyebrow">10차시 · 예제 4 코드 풀이</p><h2>단어 빈도 순위</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">enumerate()</td><td>명령어</td><td>‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)</td></tr><tr><td style="color:var(--accent)">text</td><td>변수(상자)</td><td>문장(문자열) · 처음에 넣은 값: '나는 학교에 간다 나는 책을 … → 실행이 끝나면 '나는 학교에 간다 나는 책을 읽는다 … (글자)</td></tr><tr><td style="color:var(--accent)">c</td><td>변수(상자)</td><td>처음에 넣은 값: Counter(text.spli… → 실행이 끝나면 Counter({'나는': 3, '학교… (Counter)</td></tr><tr><td style="color:var(--accent)">rank</td><td>반복 상자</td><td>등수 · enumerate(c.most_common…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">word</td><td>반복 상자</td><td>단어 · enumerate(c.most_common…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">n</td><td>반복 상자</td><td>enumerate(c.most_common…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
 <aside>코드 풀이
-- &gt; (비교 기호): ‘왼쪽이 더 크니?’ (초과)
-- * (계산 기호): 곱하기. 글자 * 수는 반복: &#x27;-&#x27; * 3 → &#x27;---&#x27;
-- //= (줄임 기호): x //= 10은 x = x // 10을 줄여 쓴 것 (끝자리 하나 떼기)
-- n (변수(상자)): 처음에 넣은 값: 12345 → 실행이 끝나면 0 (정수)
-- rev (변수(상자)): 뒤집은 수 · 처음에 넣은 값: 0 → 실행이 끝나면 54321 (정수)</aside>
+- enumerate() (명령어): ‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)
+- text (변수(상자)): 문장(문자열) · 처음에 넣은 값: &#x27;나는 학교에 간다 나는 책을 … → 실행이 끝나면 &#x27;나는 학교에 간다 나는 책을 읽는다 … (글자)
+- c (변수(상자)): 처음에 넣은 값: Counter(text.spli… → 실행이 끝나면 Counter({&#x27;나는&#x27;: 3, &#x27;학교… (Counter)
+- rank (반복 상자): 등수 · enumerate(c.most_common…에서 하나씩 꺼낸 값이 차례로 들어온다
+- word (반복 상자): 단어 · enumerate(c.most_common…에서 하나씩 꺼낸 값이 차례로 들어온다
+- n (반복 상자): enumerate(c.most_common…에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
 </section>

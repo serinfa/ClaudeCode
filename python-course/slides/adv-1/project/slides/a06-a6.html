@@ -1,19 +1,15 @@
 <section id="a06-a6" class="alt" data-transition="fade">
-<p class="eyebrow">06차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">0, '', '0', [], [[]], None, ' ' 각각의 bool 값을 표로 출력하고 이유를 설명하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">for</span> v <span class="kw">in</span> [<span class="nu">0</span>, <span class="st">''</span>, <span class="st">'0'</span>, [], [[]], <span class="kw">None</span>, <span class="st">' '</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{v!r:<span class="st">&gt;6</span>}<span class="st"> → </span>{<span class="bi">bool</span>(v)}<span class="st">'</span>)<br><span class="cm"># '0'·' '·[[]] 는 비어 있지 않으므로 참</span></p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">&#160;&#160;&#160;&#160;&#160;0 → False<br>&#160;&#160;&#160;&#160;'' → False<br>&#160;&#160;&#160;'0' → True<br>&#160;&#160;&#160;&#160;[] → False<br>&#160;&#160;[[]] → True<br>&#160;&#160;None → False<br>&#160;&#160;&#160;' ' → True</p></div></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
-<aside>[문제 6] 0, &#x27;&#x27;, &#x27;0&#x27;, [], [[]], None, &#x27; &#x27; 각각의 bool 값을 표로 출력하고 이유를 설명하라.
+<p class="eyebrow">06차시 · 문제 6 답</p><p class="desc" style="color:var(--ink);font-weight:600">1, 2, 4, 8, … 처럼 2배씩 늘어날 때 처음으로 1000을 넘는 항과 그 순번을 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">x, k = <span class="nu">1</span>, <span class="nu">1</span><br><span class="kw">while</span> x &lt;= <span class="nu">1000</span>:<br>&#160;&#160;&#160;&#160;x *= <span class="nu">2</span><br>&#160;&#160;&#160;&#160;k += <span class="nu">1</span><br><span class="bi">print</span>(k, x)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">11 1024</p></div></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
+<aside>[문제 6] 1, 2, 4, 8, … 처럼 2배씩 늘어날 때 처음으로 1000을 넘는 항과 그 순번을 구하라.
 
 예시 답안:
-for v in [0, &#x27;&#x27;, &#x27;0&#x27;, [], [[]], None, &#x27; &#x27;]:
-    print(f&#x27;{v!r:&gt;6} → {bool(v)}&#x27;)
-# &#x27;0&#x27;·&#x27; &#x27;·[[]] 는 비어 있지 않으므로 참
+x, k = 1, 1
+while x &lt;= 1000:
+    x *= 2
+    k += 1
+print(k, x)
 
 실행 결과:
-     0 → False
-    &#x27;&#x27; → False
-   &#x27;0&#x27; → True
-    [] → False
-  [[]] → True
-  None → False
-   &#x27; &#x27; → True</aside>
+11 1024</aside>
 </section>

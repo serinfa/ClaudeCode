@@ -1,0 +1,12 @@
+<section id="a12-c4-g1" class="" data-transition="fade">
+<p class="eyebrow">12차시 · 개념 4 문법 자세히</p><h2>__str__ 특별 메서드</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">def __str__(self):</td><td>print(객체), str(객체)가 보여 줄 글자를 돌려준다</td><td class="tx">return f'({self.x}, {self.y})'</td></tr><tr><td class="tf">def __len__(self):</td><td>len(객체)의 결과를 정한다</td><td class="tx">return len(self.items)</td></tr><tr><td class="tf">def __eq__(self, other):</td><td>객체 == 객체의 결과를 정한다</td><td class="tx">return self.x == other.x</td></tr><tr><td class="tf">def __lt__(self, other):</td><td>객체 &lt; 객체의 결과를 정한다. sorted()가 이것을 쓴다</td><td class="tx">return self.score &lt; other.score</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· __str__은 print하지 말고 글자를 return해야 한다</p></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>문법 자세히
+- def __str__(self):: print(객체), str(객체)가 보여 줄 글자를 돌려준다 (예: return f&#x27;({self.x}, {self.y})&#x27;)
+- def __len__(self):: len(객체)의 결과를 정한다 (예: return len(self.items))
+- def __eq__(self, other):: 객체 == 객체의 결과를 정한다 (예: return self.x == other.x)
+- def __lt__(self, other):: 객체 &lt; 객체의 결과를 정한다. sorted()가 이것을 쓴다 (예: return self.score &lt; other.score)
+
+자주 하는 실수:
+- __str__은 print하지 말고 글자를 return해야 한다</aside>
+</section>

@@ -1,21 +1,48 @@
 <section id="a12-p3" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>단어 리스트 ['b', 'Ab', 'aa', 'C']를 대소문자 무시, 길이 순으로 각각 정렬하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>all과 any로 [72, 85, 90]이 ‘모두 70 이상’인지, ‘90 이상이 하나라도 있는지’ 판단하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>2026년 3월 2일부터 2026년 7월 17일까지 며칠인지, 7월 17일은 무슨 요일인지 구하라.</p></div></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<p class="eyebrow">12차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>섭씨 온도 c를 속성으로 가진 Temp 클래스에 to_f()(화씨 = 섭씨 × 9/5 + 32)를 만들고 0, 36.5, 100도를 변환하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>Point 클래스에 __str__과 move(dx, dy)를 만들어 (1, 2)를 (3, -1)만큼 옮긴 결과를 print로 보여라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>push(값), pop(), is_empty()가 있는 Stack 클래스를 만들어 1, 2, 3을 넣고 두 번 꺼낸 값과 남은 상태를 출력하라.</p></div></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
 <aside>[문제 7 예시 답안]
-w = [&#x27;b&#x27;, &#x27;Ab&#x27;, &#x27;aa&#x27;, &#x27;C&#x27;]
-print(sorted(w, key=str.lower))
-print(sorted(w, key=len))
-→ 결과: [&#x27;aa&#x27;, &#x27;Ab&#x27;, &#x27;b&#x27;, &#x27;C&#x27;]
-[&#x27;b&#x27;, &#x27;C&#x27;, &#x27;Ab&#x27;, &#x27;aa&#x27;]
+class Temp:
+    def __init__(self, c):
+        self.c = c
+    def to_f(self):
+        return self.c * 9 / 5 + 32
+
+for c in [0, 36.5, 100]:
+    print(c, &#x27;→&#x27;, Temp(c).to_f())
+→ 결과: 0 → 32.0
+36.5 → 97.7
+100 → 212.0
 
 [문제 8 예시 답안]
-s = [72, 85, 90]
-print(all(x &gt;= 70 for x in s), any(x &gt;= 90 for x in s))
-→ 결과: True True
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+    def __str__(self):
+        return f&#x27;({self.x}, {self.y})&#x27;
+    def move(self, dx, dy):
+        self.x += dx
+        self.y += dy
+
+p = Point(1, 2)
+p.move(3, -1)
+print(p)
+→ 결과: (4, 1)
 
 [문제 9 예시 답안]
-from datetime import date
-d1, d2 = date(2026, 3, 2), date(2026, 7, 17)
-print((d2 - d1).days, &#x27;월화수목금토일&#x27;[d2.weekday()])
-→ 결과: 137 금</aside>
+class Stack:
+    def __init__(self):
+        self.items = []
+    def push(self, v):
+        self.items.append(v)
+    def pop(self):
+        return self.items.pop()
+    def is_empty(self):
+        return len(self.items) == 0
+
+s = Stack()
+for v in [1, 2, 3]:
+    s.push(v)
+print(s.pop(), s.pop(), s.is_empty(), s.items)
+→ 결과: 3 2 False [1]</aside>
 </section>

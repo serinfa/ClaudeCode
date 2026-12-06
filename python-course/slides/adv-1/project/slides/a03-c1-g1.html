@@ -1,14 +1,14 @@
 <section id="a03-c1-g1" class="" data-transition="fade">
-<p class="eyebrow">03차시 · 개념 1 문법 자세히</p><h2>연산자 우선순위</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">( )</td><td>가장 먼저 계산한다. 헷갈리면 괄호를 쓴다</td><td class="tx">(2 + 3) * 4 → 20</td></tr><tr><td class="tf">**</td><td>거듭제곱. 단항 -보다 먼저, 오른쪽부터 계산</td><td class="tx">-2 ** 2, 2 ** 3 ** 2 → -4, 512</td></tr><tr><td class="tf">* / // %</td><td>곱셈·나눗셈 무리. 같은 순위는 왼쪽부터</td><td class="tx">2 + 3 * 4 ** 2 → 50</td></tr><tr><td class="tf">음수 //, %</td><td>몫은 작은 쪽으로 내림한다. 나머지는 나누는 수의 부호를 따른다</td><td class="tx">-7 // 2, -7 % 2 → -4, 1</td></tr><tr><td class="tf">divmod(a, b)</td><td>(몫, 나머지)를 한 번에</td><td class="tx">divmod(-7, 2) → (-4, 1)</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· -2 ** 2는 4가 아니라 -4. 음수 제곱은 (-2) ** 2</p><p>· 비교(&lt;) → not → and → or 순서. 섞어 쓸 때는 괄호로 묶는다</p></div>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
+<p class="eyebrow">03차시 · 개념 1 문법 자세히</p><h2>리스트 메서드 총정리</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">append / insert / extend</td><td>끝에 하나 / 자리에 하나 / 끝에 여러 개 추가</td><td class="tx">a.extend([7, 8])</td></tr><tr><td class="tf">remove / pop / del</td><td>값으로 삭제 / 위치로 꺼내며 삭제 / 위치로 삭제</td><td class="tx">a.pop() → 마지막 값</td></tr><tr><td class="tf">index / count / in</td><td>위치 / 개수 / 들어 있는지</td><td class="tx">[5, 3, 8].index(8), 3 in [5, 3] → 2, True</td></tr><tr><td class="tf">a.sort() vs sorted(a)</td><td>원본 정렬(None 반환) vs 새 정렬 리스트</td><td class="tx">sorted([5, 3, 8]) → [3, 5, 8]</td></tr><tr><td class="tf">a[::2] / a[::-1]</td><td>한 칸씩 건너뛰기 / 뒤집기</td><td class="tx">[5, 3, 8, 1][::2], [5, 3, 8][::-1] → [5, 8], [8, 3, 5]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· a = a.sort()라고 쓰면 a는 None이 된다</p><p>· remove는 처음 나온 값 하나만 지운다. 없는 값이면 ValueError</p></div>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
 <aside>문법 자세히
-- ( ): 가장 먼저 계산한다. 헷갈리면 괄호를 쓴다 (예: (2 + 3) * 4 → 20)
-- **: 거듭제곱. 단항 -보다 먼저, 오른쪽부터 계산 (예: -2 ** 2, 2 ** 3 ** 2 → -4, 512)
-- * / // %: 곱셈·나눗셈 무리. 같은 순위는 왼쪽부터 (예: 2 + 3 * 4 ** 2 → 50)
-- 음수 //, %: 몫은 작은 쪽으로 내림한다. 나머지는 나누는 수의 부호를 따른다 (예: -7 // 2, -7 % 2 → -4, 1)
-- divmod(a, b): (몫, 나머지)를 한 번에 (예: divmod(-7, 2) → (-4, 1))
+- append / insert / extend: 끝에 하나 / 자리에 하나 / 끝에 여러 개 추가 (예: a.extend([7, 8]))
+- remove / pop / del: 값으로 삭제 / 위치로 꺼내며 삭제 / 위치로 삭제 (예: a.pop() → 마지막 값)
+- index / count / in: 위치 / 개수 / 들어 있는지 (예: [5, 3, 8].index(8), 3 in [5, 3] → 2, True)
+- a.sort() vs sorted(a): 원본 정렬(None 반환) vs 새 정렬 리스트 (예: sorted([5, 3, 8]) → [3, 5, 8])
+- a[::2] / a[::-1]: 한 칸씩 건너뛰기 / 뒤집기 (예: [5, 3, 8, 1][::2], [5, 3, 8][::-1] → [5, 8], [8, 3, 5])
 
 자주 하는 실수:
-- -2 ** 2는 4가 아니라 -4. 음수 제곱은 (-2) ** 2
-- 비교(&lt;) → not → and → or 순서. 섞어 쓸 때는 괄호로 묶는다</aside>
+- a = a.sort()라고 쓰면 a는 None이 된다
+- remove는 처음 나온 값 하나만 지운다. 없는 값이면 ValueError</aside>
 </section>

@@ -1,14 +1,23 @@
 <section id="a12-a4" class="alt" data-transition="fade">
-<p class="eyebrow">12차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">자신의 생일까지 남은 날 수와, 생일이 무슨 요일인지 datetime으로 구하라. (기준일 2026-12-06, 생일 2027-03-28)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">from</span> datetime <span class="kw">import</span> date<br>today = date(<span class="nu">2026</span>, <span class="nu">12</span>, <span class="nu">6</span>)<br>bday = date(<span class="nu">2027</span>, <span class="nu">3</span>, <span class="nu">28</span>)<br><span class="bi">print</span>((bday - today).days, <span class="st">'월화수목금토일'</span>[bday.weekday()])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">112 일</p></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>[문제 4] 자신의 생일까지 남은 날 수와, 생일이 무슨 요일인지 datetime으로 구하라. (기준일 2026-12-06, 생일 2027-03-28)
+<p class="eyebrow">12차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">up(), down() 메서드가 있는 Counter 클래스를 만들어라. 단, 0 아래로는 내려가지 않는다. (up 2번, down 3번 후 값)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Counter:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.n = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> up(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.n += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> down(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> self.n &gt; <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.n -= <span class="nu">1</span><br>&#160;<br>c = Counter()<br>c.up(); c.up()<br>c.down(); c.down(); c.down()<br><span class="bi">print</span>(c.n)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">0</p></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>[문제 4] up(), down() 메서드가 있는 Counter 클래스를 만들어라. 단, 0 아래로는 내려가지 않는다. (up 2번, down 3번 후 값)
 
 예시 답안:
-from datetime import date
-today = date(2026, 12, 6)
-bday = date(2027, 3, 28)
-print((bday - today).days, &#x27;월화수목금토일&#x27;[bday.weekday()])
+class Counter:
+    def __init__(self):
+        self.n = 0
+    def up(self):
+        self.n += 1
+    def down(self):
+        if self.n &gt; 0:
+            self.n -= 1
+
+c = Counter()
+c.up(); c.up()
+c.down(); c.down(); c.down()
+print(c.n)
 
 실행 결과:
-112 일</aside>
+0</aside>
 </section>

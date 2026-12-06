@@ -1,10 +1,11 @@
 <section id="a02-e8" class="alt" data-transition="fade">
-<p class="eyebrow">02차시 · 예제 8</p><h2>카이사르 암호</h2><p class="desc">ord·chr로 알파벳을 n칸 민다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> shift(text, n):<br>&#160;&#160;&#160;&#160;out = <span class="st">''</span><br>&#160;&#160;&#160;&#160;<span class="kw">for</span> ch <span class="kw">in</span> text:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> ch.isalpha():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;out += <span class="bi">chr</span>((<span class="bi">ord</span>(ch) - <span class="bi">ord</span>(<span class="st">'a'</span>) + n) % <span class="nu">26</span> + <span class="bi">ord</span>(<span class="st">'a'</span>))<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;out += ch<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> out<br>&#160;<br>secret = shift(<span class="st">'hello world'</span>, <span class="nu">3</span>)<br><span class="bi">print</span>(secret, shift(secret, -<span class="nu">3</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">khoor zruog hello world</p></div></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
-<aside>ord·chr로 알파벳을 n칸 민다
+<p class="eyebrow">02차시 · 예제 8</p><h2>참조 때문에 생기는 일</h2><p class="desc">모둠 명단을 복사했다고 생각했는데…</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">team1 = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>]<br>team2 = team1<br>team2.append(<span class="st">'별'</span>)<br><span class="bi">print</span>(<span class="st">'1모둠:'</span>, team1)<br>team3 = team1[:]<br>team3.append(<span class="st">'달'</span>)<br><span class="bi">print</span>(<span class="st">'1모둠:'</span>, team1, <span class="st">'/ 3모둠:'</span>, team3)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1모둠: ['하늘', '바다', '별']<br>1모둠: ['하늘', '바다', '별'] / 3모둠: ['하늘', '바다', '별', '달']</p></div></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
+<aside>모둠 명단을 복사했다고 생각했는데…
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-khoor zruog hello world</aside>
+1모둠: [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;]
+1모둠: [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;] / 3모둠: [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;, &#x27;달&#x27;]</aside>
 </section>

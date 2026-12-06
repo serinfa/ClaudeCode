@@ -1,15 +1,13 @@
 <section id="a10-e3" class="" data-transition="fade">
-<p class="eyebrow">10차시 · 예제 3</p><h2>콩나물 키우기 시뮬레이션</h2><p class="desc">매일 20%씩 자라는 콩나물이 30cm가 되는 날</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">h, day = <span class="nu">2.0</span>, <span class="nu">0</span><br><span class="kw">while</span> h &lt; <span class="nu">30</span>:<br>&#160;&#160;&#160;&#160;day += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;h *= <span class="nu">1.2</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> day % <span class="nu">3</span> == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{day}<span class="st">일째 </span>{h:<span class="st">.1f</span>}<span class="st">cm'</span>)<br><span class="bi">print</span>(<span class="st">f'</span>{day}<span class="st">일째 </span>{h:<span class="st">.1f</span>}<span class="st">cm 도달'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3일째 3.5cm<br>6일째 6.0cm<br>9일째 10.3cm<br>12일째 17.8cm<br>15일째 30.8cm<br>15일째 30.8cm 도달</p></div></div>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
-<aside>매일 20%씩 자라는 콩나물이 30cm가 되는 날
+<p class="eyebrow">10차시 · 예제 3</p><h2>통계 모듈</h2><p class="desc">statistics로 평균·중앙값·최빈값·표준편차를 구한다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">import</span> statistics <span class="kw">as</span> st<br>data = [<span class="nu">72</span>, <span class="nu">85</span>, <span class="nu">90</span>, <span class="nu">85</span>, <span class="nu">64</span>, <span class="nu">98</span>, <span class="nu">85</span>]<br><span class="bi">print</span>(<span class="st">'평균'</span>, <span class="bi">round</span>(st.mean(data), <span class="nu">1</span>))<br><span class="bi">print</span>(<span class="st">'중앙값'</span>, st.median(data))<br><span class="bi">print</span>(<span class="st">'최빈값'</span>, st.mode(data))<br><span class="bi">print</span>(<span class="st">'표준편차'</span>, <span class="bi">round</span>(st.stdev(data), <span class="nu">1</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">평균 82.7<br>중앙값 85<br>최빈값 85<br>표준편차 11.3</p></div></div>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
+<aside>statistics로 평균·중앙값·최빈값·표준편차를 구한다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-3일째 3.5cm
-6일째 6.0cm
-9일째 10.3cm
-12일째 17.8cm
-15일째 30.8cm
-15일째 30.8cm 도달</aside>
+평균 82.7
+중앙값 85
+최빈값 85
+표준편차 11.3</aside>
 </section>

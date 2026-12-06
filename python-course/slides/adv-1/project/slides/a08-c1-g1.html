@@ -1,14 +1,14 @@
 <section id="a08-c1-g1" class="" data-transition="fade">
-<p class="eyebrow">08차시 · 개념 1 문법 자세히</p><h2>예외 처리 try ~ except</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">try:</td><td>에러가 날 수 있는 코드를 넣는다</td><td class="tx">try: n = int(text)</td></tr><tr><td class="tf">except 에러종류:</td><td>그 에러가 났을 때 실행할 코드</td><td class="tx">except ValueError: print('숫자 아님')</td></tr><tr><td class="tf">except 종류 as e:</td><td>에러 내용을 변수 e로 받는다</td><td class="tx">print(e)</td></tr><tr><td class="tf">else:</td><td>에러가 없었을 때만 실행한다</td><td class="tx">else: print('성공')</td></tr><tr><td class="tf">finally:</td><td>에러가 있든 없든 마지막에 항상 실행한다</td><td class="tx">finally: print('끝')</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· except:만 쓰면 모든 에러를 숨겨 버그를 찾기 어렵다. 종류를 적는다</p><p>· try 안에는 에러가 날 수 있는 줄만 짧게 넣는다</p></div>
-<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<p class="eyebrow">08차시 · 개념 1 문법 자세히</p><h2>매개변수의 종류</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">f(1, 2)</td><td>위치 인자: 순서대로 매개변수에 들어간다</td><td class="tx">a=1, b=2</td></tr><tr><td class="tf">f(b=2, a=1)</td><td>키워드 인자: 이름으로 짝을 맞춘다</td><td class="tx">a=1, b=2</td></tr><tr><td class="tf">def f(a, b=10):</td><td>기본값 매개변수. 생략하면 기본값을 쓴다</td><td class="tx">f(1) → b=10</td></tr><tr><td class="tf">def f(*nums):</td><td>인자를 몇 개든 튜플로 받는다</td><td class="tx">total(80, 90, 75) → nums=(80, 90, 75)</td></tr><tr><td class="tf">def f(**opts):</td><td>키워드 인자를 딕셔너리로 받는다</td><td class="tx">f(x=1) → opts={'x': 1}</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 기본값 매개변수는 뒤쪽에: def f(a=1, b)는 SyntaxError</p><p>· *nums 뒤의 매개변수는 키워드로만 넘길 수 있다 (unit='개')</p></div>
+<p class="foot">심화 08차시 · 함수 I: 사용자 정의 함수와 설계</p>
 <aside>문법 자세히
-- try:: 에러가 날 수 있는 코드를 넣는다 (예: try: n = int(text))
-- except 에러종류:: 그 에러가 났을 때 실행할 코드 (예: except ValueError: print(&#x27;숫자 아님&#x27;))
-- except 종류 as e:: 에러 내용을 변수 e로 받는다 (예: print(e))
-- else:: 에러가 없었을 때만 실행한다 (예: else: print(&#x27;성공&#x27;))
-- finally:: 에러가 있든 없든 마지막에 항상 실행한다 (예: finally: print(&#x27;끝&#x27;))
+- f(1, 2): 위치 인자: 순서대로 매개변수에 들어간다 (예: a=1, b=2)
+- f(b=2, a=1): 키워드 인자: 이름으로 짝을 맞춘다 (예: a=1, b=2)
+- def f(a, b=10):: 기본값 매개변수. 생략하면 기본값을 쓴다 (예: f(1) → b=10)
+- def f(*nums):: 인자를 몇 개든 튜플로 받는다 (예: total(80, 90, 75) → nums=(80, 90, 75))
+- def f(**opts):: 키워드 인자를 딕셔너리로 받는다 (예: f(x=1) → opts={&#x27;x&#x27;: 1})
 
 자주 하는 실수:
-- except:만 쓰면 모든 에러를 숨겨 버그를 찾기 어렵다. 종류를 적는다
-- try 안에는 에러가 날 수 있는 줄만 짧게 넣는다</aside>
+- 기본값 매개변수는 뒤쪽에: def f(a=1, b)는 SyntaxError
+- *nums 뒤의 매개변수는 키워드로만 넘길 수 있다 (unit=&#x27;개&#x27;)</aside>
 </section>

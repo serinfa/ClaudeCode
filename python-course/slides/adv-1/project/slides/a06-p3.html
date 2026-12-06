@@ -1,22 +1,34 @@
 <section id="a06-p3" class="" data-transition="fade">
-<p class="eyebrow">06차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>문장 'to be or not to be'의 단어 빈도를 딕셔너리로 세고 많이 나온 순으로 정렬하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>두 반의 방과후 신청자 {'하늘','바다','별'}과 {'별','달','해'}에서 한 반에만 있는 학생(대칭차집합 ^)을 구하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>이름 입력이 빈 문자열이면 ‘익명’을 쓰도록 or를 사용해 두 경우를 출력하라.</p></div></div></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<p class="eyebrow">06차시 · 문제 풀이 (3/4)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>자연수 n의 자릿수 합을 while로 구하라. (n = 98765)</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>‘q’를 입력할 때까지 단어를 입력받아 가장 긴 단어를 출력하라. (입력 예: 사과, 바나나, 귤, q)</p><p class="pin">입력 예시: 사과 / 바나나 / 귤 / q</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>연 3% 복리로 100만 원을 예금하면 몇 년 뒤 원금의 2배를 넘는가? (원 단위 버림)</p></div></div></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
 <aside>[문제 7 예시 답안]
-cnt = {}
-for w in &#x27;to be or not to be&#x27;.split():
-    cnt[w] = cnt.get(w, 0) + 1
-print(sorted(cnt.items(), key=lambda x: -x[1]))
-→ 결과: [(&#x27;to&#x27;, 2), (&#x27;be&#x27;, 2), (&#x27;or&#x27;, 1), (&#x27;not&#x27;, 1)]
+n, s = 98765, 0
+while n &gt; 0:
+    s += n % 10
+    n //= 10
+print(s)
+→ 결과: 35
 
 [문제 8 예시 답안]
-a = {&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;}
-b = {&#x27;별&#x27;, &#x27;달&#x27;, &#x27;해&#x27;}
-print(sorted(a ^ b))
-→ 결과: [&#x27;달&#x27;, &#x27;바다&#x27;, &#x27;하늘&#x27;, &#x27;해&#x27;]
+longest = &#x27;&#x27;
+while True:
+    w = input(&#x27;단어(q=끝): &#x27;)
+    if w == &#x27;q&#x27;:
+        break
+    if len(w) &gt; len(longest):
+        longest = w
+print(longest)
+→ 결과: 단어(q=끝): 사과
+단어(q=끝): 바나나
+단어(q=끝): 귤
+단어(q=끝): q
+바나나
 
 [문제 9 예시 답안]
-for name in [&#x27;하늘&#x27;, &#x27;&#x27;]:
-    print(name or &#x27;익명&#x27;)
-→ 결과: 하늘
-익명</aside>
+money, year = 1000000, 0
+while money &lt; 2000000:
+    money = int(money * 1.03)
+    year += 1
+print(year, money)
+→ 결과: 24 2032780</aside>
 </section>

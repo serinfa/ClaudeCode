@@ -1,11 +1,12 @@
 <section id="a01-a8" class="alt" data-transition="fade">
-<p class="eyebrow">01차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">1번부터 12번까지 학생 번호를 ‘학생001’ 형식(0 채움 3자리)으로 한 줄에 출력하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="bi">print</span>(<span class="st">' '</span>.join(<span class="st">f'학생</span>{i:<span class="st">03d</span>}<span class="st">'</span> <span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">13</span>)))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">학생001 학생002 학생003 학생004 학생005 학생006 학생007 학생008 학생009 학생010 학생011 학생012</p></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>[문제 8] 1번부터 12번까지 학생 번호를 ‘학생001’ 형식(0 채움 3자리)으로 한 줄에 출력하라.
+<p class="eyebrow">01차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">이름 리스트 ['하늘','바다','별']을 join으로 '하늘, 바다, 별' 형태의 한 문자열로 만들어라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">names = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>]<br><span class="bi">print</span>(<span class="st">', '</span>.join(names))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">하늘, 바다, 별</p></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>[문제 8] 이름 리스트 [&#x27;하늘&#x27;,&#x27;바다&#x27;,&#x27;별&#x27;]을 join으로 &#x27;하늘, 바다, 별&#x27; 형태의 한 문자열로 만들어라.
 
 예시 답안:
-print(&#x27; &#x27;.join(f&#x27;학생{i:03d}&#x27; for i in range(1, 13)))
+names = [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;]
+print(&#x27;, &#x27;.join(names))
 
 실행 결과:
-학생001 학생002 학생003 학생004 학생005 학생006 학생007 학생008 학생009 학생010 학생011 학생012</aside>
+하늘, 바다, 별</aside>
 </section>

@@ -1,0 +1,14 @@
+<section id="a02-c4-g1" class="" data-transition="fade">
+<p class="eyebrow">02차시 · 개념 4 문법 자세히</p><h2>튜플과 언패킹</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">(값, 값, …)</td><td>튜플. 만든 뒤 바꿀 수 없다</td><td class="tx">(3, 5)[1] → 5</td></tr><tr><td class="tf">x, y = 자료</td><td>원소 개수만큼 변수에 나누어 넣는다</td><td class="tx">x, y = (3, 5) → x=3, y=5</td></tr><tr><td class="tf">x, y = y, x</td><td>두 변수의 값을 바꾼다</td><td class="tx">x, y = 3, 5 → 5, 3</td></tr><tr><td class="tf">first, *rest = 리스트</td><td>*가 붙은 변수가 나머지를 리스트로 모은다</td><td class="tx">first, *rest = [10, 20, 30] → 10, [20, 30]</td></tr><tr><td class="tf">(값,)</td><td>원소가 하나인 튜플은 쉼표가 꼭 필요하다</td><td class="tx">type((5,)), type((5)) → &lt;class 'tuple'&gt;, &lt;class 'int'&gt;</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 변수 개수와 원소 개수가 다르면 ValueError</p><p>· 튜플 원소를 바꾸려 하면 TypeError</p></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
+<aside>문법 자세히
+- (값, 값, …): 튜플. 만든 뒤 바꿀 수 없다 (예: (3, 5)[1] → 5)
+- x, y = 자료: 원소 개수만큼 변수에 나누어 넣는다 (예: x, y = (3, 5) → x=3, y=5)
+- x, y = y, x: 두 변수의 값을 바꾼다 (예: x, y = 3, 5 → 5, 3)
+- first, *rest = 리스트: *가 붙은 변수가 나머지를 리스트로 모은다 (예: first, *rest = [10, 20, 30] → 10, [20, 30])
+- (값,): 원소가 하나인 튜플은 쉼표가 꼭 필요하다 (예: type((5,)), type((5)) → &lt;class &#x27;tuple&#x27;&gt;, &lt;class &#x27;int&#x27;&gt;)
+
+자주 하는 실수:
+- 변수 개수와 원소 개수가 다르면 ValueError
+- 튜플 원소를 바꾸려 하면 TypeError</aside>
+</section>

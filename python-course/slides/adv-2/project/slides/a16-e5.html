@@ -1,11 +1,7 @@
 <section id="a16-e5" class="" data-transition="fade">
-<p class="eyebrow">16차시 · 예제 5</p><h2>분수 크기 비교 학습기</h2><p class="desc">Fraction으로 두 분수를 비교하고 차이를 기약분수로 보여 준다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">from</span> fractions <span class="kw">import</span> Fraction<br>a, b = Fraction(<span class="nu">2</span>, <span class="nu">3</span>), Fraction(<span class="nu">3</span>, <span class="nu">5</span>)<br><span class="kw">if</span> a &gt; b:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a}<span class="st"> &gt; </span>{b}<span class="st">'</span>)<br><span class="kw">elif</span> a &lt; b:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a}<span class="st"> &lt; </span>{b}<span class="st">'</span>)<br><span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a}<span class="st"> = </span>{b}<span class="st">'</span>)<br><span class="bi">print</span>(<span class="st">'차이:'</span>, <span class="bi">abs</span>(a - b))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">2/3 &gt; 3/5<br>차이: 1/15</p></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
-<aside>Fraction으로 두 분수를 비교하고 차이를 기약분수로 보여 준다
+<p class="eyebrow">16차시 · 예제 5 · 코드 1/2</p><h2>발표자 뽑기 앱</h2><p class="desc">뽑힌 사람은 목록에서 빼서 같은 사람이 두 번 나오지 않게 한다</p><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br><span class="kw">import</span> random<br>&#160;<br>names = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>, <span class="st">'달'</span>, <span class="st">'해'</span>, <span class="st">'구름'</span>]<br>&#160;<br><span class="kw">def</span> pick():<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="kw">not</span> names:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;label.config(text=<span class="st">'모두 발표했어요!'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span><br>&#160;&#160;&#160;&#160;n = random.choice(names)<br>&#160;&#160;&#160;&#160;names.remove(n)<br>&#160;&#160;&#160;&#160;label.config(text=<span class="st">f'</span>{n}<span class="st"> 차례!'</span>)<br>&#160;&#160;&#160;&#160;left.config(text=<span class="st">'남은 사람: '</span> + <span class="st">', '</span>.join(names))</p></div>
+<p class="foot">심화 16차시 · 종합 프로젝트: 나만의 앱 만들기와 발표</p>
+<aside>뽑힌 사람은 목록에서 빼서 같은 사람이 두 번 나오지 않게 한다
 
-먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
-
-실행 결과:
-2/3 &gt; 3/5
-차이: 1/15</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

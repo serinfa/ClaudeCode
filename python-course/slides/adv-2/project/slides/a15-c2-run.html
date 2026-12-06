@@ -1,0 +1,7 @@
+<section id="a15-c2-run" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 개념 2 · 코드</p><h2>클래스로 앱 만들기</h2><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">class</span> CounterApp:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, root):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.n = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.label = tk.Label(root, text=<span class="st">'0'</span>, font=(<span class="st">''</span>, <span class="nu">28</span>))<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.label.pack(padx=<span class="nu">60</span>, pady=<span class="nu">10</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tk.Button(root, text=<span class="st">'+1'</span>, command=self.up).pack(pady=(<span class="nu">0</span>, <span class="nu">10</span>))<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> up(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.n += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.label.config(text=<span class="bi">str</span>(self.n))<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'클래스 앱'</span>)<br>app = CounterApp(root)<br>root.mainloop()</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>
+
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
+</section>

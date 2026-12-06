@@ -1,14 +1,21 @@
 <section id="a08-a5" class="alt" data-transition="fade">
-<p class="eyebrow">08차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">딕셔너리 {'A':4.5,'B':3.5,'C':2.5,'F':0}로 학점 리스트 ['A','B','B','C']의 평균 평점을 구하라. 없는 학점이 있으면 무시하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">gp = {<span class="st">'A'</span>: <span class="nu">4.5</span>, <span class="st">'B'</span>: <span class="nu">3.5</span>, <span class="st">'C'</span>: <span class="nu">2.5</span>, <span class="st">'F'</span>: <span class="nu">0</span>}<br>grades = [<span class="st">'A'</span>, <span class="st">'B'</span>, <span class="st">'B'</span>, <span class="st">'C'</span>, <span class="st">'Z'</span>]<br>valid = [gp[g] <span class="kw">for</span> g <span class="kw">in</span> grades <span class="kw">if</span> g <span class="kw">in</span> gp]<br><span class="bi">print</span>(<span class="bi">round</span>(<span class="bi">sum</span>(valid) / <span class="bi">len</span>(valid), <span class="nu">2</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">3.5</p></div></div>
-<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
-<aside>[문제 5] 딕셔너리 {&#x27;A&#x27;:4.5,&#x27;B&#x27;:3.5,&#x27;C&#x27;:2.5,&#x27;F&#x27;:0}로 학점 리스트 [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;B&#x27;,&#x27;C&#x27;]의 평균 평점을 구하라. 없는 학점이 있으면 무시하라.
+<p class="eyebrow">08차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">문자열과 반복 횟수를 받아 꾸민 제목을 돌려주는 banner(text, ch='*', width=20)를 만들어라. (가운데 정렬)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> banner(text, ch=<span class="st">'*'</span>, width=<span class="nu">20</span>):<br>&#160;&#160;&#160;&#160;line = ch * width<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'</span>{line}<span class="st">\n</span>{text:<span class="st">^</span>{width}}<span class="st">\n</span>{line}<span class="st">'</span><br>&#160;<br><span class="bi">print</span>(banner(<span class="st">'우리 반'</span>))<br><span class="bi">print</span>(banner(<span class="st">'공지'</span>, ch=<span class="st">'='</span>, width=<span class="nu">10</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">********************<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;우리 반&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<br>********************<br>==========<br>&#160;&#160;&#160;&#160;공지&#160;&#160;&#160;&#160;<br>==========</p></div></div>
+<p class="foot">심화 08차시 · 함수 I: 사용자 정의 함수와 설계</p>
+<aside>[문제 5] 문자열과 반복 횟수를 받아 꾸민 제목을 돌려주는 banner(text, ch=&#x27;*&#x27;, width=20)를 만들어라. (가운데 정렬)
 
 예시 답안:
-gp = {&#x27;A&#x27;: 4.5, &#x27;B&#x27;: 3.5, &#x27;C&#x27;: 2.5, &#x27;F&#x27;: 0}
-grades = [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;Z&#x27;]
-valid = [gp[g] for g in grades if g in gp]
-print(round(sum(valid) / len(valid), 2))
+def banner(text, ch=&#x27;*&#x27;, width=20):
+    line = ch * width
+    return f&#x27;{line}\n{text:^{width}}\n{line}&#x27;
+
+print(banner(&#x27;우리 반&#x27;))
+print(banner(&#x27;공지&#x27;, ch=&#x27;=&#x27;, width=10))
 
 실행 결과:
-3.5</aside>
+********************
+        우리 반        
+********************
+==========
+    공지    
+==========</aside>
 </section>

@@ -1,13 +1,14 @@
 <section id="a09-e2" class="alt" data-transition="fade">
-<p class="eyebrow">09차시 · 예제 2</p><h2>두 반 점수 비교</h2><p class="desc">zip으로 나란히 순회</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">a = [<span class="nu">80</span>, <span class="nu">75</span>, <span class="nu">92</span>, <span class="nu">60</span>]<br>b = [<span class="nu">85</span>, <span class="nu">70</span>, <span class="nu">92</span>, <span class="nu">66</span>]<br><span class="kw">for</span> i, (x, y) <span class="kw">in</span> <span class="bi">enumerate</span>(<span class="bi">zip</span>(a, b), <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;mark = <span class="st">'='</span> <span class="kw">if</span> x == y <span class="kw">else</span> (<span class="st">'▲'</span> <span class="kw">if</span> x &gt; y <span class="kw">else</span> <span class="st">'▼'</span>)<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{i}<span class="st">번 문항 1반 </span>{x}<span class="st"> </span>{mark}<span class="st"> 2반 </span>{y}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">1번 문항 1반 80 ▼ 2반 85<br>2번 문항 1반 75 ▲ 2반 70<br>3번 문항 1반 92 = 2반 92<br>4번 문항 1반 60 ▼ 2반 66</p></div></div>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
-<aside>zip으로 나란히 순회
+<p class="eyebrow">09차시 · 예제 2</p><h2>재귀 호출 따라가기</h2><p class="desc">들여쓰기로 호출 깊이 시각화</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> countdown(n, depth=<span class="nu">0</span>):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'&#160;&#160;'</span> * depth + <span class="st">f'countdown(</span>{n}<span class="st">)'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'&#160;&#160;'</span> * depth + <span class="st">'발사!'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span><br>&#160;&#160;&#160;&#160;countdown(n - <span class="nu">1</span>, depth + <span class="nu">1</span>)<br>&#160;<br>countdown(<span class="nu">3</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">countdown(3)<br>&#160;&#160;countdown(2)<br>&#160;&#160;&#160;&#160;countdown(1)<br>&#160;&#160;&#160;&#160;&#160;&#160;countdown(0)<br>&#160;&#160;&#160;&#160;&#160;&#160;발사!</p></div></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
+<aside>들여쓰기로 호출 깊이 시각화
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-1번 문항 1반 80 ▼ 2반 85
-2번 문항 1반 75 ▲ 2반 70
-3번 문항 1반 92 = 2반 92
-4번 문항 1반 60 ▼ 2반 66</aside>
+countdown(3)
+  countdown(2)
+    countdown(1)
+      countdown(0)
+      발사!</aside>
 </section>

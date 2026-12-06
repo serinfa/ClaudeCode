@@ -1,13 +1,14 @@
 <section id="a04-a1" class="alt" data-transition="fade">
-<p class="eyebrow">04차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">한 줄에 세 수(예: 80 95 70)를 입력받아 합계와 평균을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">a, b, c = <span class="bi">map</span>(<span class="bi">int</span>, <span class="bi">input</span>(<span class="st">'세 점수: '</span>).split())<br><span class="bi">print</span>(a + b + c, (a + b + c) / <span class="nu">3</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">세 점수: 80 95 70<br>245 81.66666666666667</p><p class="inp">입력 예시: 80 95 70</p></div></div>
-<p class="foot">심화 04차시 · 변수 심화: 자료형, 참조, 입력 처리</p>
-<aside>[문제 1] 한 줄에 세 수(예: 80 95 70)를 입력받아 합계와 평균을 출력하라.
+<p class="eyebrow">04차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">문장 'the cat and the hat and the bat'에서 단어별 빈도를 딕셔너리로 세어라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">cnt = {}<br><span class="kw">for</span> w <span class="kw">in</span> <span class="st">'the cat and the hat and the bat'</span>.split():<br>&#160;&#160;&#160;&#160;cnt[w] = cnt.get(w, <span class="nu">0</span>) + <span class="nu">1</span><br><span class="bi">print</span>(cnt)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">{'the': 3, 'cat': 1, 'and': 2, 'hat': 1, 'bat': 1}</p></div></div>
+<p class="foot">심화 04차시 · 딕셔너리·집합·불리언 심화</p>
+<aside>[문제 1] 문장 &#x27;the cat and the hat and the bat&#x27;에서 단어별 빈도를 딕셔너리로 세어라.
 
 예시 답안:
-a, b, c = map(int, input(&#x27;세 점수: &#x27;).split())
-print(a + b + c, (a + b + c) / 3)
+cnt = {}
+for w in &#x27;the cat and the hat and the bat&#x27;.split():
+    cnt[w] = cnt.get(w, 0) + 1
+print(cnt)
 
 실행 결과:
-세 점수: 80 95 70
-245 81.66666666666667</aside>
+{&#x27;the&#x27;: 3, &#x27;cat&#x27;: 1, &#x27;and&#x27;: 2, &#x27;hat&#x27;: 1, &#x27;bat&#x27;: 1}</aside>
 </section>

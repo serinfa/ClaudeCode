@@ -1,12 +1,12 @@
 <section id="a05-e6-x1" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 예제 6 코드 풀이</p><h2>빙고판 만들기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">f-문자열</td><td>글자 끼우기</td><td>f'…{상자}…' → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지</td></tr><tr><td style="color:var(--accent)">board</td><td>변수(상자)</td><td>처음에 넣은 값: [[r * 5 + c + 1 f… → 실행이 끝나면 [[1, 2, 3, 4, 5], [6,… (리스트)</td></tr><tr><td style="color:var(--accent)">c</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · range(5)에서 하나씩 꺼낸 값이 들어온다</td></tr><tr><td style="color:var(--accent)">r</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · range(5)에서 하나씩 꺼낸 값이 들어온다</td></tr><tr><td style="color:var(--accent)">row</td><td>반복 상자</td><td>한 행 · board에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">x</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · row에서 하나씩 꺼낸 값이 들어온다</td></tr><tr><td style="color:var(--accent)">i</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · range(5)에서 하나씩 꺼낸 값이 들어온다</td></tr></table>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<p class="eyebrow">05차시 · 예제 6 코드 풀이</p><h2>올바른 점수가 들어올 때까지</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">while</td><td>약속된 말</td><td>‘~인 동안 계속 반복해’. 조건이 맞는 동안 아래 줄을 되풀이한다</td></tr><tr><td style="color:var(--accent)">True</td><td>참·거짓</td><td>참(맞다)</td></tr><tr><td style="color:var(--accent)">input()</td><td>명령어</td><td>‘키보드로 입력받아 줘’. 괄호 안 글은 안내문. 입력한 것은 숫자라도 글자로 들어온다</td></tr><tr><td style="color:var(--accent)">continue</td><td>약속된 말</td><td>‘이번 것은 건너뛰어’. 아래 줄을 건너뛰고 다음 반복으로 넘어간다</td></tr><tr><td style="color:var(--accent)">break</td><td>약속된 말</td><td>‘반복 그만!’ 반복을 그 자리에서 완전히 멈춘다</td></tr><tr><td style="color:var(--accent)">text</td><td>변수(상자)</td><td>문장(문자열) · 처음에 넣은 값: input('점수(0~100):… → 실행이 끝나면 '85' (글자)</td></tr><tr><td style="color:var(--accent)">score</td><td>변수(상자)</td><td>점수 · 처음에 넣은 값: int(text) → 실행이 끝나면 85 (정수)</td></tr></table>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
 <aside>코드 풀이
-- f-문자열 (글자 끼우기): f&#x27;…{상자}…&#x27; → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지
-- board (변수(상자)): 처음에 넣은 값: [[r * 5 + c + 1 f… → 실행이 끝나면 [[1, 2, 3, 4, 5], [6,… (리스트)
-- c (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · range(5)에서 하나씩 꺼낸 값이 들어온다
-- r (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · range(5)에서 하나씩 꺼낸 값이 들어온다
-- row (반복 상자): 한 행 · board에서 하나씩 꺼낸 값이 차례로 들어온다
-- x (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · row에서 하나씩 꺼낸 값이 들어온다
-- i (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · range(5)에서 하나씩 꺼낸 값이 들어온다</aside>
+- while (약속된 말): ‘~인 동안 계속 반복해’. 조건이 맞는 동안 아래 줄을 되풀이한다
+- True (참·거짓): 참(맞다)
+- input() (명령어): ‘키보드로 입력받아 줘’. 괄호 안 글은 안내문. 입력한 것은 숫자라도 글자로 들어온다
+- continue (약속된 말): ‘이번 것은 건너뛰어’. 아래 줄을 건너뛰고 다음 반복으로 넘어간다
+- break (약속된 말): ‘반복 그만!’ 반복을 그 자리에서 완전히 멈춘다
+- text (변수(상자)): 문장(문자열) · 처음에 넣은 값: input(&#x27;점수(0~100):… → 실행이 끝나면 &#x27;85&#x27; (글자)
+- score (변수(상자)): 점수 · 처음에 넣은 값: int(text) → 실행이 끝나면 85 (정수)</aside>
 </section>

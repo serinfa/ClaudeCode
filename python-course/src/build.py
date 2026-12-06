@@ -15,7 +15,7 @@ import unicodedata
 
 import content_adv
 import content_basic
-from runner import run
+from runner import run, is_gui, gui_info
 from explain import explain
 
 from lines_basic import L as LINE_READ
@@ -93,7 +93,19 @@ def explain_slides(add, sec, tag, sid_base, no, label, title, code, inputs, seen
     basic = sid_base in LINE_READ
     name = "새로 나온 말" if basic else "코드 풀이"
     per = 8 if basic else ROWS_PER_SLIDE
-    pages = [rows[i:i + per] for i in range(0, len(rows), per)]
+    if basic:
+        pages = [rows[i:i + per] for i in range(0, len(rows), per)]
+    else:  # 심화: 설명 길이로 쪽 나누기 (줄 수 어림)
+        pages, cur, used = [], [], 0
+        for r in rows:
+            h = 18 + 34 * max(-(-w(r[2]) // 76), -(-w(r[0]) // 22), 1)
+            if cur and (used + h > 620 or len(cur) >= per):
+                pages.append(cur)
+                cur, used = [], 0
+            cur.append(r)
+            used += h
+        if cur:
+            pages.append(cur)
     for pi, page in enumerate(pages, 1):
         sid = f"{sid_base}-x{pi}"
         more = f" ({pi}/{len(pages)})" if len(pages) > 1 else ""
@@ -114,8 +126,8 @@ import grammar_basic as _gb
 import grammar_adv as _ga
 from fractions import Fraction as _Fraction
 from datetime import date as _date, timedelta as _timedelta
-TERMS = {**{("b", k): v for k, v in _gb.TERMS.items()}, **{("a", k): v for k, v in _ga.TERMS.items()}}
-GRAM = {**_gb.GRAM, **_ga.GRAM}
+TERMS = {**{("b", k): v for k, v in _gb.TERMS.items()}, **{("a", k): v for k, v in content_adv.TERMS.items()}}
+GRAM = {**_gb.GRAM, **content_adv.GRAM}
 
 TERM_ROWS = 5
 GRAM_ROWS = 5
@@ -336,7 +348,97 @@ def code_block(code, output, inputs=None, wide=False):
             f"</div>")
 
 
+
+# ------------------------------------------------------------------ 창(tkinter) 예제
+GUI_NOTE = "창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다."
+_BLOBS = None
+
+
+def gui_src(info):
+    """슬라이드에 쓸 그림 주소: 업로드한 주소(images/gui/blobs.json)가 있으면 그것을 쓴다."""
+    global _BLOBS
+    if _BLOBS is None:
+        p = os.path.join(ROOT, "images", "gui", "blobs.json")
+        _BLOBS = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    return _BLOBS.get(info["key"], f"../../images/gui/{info['key']}.png")
+
+
+def gui_img(info, max_w, max_h, grow=1.0):
+    k = min(grow, max_w / info["w"], max_h / info["h"])
+    w_, h_ = round(info["w"] * k), round(info["h"] * k)
+    return (f'<img src="{gui_src(info)}" alt="실행 화면: {E(info.get("where", ""))}" '
+            f'style="width:{w_}px;height:{h_}px;object-fit:contain">')
+
+
+def gui_fits(code):
+    cl = code.split("\n")
+    return len(cl) <= 16 and max(w(l) for l in cl) <= 58
+
+
+def split_code(code, per=16):
+    """코드를 per줄 이하 쪽으로 나눈다. 가능하면 빈 줄에서 끊는다."""
+    lines, pages = code.split("\n"), []
+    while len(lines) > per:
+        cut = max((i for i in range(per // 2, per + 1) if i < len(lines) and lines[i].strip() == ""), default=per)
+        pages.append(lines[:cut])
+        lines = lines[cut:]
+        while lines and not lines[0].strip():
+            lines = lines[1:]
+    pages.append(lines)
+    return ["\n".join(p) for p in pages]
+
+
+def gui_slides(add, sid, no, label, title, desc, code, foot, cls="", q=None):
+    """창 예제: 짧으면 코드와 실행 화면을 한 장에, 길면 코드 쪽들 + 실행 화면 한 장."""
+    info = gui_info(code)
+    out = info.get("out", "") if info else ""
+    head_desc = (f'<p class="desc" style="color:var(--ink);font-weight:600">{E(q)}</p>' if q
+                 else f'<p class="desc">{E(desc)}</p>' if desc else "")
+    h2 = f"<h2>{E(title)}</h2>" if title else ""
+    notes = (desc or q or "") + "\n\n" + GUI_NOTE + (f"\n\n출력:\n{out}" if out else "")
+    if info and gui_fits(code):
+        cl = code.split("\n")
+        csize = 28 if len(cl) <= 10 else 26 if len(cl) <= 12 else 24
+        extra = f'<p class="out s24">{out_html(out, 4)}</p>' if out else ""
+        add(sid, sec(sid, cls,
+            f'<p class="eyebrow">{no:02d}차시 · {label}</p>{h2}{head_desc}'
+            f'<div class="run side gui"><div class="codebox"><p class="lbl">코드</p><p class="code s{csize}">{highlight(code)}</p></div>'
+            f'<div class="outbox shot"><p class="lbl">실행 화면</p>{gui_img(info, 636, 560 - 40 * bool(out), 1.25)}{extra}</div></div>',
+            foot, notes))
+        return
+    pages = split_code(code)
+    for k, page in enumerate(pages):
+        psid = sid if k == 0 else f"{sid}-k{k + 1}"
+        more = f" · 코드 {k + 1}/{len(pages)}" if len(pages) > 1 else " · 코드"
+        pl = page.split("\n")
+        csize = 26 if len(pl) <= 12 and max(w(l) for l in pl) <= 90 else 24
+        add(psid, sec(psid, cls,
+            f'<p class="eyebrow">{no:02d}차시 · {label}{more}</p>{h2}{head_desc if k == 0 else ""}'
+            f'<div class="codebox"><p class="code s{csize}">{highlight(page)}</p></div>',
+            foot, notes))
+    vsid = f"{sid}-v"
+    side = (f'<div class="wcard"><h3>실행 방법</h3><p class="txt">{E(GUI_NOTE)}</p></div>')
+    if out:
+        side += f'<div class="outbox"><p class="lbl">출력</p><p class="out">{out_html(out, 6)}</p></div>'
+    img = gui_img(info, 1040, 640, 1.7) if info else '<p class="desc">(화면 없음)</p>'
+    add(vsid, sec(vsid, "alt",
+        f'<p class="eyebrow">{no:02d}차시 · {label} · 실행 화면</p>{h2 or head_desc}'
+        f'<div class="shotrow"><div class="shotimg">{img}</div><div class="shotside">{side}</div></div>',
+        foot, notes))
+
+
 # ------------------------------------------------------------------ deck css
+GUI_CSS = """
+/* 창(tkinter) 실행 화면 */
+.run.gui .codebox { flex:1.25; }
+.run.gui .outbox { flex:1; align-items:center; }
+.run.gui .outbox .lbl { align-self:flex-start; }
+.shotrow { display:flex; gap:40px; align-items:flex-start; margin-top:8px; }
+.shotimg { flex:1.6; display:flex; justify-content:center; }
+.shotside { flex:1; display:flex; flex-direction:column; gap:20px; }
+"""
+
+
 def deck_css(t):
     return f"""
 :root {{ --ink:#172A3A; --paper:#F7F5EF; --paper2:#EDE9DF; --accent:{t['accent']}; --soft:{t['accent_soft']};
@@ -459,11 +561,11 @@ def build_deck(mod, outdir, part):
 
     # cover
     add("cover", sec("cover", "dark",
-        f'<p class="eyebrow">파이썬 {t["label"]}과정 · 『기초 정수론과 파이썬』 1부</p>'
+        f'<p class="eyebrow">파이썬 {t["label"]}과정 · {E(C.get("source", "『기초 정수론과 파이썬』 1부"))}</p>'
         f'<h1>{E(C["title"])}</h1>'
         f'<p class="cover-sub" style="font-weight:700">{rng}차시</p>'
         f'<p class="cover-sub">{E(C["subtitle"])}</p>'
-        f'<p class="cover-meta">교재: 『기초 정수론과 파이썬』(최근배·최은선·박남제, 홍릉) 제1부 파이썬 코딩 기초 · 실습 환경: 구글 코랩</p>',
+        f'<p class="cover-meta">교재: 『기초 정수론과 파이썬』(최근배·최은선·박남제, 홍릉) 제1부 파이썬 코딩 기초 · 실습 환경: {E(C.get("env", "구글 코랩"))}</p>',
         "", f"{C['title']} 과정 소개. 대상: {C['audience']}"))
     # overview tables
     for part in range(2):
@@ -512,7 +614,8 @@ def build_deck(mod, outdir, part):
         for ci, c in enumerate(s["concepts"], 1):
             sid = f"{tag}-c{ci}"
             head = f'<p class="eyebrow">{no:02d}차시 · 개념 {ci}</p><h2>{E(c["title"])}</h2>'
-            if c.get("code"):
+            gui = bool(c.get("code")) and is_gui(c["code"])
+            if c.get("code") and not gui:
                 out, _ = run(c["code"], c.get("inputs"), c.get("error", False))
                 pts = "".join(f"<li>{E(p)}</li>" for p in c["points"])
                 cl = c["code"].split("\n")
@@ -526,6 +629,8 @@ def build_deck(mod, outdir, part):
                 body = f'<div class="grid4">{cards}</div>'
                 notes = "핵심: " + " / ".join(c["points"])
             add(sid, sec(sid, "", head + body, foot, notes))
+            if gui:
+                gui_slides(add, f"{sid}-run", no, f"개념 {ci}", c["title"], "", c["code"], foot)
             gram_slides(add, sec, sid, no, f"개념 {ci}", c["title"], foot)
             if c.get("code"):
                 explain_slides(add, sec, tag, sid, no, f"개념 {ci}", c["title"], c["code"], c.get("inputs"), seen, foot,
@@ -533,6 +638,10 @@ def build_deck(mod, outdir, part):
         # examples
         for ei, e in enumerate(s["examples"], 1):
             sid = f"{tag}-e{ei}"
+            if is_gui(e["code"]):
+                gui_slides(add, sid, no, f"예제 {ei}", e["title"], e["desc"], e["code"], foot, "alt" if ei % 2 == 0 else "")
+                explain_slides(add, sec, tag, sid, no, f"예제 {ei}", e["title"], e["code"], e.get("inputs"), seen, foot)
+                continue
             out, _ = run(e["code"], e.get("inputs"), e.get("error", False))
             body = (f'<p class="eyebrow">{no:02d}차시 · 예제 {ei}</p><h2>{E(e["title"])}</h2>'
                     f'<p class="desc">{E(e["desc"])}</p>' + code_block(e["code"], out, e.get("inputs")))
@@ -557,6 +666,9 @@ def build_deck(mod, outdir, part):
         # answers: 문제마다 답 슬라이드 (코드 + 실행 결과)
         for k, p in enumerate(probs, 1):
             sid = f"{tag}-a{k}"
+            if is_gui(p["sol"]):
+                gui_slides(add, sid, no, f"문제 {k} 답", f"문제 {k} 답", "", p["sol"], foot, "alt", q=p["q"])
+                continue
             out, _ = run(p["sol"], p.get("inputs"))
             body = (f'<p class="eyebrow">{no:02d}차시 · 문제 {k} 답</p>'
                     f'<p class="desc" style="color:var(--ink);font-weight:600">{E(p["q"])}</p>' + code_block(p["sol"], out, p.get("inputs")))
@@ -579,7 +691,7 @@ def build_deck(mod, outdir, part):
         with open(os.path.join(proj, "slides", f"{sid}.html"), "w", encoding="utf-8") as f:
             f.write(h)
     with open(os.path.join(proj, "deck.css"), "w", encoding="utf-8") as f:
-        f.write(deck_css(t))
+        f.write(deck_css(t) + (GUI_CSS if C["id"] == "adv" else ""))
     deck = {
         "v": 5, "createdOnFiles": {"v": 1, "at": NOW}, "lists": "css",
         "format": {"v": 1, "shared": ["project/deck.css"]},
@@ -643,6 +755,9 @@ def build_notebooks(mod, outdir):
                     cells.append(md(g))
                 if c.get("code"):
                     out, _ = run(c["code"], c.get("inputs"), c.get("error", False))
+                    if is_gui(c["code"]):
+                        cells.append(md(f"> {GUI_NOTE}"))
+                        out = None
                     cells.append(codecell(c["code"], out if sol else None))
                     x = md_explain(c["code"], c.get("inputs"), seen, f"{C['id'][0]}{no:02d}-c{ci}")
                     if x:
@@ -652,6 +767,9 @@ def build_notebooks(mod, outdir):
                 note = f"\n\n입력 예시: `{' / '.join(e['inputs'])}`" if e.get("inputs") else ""
                 cells.append(md(f"### 예제 {i}. {e['title']}\n{e['desc']}{note}"))
                 out, _ = run(e["code"], e.get("inputs"), e.get("error", False))
+                if is_gui(e["code"]):
+                    cells.append(md(f"> {GUI_NOTE}"))
+                    out = None
                 cells.append(codecell(e["code"], out if sol else None))
                 x = md_explain(e["code"], e.get("inputs"), seen, f"{C['id'][0]}{no:02d}-e{i}")
                 if x:
@@ -662,6 +780,9 @@ def build_notebooks(mod, outdir):
                 cells.append(md(f"### 문제 {i}\n{p['q']}{note}"))
                 if sol:
                     out, _ = run(p["sol"], p.get("inputs"))
+                    if is_gui(p["sol"]):
+                        cells.append(md(f"> {GUI_NOTE}"))
+                        out = None
                     cells.append(codecell(p["sol"], out))
                     x = md_explain(p["sol"], p.get("inputs"), seen)
                     if x:
@@ -674,12 +795,23 @@ def build_notebooks(mod, outdir):
 
 
 # ------------------------------------------------------------------ guide
+def md_result(code, out):
+    if not is_gui(code):
+        return ["실행 결과:", "", "```text", out, "```", ""]
+    info = gui_info(code)
+    r = [f"> {GUI_NOTE}", "", "실행 화면:", "", f"![실행 화면](images/gui/{info['key']}.png)" if info else "(화면 없음)", ""]
+    if out:
+        r += ["출력:", "", "```text", out, "```", ""]
+    return r
+
+
 def build_guide(mod, path):
     C, S = mod.COURSE, mod.S
     L = [f"# {C['title']} — 강의계획서 · 예제 · 문제 해설", "",
          f"- 과정: {C['subtitle']}", f"- 대상: {C['audience']}",
          "- 교재: 『기초 정수론과 파이썬』(최근배·최은선·박남제, 홍릉) **제1부 파이썬 코딩 기초** (1장 설치, 2장 자료형, 3장 조건문, 4장 반복문, 5장 함수)",
-         "- 실습 환경: 구글 코랩 (VS Code·아나콘다도 가능)", "",
+         *C.get("guide_extra", []),
+         f"- 실습 환경: {C.get('env', '구글 코랩 (VS Code·아나콘다도 가능)')}", "",
          "## 차시별 시간 운영", "", "| 단계 | 시간 |", "|---|---|"]
     L += [f"| {a} | {b}분 |" for a, b in C["time_plan"]]
     L += ["", "## 과정 개요", "", "| 차시 | 주제 | 교재 범위 | 예제 | 문제 |", "|---|---|---|---|---|"]
@@ -702,7 +834,7 @@ def build_guide(mod, path):
                 L += [g, ""]
             if c.get("code"):
                 out, _ = run(c["code"], c.get("inputs"), c.get("error", False))
-                L += ["```python", c["code"], "```", "", "실행 결과:", "", "```text", out, "```", ""]
+                L += ["```python", c["code"], "```", ""] + md_result(c["code"], out)
                 x = md_explain(c["code"], c.get("inputs"), seen, f"{C['id'][0]}{no:02d}-c{ci}")
                 if x:
                     L += [x, ""]
@@ -710,7 +842,7 @@ def build_guide(mod, path):
         for i, e in enumerate(s["examples"], 1):
             out, _ = run(e["code"], e.get("inputs"), e.get("error", False))
             inp = f" (입력 예시: {' / '.join(e['inputs'])})" if e.get("inputs") else ""
-            L += [f"**예제 {i}. {e['title']}** — {e['desc']}{inp}", "", "```python", e["code"], "```", "", "실행 결과:", "", "```text", out, "```", ""]
+            L += [f"**예제 {i}. {e['title']}** — {e['desc']}{inp}", "", "```python", e["code"], "```", ""] + md_result(e["code"], out)
             x = md_explain(e["code"], e.get("inputs"), seen, f"{C['id'][0]}{no:02d}-e{i}")
             if x:
                 L += [x, ""]
@@ -718,7 +850,7 @@ def build_guide(mod, path):
         for i, p in enumerate(s["problems"], 1):
             out, _ = run(p["sol"], p.get("inputs"))
             inp = f" (입력 예시: {' / '.join(p['inputs'])})" if p.get("inputs") else ""
-            L += [f"**문제 {i}.** {p['q']}{inp}", "", "예시 답안:", "", "```python", p["sol"], "```", "", "실행 결과:", "", "```text", out, "```", ""]
+            L += [f"**문제 {i}.** {p['q']}{inp}", "", "예시 답안:", "", "```python", p["sol"], "```", ""] + md_result(p["sol"], out)
             x = md_explain(p["sol"], p.get("inputs"), seen)
             if x:
                 L += [x, ""]

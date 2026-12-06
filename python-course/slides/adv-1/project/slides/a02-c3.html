@@ -1,10 +1,9 @@
 <section id="a02-c3" class="" data-transition="fade">
-<p class="eyebrow">02차시 · 개념 3</p><h2>문자와 코드값</h2><div class="cols"><ul class="pts"><li>컴퓨터는 문자를 숫자(유니코드)로 저장한다</li><li>ord('A') → 65, chr(65) → 'A'</li><li>'가'는 44032, 한글 11172자가 차례로 배치</li><li>문자열 비교(‘수학’ &lt; ‘수확’)가 가능한 이유</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="bi">print</span>(<span class="bi">ord</span>(<span class="st">'A'</span>), <span class="bi">ord</span>(<span class="st">'a'</span>), <span class="bi">ord</span>(<span class="st">'가'</span>))<br><span class="bi">print</span>(<span class="bi">chr</span>(<span class="nu">66</span>), <span class="bi">chr</span>(<span class="nu">44033</span>))<br><span class="bi">print</span>(<span class="st">'수학'</span> &lt; <span class="st">'수확'</span>, <span class="bi">ord</span>(<span class="st">'학'</span>), <span class="bi">ord</span>(<span class="st">'확'</span>))</p></div><div class="outbox"><p class="out">65 97 44032<br>B 각<br>True 54617 54869</p></div></div></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
-<aside>핵심: 컴퓨터는 문자를 숫자(유니코드)로 저장한다 / ord(&#x27;A&#x27;) → 65, chr(65) → &#x27;A&#x27; / &#x27;가&#x27;는 44032, 한글 11172자가 차례로 배치 / 문자열 비교(‘수학’ &lt; ‘수확’)가 가능한 이유
+<p class="eyebrow">02차시 · 개념 3</p><h2>변수는 이름표 (참조)</h2><div class="cols"><ul class="pts"><li>a = [1, 2]; b = a → 같은 리스트에 이름이 두 개</li><li>b를 바꾸면 a도 바뀐다 (가변 자료형)</li><li>복사가 필요하면 b = a.copy() 또는 a[:]</li><li>id(), is 로 같은 객체인지 확인</li></ul><div class="side mini"><div class="codebox"><p class="code s28">a = [<span class="nu">1</span>, <span class="nu">2</span>]<br>b = a<br>b.append(<span class="nu">3</span>)<br><span class="bi">print</span>(a, a <span class="kw">is</span> b)<br>c = a.copy()<br>c.append(<span class="nu">4</span>)<br><span class="bi">print</span>(a, c)</p></div><div class="outbox"><p class="out">[1, 2, 3] True<br>[1, 2, 3] [1, 2, 3, 4]</p></div></div></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
+<aside>핵심: a = [1, 2]; b = a → 같은 리스트에 이름이 두 개 / b를 바꾸면 a도 바뀐다 (가변 자료형) / 복사가 필요하면 b = a.copy() 또는 a[:] / id(), is 로 같은 객체인지 확인
 
 실행 결과:
-65 97 44032
-B 각
-True 54617 54869</aside>
+[1, 2, 3] True
+[1, 2, 3] [1, 2, 3, 4]</aside>
 </section>

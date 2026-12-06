@@ -1,14 +1,15 @@
 <section id="a01-a7" class="alt" data-transition="fade">
-<p class="eyebrow">01차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">0.5, 12.345, 100을 각각 폭 8칸, 소수 둘째 자리, 오른쪽 맞춤으로 한 줄씩 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">for</span> x <span class="kw">in</span> [<span class="nu">0.5</span>, <span class="nu">12.345</span>, <span class="nu">100</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{x:<span class="st">&gt;8.2f</span>}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">&#160;&#160;&#160;&#160;0.50<br>&#160;&#160;&#160;12.35<br>&#160;&#160;100.00</p></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>[문제 7] 0.5, 12.345, 100을 각각 폭 8칸, 소수 둘째 자리, 오른쪽 맞춤으로 한 줄씩 출력하라.
+<p class="eyebrow">01차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">전화번호 '010-1234-5678'에서 '-'를 없앤 문자열과, 가운데 4자리를 '****'로 가린 문자열을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">tel = <span class="st">'010-1234-5678'</span><br><span class="bi">print</span>(tel.replace(<span class="st">'-'</span>, <span class="st">''</span>))<br>parts = tel.split(<span class="st">'-'</span>)<br><span class="bi">print</span>(parts[<span class="nu">0</span>] + <span class="st">'-****-'</span> + parts[<span class="nu">2</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">01012345678<br>010-****-5678</p></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>[문제 7] 전화번호 &#x27;010-1234-5678&#x27;에서 &#x27;-&#x27;를 없앤 문자열과, 가운데 4자리를 &#x27;****&#x27;로 가린 문자열을 출력하라.
 
 예시 답안:
-for x in [0.5, 12.345, 100]:
-    print(f&#x27;{x:&gt;8.2f}&#x27;)
+tel = &#x27;010-1234-5678&#x27;
+print(tel.replace(&#x27;-&#x27;, &#x27;&#x27;))
+parts = tel.split(&#x27;-&#x27;)
+print(parts[0] + &#x27;-****-&#x27; + parts[2])
 
 실행 결과:
-    0.50
-   12.35
-  100.00</aside>
+01012345678
+010-****-5678</aside>
 </section>

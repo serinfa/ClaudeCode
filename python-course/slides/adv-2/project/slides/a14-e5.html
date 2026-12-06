@@ -1,10 +1,7 @@
 <section id="a14-e5" class="" data-transition="fade">
-<p class="eyebrow">14차시 · 예제 5</p><h2>재귀로 자릿수 합</h2><p class="desc">끝자리 + 나머지 자릿수의 합</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> digit_sum(n):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n &lt; <span class="nu">10</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> n<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> n % <span class="nu">10</span> + digit_sum(n // <span class="nu">10</span>)<br>&#160;<br><span class="bi">print</span>(digit_sum(<span class="nu">2026</span>), digit_sum(<span class="nu">98765</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">10 35</p></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
-<aside>끝자리 + 나머지 자릿수의 합
+<p class="eyebrow">14차시 · 예제 5 · 코드</p><h2>라디오버튼으로 하나 고르기</h2><p class="desc">같은 StringVar를 쓰는 라디오버튼은 하나만 선택된다</p><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">def</span> change():<br>&#160;&#160;&#160;&#160;label.config(fg=color.get())<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'글자 색 고르기'</span>)<br>color = tk.StringVar(value=<span class="st">'black'</span>)<br>label = tk.Label(root, text=<span class="st">'무지개'</span>, font=(<span class="st">'맑은 고딕'</span>, <span class="nu">24</span>))<br>label.pack(pady=<span class="nu">10</span>)<br><span class="kw">for</span> c, name <span class="kw">in</span> [(<span class="st">'red'</span>, <span class="st">'빨강'</span>), (<span class="st">'green'</span>, <span class="st">'초록'</span>), (<span class="st">'blue'</span>, <span class="st">'파랑'</span>)]:<br>&#160;&#160;&#160;&#160;tk.Radiobutton(root, text=name, value=c, variable=color,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;command=change).pack(side=<span class="st">'left'</span>, padx=<span class="nu">8</span>)<br>root.mainloop()</p></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>같은 StringVar를 쓰는 라디오버튼은 하나만 선택된다
 
-먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
-
-실행 결과:
-10 35</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

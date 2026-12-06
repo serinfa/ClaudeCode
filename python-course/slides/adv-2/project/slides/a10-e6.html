@@ -1,10 +1,11 @@
 <section id="a10-e6" class="alt" data-transition="fade">
-<p class="eyebrow">10차시 · 예제 6</p><h2>콜라츠 추측</h2><p class="desc">짝수면 2로 나누고 홀수면 3배 더하기 1 — 언젠가 1이 될까?</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">n, steps = <span class="nu">27</span>, <span class="nu">0</span><br><span class="kw">while</span> n != <span class="nu">1</span>:<br>&#160;&#160;&#160;&#160;n = n // <span class="nu">2</span> <span class="kw">if</span> n % <span class="nu">2</span> == <span class="nu">0</span> <span class="kw">else</span> <span class="nu">3</span> * n + <span class="nu">1</span><br>&#160;&#160;&#160;&#160;steps += <span class="nu">1</span><br><span class="bi">print</span>(<span class="st">'27이 1이 되기까지'</span>, steps, <span class="st">'단계'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">27이 1이 되기까지 111 단계</p></div></div>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
-<aside>짝수면 2로 나누고 홀수면 3배 더하기 1 — 언젠가 1이 될까?
+<p class="eyebrow">10차시 · 예제 6</p><h2>일기 이어 쓰기</h2><p class="desc">'a' 모드는 원래 내용 뒤에 덧붙인다 (다시 실행하면 줄이 늘어난다)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">for</span> day, text <span class="kw">in</span> [(<span class="st">'월'</span>, <span class="st">'맑음'</span>), (<span class="st">'화'</span>, <span class="st">'비'</span>)]:<br>&#160;&#160;&#160;&#160;<span class="kw">with</span> open(<span class="st">'diary.txt'</span>, <span class="st">'a'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;f.write(<span class="st">f'</span>{day}<span class="st">요일: </span>{text}<span class="st">\n'</span>)<br>&#160;<br><span class="kw">with</span> open(<span class="st">'diary.txt'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(f.read())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">월요일: 맑음<br>화요일: 비</p></div></div>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
+<aside>&#x27;a&#x27; 모드는 원래 내용 뒤에 덧붙인다 (다시 실행하면 줄이 늘어난다)
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-27이 1이 되기까지 111 단계</aside>
+월요일: 맑음
+화요일: 비</aside>
 </section>

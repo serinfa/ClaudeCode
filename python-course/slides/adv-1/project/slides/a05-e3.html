@@ -1,11 +1,10 @@
 <section id="a05-e3" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 예제 3</p><h2>[[0]*3]*3 의 함정</h2><p class="desc">같은 행이 복제되어 함께 바뀐다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">bad = [[<span class="nu">0</span>] * <span class="nu">3</span>] * <span class="nu">3</span><br>bad[<span class="nu">0</span>][<span class="nu">0</span>] = <span class="nu">1</span><br><span class="bi">print</span>(bad)<br>good = [[<span class="nu">0</span>] * <span class="nu">3</span> <span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>)]<br>good[<span class="nu">0</span>][<span class="nu">0</span>] = <span class="nu">1</span><br><span class="bi">print</span>(good)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[[1, 0, 0], [1, 0, 0], [1, 0, 0]]<br>[[1, 0, 0], [0, 0, 0], [0, 0, 0]]</p></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
-<aside>같은 행이 복제되어 함께 바뀐다
+<p class="eyebrow">05차시 · 예제 3</p><h2>조건 표현식</h2><p class="desc">한 줄로 쓰는 if ~ else</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">for</span> n <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">7</span>):<br>&#160;&#160;&#160;&#160;kind = <span class="st">'짝수'</span> <span class="kw">if</span> n % <span class="nu">2</span> == <span class="nu">0</span> <span class="kw">else</span> <span class="st">'홀수'</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(n, kind, end=<span class="st">' / '</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1 홀수 / 2 짝수 / 3 홀수 / 4 짝수 / 5 홀수 / 6 짝수 / </p></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
+<aside>한 줄로 쓰는 if ~ else
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-[[1, 0, 0], [1, 0, 0], [1, 0, 0]]
-[[1, 0, 0], [0, 0, 0], [0, 0, 0]]</aside>
+1 홀수 / 2 짝수 / 3 홀수 / 4 짝수 / 5 홀수 / 6 짝수 / </aside>
 </section>

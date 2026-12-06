@@ -1,5 +1,10 @@
 <section id="a13-c3" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 개념 3</p><h2>하향식 설계 (분해)</h2><div class="grid4"><div class="card"><p class="txt">큰 작업을 이름 붙은 작은 작업으로 쪼갠다</p></div><div class="card"><p class="txt">각 함수는 한 가지 일만 (입력 → 처리 → 출력)</p></div><div class="card"><p class="txt">main() 에서 작은 함수들을 순서대로 호출</p></div><div class="card"><p class="txt">컴퓨팅 사고력의 ‘분해’와 ‘추상화’</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>핵심: 큰 작업을 이름 붙은 작은 작업으로 쪼갠다 / 각 함수는 한 가지 일만 (입력 → 처리 → 출력) / main() 에서 작은 함수들을 순서대로 호출 / 컴퓨팅 사고력의 ‘분해’와 ‘추상화’</aside>
+<p class="eyebrow">13차시 · 개념 3</p><h2>클래스 변수와 인스턴스 변수</h2><div class="cols"><ul class="pts"><li>클래스 안, 메서드 밖에 쓴 변수 = 모든 객체가 함께 쓰는 클래스 변수</li><li>self.변수 = 객체마다 따로 갖는 인스턴스 변수</li><li>클래스 변수는 클래스이름.변수로 바꾼다</li><li>만든 객체 수 세기, 공통 설정값 등에 쓴다</li></ul><div class="side mini"><div class="codebox"><p class="code s26"><span class="kw">class</span> Student:<br>&#160;&#160;&#160;&#160;school = <span class="st">'한빛중학교'</span><br>&#160;&#160;&#160;&#160;count = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, name):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.name = name<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Student.count += <span class="nu">1</span><br>&#160;<br>a, b = Student(<span class="st">'하늘'</span>), Student(<span class="st">'바다'</span>)<br><span class="bi">print</span>(a.school, b.school)<br><span class="bi">print</span>(a.name, b.name)<br><span class="bi">print</span>(<span class="st">'학생 수:'</span>, Student.count)</p></div><div class="outbox"><p class="out">한빛중학교 한빛중학교<br>하늘 바다<br>학생 수: 2</p></div></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>핵심: 클래스 안, 메서드 밖에 쓴 변수 = 모든 객체가 함께 쓰는 클래스 변수 / self.변수 = 객체마다 따로 갖는 인스턴스 변수 / 클래스 변수는 클래스이름.변수로 바꾼다 / 만든 객체 수 세기, 공통 설정값 등에 쓴다
+
+실행 결과:
+한빛중학교 한빛중학교
+하늘 바다
+학생 수: 2</aside>
 </section>

@@ -1,8 +1,15 @@
 <section id="a12-e6-x1" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 예제 6 코드 풀이</p><h2>한 주의 날짜와 요일</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">d</td><td>변수(상자)</td><td>처음에 넣은 값: date(2026, 3, 2) → 실행이 끝나면 datetime.date(2026, 3… (날짜 date)</td></tr><tr><td style="color:var(--accent)">i</td><td>반복 상자</td><td>반복 번호(인덱스) · range(5)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">day</td><td>변수(상자)</td><td>날짜 · 처음에 넣은 값: d + timedelta(day… → 실행이 끝나면 datetime.date(2026, 3… (날짜 date)</td></tr></table>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<p class="eyebrow">12차시 · 예제 6 코드 풀이 (1/2)</p><h2>할 일 목록 클래스</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">.items()</td><td>사전 명령</td><td>‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다</td></tr><tr><td style="color:var(--accent)">False</td><td>참·거짓</td><td>거짓(틀리다)</td></tr><tr><td style="color:var(--accent)">인덱스</td><td>자리 번호</td><td>묶음[번호] → 그 자리의 값. 번호는 0부터 센다! [-1]은 맨 끝. 사전은 [이름표]</td></tr><tr><td style="color:var(--accent)">True</td><td>참·거짓</td><td>참(맞다)</td></tr><tr><td style="color:var(--accent)">enumerate()</td><td>명령어</td><td>‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)</td></tr><tr><td style="color:var(--accent)">TodoList</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · TodoList(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">self</td><td>받는 상자</td><td>메서드를 부른 그 객체 자신이 들어온다</td></tr><tr><td style="color:var(--accent)">add</td><td>메서드</td><td>TodoList 객체.add(…)으로 부르는 메서드 · 받는 값: text</td></tr><tr><td style="color:var(--accent)">text</td><td>받는 상자</td><td>문장(문자열) · add(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">done</td><td>메서드</td><td>TodoList 객체.done(…)으로 부르는 메서드 · 받는 값: i</td></tr></table>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
 <aside>코드 풀이
-- d (변수(상자)): 처음에 넣은 값: date(2026, 3, 2) → 실행이 끝나면 datetime.date(2026, 3… (날짜 date)
-- i (반복 상자): 반복 번호(인덱스) · range(5)에서 하나씩 꺼낸 값이 차례로 들어온다
-- day (변수(상자)): 날짜 · 처음에 넣은 값: d + timedelta(day… → 실행이 끝나면 datetime.date(2026, 3… (날짜 date)</aside>
+- .items() (사전 명령): ‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다
+- False (참·거짓): 거짓(틀리다)
+- 인덱스 (자리 번호): 묶음[번호] → 그 자리의 값. 번호는 0부터 센다! [-1]은 맨 끝. 사전은 [이름표]
+- True (참·거짓): 참(맞다)
+- enumerate() (명령어): ‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)
+- TodoList (내가 만든 설계도): class로 만든 클래스 · TodoList(…)으로 객체를 만든다
+- self (받는 상자): 메서드를 부른 그 객체 자신이 들어온다
+- add (메서드): TodoList 객체.add(…)으로 부르는 메서드 · 받는 값: text
+- text (받는 상자): 문장(문자열) · add(…)에 넣어 준 값이 들어온다
+- done (메서드): TodoList 객체.done(…)으로 부르는 메서드 · 받는 값: i</aside>
 </section>

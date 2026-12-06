@@ -1,11 +1,10 @@
 <section id="a05-e7" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 예제 7</p><h2>표에서 열 합계</h2><p class="desc">2차원 리스트의 같은 열을 모은다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">table = [[<span class="nu">80</span>, <span class="nu">90</span>, <span class="nu">70</span>], [<span class="nu">60</span>, <span class="nu">85</span>, <span class="nu">95</span>], [<span class="nu">75</span>, <span class="nu">70</span>, <span class="nu">88</span>]]<br>col_sum = [<span class="bi">sum</span>(row[c] <span class="kw">for</span> row <span class="kw">in</span> table) <span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>)]<br>row_sum = [<span class="bi">sum</span>(row) <span class="kw">for</span> row <span class="kw">in</span> table]<br><span class="bi">print</span>(<span class="st">'열 합:'</span>, col_sum)<br><span class="bi">print</span>(<span class="st">'행 합:'</span>, row_sum)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">열 합: [215, 245, 253]<br>행 합: [240, 240, 233]</p></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
-<aside>2차원 리스트의 같은 열을 모은다
+<p class="eyebrow">05차시 · 예제 7</p><h2>놀이공원 요금 계산기</h2><p class="desc">나이 구분 + 단체 할인</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> ticket(age, count):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> age &lt; <span class="nu">3</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;unit = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> age &lt; <span class="nu">13</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;unit = <span class="nu">15000</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> age &lt; <span class="nu">19</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;unit = <span class="nu">25000</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;unit = <span class="nu">35000</span><br>&#160;&#160;&#160;&#160;total = unit * count<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> count &gt;= <span class="nu">10</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;total = <span class="bi">int</span>(total * <span class="nu">0.9</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> total<br>&#160;<br><span class="bi">print</span>(ticket(<span class="nu">10</span>, <span class="nu">4</span>), ticket(<span class="nu">10</span>, <span class="nu">12</span>), ticket(<span class="nu">30</span>, <span class="nu">2</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">60000 162000 70000</p></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
+<aside>나이 구분 + 단체 할인
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-열 합: [215, 245, 253]
-행 합: [240, 240, 233]</aside>
+60000 162000 70000</aside>
 </section>

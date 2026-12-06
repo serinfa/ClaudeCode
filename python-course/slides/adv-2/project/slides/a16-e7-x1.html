@@ -1,13 +1,14 @@
 <section id="a16-e7-x1" class="" data-transition="fade">
-<p class="eyebrow">16차시 · 예제 7 코드 풀이</p><h2>받아쓰기 채점기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">len()</td><td>명령어</td><td>‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len('abc') → 3</td></tr><tr><td style="color:var(--accent)">컴프리헨션</td><td>한 줄 리스트</td><td>[무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다</td></tr><tr><td style="color:var(--accent)">range()</td><td>명령어</td><td>‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)</td></tr><tr><td style="color:var(--accent)">check</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: answer, typed · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">answer</td><td>받는 상자</td><td>정답 · check(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">typed</td><td>받는 상자</td><td>check(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">wrong</td><td>변수(상자)</td><td>함수 check 안에서만 쓰는 상자 · 처음에 넣은 값: [i for i in range…</td></tr><tr><td style="color:var(--accent)">i</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · range(len(answer))에서 하나씩 꺼낸 값이 들어온다</td></tr></table>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
+<p class="eyebrow">16차시 · 예제 7 코드 풀이 (1/2)</p><h2>용돈 기록장 앱 (클래스 + JSON)</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">json</td><td>도구 상자</td><td>사전·리스트를 파일에 저장하고 불러오는 도구 (JSON 형식)</td></tr><tr><td style="color:var(--accent)">tk.Listbox()</td><td>명령어</td><td>여러 항목을 줄줄이 보여 주는 목록 상자를 만든다</td></tr><tr><td style="color:var(--accent)">int()</td><td>명령어</td><td>‘정수(소수점 없는 수)로 바꿔 줘’. int('12') → 12. 입력받은 글자를 계산에 쓸 때 꼭 필요</td></tr><tr><td style="color:var(--accent)">.insert()</td><td>리스트 명령</td><td>‘이 자리에 끼워 넣어 줘’. insert(0, 값) → 맨 앞에 넣기 · 입력 칸·목록 상자에서는 그 자리에 글자를 넣는다</td></tr><tr><td style="color:var(--accent)">sum()</td><td>명령어</td><td>‘모두 더해 줘’. sum([1, 2, 3]) → 6</td></tr><tr><td style="color:var(--accent)">컴프리헨션</td><td>한 줄 리스트</td><td>[무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다</td></tr><tr><td style="color:var(--accent)">with</td><td>약속된 말</td><td>with open(…) as f: 블록 동안 파일을 쓰고, 끝나면 저절로 닫아 준다</td></tr><tr><td style="color:var(--accent)">open()</td><td>명령어</td><td>‘파일을 열어 줘’. open(이름, 'w') 쓰기, 'a' 이어 쓰기, 'r' 읽기</td></tr><tr><td style="color:var(--accent)">json.dump()</td><td>명령어</td><td>json.dump(자료, 파일): 자료를 JSON 글자로 파일에 저장한다</td></tr></table>
+<p class="foot">심화 16차시 · 종합 프로젝트: 나만의 앱 만들기와 발표</p>
 <aside>코드 풀이
-- len() (명령어): ‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len(&#x27;abc&#x27;) → 3
+- json (도구 상자): 사전·리스트를 파일에 저장하고 불러오는 도구 (JSON 형식)
+- tk.Listbox() (명령어): 여러 항목을 줄줄이 보여 주는 목록 상자를 만든다
+- int() (명령어): ‘정수(소수점 없는 수)로 바꿔 줘’. int(&#x27;12&#x27;) → 12. 입력받은 글자를 계산에 쓸 때 꼭 필요
+- .insert() (리스트 명령): ‘이 자리에 끼워 넣어 줘’. insert(0, 값) → 맨 앞에 넣기 · 입력 칸·목록 상자에서는 그 자리에 글자를 넣는다
+- sum() (명령어): ‘모두 더해 줘’. sum([1, 2, 3]) → 6
 - 컴프리헨션 (한 줄 리스트): [무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다
-- range() (명령어): ‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)
-- check (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: answer, typed · 결과를 return으로 돌려줌
-- answer (받는 상자): 정답 · check(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- typed (받는 상자): check(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- wrong (변수(상자)): 함수 check 안에서만 쓰는 상자 · 처음에 넣은 값: [i for i in range…
-- i (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · range(len(answer))에서 하나씩 꺼낸 값이 들어온다</aside>
+- with (약속된 말): with open(…) as f: 블록 동안 파일을 쓰고, 끝나면 저절로 닫아 준다
+- open() (명령어): ‘파일을 열어 줘’. open(이름, &#x27;w&#x27;) 쓰기, &#x27;a&#x27; 이어 쓰기, &#x27;r&#x27; 읽기
+- json.dump() (명령어): json.dump(자료, 파일): 자료를 JSON 글자로 파일에 저장한다</aside>
 </section>

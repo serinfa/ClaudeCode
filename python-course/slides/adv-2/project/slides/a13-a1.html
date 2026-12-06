@@ -1,14 +1,19 @@
 <section id="a13-a1" class="alt" data-transition="fade">
-<p class="eyebrow">13차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">가변 인자로 여러 수를 받아 (최댓값, 최솟값, 평균)을 튜플로 돌려주는 stats(*nums)를 만들어라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> stats(*nums):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">max</span>(nums), <span class="bi">min</span>(nums), <span class="bi">sum</span>(nums) / <span class="bi">len</span>(nums)<br>&#160;<br><span class="bi">print</span>(stats(<span class="nu">4</span>, <span class="nu">9</span>, <span class="nu">2</span>, <span class="nu">7</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">(9, 2, 5.5)</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>[문제 1] 가변 인자로 여러 수를 받아 (최댓값, 최솟값, 평균)을 튜플로 돌려주는 stats(*nums)를 만들어라.
+<p class="eyebrow">13차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">Animal(name)을 상속한 Cow 클래스를 만들고 speak()가 ‘음메’를 돌려주게 하라. Cow('얼룩이')의 이름과 소리를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">class</span> Animal:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, name):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.name = name<br><span class="kw">class</span> Cow(Animal):<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> speak(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'음메'</span><br>&#160;<br>c = Cow(<span class="st">'얼룩이'</span>)<br><span class="bi">print</span>(c.name, c.speak())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">얼룩이 음메</p></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>[문제 1] Animal(name)을 상속한 Cow 클래스를 만들고 speak()가 ‘음메’를 돌려주게 하라. Cow(&#x27;얼룩이&#x27;)의 이름과 소리를 출력하라.
 
 예시 답안:
-def stats(*nums):
-    return max(nums), min(nums), sum(nums) / len(nums)
+class Animal:
+    def __init__(self, name):
+        self.name = name
+class Cow(Animal):
+    def speak(self):
+        return &#x27;음메&#x27;
 
-print(stats(4, 9, 2, 7))
+c = Cow(&#x27;얼룩이&#x27;)
+print(c.name, c.speak())
 
 실행 결과:
-(9, 2, 5.5)</aside>
+얼룩이 음메</aside>
 </section>

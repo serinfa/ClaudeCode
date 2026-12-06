@@ -1,12 +1,13 @@
 <section id="a02-a3" class="alt" data-transition="fade">
-<p class="eyebrow">02차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">문장 'banana'에서 'a'의 개수와 처음/마지막 위치(find, rfind)를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">s = <span class="st">'banana'</span><br><span class="bi">print</span>(s.count(<span class="st">'a'</span>), s.find(<span class="st">'a'</span>), s.rfind(<span class="st">'a'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">3 1 5</p></div></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
-<aside>[문제 3] 문장 &#x27;banana&#x27;에서 &#x27;a&#x27;의 개수와 처음/마지막 위치(find, rfind)를 출력하라.
+<p class="eyebrow">02차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">Fraction으로 1/2 + 1/4 + 1/8 + 1/16 을 계산하고 1에 얼마나 부족한지 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">from</span> fractions <span class="kw">import</span> Fraction <span class="kw">as</span> F<br>s = F(<span class="nu">1</span>, <span class="nu">2</span>) + F(<span class="nu">1</span>, <span class="nu">4</span>) + F(<span class="nu">1</span>, <span class="nu">8</span>) + F(<span class="nu">1</span>, <span class="nu">16</span>)<br><span class="bi">print</span>(s, <span class="nu">1</span> - s)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">15/16 1/16</p></div></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
+<aside>[문제 3] Fraction으로 1/2 + 1/4 + 1/8 + 1/16 을 계산하고 1에 얼마나 부족한지 구하라.
 
 예시 답안:
-s = &#x27;banana&#x27;
-print(s.count(&#x27;a&#x27;), s.find(&#x27;a&#x27;), s.rfind(&#x27;a&#x27;))
+from fractions import Fraction as F
+s = F(1, 2) + F(1, 4) + F(1, 8) + F(1, 16)
+print(s, 1 - s)
 
 실행 결과:
-3 1 5</aside>
+15/16 1/16</aside>
 </section>

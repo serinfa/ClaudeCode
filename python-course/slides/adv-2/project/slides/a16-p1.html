@@ -1,6 +1,6 @@
 <section id="a16-p1" class="" data-transition="fade">
-<p class="eyebrow">16차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>[주제 A] 세 자리 수 뺄셈의 받아내림 과정을 자리별로 보여 주는 함수 show_sub(a, b)를 만들어라. (a ≥ b, 523 − 278)</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>[주제 B] 낱말 리스트를 받아 가나다순 정렬, 글자 수별 분류(딕셔너리)를 하는 ‘낱말 정리기’를 만들어라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>[주제 C] 시계 읽기 퀴즈: 시·분을 무작위로 만들어 ‘오전/오후 ○시 ○분’ 문장으로 바꾸는 함수를 만들어라. (seed 2, 3문제)</p></div></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
+<p class="eyebrow">16차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>[주제 A] 세 자리 수 뺄셈의 받아내림 과정을 자리별로 보여 주는 함수 show_sub(a, b)를 만들어라. (a ≥ b, 523 − 278)</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>[주제 B] 낱말 리스트를 받아 가나다순 정렬, 글자 수별 분류(딕셔너리)를 하는 ‘낱말 정리기’를 만들어라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>[주제 E] 영어 단어 퀴즈: 단어장 사전에서 seed 3으로 2개를 골라 뜻을 묻고 맞힌 개수를 출력하라. (입력 예: 사과, 개)</p><p class="pin">입력 예시: 사과 / 개</p></div></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트: 나만의 앱 만들기와 발표</p>
 <aside>[문제 1 예시 답안]
 def show_sub(a, b):
     borrow, digits = 0, []
@@ -31,16 +31,14 @@ print(organize([&#x27;나비&#x27;, &#x27;사과&#x27;, &#x27;코끼리&#x27;, &
 
 [문제 3 예시 답안]
 import random
-random.seed(2)
-def to_korean(h, m):
-    ampm = &#x27;오전&#x27; if h &lt; 12 else &#x27;오후&#x27;
-    h12 = h % 12 or 12
-    return f&#x27;{ampm} {h12}시 {m}분&#x27;
-
-for _ in range(3):
-    h, m = random.randint(0, 23), random.choice(range(0, 60, 5))
-    print(f&#x27;{h:02d}:{m:02d} →&#x27;, to_korean(h, m))
-→ 결과: 01:05 → 오전 1시 5분
-02:25 → 오전 2시 25분
-05:55 → 오전 5시 55분</aside>
+random.seed(3)
+words = {&#x27;apple&#x27;: &#x27;사과&#x27;, &#x27;dog&#x27;: &#x27;개&#x27;, &#x27;sun&#x27;: &#x27;해&#x27;, &#x27;book&#x27;: &#x27;책&#x27;}
+score = 0
+for w in random.sample(list(words), 2):
+    if input(w + &#x27; 뜻: &#x27;) == words[w]:
+        score += 1
+print(score, &#x27;/ 2&#x27;)
+→ 결과: dog 뜻: 사과
+sun 뜻: 개
+0 / 2</aside>
 </section>

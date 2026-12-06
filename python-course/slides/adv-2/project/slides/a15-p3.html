@@ -1,38 +1,66 @@
 <section id="a15-p3" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>CSV '이름,점수\n하늘,88\n바다,95\n별,72'를 딕셔너리 리스트로 바꾸고 점수 높은 순으로 이름을 출력하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>학생 8명을 점수순 지그재그로 3모둠에 배정하라. 점수 [95, 90, 88, 80, 75, 70, 65, 60]</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>메뉴 번호 리스트 ['1', '9', '2', '0']을 차례로 입력받은 것처럼 처리해 1=평균, 2=최고점, 0=종료, 그 밖은 ‘잘못된 번호’를 출력하라.</p></div></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<p class="eyebrow">15차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>Canvas를 클릭할 때마다 클릭한 자리에 지름 30인 원을 그리는 앱을 만들어라. (bind('&lt;Button-1&gt;', 함수))</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>구구단 퀴즈 앱에 ‘맞힌 수 / 푼 수’ 점수 라벨을 더하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>‘오늘의 명언’ 버튼을 누르면 명언 하나를 messagebox.showinfo 알림창으로 보여 주는 앱을 만들어라.</p></div></div></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
 <aside>[문제 7 예시 답안]
-csv = &#x27;이름,점수\n하늘,88\n바다,95\n별,72&#x27;
-lines = csv.split(&#x27;\n&#x27;)
-head = lines[0].split(&#x27;,&#x27;)
-rows = [dict(zip(head, l.split(&#x27;,&#x27;))) for l in lines[1:]]
-rows.sort(key=lambda r: -int(r[&#x27;점수&#x27;]))
-print([r[&#x27;이름&#x27;] for r in rows])
-→ 결과: [&#x27;바다&#x27;, &#x27;하늘&#x27;, &#x27;별&#x27;]
+import tkinter as tk
+
+def dot(e):
+    cv.create_oval(e.x - 15, e.y - 15, e.x + 15, e.y + 15,
+                   fill=&#x27;tomato&#x27;)
+
+root = tk.Tk()
+root.title(&#x27;콕콕 원 찍기&#x27;)
+cv = tk.Canvas(root, width=300, height=200, bg=&#x27;white&#x27;)
+cv.pack()
+cv.bind(&#x27;&lt;Button-1&gt;&#x27;, dot)
+root.mainloop()
+→ 결과: 
 
 [문제 8 예시 답안]
-scores = [95, 90, 88, 80, 75, 70, 65, 60]
-groups = [[], [], []]
-order = [0, 1, 2, 2, 1, 0]
-for i, s in enumerate(scores):
-    groups[order[i % 6]].append(s)
-print(groups, [sum(g) for g in groups])
-→ 결과: [[95, 70, 65], [90, 75, 60], [88, 80]] [230, 225, 168]
+import tkinter as tk
+import random
+
+right = total = 0
+def new_q():
+    global ans
+    a, b = random.randint(2, 9), random.randint(2, 9)
+    ans = a * b
+    q.config(text=f&#x27;{a} × {b} = ?&#x27;)
+
+def check():
+    global right, total
+    total += 1
+    right += entry.get() == str(ans)
+    score.config(text=f&#x27;{right} / {total}&#x27;)
+    entry.delete(0, &#x27;end&#x27;)
+    new_q()
+
+root = tk.Tk()
+root.title(&#x27;구구단 퀴즈&#x27;)
+q = tk.Label(root, font=(&#x27;&#x27;, 22))
+q.pack(padx=50, pady=8)
+entry = tk.Entry(root, width=6)
+entry.pack()
+tk.Button(root, text=&#x27;확인&#x27;, command=check).pack(pady=5)
+score = tk.Label(root, text=&#x27;0 / 0&#x27;)
+score.pack(pady=(0, 8))
+new_q()
+root.mainloop()
+→ 결과: 
 
 [문제 9 예시 답안]
-scores = [80, 92, 75]
-for choice in [&#x27;1&#x27;, &#x27;9&#x27;, &#x27;2&#x27;, &#x27;0&#x27;]:
-    if choice == &#x27;1&#x27;:
-        print(&#x27;평균&#x27;, sum(scores) / len(scores))
-    elif choice == &#x27;2&#x27;:
-        print(&#x27;최고점&#x27;, max(scores))
-    elif choice == &#x27;0&#x27;:
-        print(&#x27;종료&#x27;)
-        break
-    else:
-        print(&#x27;잘못된 번호&#x27;)
-→ 결과: 평균 82.33333333333333
-잘못된 번호
-최고점 92
-종료</aside>
+import tkinter as tk
+from tkinter import messagebox
+import random
+
+sayings = [&#x27;천 리 길도 한 걸음부터&#x27;, &#x27;시작이 반이다&#x27;, &#x27;배움에는 끝이 없다&#x27;]
+
+def show():
+    messagebox.showinfo(&#x27;오늘의 명언&#x27;, random.choice(sayings))
+
+root = tk.Tk()
+root.title(&#x27;명언&#x27;)
+tk.Button(root, text=&#x27;오늘의 명언&#x27;, command=show).pack(padx=60, pady=30)
+root.mainloop()
+→ 결과: [알림창] 오늘의 명언: 시작이 반이다</aside>
 </section>

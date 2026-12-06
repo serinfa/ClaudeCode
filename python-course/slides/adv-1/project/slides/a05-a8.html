@@ -1,11 +1,18 @@
 <section id="a05-a8" class="alt" data-transition="fade">
-<p class="eyebrow">05차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">1~20 중 홀수의 제곱만 컴프리헨션으로 모아라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="bi">print</span>([x * x <span class="kw">for</span> x <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">21</span>) <span class="kw">if</span> x % <span class="nu">2</span> == <span class="nu">1</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[1, 9, 25, 49, 81, 121, 169, 225, 289, 361]</p></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
-<aside>[문제 8] 1~20 중 홀수의 제곱만 컴프리헨션으로 모아라.
+<p class="eyebrow">05차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">문자열이 올바른 시각 'HH:MM'(00~23, 00~59)인지 검사하는 함수를 만들어라. ('09:30', '24:00', '12:61', '9시')</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> valid_time(s):<br>&#160;&#160;&#160;&#160;parts = s.split(<span class="st">':'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="bi">len</span>(parts) != <span class="nu">2</span> <span class="kw">or</span> <span class="kw">not</span> (parts[<span class="nu">0</span>].isdigit() <span class="kw">and</span> parts[<span class="nu">1</span>].isdigit()):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">False</span><br>&#160;&#160;&#160;&#160;h, m = <span class="bi">int</span>(parts[<span class="nu">0</span>]), <span class="bi">int</span>(parts[<span class="nu">1</span>])<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">0</span> &lt;= h &lt;= <span class="nu">23</span> <span class="kw">and</span> <span class="nu">0</span> &lt;= m &lt;= <span class="nu">59</span><br>&#160;<br><span class="bi">print</span>([valid_time(t) <span class="kw">for</span> t <span class="kw">in</span> [<span class="st">'09:30'</span>, <span class="st">'24:00'</span>, <span class="st">'12:61'</span>, <span class="st">'9시'</span>]])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[True, False, False, False]</p></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
+<aside>[문제 8] 문자열이 올바른 시각 &#x27;HH:MM&#x27;(00~23, 00~59)인지 검사하는 함수를 만들어라. (&#x27;09:30&#x27;, &#x27;24:00&#x27;, &#x27;12:61&#x27;, &#x27;9시&#x27;)
 
 예시 답안:
-print([x * x for x in range(1, 21) if x % 2 == 1])
+def valid_time(s):
+    parts = s.split(&#x27;:&#x27;)
+    if len(parts) != 2 or not (parts[0].isdigit() and parts[1].isdigit()):
+        return False
+    h, m = int(parts[0]), int(parts[1])
+    return 0 &lt;= h &lt;= 23 and 0 &lt;= m &lt;= 59
+
+print([valid_time(t) for t in [&#x27;09:30&#x27;, &#x27;24:00&#x27;, &#x27;12:61&#x27;, &#x27;9시&#x27;]])
 
 실행 결과:
-[1, 9, 25, 49, 81, 121, 169, 225, 289, 361]</aside>
+[True, False, False, False]</aside>
 </section>

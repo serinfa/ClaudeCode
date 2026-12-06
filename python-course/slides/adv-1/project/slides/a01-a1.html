@@ -1,13 +1,16 @@
 <section id="a01-a1" class="alt" data-transition="fade">
-<p class="eyebrow">01차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">학습 목표 세 줄을 print() 한 번과 '\n'(줄바꿈)만으로 출력하라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="bi">print</span>(<span class="st">'1. 변수를 안다\n2. 반복문을 쓴다\n3. 함수를 만든다'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1. 변수를 안다<br>2. 반복문을 쓴다<br>3. 함수를 만든다</p></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>[문제 1] 학습 목표 세 줄을 print() 한 번과 &#x27;\n&#x27;(줄바꿈)만으로 출력하라.
+<p class="eyebrow">01차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">for와 end를 이용해 1부터 10까지 ‘1, 2, …, 10’처럼 쉼표로 구분해 한 줄에 출력하라. (마지막 쉼표 없음)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">11</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> i &lt; <span class="nu">10</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(i, end=<span class="st">', '</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(i)<br><span class="cm"># 또는 print(*range(1, 11), sep=', ')</span></p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">1, 2, 3, 4, 5, 6, 7, 8, 9, 10</p></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>[문제 1] for와 end를 이용해 1부터 10까지 ‘1, 2, …, 10’처럼 쉼표로 구분해 한 줄에 출력하라. (마지막 쉼표 없음)
 
 예시 답안:
-print(&#x27;1. 변수를 안다\n2. 반복문을 쓴다\n3. 함수를 만든다&#x27;)
+for i in range(1, 11):
+    if i &lt; 10:
+        print(i, end=&#x27;, &#x27;)
+    else:
+        print(i)
+# 또는 print(*range(1, 11), sep=&#x27;, &#x27;)
 
 실행 결과:
-1. 변수를 안다
-2. 반복문을 쓴다
-3. 함수를 만든다</aside>
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10</aside>
 </section>

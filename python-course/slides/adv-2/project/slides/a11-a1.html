@@ -1,15 +1,16 @@
 <section id="a11-a1" class="alt" data-transition="fade">
-<p class="eyebrow">11차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">리스트 [3, 8, 15, 4, 22, 9]에서 처음으로 10보다 큰 수와 그 위치를 찾고 즉시 멈춰라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">nums = [<span class="nu">3</span>, <span class="nu">8</span>, <span class="nu">15</span>, <span class="nu">4</span>, <span class="nu">22</span>, <span class="nu">9</span>]<br><span class="kw">for</span> i, x <span class="kw">in</span> <span class="bi">enumerate</span>(nums):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> x &gt; <span class="nu">10</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(x, i)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span></p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">15 2</p></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>[문제 1] 리스트 [3, 8, 15, 4, 22, 9]에서 처음으로 10보다 큰 수와 그 위치를 찾고 즉시 멈춰라.
+<p class="eyebrow">11차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">calc.py 모듈에 add(a, b)와 sub(a, b)를 만들고 from calc import add, sub로 불러와 add(3, 4), sub(10, 7)을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">with</span> open(<span class="st">'calc.py'</span>, <span class="st">'w'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;f.write(<span class="st">'def add(a, b):\n&#160;&#160;&#160;&#160;return a + b\n'</span>)<br>&#160;&#160;&#160;&#160;f.write(<span class="st">'def sub(a, b):\n&#160;&#160;&#160;&#160;return a - b\n'</span>)<br>&#160;<br><span class="kw">from</span> calc <span class="kw">import</span> add, sub<br><span class="bi">print</span>(add(<span class="nu">3</span>, <span class="nu">4</span>), sub(<span class="nu">10</span>, <span class="nu">7</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">7 3</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>[문제 1] calc.py 모듈에 add(a, b)와 sub(a, b)를 만들고 from calc import add, sub로 불러와 add(3, 4), sub(10, 7)을 출력하라.
 
 예시 답안:
-nums = [3, 8, 15, 4, 22, 9]
-for i, x in enumerate(nums):
-    if x &gt; 10:
-        print(x, i)
-        break
+with open(&#x27;calc.py&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    f.write(&#x27;def add(a, b):\n    return a + b\n&#x27;)
+    f.write(&#x27;def sub(a, b):\n    return a - b\n&#x27;)
+
+from calc import add, sub
+print(add(3, 4), sub(10, 7))
 
 실행 결과:
-15 2</aside>
+7 3</aside>
 </section>

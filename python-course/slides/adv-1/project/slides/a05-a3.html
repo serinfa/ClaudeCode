@@ -1,17 +1,20 @@
 <section id="a05-a3" class="alt" data-transition="fade">
-<p class="eyebrow">05차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">3×3 성적표 [[90,85,77],[72,95,88],[64,70,99]]의 전체 최고점과 그 위치(행, 열)를 찾아라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">t = [[<span class="nu">90</span>, <span class="nu">85</span>, <span class="nu">77</span>], [<span class="nu">72</span>, <span class="nu">95</span>, <span class="nu">88</span>], [<span class="nu">64</span>, <span class="nu">70</span>, <span class="nu">99</span>]]<br>best = (t[<span class="nu">0</span>][<span class="nu">0</span>], <span class="nu">0</span>, <span class="nu">0</span>)<br><span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> t[r][c] &gt; best[<span class="nu">0</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = (t[r][c], r, c)<br><span class="bi">print</span>(best)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">(99, 2, 2)</p></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
-<aside>[문제 3] 3×3 성적표 [[90,85,77],[72,95,88],[64,70,99]]의 전체 최고점과 그 위치(행, 열)를 찾아라.
+<p class="eyebrow">05차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">월(1~12)을 받아 계절을 돌려주는 함수를 만들고, 1~12월 전체를 테스트 표로 출력하라. (3–5 봄, 6–8 여름, 9–11 가을, 12–2 겨울)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> season(m):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="nu">3</span> &lt;= m &lt;= <span class="nu">5</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'봄'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> <span class="nu">6</span> &lt;= m &lt;= <span class="nu">8</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'여름'</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> <span class="nu">9</span> &lt;= m &lt;= <span class="nu">11</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'가을'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'겨울'</span><br>&#160;<br><span class="bi">print</span>([(m, season(m)) <span class="kw">for</span> m <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">13</span>)])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[(1, '겨울'), (2, '겨울'), (3, '봄'), (4, '봄'), (5, '봄'), (6, '여름'), (7, '여름'), (8, '여름'), (9, '가을'), (10, '가을'), (11, '가을'), (12, '겨울')]</p></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
+<aside>[문제 3] 월(1~12)을 받아 계절을 돌려주는 함수를 만들고, 1~12월 전체를 테스트 표로 출력하라. (3–5 봄, 6–8 여름, 9–11 가을, 12–2 겨울)
 
 예시 답안:
-t = [[90, 85, 77], [72, 95, 88], [64, 70, 99]]
-best = (t[0][0], 0, 0)
-for r in range(3):
-    for c in range(3):
-        if t[r][c] &gt; best[0]:
-            best = (t[r][c], r, c)
-print(best)
+def season(m):
+    if 3 &lt;= m &lt;= 5:
+        return &#x27;봄&#x27;
+    elif 6 &lt;= m &lt;= 8:
+        return &#x27;여름&#x27;
+    elif 9 &lt;= m &lt;= 11:
+        return &#x27;가을&#x27;
+    return &#x27;겨울&#x27;
+
+print([(m, season(m)) for m in range(1, 13)])
 
 실행 결과:
-(99, 2, 2)</aside>
+[(1, &#x27;겨울&#x27;), (2, &#x27;겨울&#x27;), (3, &#x27;봄&#x27;), (4, &#x27;봄&#x27;), (5, &#x27;봄&#x27;), (6, &#x27;여름&#x27;), (7, &#x27;여름&#x27;), (8, &#x27;여름&#x27;), (9, &#x27;가을&#x27;), (10, &#x27;가을&#x27;), (11, &#x27;가을&#x27;), (12, &#x27;겨울&#x27;)]</aside>
 </section>

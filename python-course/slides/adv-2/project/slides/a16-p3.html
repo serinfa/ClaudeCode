@@ -1,9 +1,59 @@
 <section id="a16-p3" class="" data-transition="fade">
-<p class="eyebrow">16차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>[주제 G] 사회: 도시별 강수량 사전에서 평균보다 많은 도시를 많은 순으로 출력하라. {'가시': 120, '나시': 85, '다시': 150, '라시': 95}</p></div></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
+<p class="eyebrow">16차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>발표자 뽑기 앱에 ‘다시 시작’ 버튼을 더해 명단을 처음 상태로 되돌려라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>1~100 중 컴퓨터가 고른 수를 맞히는 ‘업다운’ 앱을 만들어라. 입력할 때마다 ‘업’, ‘다운’, ‘정답! ○번 만에’를 보여라.</p></div></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트: 나만의 앱 만들기와 발표</p>
 <aside>[문제 7 예시 답안]
-rain = {&#x27;가시&#x27;: 120, &#x27;나시&#x27;: 85, &#x27;다시&#x27;: 150, &#x27;라시&#x27;: 95}
-avg = sum(rain.values()) / len(rain)
-print([c for c, r in sorted(rain.items(), key=lambda x: -x[1]) if r &gt; avg])
-→ 결과: [&#x27;다시&#x27;, &#x27;가시&#x27;]</aside>
+import tkinter as tk
+import random
+
+ALL = [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;, &#x27;달&#x27;]
+names = ALL.copy()
+
+def pick():
+    if names:
+        n = random.choice(names)
+        names.remove(n)
+        label.config(text=f&#x27;{n} 차례!&#x27;)
+    else:
+        label.config(text=&#x27;모두 발표했어요!&#x27;)
+
+def reset():
+    names[:] = ALL
+    label.config(text=&#x27;누가 발표할까?&#x27;)
+
+root = tk.Tk()
+root.title(&#x27;발표자 뽑기&#x27;)
+label = tk.Label(root, text=&#x27;누가 발표할까?&#x27;, font=(&#x27;&#x27;, 22))
+label.pack(padx=30, pady=10)
+tk.Button(root, text=&#x27;뽑기&#x27;, command=pick).pack(side=&#x27;left&#x27;, padx=30, pady=10)
+tk.Button(root, text=&#x27;다시 시작&#x27;, command=reset).pack(side=&#x27;right&#x27;, padx=30)
+root.mainloop()
+→ 결과: 
+
+[문제 8 예시 답안]
+import tkinter as tk
+import random
+
+secret, tries = random.randint(1, 100), 0
+
+def guess():
+    global tries
+    n = int(entry.get())
+    tries += 1
+    if n &lt; secret:
+        msg.config(text=f&#x27;{n}보다 업!&#x27;)
+    elif n &gt; secret:
+        msg.config(text=f&#x27;{n}보다 다운!&#x27;)
+    else:
+        msg.config(text=f&#x27;정답! {tries}번 만에&#x27;)
+    entry.delete(0, &#x27;end&#x27;)
+
+root = tk.Tk()
+root.title(&#x27;업다운 게임&#x27;)
+entry = tk.Entry(root, width=8, font=(&#x27;&#x27;, 16))
+entry.pack(padx=60, pady=8)
+tk.Button(root, text=&#x27;확인&#x27;, command=guess).pack()
+msg = tk.Label(root, text=&#x27;1~100 중 하나!&#x27;, font=(&#x27;&#x27;, 14))
+msg.pack(pady=8)
+root.mainloop()
+→ 결과: </aside>
 </section>

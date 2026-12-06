@@ -1,11 +1,11 @@
 <section id="a03-e8" class="alt" data-transition="fade">
-<p class="eyebrow">03차시 · 예제 8</p><h2>분수로 정확하게 계산</h2><p class="desc">Fraction은 기약분수로 자동 정리된다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">from</span> fractions <span class="kw">import</span> Fraction<br>f = Fraction(<span class="nu">3</span>, <span class="nu">4</span>) + Fraction(<span class="nu">5</span>, <span class="nu">6</span>)<br><span class="bi">print</span>(f, <span class="bi">float</span>(f))<br><span class="bi">print</span>(Fraction(<span class="st">'0.125'</span>), Fraction(<span class="nu">6</span>, <span class="nu">8</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">19/12 1.5833333333333333<br>1/8 3/4</p></div></div>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
-<aside>Fraction은 기약분수로 자동 정리된다
+<p class="eyebrow">03차시 · 예제 8</p><h2>조건으로 바꾸기 컴프리헨션</h2><p class="desc">if-else를 식 앞에 써서 값마다 변환한다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">scores = [<span class="nu">95</span>, <span class="nu">58</span>, <span class="nu">72</span>, <span class="nu">40</span>, <span class="nu">88</span>]<br><span class="bi">print</span>([<span class="st">'통과'</span> <span class="kw">if</span> s &gt;= <span class="nu">60</span> <span class="kw">else</span> <span class="st">'보충'</span> <span class="kw">for</span> s <span class="kw">in</span> scores])<br><span class="bi">print</span>([s <span class="kw">for</span> s <span class="kw">in</span> scores <span class="kw">if</span> s &lt; <span class="nu">60</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">['통과', '보충', '통과', '보충', '통과']<br>[58, 40]</p></div></div>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>if-else를 식 앞에 써서 값마다 변환한다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-19/12 1.5833333333333333
-1/8 3/4</aside>
+[&#x27;통과&#x27;, &#x27;보충&#x27;, &#x27;통과&#x27;, &#x27;보충&#x27;, &#x27;통과&#x27;]
+[58, 40]</aside>
 </section>

@@ -1,13 +1,11 @@
 <section id="a12-e1" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 예제 1</p><h2>학생 정렬 여러 기준</h2><p class="desc">점수 내림차순, 같으면 이름순</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">kids = [(<span class="st">'하늘'</span>, <span class="nu">90</span>), (<span class="st">'바다'</span>, <span class="nu">85</span>), (<span class="st">'별'</span>, <span class="nu">90</span>), (<span class="st">'달'</span>, <span class="nu">78</span>)]<br><span class="kw">for</span> name, s <span class="kw">in</span> <span class="bi">sorted</span>(kids, key=<span class="kw">lambda</span> k: (-k[<span class="nu">1</span>], k[<span class="nu">0</span>])):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(name, s)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">별 90<br>하늘 90<br>바다 85<br>달 78</p></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>점수 내림차순, 같으면 이름순
+<p class="eyebrow">12차시 · 예제 1</p><h2>은행 계좌</h2><p class="desc">입금·출금 메서드가 잔액 속성을 바꾼다. 잔액보다 많이 빼면 거절</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Account:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, owner, balance=<span class="nu">0</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.owner = owner<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.balance = balance<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> deposit(self, amount):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.balance += amount<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> withdraw(self, amount):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> amount &gt; self.balance:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'잔액이 부족합니다'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.balance -= amount<br>acc = Account(<span class="st">'하늘'</span>, <span class="nu">1000</span>)<br>acc.deposit(<span class="nu">500</span>)<br>acc.withdraw(<span class="nu">2000</span>)<br>acc.withdraw(<span class="nu">700</span>)<br><span class="bi">print</span>(acc.owner, acc.balance)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">잔액이 부족합니다<br>하늘 800</p></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>입금·출금 메서드가 잔액 속성을 바꾼다. 잔액보다 많이 빼면 거절
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-별 90
-하늘 90
-바다 85
-달 78</aside>
+잔액이 부족합니다
+하늘 800</aside>
 </section>

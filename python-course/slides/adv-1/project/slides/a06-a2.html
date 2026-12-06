@@ -1,15 +1,13 @@
 <section id="a06-a2" class="alt" data-transition="fade">
-<p class="eyebrow">06차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">문자열 'mississippi'에서 가장 많이 나온 글자와 횟수를 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">cnt = {}<br><span class="kw">for</span> ch <span class="kw">in</span> <span class="st">'mississippi'</span>:<br>&#160;&#160;&#160;&#160;cnt[ch] = cnt.get(ch, <span class="nu">0</span>) + <span class="nu">1</span><br>best = <span class="bi">max</span>(cnt, key=cnt.get)<br><span class="bi">print</span>(best, cnt[best])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">i 4</p></div></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
-<aside>[문제 2] 문자열 &#x27;mississippi&#x27;에서 가장 많이 나온 글자와 횟수를 구하라.
+<p class="eyebrow">06차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">이름 리스트와 생일 리스트를 zip으로 묶어 딕셔너리를 만들어라. ['하늘','바다'], ['03-28','11-02']</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">names = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>]<br>bdays = [<span class="st">'03-28'</span>, <span class="st">'11-02'</span>]<br><span class="bi">print</span>(<span class="bi">dict</span>(<span class="bi">zip</span>(names, bdays)))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">{'하늘': '03-28', '바다': '11-02'}</p></div></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
+<aside>[문제 2] 이름 리스트와 생일 리스트를 zip으로 묶어 딕셔너리를 만들어라. [&#x27;하늘&#x27;,&#x27;바다&#x27;], [&#x27;03-28&#x27;,&#x27;11-02&#x27;]
 
 예시 답안:
-cnt = {}
-for ch in &#x27;mississippi&#x27;:
-    cnt[ch] = cnt.get(ch, 0) + 1
-best = max(cnt, key=cnt.get)
-print(best, cnt[best])
+names = [&#x27;하늘&#x27;, &#x27;바다&#x27;]
+bdays = [&#x27;03-28&#x27;, &#x27;11-02&#x27;]
+print(dict(zip(names, bdays)))
 
 실행 결과:
-i 4</aside>
+{&#x27;하늘&#x27;: &#x27;03-28&#x27;, &#x27;바다&#x27;: &#x27;11-02&#x27;}</aside>
 </section>

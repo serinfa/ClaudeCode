@@ -1,14 +1,14 @@
 <section id="a04-c1-g1" class="" data-transition="fade">
-<p class="eyebrow">04차시 · 개념 1 문법 자세히</p><h2>변수는 이름표 (참조)</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">b = a</td><td>같은 리스트에 이름표를 하나 더 붙인다 (복사 아님)</td><td class="tx">b = a → b.append(3)이면 a도 바뀜</td></tr><tr><td class="tf">a.copy() / a[:]</td><td>내용이 같은 새 리스트를 만든다</td><td class="tx">c = a.copy() → c를 바꿔도 a는 그대로</td></tr><tr><td class="tf">a is b</td><td>두 이름이 같은 객체를 가리키는지</td><td class="tx">a is a.copy() → False</td></tr><tr><td class="tf">a == b</td><td>내용이 같은지 (다른 객체여도 True)</td><td class="tx">[1, 2] == [1, 2] → True</td></tr><tr><td class="tf">id(값)</td><td>객체의 고유 번호. 같으면 같은 객체</td><td class="tx">id(a) == id(b)</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 함수에 리스트를 넘겨 바꾸면 원본도 바뀐다</p><p>· 숫자·문자열은 불변이라 b = a 후 b를 바꿔도 a는 그대로다</p></div>
-<p class="foot">심화 04차시 · 변수 심화: 자료형, 참조, 입력 처리</p>
+<p class="eyebrow">04차시 · 개념 1 문법 자세히</p><h2>딕셔너리 순회와 빈도 세기</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">for k in d:</td><td>키를 하나씩 꺼낸다</td><td class="tx">list({'a': 1, 'b': 2}) → ['a', 'b']</td></tr><tr><td class="tf">d.values() / d.items()</td><td>값만 / (키, 값) 쌍으로 꺼낸다</td><td class="tx">list({'a': 1}.items()) → [('a', 1)]</td></tr><tr><td class="tf">d.get(키, 기본값)</td><td>키가 없으면 기본값을 돌려준다 (에러 없음)</td><td class="tx">{'a': 1}.get('z', 0) → 0</td></tr><tr><td class="tf">d[x] = d.get(x, 0) + 1</td><td>빈도 세기 패턴: 처음이면 0에서 시작</td><td class="tx">cnt['짜장'] → 1, 2, 3 …</td></tr><tr><td class="tf">sorted(d.items(), key=…)</td><td>값 기준 정렬</td><td class="tx">sorted({'a': 3, 'b': 1}.items(), key=lambda kv: kv[1]) → [('b', 1), ('a', 3)]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· d[없는 키]로 읽으면 KeyError: get을 쓴다</p><p>· 키에 리스트는 쓸 수 없다 (가변이라 TypeError)</p></div>
+<p class="foot">심화 04차시 · 딕셔너리·집합·불리언 심화</p>
 <aside>문법 자세히
-- b = a: 같은 리스트에 이름표를 하나 더 붙인다 (복사 아님) (예: b = a → b.append(3)이면 a도 바뀜)
-- a.copy() / a[:]: 내용이 같은 새 리스트를 만든다 (예: c = a.copy() → c를 바꿔도 a는 그대로)
-- a is b: 두 이름이 같은 객체를 가리키는지 (예: a is a.copy() → False)
-- a == b: 내용이 같은지 (다른 객체여도 True) (예: [1, 2] == [1, 2] → True)
-- id(값): 객체의 고유 번호. 같으면 같은 객체 (예: id(a) == id(b))
+- for k in d:: 키를 하나씩 꺼낸다 (예: list({&#x27;a&#x27;: 1, &#x27;b&#x27;: 2}) → [&#x27;a&#x27;, &#x27;b&#x27;])
+- d.values() / d.items(): 값만 / (키, 값) 쌍으로 꺼낸다 (예: list({&#x27;a&#x27;: 1}.items()) → [(&#x27;a&#x27;, 1)])
+- d.get(키, 기본값): 키가 없으면 기본값을 돌려준다 (에러 없음) (예: {&#x27;a&#x27;: 1}.get(&#x27;z&#x27;, 0) → 0)
+- d[x] = d.get(x, 0) + 1: 빈도 세기 패턴: 처음이면 0에서 시작 (예: cnt[&#x27;짜장&#x27;] → 1, 2, 3 …)
+- sorted(d.items(), key=…): 값 기준 정렬 (예: sorted({&#x27;a&#x27;: 3, &#x27;b&#x27;: 1}.items(), key=lambda kv: kv[1]) → [(&#x27;b&#x27;, 1), (&#x27;a&#x27;, 3)])
 
 자주 하는 실수:
-- 함수에 리스트를 넘겨 바꾸면 원본도 바뀐다
-- 숫자·문자열은 불변이라 b = a 후 b를 바꿔도 a는 그대로다</aside>
+- d[없는 키]로 읽으면 KeyError: get을 쓴다
+- 키에 리스트는 쓸 수 없다 (가변이라 TypeError)</aside>
 </section>

@@ -1,21 +1,18 @@
 <section id="a13-a5" class="alt" data-transition="fade">
-<p class="eyebrow">13차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">문자열과 반복 횟수를 받아 꾸민 제목을 돌려주는 banner(text, ch='*', width=20)를 만들어라. (가운데 정렬)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> banner(text, ch=<span class="st">'*'</span>, width=<span class="nu">20</span>):<br>&#160;&#160;&#160;&#160;line = ch * width<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'</span>{line}<span class="st">\n</span>{text:<span class="st">^</span>{width}}<span class="st">\n</span>{line}<span class="st">'</span><br>&#160;<br><span class="bi">print</span>(banner(<span class="st">'우리 반'</span>))<br><span class="bi">print</span>(banner(<span class="st">'공지'</span>, ch=<span class="st">'='</span>, width=<span class="nu">10</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">********************<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;우리 반&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<br>********************<br>==========<br>&#160;&#160;&#160;&#160;공지&#160;&#160;&#160;&#160;<br>==========</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>[문제 5] 문자열과 반복 횟수를 받아 꾸민 제목을 돌려주는 banner(text, ch=&#x27;*&#x27;, width=20)를 만들어라. (가운데 정렬)
+<p class="eyebrow">13차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">클래스 변수로 만들어진 Robot 수를 세어라. Robot을 3개 만든 뒤 Robot.count를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">class</span> Robot:<br>&#160;&#160;&#160;&#160;count = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, name):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.name = name<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Robot.count += <span class="nu">1</span><br>&#160;<br>robots = [Robot(n) <span class="kw">for</span> n <span class="kw">in</span> [<span class="st">'R1'</span>, <span class="st">'R2'</span>, <span class="st">'R3'</span>]]<br><span class="bi">print</span>(Robot.count)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3</p></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>[문제 5] 클래스 변수로 만들어진 Robot 수를 세어라. Robot을 3개 만든 뒤 Robot.count를 출력하라.
 
 예시 답안:
-def banner(text, ch=&#x27;*&#x27;, width=20):
-    line = ch * width
-    return f&#x27;{line}\n{text:^{width}}\n{line}&#x27;
+class Robot:
+    count = 0
+    def __init__(self, name):
+        self.name = name
+        Robot.count += 1
 
-print(banner(&#x27;우리 반&#x27;))
-print(banner(&#x27;공지&#x27;, ch=&#x27;=&#x27;, width=10))
+robots = [Robot(n) for n in [&#x27;R1&#x27;, &#x27;R2&#x27;, &#x27;R3&#x27;]]
+print(Robot.count)
 
 실행 결과:
-********************
-        우리 반        
-********************
-==========
-    공지    
-==========</aside>
+3</aside>
 </section>

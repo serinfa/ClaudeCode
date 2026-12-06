@@ -1,10 +1,10 @@
 <section id="a11-e1" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 예제 1</p><h2>소수 판별 (for-else)</h2><p class="desc">나누어떨어지는 수를 만나면 break</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">for</span> n <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">2</span>, <span class="nu">30</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> d <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">2</span>, n):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> n % d == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(n, end=<span class="st">' '</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">2 3 5 7 11 13 17 19 23 29 </p></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>나누어떨어지는 수를 만나면 break
+<p class="eyebrow">11차시 · 예제 1</p><h2>나만의 성적 모듈</h2><p class="desc">함수 두 개를 grade.py에 저장하고 별명 g로 불러 쓴다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">src = <span class="st">'''def average(xs):</span><br>&#160;&#160;&#160;&#160;<span class="st">return sum(xs) / len(xs)</span><br>&#160;<br><span class="st">def letter(s):</span><br>&#160;&#160;&#160;&#160;<span class="st">return 'A' if s &gt;= 90 else 'B' if s &gt;= 80 else 'C'</span><br><span class="st">'''</span><br><span class="kw">with</span> open(<span class="st">'grade.py'</span>, <span class="st">'w'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;f.write(src)<br>&#160;<br><span class="kw">import</span> grade <span class="kw">as</span> g<br>avg = g.average([<span class="nu">88</span>, <span class="nu">92</span>, <span class="nu">79</span>])<br><span class="bi">print</span>(<span class="bi">round</span>(avg, <span class="nu">1</span>), g.letter(avg))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">86.3 B</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>함수 두 개를 grade.py에 저장하고 별명 g로 불러 쓴다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-2 3 5 7 11 13 17 19 23 29 </aside>
+86.3 B</aside>
 </section>

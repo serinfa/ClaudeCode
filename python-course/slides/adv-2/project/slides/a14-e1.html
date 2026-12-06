@@ -1,10 +1,7 @@
 <section id="a14-e1" class="" data-transition="fade">
-<p class="eyebrow">14차시 · 예제 1</p><h2>UnboundLocalError</h2><p class="desc">전역 변수를 읽고 바꾸려 하면?</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">score = <span class="nu">10</span><br><span class="kw">def</span> bonus():<br>&#160;&#160;&#160;&#160;score = score + <span class="nu">5</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> score<br>&#160;<br>bonus()</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">UnboundLocalError: cannot access local variable 'score' where it is not associated with a value</p></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
-<aside>전역 변수를 읽고 바꾸려 하면?
+<p class="eyebrow">14차시 · 예제 1 · 코드</p><h2>라벨 꾸미기</h2><p class="desc">font, fg(글자색), bg(배경색), width로 모양을 정한다</p><div class="codebox"><p class="code s26"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'라벨 꾸미기'</span>)<br>root.geometry(<span class="st">'360x200'</span>)<br>tk.Label(root, text=<span class="st">'큰 제목'</span>, font=(<span class="st">'맑은 고딕'</span>, <span class="nu">24</span>, <span class="st">'bold'</span>),<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;fg=<span class="st">'white'</span>, bg=<span class="st">'navy'</span>).pack(fill=<span class="st">'x'</span>, pady=<span class="nu">10</span>)<br>tk.Label(root, text=<span class="st">'빨간 글자'</span>, fg=<span class="st">'red'</span>).pack()<br>tk.Label(root, text=<span class="st">'노란 바탕'</span>, bg=<span class="st">'yellow'</span>, width=<span class="nu">20</span>).pack(pady=<span class="nu">10</span>)<br>root.mainloop()</p></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>font, fg(글자색), bg(배경색), width로 모양을 정한다
 
-먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
-
-실행 결과:
-UnboundLocalError: cannot access local variable &#x27;score&#x27; where it is not associated with a value</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

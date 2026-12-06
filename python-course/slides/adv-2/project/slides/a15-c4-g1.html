@@ -1,0 +1,13 @@
+<section id="a15-c4-g1" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 개념 4 문법 자세히</p><h2>after와 알림창</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">root.after(ms, 함수)</td><td>ms밀리초(1000 = 1초) 뒤에 함수를 실행한다</td><td class="tx">root.after(1000, tick)</td></tr><tr><td class="tf">from tkinter import messagebox</td><td>알림창 도구를 불러온다</td><td class="tx">from tkinter import messagebox</td></tr><tr><td class="tf">messagebox.showinfo(제목, 내용)</td><td>확인 버튼이 있는 알림창</td><td class="tx">messagebox.showinfo('알림', '저장했어요')</td></tr><tr><td class="tf">messagebox.askyesno(제목, 질문)</td><td>예/아니요를 묻고 True/False를 돌려준다</td><td class="tx">if messagebox.askyesno('확인', '지울까요?'):</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· after(1000, tick())처럼 괄호를 붙이면 바로 한 번만 실행된다</p><p>· GUI 안에서 time.sleep()이나 끝없는 while을 쓰면 창이 멈춘다</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>문법 자세히
+- root.after(ms, 함수): ms밀리초(1000 = 1초) 뒤에 함수를 실행한다 (예: root.after(1000, tick))
+- from tkinter import messagebox: 알림창 도구를 불러온다 (예: from tkinter import messagebox)
+- messagebox.showinfo(제목, 내용): 확인 버튼이 있는 알림창 (예: messagebox.showinfo(&#x27;알림&#x27;, &#x27;저장했어요&#x27;))
+- messagebox.askyesno(제목, 질문): 예/아니요를 묻고 True/False를 돌려준다 (예: if messagebox.askyesno(&#x27;확인&#x27;, &#x27;지울까요?&#x27;):)
+
+자주 하는 실수:
+- after(1000, tick())처럼 괄호를 붙이면 바로 한 번만 실행된다
+- GUI 안에서 time.sleep()이나 끝없는 while을 쓰면 창이 멈춘다</aside>
+</section>

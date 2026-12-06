@@ -1,9 +1,13 @@
 <section id="a04-e3-x1" class="" data-transition="fade">
-<p class="eyebrow">04차시 · 예제 3 코드 풀이</p><h2>참조 때문에 생기는 일</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">슬라이싱</td><td>잘라 내기</td><td>묶음[시작:끝] → 시작부터 끝 바로 앞까지 잘라 낸다. [::-1]은 거꾸로</td></tr><tr><td style="color:var(--accent)">team1</td><td>변수(상자)</td><td>1모둠 · 처음에 넣은 값: ['하늘', '바다'] → 실행이 끝나면 ['하늘', '바다', '별'] (리스트)</td></tr><tr><td style="color:var(--accent)">team2</td><td>변수(상자)</td><td>2모둠 · 처음에 넣은 값: team1 → 실행이 끝나면 ['하늘', '바다', '별'] (리스트)</td></tr><tr><td style="color:var(--accent)">team3</td><td>변수(상자)</td><td>3모둠 · 처음에 넣은 값: team1[:] → 실행이 끝나면 ['하늘', '바다', '별', '달'] (리스트)</td></tr></table>
-<p class="foot">심화 04차시 · 변수 심화: 자료형, 참조, 입력 처리</p>
+<p class="eyebrow">04차시 · 예제 3 코드 풀이</p><h2>영어 단어장 퀴즈</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">if</td><td>약속된 말</td><td>‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다</td></tr><tr><td style="color:var(--accent)">input()</td><td>명령어</td><td>‘키보드로 입력받아 줘’. 괄호 안 글은 안내문. 입력한 것은 숫자라도 글자로 들어온다</td></tr><tr><td style="color:var(--accent)">==</td><td>비교 기호</td><td>‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)</td></tr><tr><td style="color:var(--accent)">+=</td><td>줄임 기호</td><td>x += 1은 ‘x를 1 늘려’. x = x + 1을 줄여 쓴 것</td></tr><tr><td style="color:var(--accent)">words</td><td>변수(상자)</td><td>단어(장) · 처음에 넣은 값: {'apple': '사과', '… → 실행이 끝나면 {'apple': '사과', 'grap… (사전)</td></tr><tr><td style="color:var(--accent)">score</td><td>변수(상자)</td><td>점수 · 처음에 넣은 값: 0 → 실행이 끝나면 2 (정수)</td></tr><tr><td style="color:var(--accent)">eng</td><td>반복 상자</td><td>words.items()에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">kor</td><td>반복 상자</td><td>words.items()에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
+<p class="foot">심화 04차시 · 딕셔너리·집합·불리언 심화</p>
 <aside>코드 풀이
-- 슬라이싱 (잘라 내기): 묶음[시작:끝] → 시작부터 끝 바로 앞까지 잘라 낸다. [::-1]은 거꾸로
-- team1 (변수(상자)): 1모둠 · 처음에 넣은 값: [&#x27;하늘&#x27;, &#x27;바다&#x27;] → 실행이 끝나면 [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;] (리스트)
-- team2 (변수(상자)): 2모둠 · 처음에 넣은 값: team1 → 실행이 끝나면 [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;] (리스트)
-- team3 (변수(상자)): 3모둠 · 처음에 넣은 값: team1[:] → 실행이 끝나면 [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;, &#x27;달&#x27;] (리스트)</aside>
+- if (약속된 말): ‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다
+- input() (명령어): ‘키보드로 입력받아 줘’. 괄호 안 글은 안내문. 입력한 것은 숫자라도 글자로 들어온다
+- == (비교 기호): ‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)
+- += (줄임 기호): x += 1은 ‘x를 1 늘려’. x = x + 1을 줄여 쓴 것
+- words (변수(상자)): 단어(장) · 처음에 넣은 값: {&#x27;apple&#x27;: &#x27;사과&#x27;, &#x27;… → 실행이 끝나면 {&#x27;apple&#x27;: &#x27;사과&#x27;, &#x27;grap… (사전)
+- score (변수(상자)): 점수 · 처음에 넣은 값: 0 → 실행이 끝나면 2 (정수)
+- eng (반복 상자): words.items()에서 하나씩 꺼낸 값이 차례로 들어온다
+- kor (반복 상자): words.items()에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
 </section>

@@ -1,8 +1,10 @@
 <section id="a10-e2-x1" class="" data-transition="fade">
-<p class="eyebrow">10차시 · 예제 2 코드 풀이</p><h2>종이 접기 두께</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">/</td><td>계산 기호</td><td>나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0</td></tr><tr><td style="color:var(--accent)">thick</td><td>변수(상자)</td><td>종이 두께 · (0.1, 0)의 값을 나눠 담음 → 실행이 끝나면 1638.4 (소수)</td></tr><tr><td style="color:var(--accent)">n</td><td>변수(상자)</td><td>(0.1, 0)의 값을 나눠 담음 → 실행이 끝나면 14 (정수)</td></tr></table>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
+<p class="eyebrow">10차시 · 예제 2 코드 풀이</p><h2>무작위 모둠과 날짜 계산</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">random</td><td>도구 상자</td><td>무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다</td></tr><tr><td style="color:var(--accent)">random.seed()</td><td>랜덤 도구</td><td>무작위 결과를 매번 똑같이 나오게 고정한다 (수업에서 결과를 맞춰 보려고)</td></tr><tr><td style="color:var(--accent)">random.sample()</td><td>랜덤 도구</td><td>‘서로 다른 것 k개를 뽑아 줘’. 같은 것이 두 번 뽑히지 않는다</td></tr><tr><td style="color:var(--accent)">range()</td><td>명령어</td><td>‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)</td></tr><tr><td style="color:var(--accent)">start</td><td>변수(상자)</td><td>시작 날짜 · 처음에 넣은 값: date(2026, 3, 2) → 실행이 끝나면 datetime.date(2026, 3… (날짜 date)</td></tr></table>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
 <aside>코드 풀이
-- / (계산 기호): 나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0
-- thick (변수(상자)): 종이 두께 · (0.1, 0)의 값을 나눠 담음 → 실행이 끝나면 1638.4 (소수)
-- n (변수(상자)): (0.1, 0)의 값을 나눠 담음 → 실행이 끝나면 14 (정수)</aside>
+- random (도구 상자): 무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다
+- random.seed() (랜덤 도구): 무작위 결과를 매번 똑같이 나오게 고정한다 (수업에서 결과를 맞춰 보려고)
+- random.sample() (랜덤 도구): ‘서로 다른 것 k개를 뽑아 줘’. 같은 것이 두 번 뽑히지 않는다
+- range() (명령어): ‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)
+- start (변수(상자)): 시작 날짜 · 처음에 넣은 값: date(2026, 3, 2) → 실행이 끝나면 datetime.date(2026, 3… (날짜 date)</aside>
 </section>

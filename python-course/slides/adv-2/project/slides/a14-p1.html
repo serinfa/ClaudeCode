@@ -1,35 +1,48 @@
 <section id="a14-p1" class="" data-transition="fade">
-<p class="eyebrow">14차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>다음 코드의 출력을 예측하라. a=1 / def f(): a=2; def g(): print(a) … 단, g는 f 안에서 정의되어 호출된다.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>global을 쓰지 않고, 매개변수와 return만으로 ‘방문자 수 세기’를 다시 작성하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>1부터 n까지의 합을 재귀 함수 rsum(n)으로 구하라. (rsum(100))</p></div></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<p class="eyebrow">14차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>제목이 ‘자기소개’, 크기 300x150인 창에 ‘이름: 김하늘’, ‘학교: 한빛중학교’ 두 줄을 글자 크기 14로 보여라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>‘좋아요’ 버튼을 누를 때마다 라벨이 ‘좋아요 3개’처럼 늘어나는 창을 만들어라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>수를 입력하고 ‘제곱’ 버튼을 누르면 ‘7의 제곱은 49’처럼 보여 주는 창을 만들어라.</p></div></div></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
 <aside>[문제 1 예시 답안]
-a = 1
-def f():
-    a = 2
-    def g():
-        print(a)   # 감싸는 함수 f의 a
-    g()
+import tkinter as tk
 
-f()
-print(a)
-→ 결과: 2
-1
+root = tk.Tk()
+root.title(&#x27;자기소개&#x27;)
+root.geometry(&#x27;300x150&#x27;)
+for t in [&#x27;이름: 김하늘&#x27;, &#x27;학교: 한빛중학교&#x27;]:
+    tk.Label(root, text=t, font=(&#x27;맑은 고딕&#x27;, 14)).pack(pady=10)
+root.mainloop()
+→ 결과: 
 
 [문제 2 예시 답안]
-def visit(count):
-    return count + 1
+import tkinter as tk
 
-visitors = 0
-for _ in range(3):
-    visitors = visit(visitors)
-print(visitors)
-→ 결과: 3
+likes = 0
+def like():
+    global likes
+    likes += 1
+    label.config(text=f&#x27;좋아요 {likes}개&#x27;)
+
+root = tk.Tk()
+root.title(&#x27;좋아요&#x27;)
+label = tk.Label(root, text=&#x27;좋아요 0개&#x27;, font=(&#x27;맑은 고딕&#x27;, 16))
+label.pack(padx=40, pady=10)
+tk.Button(root, text=&#x27;♥ 좋아요&#x27;, command=like).pack(pady=(0, 10))
+root.mainloop()
+→ 결과: 
 
 [문제 3 예시 답안]
-def rsum(n):
-    if n == 1:
-        return 1
-    return n + rsum(n - 1)
+import tkinter as tk
 
-print(rsum(100))
-→ 결과: 5050</aside>
+def square():
+    n = int(entry.get())
+    out.config(text=f&#x27;{n}의 제곱은 {n * n}&#x27;)
+
+root = tk.Tk()
+root.title(&#x27;제곱 계산&#x27;)
+entry = tk.Entry(root, width=10)
+entry.pack(padx=40, pady=10)
+tk.Button(root, text=&#x27;제곱&#x27;, command=square).pack()
+out = tk.Label(root, text=&#x27;&#x27;)
+out.pack(pady=10)
+root.mainloop()
+→ 결과: </aside>
 </section>

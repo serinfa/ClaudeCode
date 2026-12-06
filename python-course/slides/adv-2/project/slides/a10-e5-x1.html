@@ -1,7 +1,13 @@
 <section id="a10-e5-x1" class="" data-transition="fade">
-<p class="eyebrow">10차시 · 예제 5 코드 풀이</p><h2>복리 저축 시뮬레이션</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">money</td><td>변수(상자)</td><td>금액 · (100000, 0)의 값을 나눠 담음 → 실행이 끝나면 155130 (정수)</td></tr><tr><td style="color:var(--accent)">year</td><td>변수(상자)</td><td>(100000, 0)의 값을 나눠 담음 → 실행이 끝나면 9 (정수)</td></tr></table>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
+<p class="eyebrow">10차시 · 예제 5 코드 풀이</p><h2>반별로 묶기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">defaultdict()</td><td>명령어</td><td>없는 키를 쓰면 기본값(빈 리스트 등)을 먼저 만들어 주는 사전</td></tr><tr><td style="color:var(--accent)">list()</td><td>명령어</td><td>‘리스트로 바꿔 줘’. 안에 든 값들을 [ ] 모양으로 펼쳐 보여 준다</td></tr><tr><td style="color:var(--accent)">.append()</td><td>리스트 명령</td><td>‘맨 뒤에 하나 추가해 줘’. 책장 끝에 책 한 권을 더 꽂는 것</td></tr><tr><td style="color:var(--accent)">sorted()</td><td>명령어</td><td>‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로</td></tr><tr><td style="color:var(--accent)">pairs</td><td>변수(상자)</td><td>처음에 넣은 값: [('1반', '하늘'), ('… → 실행이 끝나면 [('1반', '하늘'), ('2반',… (리스트)</td></tr><tr><td style="color:var(--accent)">groups</td><td>변수(상자)</td><td>모둠 · 처음에 넣은 값: defaultdict(list) → 실행이 끝나면 defaultdict(&lt;class 'l… (defaultdict)</td></tr><tr><td style="color:var(--accent)">cls</td><td>반복 상자</td><td>pairs에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">name</td><td>반복 상자</td><td>이름 · pairs에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
 <aside>코드 풀이
-- money (변수(상자)): 금액 · (100000, 0)의 값을 나눠 담음 → 실행이 끝나면 155130 (정수)
-- year (변수(상자)): (100000, 0)의 값을 나눠 담음 → 실행이 끝나면 9 (정수)</aside>
+- defaultdict() (명령어): 없는 키를 쓰면 기본값(빈 리스트 등)을 먼저 만들어 주는 사전
+- list() (명령어): ‘리스트로 바꿔 줘’. 안에 든 값들을 [ ] 모양으로 펼쳐 보여 준다
+- .append() (리스트 명령): ‘맨 뒤에 하나 추가해 줘’. 책장 끝에 책 한 권을 더 꽂는 것
+- sorted() (명령어): ‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로
+- pairs (변수(상자)): 처음에 넣은 값: [(&#x27;1반&#x27;, &#x27;하늘&#x27;), (&#x27;… → 실행이 끝나면 [(&#x27;1반&#x27;, &#x27;하늘&#x27;), (&#x27;2반&#x27;,… (리스트)
+- groups (변수(상자)): 모둠 · 처음에 넣은 값: defaultdict(list) → 실행이 끝나면 defaultdict(&lt;class &#x27;l… (defaultdict)
+- cls (반복 상자): pairs에서 하나씩 꺼낸 값이 차례로 들어온다
+- name (반복 상자): 이름 · pairs에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
 </section>

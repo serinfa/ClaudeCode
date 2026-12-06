@@ -1,13 +1,14 @@
 <section id="a14-c2-g1" class="" data-transition="fade">
-<p class="eyebrow">14차시 · 개념 2 문법 자세히</p><h2>global은 신중하게</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">global 이름</td><td>함수 안에서 전역 변수를 바꾸겠다는 선언</td><td class="tx">global count; count += 1</td></tr><tr><td class="tf">UnboundLocalError</td><td>global 없이 전역 변수를 바꾸면 나는 에러</td><td class="tx">count += 1 → UnboundLocalError</td></tr><tr><td class="tf">매개변수 + return</td><td>값을 받아 새 값을 돌려주는 방식 (권장)</td><td class="tx">count = add_pure(count)</td></tr><tr><td class="tf">대문자 상수</td><td>바뀌지 않는 전역 값은 대문자로 이름 짓는다</td><td class="tx">MAX_SCORE = 100</td></tr><tr><td class="tf">읽기만 할 때</td><td>전역 변수를 읽기만 하면 global이 필요 없다</td><td class="tx">print(MAX_SCORE)</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· global을 많이 쓰면 값이 어디서 바뀌는지 추적하기 어렵다</p></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<p class="eyebrow">14차시 · 개념 2 문법 자세히</p><h2>위젯: Label · Button · Entry</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">tk.Label(창, text=글자)</td><td>글자를 보여 주는 위젯</td><td class="tx">tk.Label(root, text='이름')</td></tr><tr><td class="tf">tk.Button(창, text=…, command=함수)</td><td>누를 수 있는 버튼. 누르면 command의 함수가 실행된다</td><td class="tx">tk.Button(root, text='확인', command=ok)</td></tr><tr><td class="tf">tk.Entry(창, width=칸수)</td><td>한 줄 입력 칸</td><td class="tx">tk.Entry(root, width=15)</td></tr><tr><td class="tf">font=('글꼴', 크기, 'bold')</td><td>글꼴·크기·굵기</td><td class="tx">font=('맑은 고딕', 20, 'bold')</td></tr><tr><td class="tf">fg=색, bg=색</td><td>글자색(foreground)과 배경색(background)</td><td class="tx">fg='white', bg='navy'</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 위젯을 만들기만 하고 pack()/grid()를 안 하면 창에 보이지 않는다</p><p>· entry = tk.Entry(...).pack() 처럼 한 줄에 쓰면 entry에는 None이 들어간다. 나중에 쓸 위젯은 두 줄로 나눈다</p></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
 <aside>문법 자세히
-- global 이름: 함수 안에서 전역 변수를 바꾸겠다는 선언 (예: global count; count += 1)
-- UnboundLocalError: global 없이 전역 변수를 바꾸면 나는 에러 (예: count += 1 → UnboundLocalError)
-- 매개변수 + return: 값을 받아 새 값을 돌려주는 방식 (권장) (예: count = add_pure(count))
-- 대문자 상수: 바뀌지 않는 전역 값은 대문자로 이름 짓는다 (예: MAX_SCORE = 100)
-- 읽기만 할 때: 전역 변수를 읽기만 하면 global이 필요 없다 (예: print(MAX_SCORE))
+- tk.Label(창, text=글자): 글자를 보여 주는 위젯 (예: tk.Label(root, text=&#x27;이름&#x27;))
+- tk.Button(창, text=…, command=함수): 누를 수 있는 버튼. 누르면 command의 함수가 실행된다 (예: tk.Button(root, text=&#x27;확인&#x27;, command=ok))
+- tk.Entry(창, width=칸수): 한 줄 입력 칸 (예: tk.Entry(root, width=15))
+- font=(&#x27;글꼴&#x27;, 크기, &#x27;bold&#x27;): 글꼴·크기·굵기 (예: font=(&#x27;맑은 고딕&#x27;, 20, &#x27;bold&#x27;))
+- fg=색, bg=색: 글자색(foreground)과 배경색(background) (예: fg=&#x27;white&#x27;, bg=&#x27;navy&#x27;)
 
 자주 하는 실수:
-- global을 많이 쓰면 값이 어디서 바뀌는지 추적하기 어렵다</aside>
+- 위젯을 만들기만 하고 pack()/grid()를 안 하면 창에 보이지 않는다
+- entry = tk.Entry(...).pack() 처럼 한 줄에 쓰면 entry에는 None이 들어간다. 나중에 쓸 위젯은 두 줄로 나눈다</aside>
 </section>

@@ -1,9 +1,9 @@
 <section id="a12-c3" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 개념 3</p><h2>표준 모듈</h2><div class="cols"><ul class="pts"><li>math: sqrt, ceil, floor, gcd, pi, factorial</li><li>random: randint, choice, sample, shuffle, seed</li><li>datetime: date(2026, 12, 25) - date.today() 처럼 날짜 계산</li><li>import 모듈 as 별명 / from 모듈 import 이름</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">from</span> datetime <span class="kw">import</span> date<br>d = date(<span class="nu">2026</span>, <span class="nu">12</span>, <span class="nu">25</span>) - date(<span class="nu">2026</span>, <span class="nu">12</span>, <span class="nu">6</span>)<br><span class="bi">print</span>(d.days, <span class="st">'일 남음'</span>)<br><span class="bi">print</span>(date(<span class="nu">2026</span>, <span class="nu">3</span>, <span class="nu">2</span>).weekday())&#160;&#160;<span class="cm"># 0=월요일</span></p></div><div class="outbox"><p class="out">19 일 남음<br>0</p></div></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>핵심: math: sqrt, ceil, floor, gcd, pi, factorial / random: randint, choice, sample, shuffle, seed / datetime: date(2026, 12, 25) - date.today() 처럼 날짜 계산 / import 모듈 as 별명 / from 모듈 import 이름
+<p class="eyebrow">12차시 · 개념 3</p><h2>메서드</h2><div class="cols"><ul class="pts"><li>클래스 안에 만든 함수 = 메서드</li><li>첫 매개변수는 항상 self</li><li>객체.메서드()로 부르면 self에 그 객체가 들어간다</li><li>메서드는 속성을 읽고 바꿀 수 있다</li></ul><div class="side mini"><div class="codebox"><p class="code s24"><span class="kw">class</span> Clicker:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.count = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> click(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.count += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> reset(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.count = <span class="nu">0</span><br>&#160;<br>c = Clicker()<br>c.click()<br>c.click()<br><span class="bi">print</span>(c.count)<br>c.reset()<br><span class="bi">print</span>(c.count)</p></div><div class="outbox"><p class="out">2<br>0</p></div></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>핵심: 클래스 안에 만든 함수 = 메서드 / 첫 매개변수는 항상 self / 객체.메서드()로 부르면 self에 그 객체가 들어간다 / 메서드는 속성을 읽고 바꿀 수 있다
 
 실행 결과:
-19 일 남음
+2
 0</aside>
 </section>

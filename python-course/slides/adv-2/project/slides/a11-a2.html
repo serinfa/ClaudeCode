@@ -1,17 +1,21 @@
 <section id="a11-a2" class="alt" data-transition="fade">
-<p class="eyebrow">11차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">for-else를 사용해 명단에 ‘별’이 있으면 ‘출석’, 없으면 ‘결석’을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">roster = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'달'</span>]<br><span class="kw">for</span> n <span class="kw">in</span> roster:<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="st">'별'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'출석'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br><span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'결석'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">결석</p></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>[문제 2] for-else를 사용해 명단에 ‘별’이 있으면 ‘출석’, 없으면 ‘결석’을 출력하라.
+<p class="eyebrow">11차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">hello2.py에 함수 hello()와 if __name__ == '__main__': 시험 코드를 넣고, import했을 때 시험 코드가 실행되지 않음을 확인하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">code = <span class="st">'''def hello():</span><br>&#160;&#160;&#160;&#160;<span class="st">return '안녕'</span><br>&#160;<br><span class="st">if __name__ == '__main__':</span><br>&#160;&#160;&#160;&#160;<span class="st">print('시험 실행')</span><br><span class="st">'''</span><br><span class="kw">with</span> open(<span class="st">'hello2.py'</span>, <span class="st">'w'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;f.write(code)<br>&#160;<br><span class="kw">import</span> hello2<br><span class="bi">print</span>(hello2.hello())&#160;&#160;<span class="cm"># '시험 실행'은 나오지 않는다</span></p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">안녕</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>[문제 2] hello2.py에 함수 hello()와 if __name__ == &#x27;__main__&#x27;: 시험 코드를 넣고, import했을 때 시험 코드가 실행되지 않음을 확인하라.
 
 예시 답안:
-roster = [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;달&#x27;]
-for n in roster:
-    if n == &#x27;별&#x27;:
-        print(&#x27;출석&#x27;)
-        break
-else:
-    print(&#x27;결석&#x27;)
+code = &#x27;&#x27;&#x27;def hello():
+    return &#x27;안녕&#x27;
+
+if __name__ == &#x27;__main__&#x27;:
+    print(&#x27;시험 실행&#x27;)
+&#x27;&#x27;&#x27;
+with open(&#x27;hello2.py&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    f.write(code)
+
+import hello2
+print(hello2.hello())  # &#x27;시험 실행&#x27;은 나오지 않는다
 
 실행 결과:
-결석</aside>
+안녕</aside>
 </section>

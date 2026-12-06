@@ -1,48 +1,64 @@
 <section id="a15-p2" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>학생 10명(1~10번)을 seed 7로 무작위 섞어 4명·3명·3명 모둠으로 나눠라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>점수 딕셔너리를 받아 ‘이름: ■■■■ 점수’ 형태의 막대 그래프 문자열 리스트를 돌려주는 함수를 만들어라. (■ 1개 = 10점)</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>메뉴(1 성적표, 2 결석 요약, 0 종료)를 while True로 구성한 업무 도우미의 뼈대를 만들어라. (입력 예: 1, 2, 9, 0)</p><p class="pin">입력 예시: 1 / 2 / 9 / 0</p></div></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<p class="eyebrow">15차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>가위바위보 앱에 ‘이긴 횟수 / 한 판 수’를 보여 주는 점수 라벨을 더하라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>입력한 초부터 0까지 1초마다 줄어드는 카운트다운 앱을 만들어라. (‘시작’ 버튼, 0이 되면 ‘끝!’)</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>Canvas에 신호등(검은 직사각형 안에 빨강·노랑·초록 원 세 개)을 그려라.</p></div></div></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
 <aside>[문제 4 예시 답안]
+import tkinter as tk
 import random
-random.seed(7)
-kids = list(range(1, 11))
-random.shuffle(kids)
-print(kids[:4], kids[4:7], kids[7:])
-→ 결과: [9, 4, 2, 5] [8, 1, 10] [7, 3, 6]
+
+WIN = {(&#x27;가위&#x27;, &#x27;보&#x27;), (&#x27;바위&#x27;, &#x27;가위&#x27;), (&#x27;보&#x27;, &#x27;바위&#x27;)}
+wins = games = 0
+def play(me):
+    global wins, games
+    com = random.choice([&#x27;가위&#x27;, &#x27;바위&#x27;, &#x27;보&#x27;])
+    games += 1
+    wins += (me, com) in WIN
+    out.config(text=f&#x27;컴퓨터: {com}   점수 {wins} / {games}&#x27;)
+
+root = tk.Tk()
+root.title(&#x27;가위바위보&#x27;)
+for i, hand in enumerate([&#x27;가위&#x27;, &#x27;바위&#x27;, &#x27;보&#x27;]):
+    b = tk.Button(root, text=hand, width=8,
+                  command=lambda h=hand: play(h))
+    b.grid(row=0, column=i, padx=5, pady=10)
+out = tk.Label(root, text=&#x27;점수 0 / 0&#x27;)
+out.grid(row=1, column=0, columnspan=3, pady=5)
+root.mainloop()
+→ 결과: 
 
 [문제 5 예시 답안]
-def bar_chart(scores):
-    return [f&#x27;{n:&lt;3}: &#x27; + &#x27;■&#x27; * (s // 10) + f&#x27; {s}&#x27; for n, s in scores.items()]
+import tkinter as tk
 
-for line in bar_chart({&#x27;하늘&#x27;: 90, &#x27;바다&#x27;: 72, &#x27;별&#x27;: 64}):
-    print(line)
-→ 결과: 하늘 : ■■■■■■■■■ 90
-바다 : ■■■■■■■ 72
-별  : ■■■■■■ 64
+def start():
+    tick(int(entry.get()))
+
+def tick(n):
+    if n &gt; 0:
+        label.config(text=f&#x27;{n}초&#x27;)
+        root.after(1000, lambda: tick(n - 1))
+    else:
+        label.config(text=&#x27;끝!&#x27;)
+
+root = tk.Tk()
+root.title(&#x27;카운트다운&#x27;)
+entry = tk.Entry(root, width=6)
+entry.pack(pady=5)
+tk.Button(root, text=&#x27;시작&#x27;, command=start).pack()
+label = tk.Label(root, text=&#x27;&#x27;, font=(&#x27;&#x27;, 28))
+label.pack(padx=60, pady=10)
+root.mainloop()
+→ 결과: 
 
 [문제 6 예시 답안]
-def score_report():
-    print(&#x27;[성적표 출력]&#x27;)
+import tkinter as tk
 
-def absent_report():
-    print(&#x27;[결석 요약 출력]&#x27;)
-
-while True:
-    m = input(&#x27;메뉴(1/2/0): &#x27;)
-    if m == &#x27;1&#x27;:
-        score_report()
-    elif m == &#x27;2&#x27;:
-        absent_report()
-    elif m == &#x27;0&#x27;:
-        print(&#x27;종료&#x27;)
-        break
-    else:
-        print(&#x27;잘못된 메뉴&#x27;)
-→ 결과: 메뉴(1/2/0): 1
-[성적표 출력]
-메뉴(1/2/0): 2
-[결석 요약 출력]
-메뉴(1/2/0): 9
-잘못된 메뉴
-메뉴(1/2/0): 0
-종료</aside>
+root = tk.Tk()
+root.title(&#x27;신호등&#x27;)
+cv = tk.Canvas(root, width=140, height=320, bg=&#x27;white&#x27;)
+cv.pack()
+cv.create_rectangle(30, 10, 110, 310, fill=&#x27;black&#x27;)
+for i, c in enumerate([&#x27;red&#x27;, &#x27;yellow&#x27;, &#x27;green&#x27;]):
+    y = 20 + i * 100
+    cv.create_oval(40, y, 100, y + 80, fill=c)
+root.mainloop()
+→ 결과: </aside>
 </section>

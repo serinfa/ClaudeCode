@@ -1,13 +1,15 @@
 <section id="a15-e6-x1" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 예제 6 코드 풀이</p><h2>급식 잔반 통계</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">.values()</td><td>사전 명령</td><td>‘값(Value)만 모두 보여 줘’</td></tr><tr><td style="color:var(--accent)">max()</td><td>명령어</td><td>‘가장 큰 것은?’ max([3, 9, 5]) → 9</td></tr><tr><td style="color:var(--accent)">&gt;</td><td>비교 기호</td><td>‘왼쪽이 더 크니?’ (초과)</td></tr><tr><td style="color:var(--accent)">waste</td><td>변수(상자)</td><td>처음에 넣은 값: {'월': 12.5, '화': … → 실행이 끝나면 {'월': 12.5, '화': 8.0,… (사전)</td></tr><tr><td style="color:var(--accent)">avg</td><td>변수(상자)</td><td>평균 · 처음에 넣은 값: sum(waste.values(… → 실행이 끝나면 11.3 (소수)</td></tr><tr><td style="color:var(--accent)">worst</td><td>변수(상자)</td><td>처음에 넣은 값: max(waste, key=wa… → 실행이 끝나면 '수' (글자)</td></tr><tr><td style="color:var(--accent)">d</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · waste.items()에서 하나씩 꺼낸 값이 들어온다</td></tr><tr><td style="color:var(--accent)">w</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · waste.items()에서 하나씩 꺼낸 값이 들어온다</td></tr></table>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<p class="eyebrow">15차시 · 예제 6 코드 풀이 (1/2)</p><h2>그림판</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">.bind()</td><td>메서드</td><td>마우스·키보드 같은 이벤트에 함수를 연결한다</td></tr><tr><td style="color:var(--accent)">tk.Frame()</td><td>명령어</td><td>위젯을 묶어 담는 빈 상자를 만든다</td></tr><tr><td style="color:var(--accent)">tk</td><td>별명</td><td>tkinter을(를) 짧게 부르는 별명 (as)</td></tr><tr><td style="color:var(--accent)">color</td><td>변수(상자)</td><td>색 이름 · 처음에 넣은 값: 'black'</td></tr><tr><td style="color:var(--accent)">draw</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: e · 화면에 보여 주기만 하고 돌려주는 값은 없음</td></tr><tr><td style="color:var(--accent)">e</td><td>받는 상자</td><td>draw(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">set_color</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: c · 화면에 보여 주기만 하고 돌려주는 값은 없음</td></tr><tr><td style="color:var(--accent)">c</td><td>받는 상자</td><td>set_color(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">root</td><td>변수(상자)</td><td>기본 창 · 처음에 넣은 값: tk.Tk()</td></tr><tr><td style="color:var(--accent)">cv</td><td>변수(상자)</td><td>도화지(Canvas) · 처음에 넣은 값: tk.Canvas(root, w…</td></tr></table>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
 <aside>코드 풀이
-- .values() (사전 명령): ‘값(Value)만 모두 보여 줘’
-- max() (명령어): ‘가장 큰 것은?’ max([3, 9, 5]) → 9
-- &gt; (비교 기호): ‘왼쪽이 더 크니?’ (초과)
-- waste (변수(상자)): 처음에 넣은 값: {&#x27;월&#x27;: 12.5, &#x27;화&#x27;: … → 실행이 끝나면 {&#x27;월&#x27;: 12.5, &#x27;화&#x27;: 8.0,… (사전)
-- avg (변수(상자)): 평균 · 처음에 넣은 값: sum(waste.values(… → 실행이 끝나면 11.3 (소수)
-- worst (변수(상자)): 처음에 넣은 값: max(waste, key=wa… → 실행이 끝나면 &#x27;수&#x27; (글자)
-- d (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · waste.items()에서 하나씩 꺼낸 값이 들어온다
-- w (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · waste.items()에서 하나씩 꺼낸 값이 들어온다</aside>
+- .bind() (메서드): 마우스·키보드 같은 이벤트에 함수를 연결한다
+- tk.Frame() (명령어): 위젯을 묶어 담는 빈 상자를 만든다
+- tk (별명): tkinter을(를) 짧게 부르는 별명 (as)
+- color (변수(상자)): 색 이름 · 처음에 넣은 값: &#x27;black&#x27;
+- draw (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: e · 화면에 보여 주기만 하고 돌려주는 값은 없음
+- e (받는 상자): draw(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- set_color (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: c · 화면에 보여 주기만 하고 돌려주는 값은 없음
+- c (받는 상자): set_color(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- root (변수(상자)): 기본 창 · 처음에 넣은 값: tk.Tk()
+- cv (변수(상자)): 도화지(Canvas) · 처음에 넣은 값: tk.Canvas(root, w…</aside>
 </section>

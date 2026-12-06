@@ -1,17 +1,7 @@
 <section id="a15-a5" class="alt" data-transition="fade">
-<p class="eyebrow">15차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">점수 딕셔너리를 받아 ‘이름: ■■■■ 점수’ 형태의 막대 그래프 문자열 리스트를 돌려주는 함수를 만들어라. (■ 1개 = 10점)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> bar_chart(scores):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> [<span class="st">f'</span>{n:<span class="st">&lt;3</span>}<span class="st">: '</span> + <span class="st">'■'</span> * (s // <span class="nu">10</span>) + <span class="st">f' </span>{s}<span class="st">'</span> <span class="kw">for</span> n, s <span class="kw">in</span> scores.items()]<br>&#160;<br><span class="kw">for</span> line <span class="kw">in</span> bar_chart({<span class="st">'하늘'</span>: <span class="nu">90</span>, <span class="st">'바다'</span>: <span class="nu">72</span>, <span class="st">'별'</span>: <span class="nu">64</span>}):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(line)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">하늘 : ■■■■■■■■■ 90<br>바다 : ■■■■■■■ 72<br>별&#160;&#160;: ■■■■■■ 64</p></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
-<aside>[문제 5] 점수 딕셔너리를 받아 ‘이름: ■■■■ 점수’ 형태의 막대 그래프 문자열 리스트를 돌려주는 함수를 만들어라. (■ 1개 = 10점)
+<p class="eyebrow">15차시 · 문제 5 답 · 코드 1/2</p><h2>문제 5 답</h2><p class="desc" style="color:var(--ink);font-weight:600">입력한 초부터 0까지 1초마다 줄어드는 카운트다운 앱을 만들어라. (‘시작’ 버튼, 0이 되면 ‘끝!’)</p><div class="codebox"><p class="code s26"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">def</span> start():<br>&#160;&#160;&#160;&#160;tick(<span class="bi">int</span>(entry.get()))<br>&#160;<br><span class="kw">def</span> tick(n):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n &gt; <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;label.config(text=<span class="st">f'</span>{n}<span class="st">초'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;root.after(<span class="nu">1000</span>, <span class="kw">lambda</span>: tick(n - <span class="nu">1</span>))<br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;label.config(text=<span class="st">'끝!'</span>)</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>입력한 초부터 0까지 1초마다 줄어드는 카운트다운 앱을 만들어라. (‘시작’ 버튼, 0이 되면 ‘끝!’)
 
-예시 답안:
-def bar_chart(scores):
-    return [f&#x27;{n:&lt;3}: &#x27; + &#x27;■&#x27; * (s // 10) + f&#x27; {s}&#x27; for n, s in scores.items()]
-
-for line in bar_chart({&#x27;하늘&#x27;: 90, &#x27;바다&#x27;: 72, &#x27;별&#x27;: 64}):
-    print(line)
-
-실행 결과:
-하늘 : ■■■■■■■■■ 90
-바다 : ■■■■■■■ 72
-별  : ■■■■■■ 64</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

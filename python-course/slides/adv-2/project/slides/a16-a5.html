@@ -1,20 +1,21 @@
 <section id="a16-a5" class="alt" data-transition="fade">
-<p class="eyebrow">16차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">[주제 E] 영어 단어 퀴즈: 단어장 사전에서 seed 3으로 2개를 골라 뜻을 묻고 맞힌 개수를 출력하라. (입력 예: 사과, 개)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> random<br>random.seed(<span class="nu">3</span>)<br>words = {<span class="st">'apple'</span>: <span class="st">'사과'</span>, <span class="st">'dog'</span>: <span class="st">'개'</span>, <span class="st">'sun'</span>: <span class="st">'해'</span>, <span class="st">'book'</span>: <span class="st">'책'</span>}<br>score = <span class="nu">0</span><br><span class="kw">for</span> w <span class="kw">in</span> random.sample(<span class="bi">list</span>(words), <span class="nu">2</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="bi">input</span>(w + <span class="st">' 뜻: '</span>) == words[w]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;score += <span class="nu">1</span><br><span class="bi">print</span>(score, <span class="st">'/ 2'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">dog 뜻: 사과<br>sun 뜻: 개<br>0 / 2</p><p class="inp">입력 예시: 사과 / 개</p></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
-<aside>[문제 5] [주제 E] 영어 단어 퀴즈: 단어장 사전에서 seed 3으로 2개를 골라 뜻을 묻고 맞힌 개수를 출력하라. (입력 예: 사과, 개)
+<p class="eyebrow">16차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">문제와 답을 속성으로 가진 Question 클래스를 만들고, 문제 2개를 차례로 물어 맞힌 개수를 출력하라. (입력 예: 4, 서울)</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Question:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, text, answer):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.text, self.answer = text, answer<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> ask(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">input</span>(self.text + <span class="st">' '</span>) == self.answer<br>&#160;<br>quiz = [Question(<span class="st">'2 + 2 = ?'</span>, <span class="st">'4'</span>), Question(<span class="st">'우리나라 수도는?'</span>, <span class="st">'서울'</span>)]<br>score = <span class="bi">sum</span>(q.ask() <span class="kw">for</span> q <span class="kw">in</span> quiz)<br><span class="bi">print</span>(<span class="st">f'</span>{score}<span class="st"> / </span>{<span class="bi">len</span>(quiz)}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">2 + 2 = ? 4<br>우리나라 수도는? 서울<br>2 / 2</p><p class="inp">입력 예시: 4 / 서울</p></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트: 나만의 앱 만들기와 발표</p>
+<aside>[문제 5] 문제와 답을 속성으로 가진 Question 클래스를 만들고, 문제 2개를 차례로 물어 맞힌 개수를 출력하라. (입력 예: 4, 서울)
 
 예시 답안:
-import random
-random.seed(3)
-words = {&#x27;apple&#x27;: &#x27;사과&#x27;, &#x27;dog&#x27;: &#x27;개&#x27;, &#x27;sun&#x27;: &#x27;해&#x27;, &#x27;book&#x27;: &#x27;책&#x27;}
-score = 0
-for w in random.sample(list(words), 2):
-    if input(w + &#x27; 뜻: &#x27;) == words[w]:
-        score += 1
-print(score, &#x27;/ 2&#x27;)
+class Question:
+    def __init__(self, text, answer):
+        self.text, self.answer = text, answer
+    def ask(self):
+        return input(self.text + &#x27; &#x27;) == self.answer
+
+quiz = [Question(&#x27;2 + 2 = ?&#x27;, &#x27;4&#x27;), Question(&#x27;우리나라 수도는?&#x27;, &#x27;서울&#x27;)]
+score = sum(q.ask() for q in quiz)
+print(f&#x27;{score} / {len(quiz)}&#x27;)
 
 실행 결과:
-dog 뜻: 사과
-sun 뜻: 개
-0 / 2</aside>
+2 + 2 = ? 4
+우리나라 수도는? 서울
+2 / 2</aside>
 </section>

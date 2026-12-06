@@ -1,13 +1,14 @@
 <section id="a11-c1-g1" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 개념 1 문법 자세히</p><h2>흐름 제어</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">break</td><td>가장 가까운 반복문 하나를 즉시 끝낸다</td><td class="tx">찾으면 break</td></tr><tr><td class="tf">continue</td><td>아래 코드를 건너뛰고 다음 바퀴로 간다</td><td class="tx">if x &lt; 0: continue</td></tr><tr><td class="tf">for … else:</td><td>break 없이 끝까지 돌았을 때만 else 실행</td><td class="tx">못 찾으면 '명단에 없음'</td></tr><tr><td class="tf">중첩 반복의 break</td><td>안쪽 반복만 끝나고 바깥 반복은 계속된다</td><td class="tx">안쪽 break → 바깥 다음 바퀴</td></tr><tr><td class="tf">in 으로 대신하기</td><td>단순히 있는지만 볼 때는 in이 짧다</td><td class="tx">'달' in ['하늘', '바다', '별'] → False</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· for-else의 else는 if와 줄을 맞추지 않고 for와 줄을 맞춘다</p></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
+<p class="eyebrow">11차시 · 개념 1 문법 자세히</p><h2>모듈 만들고 불러오기</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">import 모듈</td><td>모듈 파일을 불러온다. 쓸 때는 모듈.이름</td><td class="tx">import geo → geo.circle(2)</td></tr><tr><td class="tf">import 모듈 as 별명</td><td>긴 모듈 이름을 짧은 별명으로 부른다</td><td class="tx">import numpy as np</td></tr><tr><td class="tf">from 모듈 import 이름</td><td>필요한 것만 가져와 이름만으로 쓴다</td><td class="tx">from geo import circle → circle(2)</td></tr><tr><td class="tf">from 모듈 import *</td><td>모듈의 모든 이름을 가져온다. 이름이 겹칠 수 있어 잘 쓰지 않는다</td><td class="tx">from math import *</td></tr><tr><td class="tf">%%writefile 파일.py</td><td>코랩·주피터 전용: 셀 내용을 그 이름의 파일로 저장한다</td><td class="tx">%%writefile geo.py</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 모듈 파일 이름을 math.py, random.py처럼 표준 모듈과 같게 지으면 그 모듈을 못 쓴다</p><p>· 모듈 파일을 고친 뒤에는 런타임을 다시 시작해야 새 내용이 반영된다</p></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
 <aside>문법 자세히
-- break: 가장 가까운 반복문 하나를 즉시 끝낸다 (예: 찾으면 break)
-- continue: 아래 코드를 건너뛰고 다음 바퀴로 간다 (예: if x &lt; 0: continue)
-- for … else:: break 없이 끝까지 돌았을 때만 else 실행 (예: 못 찾으면 &#x27;명단에 없음&#x27;)
-- 중첩 반복의 break: 안쪽 반복만 끝나고 바깥 반복은 계속된다 (예: 안쪽 break → 바깥 다음 바퀴)
-- in 으로 대신하기: 단순히 있는지만 볼 때는 in이 짧다 (예: &#x27;달&#x27; in [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;] → False)
+- import 모듈: 모듈 파일을 불러온다. 쓸 때는 모듈.이름 (예: import geo → geo.circle(2))
+- import 모듈 as 별명: 긴 모듈 이름을 짧은 별명으로 부른다 (예: import numpy as np)
+- from 모듈 import 이름: 필요한 것만 가져와 이름만으로 쓴다 (예: from geo import circle → circle(2))
+- from 모듈 import *: 모듈의 모든 이름을 가져온다. 이름이 겹칠 수 있어 잘 쓰지 않는다 (예: from math import *)
+- %%writefile 파일.py: 코랩·주피터 전용: 셀 내용을 그 이름의 파일로 저장한다 (예: %%writefile geo.py)
 
 자주 하는 실수:
-- for-else의 else는 if와 줄을 맞추지 않고 for와 줄을 맞춘다</aside>
+- 모듈 파일 이름을 math.py, random.py처럼 표준 모듈과 같게 지으면 그 모듈을 못 쓴다
+- 모듈 파일을 고친 뒤에는 런타임을 다시 시작해야 새 내용이 반영된다</aside>
 </section>

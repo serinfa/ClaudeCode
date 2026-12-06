@@ -1,13 +1,21 @@
 <section id="a06-a3" class="alt" data-transition="fade">
-<p class="eyebrow">06차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">1~30 중 2의 배수 집합 A, 3의 배수 집합 B를 만들고 A∩B, A∪B의 원소 개수를 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">A = <span class="bi">set</span>(<span class="bi">range</span>(<span class="nu">2</span>, <span class="nu">31</span>, <span class="nu">2</span>))<br>B = <span class="bi">set</span>(<span class="bi">range</span>(<span class="nu">3</span>, <span class="nu">31</span>, <span class="nu">3</span>))<br><span class="bi">print</span>(<span class="bi">sorted</span>(A &amp; B), <span class="bi">len</span>(A &amp; B), <span class="bi">len</span>(A | B))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[6, 12, 18, 24, 30] 5 20</p></div></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
-<aside>[문제 3] 1~30 중 2의 배수 집합 A, 3의 배수 집합 B를 만들고 A∩B, A∪B의 원소 개수를 구하라.
+<p class="eyebrow">06차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">1부터 n까지 홀수의 합이 n² 이 됨을 n = 1~8 에 대해 확인하라. (1, 1+3, 1+3+5, …)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">total = <span class="nu">0</span><br><span class="kw">for</span> n <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">9</span>):<br>&#160;&#160;&#160;&#160;total += <span class="nu">2</span> * n - <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(n, total, total == n * n)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1 1 True<br>2 4 True<br>3 9 True<br>4 16 True<br>5 25 True<br>6 36 True<br>7 49 True<br>8 64 True</p></div></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
+<aside>[문제 3] 1부터 n까지 홀수의 합이 n² 이 됨을 n = 1~8 에 대해 확인하라. (1, 1+3, 1+3+5, …)
 
 예시 답안:
-A = set(range(2, 31, 2))
-B = set(range(3, 31, 3))
-print(sorted(A &amp; B), len(A &amp; B), len(A | B))
+total = 0
+for n in range(1, 9):
+    total += 2 * n - 1
+    print(n, total, total == n * n)
 
 실행 결과:
-[6, 12, 18, 24, 30] 5 20</aside>
+1 1 True
+2 4 True
+3 9 True
+4 16 True
+5 25 True
+6 36 True
+7 49 True
+8 64 True</aside>
 </section>

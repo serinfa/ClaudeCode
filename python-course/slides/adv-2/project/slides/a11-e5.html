@@ -1,12 +1,12 @@
 <section id="a11-e5" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 예제 5</p><h2>버블 정렬 한 단계씩</h2><p class="desc">이웃한 두 수를 비교해 큰 수를 뒤로 보낸다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">a = [<span class="nu">5</span>, <span class="nu">3</span>, <span class="nu">8</span>, <span class="nu">1</span>]<br><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(a) - <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> j <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(a) - <span class="nu">1</span> - i):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> a[j] &gt; a[j + <span class="nu">1</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;a[j], a[j + <span class="nu">1</span>] = a[j + <span class="nu">1</span>], a[j]<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{i + <span class="nu">1</span>}<span class="st">회전: </span>{a}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">1회전: [3, 5, 1, 8]<br>2회전: [3, 1, 5, 8]<br>3회전: [1, 3, 5, 8]</p></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>이웃한 두 수를 비교해 큰 수를 뒤로 보낸다
+<p class="eyebrow">11차시 · 예제 5</p><h2>numpy 2차원 성적표</h2><p class="desc">axis=0은 세로(과목별), axis=1은 가로(학생별)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> numpy <span class="kw">as</span> np<br>scores = np.array([[<span class="nu">90</span>, <span class="nu">85</span>, <span class="nu">77</span>],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[<span class="nu">72</span>, <span class="nu">95</span>, <span class="nu">88</span>],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[<span class="nu">64</span>, <span class="nu">70</span>, <span class="nu">99</span>]])<br><span class="bi">print</span>(scores.shape)<br><span class="bi">print</span>(np.<span class="bi">round</span>(scores.mean(axis=<span class="nu">0</span>), <span class="nu">1</span>))<br><span class="bi">print</span>(scores.<span class="bi">sum</span>(axis=<span class="nu">1</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">(3, 3)<br>[75.3 83.3 88. ]<br>[252 255 233]</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>axis=0은 세로(과목별), axis=1은 가로(학생별)
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-1회전: [3, 5, 1, 8]
-2회전: [3, 1, 5, 8]
-3회전: [1, 3, 5, 8]</aside>
+(3, 3)
+[75.3 83.3 88. ]
+[252 255 233]</aside>
 </section>

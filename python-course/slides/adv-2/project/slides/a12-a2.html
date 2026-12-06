@@ -1,12 +1,22 @@
 <section id="a12-a2" class="alt" data-transition="fade">
-<p class="eyebrow">12차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">map을 사용해 '3 14 15 92 65'를 정수 리스트로 바꾸고 filter로 10 이상만 남겨라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">nums = <span class="bi">list</span>(<span class="bi">map</span>(<span class="bi">int</span>, <span class="st">'3 14 15 92 65'</span>.split()))<br><span class="bi">print</span>(nums, <span class="bi">list</span>(<span class="bi">filter</span>(<span class="kw">lambda</span> x: x &gt;= <span class="nu">10</span>, nums)))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[3, 14, 15, 92, 65] [14, 15, 92, 65]</p></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>[문제 2] map을 사용해 &#x27;3 14 15 92 65&#x27;를 정수 리스트로 바꾸고 filter로 10 이상만 남겨라.
+<p class="eyebrow">12차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">반지름 r을 받는 Circle 클래스에 area()와 circumference()를 만들고 r=3일 때 소수 둘째 자리까지 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">import</span> math<br>&#160;<br><span class="kw">class</span> Circle:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, r):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.r = r<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> area(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> math.pi * self.r ** <span class="nu">2</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> circumference(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">2</span> * math.pi * self.r<br>&#160;<br>c = Circle(<span class="nu">3</span>)<br><span class="bi">print</span>(<span class="bi">round</span>(c.area(), <span class="nu">2</span>), <span class="bi">round</span>(c.circumference(), <span class="nu">2</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">28.27 18.85</p></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>[문제 2] 반지름 r을 받는 Circle 클래스에 area()와 circumference()를 만들고 r=3일 때 소수 둘째 자리까지 출력하라.
 
 예시 답안:
-nums = list(map(int, &#x27;3 14 15 92 65&#x27;.split()))
-print(nums, list(filter(lambda x: x &gt;= 10, nums)))
+import math
+
+class Circle:
+    def __init__(self, r):
+        self.r = r
+    def area(self):
+        return math.pi * self.r ** 2
+    def circumference(self):
+        return 2 * math.pi * self.r
+
+c = Circle(3)
+print(round(c.area(), 2), round(c.circumference(), 2))
 
 실행 결과:
-[3, 14, 15, 92, 65] [14, 15, 92, 65]</aside>
+28.27 18.85</aside>
 </section>

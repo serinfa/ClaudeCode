@@ -1,17 +1,25 @@
 <section id="a02-p3" class="" data-transition="fade">
-<p class="eyebrow">02차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>문장 'the quick brown fox'의 각 단어 첫 글자를 대문자로 바꿔 다시 이어라. (split, capitalize, join)</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>문자열 'a1b2c3d4'에서 숫자만 골라 합을 구하라. (isdigit 사용)</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>한글은 받침 28가지마다 다음 모음으로 넘어간다. ‘가’부터 28칸 간격으로 5글자를 chr로 출력하라.</p></div></div></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
+<p class="eyebrow">02차시 · 문제 풀이 (3/4)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>a = [1, 2, 3]; b = a; b[0] = 100 이후 a를 출력하면? 예측 후 copy()로 문제를 해결하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>점수 리스트 [90, 85, 77, 64]에서 첫 점수와 나머지를 *로 분리해 출력하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>생년월일 '2015-03-28'을 split('-')과 map(int, …)으로 연·월·일 정수로 나누고 2026년 기준 나이를 구하라.</p></div></div></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
 <aside>[문제 7 예시 답안]
-s = &#x27;the quick brown fox&#x27;
-print(&#x27; &#x27;.join(w.capitalize() for w in s.split()))
-→ 결과: The Quick Brown Fox
+a = [1, 2, 3]
+b = a
+b[0] = 100
+print(a)       # [100, 2, 3]
+a = [1, 2, 3]
+b = a.copy()
+b[0] = 100
+print(a, b)
+→ 결과: [100, 2, 3]
+[1, 2, 3] [100, 2, 3]
 
 [문제 8 예시 답안]
-s = &#x27;a1b2c3d4&#x27;
-print(sum(int(ch) for ch in s if ch.isdigit()))
-→ 결과: 10
+first, *rest = [90, 85, 77, 64]
+print(first, rest)
+→ 결과: 90 [85, 77, 64]
 
 [문제 9 예시 답안]
-print([chr(ord(&#x27;가&#x27;) + 28 * i) for i in range(5)])
-→ 결과: [&#x27;가&#x27;, &#x27;개&#x27;, &#x27;갸&#x27;, &#x27;걔&#x27;, &#x27;거&#x27;]</aside>
+y, m, d = map(int, &#x27;2015-03-28&#x27;.split(&#x27;-&#x27;))
+print(y, m, d, 2026 - y)
+→ 결과: 2015 3 28 11</aside>
 </section>

@@ -1,13 +1,12 @@
 <section id="a02-a1" class="alt" data-transition="fade">
-<p class="eyebrow">02차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">'  Hello Python World  '의 앞뒤 공백을 없애고 단어 리스트로 나눈 뒤 단어 개수를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">s = <span class="st">'&#160;&#160;Hello Python World&#160;&#160;'</span><br>words = s.strip().split()<br><span class="bi">print</span>(words, <span class="bi">len</span>(words))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">['Hello', 'Python', 'World'] 3</p></div></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
-<aside>[문제 1] &#x27;  Hello Python World  &#x27;의 앞뒤 공백을 없애고 단어 리스트로 나눈 뒤 단어 개수를 출력하라.
+<p class="eyebrow">02차시 · 문제 1 답</p><p class="desc" style="color:var(--ink);font-weight:600">세 자리 수 n=739의 각 자리 숫자의 합을 // 와 % 로 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">n = <span class="nu">739</span><br><span class="bi">print</span>(n // <span class="nu">100</span> + n // <span class="nu">10</span> % <span class="nu">10</span> + n % <span class="nu">10</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">19</p></div></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
+<aside>[문제 1] 세 자리 수 n=739의 각 자리 숫자의 합을 // 와 % 로 구하라.
 
 예시 답안:
-s = &#x27;  Hello Python World  &#x27;
-words = s.strip().split()
-print(words, len(words))
+n = 739
+print(n // 100 + n // 10 % 10 + n % 10)
 
 실행 결과:
-[&#x27;Hello&#x27;, &#x27;Python&#x27;, &#x27;World&#x27;] 3</aside>
+19</aside>
 </section>

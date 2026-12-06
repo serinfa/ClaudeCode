@@ -1,14 +1,20 @@
 <section id="a13-a2" class="alt" data-transition="fade">
-<p class="eyebrow">13차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">기본값을 활용해 power(base, exp=2)를 만들고 power(5), power(2, 10), power(exp=3, base=4)를 호출하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> power(base, exp=<span class="nu">2</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> base ** exp<br>&#160;<br><span class="bi">print</span>(power(<span class="nu">5</span>), power(<span class="nu">2</span>, <span class="nu">10</span>), power(exp=<span class="nu">3</span>, base=<span class="nu">4</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">25 1024 64</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>[문제 2] 기본값을 활용해 power(base, exp=2)를 만들고 power(5), power(2, 10), power(exp=3, base=4)를 호출하라.
+<p class="eyebrow">13차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">Shape를 상속한 Square(side) 클래스의 area()를 만들고 한 변 4인 정사각형의 넓이를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">class</span> Shape:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> area(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">0</span><br><span class="kw">class</span> Square(Shape):<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, side):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.side = side<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> area(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> self.side ** <span class="nu">2</span><br>&#160;<br><span class="bi">print</span>(Square(<span class="nu">4</span>).area())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">16</p></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>[문제 2] Shape를 상속한 Square(side) 클래스의 area()를 만들고 한 변 4인 정사각형의 넓이를 출력하라.
 
 예시 답안:
-def power(base, exp=2):
-    return base ** exp
+class Shape:
+    def area(self):
+        return 0
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+    def area(self):
+        return self.side ** 2
 
-print(power(5), power(2, 10), power(exp=3, base=4))
+print(Square(4).area())
 
 실행 결과:
-25 1024 64</aside>
+16</aside>
 </section>

@@ -1,8 +1,9 @@
 <section id="a10-c3" class="" data-transition="fade">
-<p class="eyebrow">10차시 · 개념 3</p><h2>시뮬레이션</h2><div class="cols"><ul class="pts"><li>상태 변수를 정하고 한 단계씩 변화를 반복</li><li>예: 저축액, 인구, 키, 물의 양</li><li>조건에 도달한 ‘시점’을 찾는 데 while이 적합</li><li>표로 출력하면 변화 양상을 한눈에</li></ul><div class="side mini"><div class="codebox"><p class="code s28">money, month = <span class="nu">0</span>, <span class="nu">0</span><br><span class="kw">while</span> money &lt; <span class="nu">50000</span>:<br>&#160;&#160;&#160;&#160;month += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;money += <span class="nu">7000</span><br><span class="bi">print</span>(month, money)</p></div><div class="outbox"><p class="out">8 56000</p></div></div></div>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
-<aside>핵심: 상태 변수를 정하고 한 단계씩 변화를 반복 / 예: 저축액, 인구, 키, 물의 양 / 조건에 도달한 ‘시점’을 찾는 데 while이 적합 / 표로 출력하면 변화 양상을 한눈에
+<p class="eyebrow">10차시 · 개념 3</p><h2>파일 읽고 쓰기</h2><div class="cols"><ul class="pts"><li>open(파일, 'w') 새로 쓰기 · 'a' 이어 쓰기 · 'r' 읽기(기본)</li><li>with open(…) as f: 블록이 끝나면 파일이 저절로 닫힌다</li><li>한글이 있으면 encoding='utf-8'을 꼭 쓴다</li><li>코랩에서는 왼쪽 ‘파일’ 탭에서 만든 파일을 볼 수 있다</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">with</span> open(<span class="st">'memo.txt'</span>, <span class="st">'w'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;f.write(<span class="st">'첫째 줄\n'</span>)<br>&#160;&#160;&#160;&#160;f.write(<span class="st">'둘째 줄\n'</span>)<br>&#160;<br><span class="kw">with</span> open(<span class="st">'memo.txt'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> line <span class="kw">in</span> f:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(line.strip())</p></div><div class="outbox"><p class="out">첫째 줄<br>둘째 줄</p></div></div></div>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
+<aside>핵심: open(파일, &#x27;w&#x27;) 새로 쓰기 · &#x27;a&#x27; 이어 쓰기 · &#x27;r&#x27; 읽기(기본) / with open(…) as f: 블록이 끝나면 파일이 저절로 닫힌다 / 한글이 있으면 encoding=&#x27;utf-8&#x27;을 꼭 쓴다 / 코랩에서는 왼쪽 ‘파일’ 탭에서 만든 파일을 볼 수 있다
 
 실행 결과:
-8 56000</aside>
+첫째 줄
+둘째 줄</aside>
 </section>

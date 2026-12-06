@@ -1,0 +1,9 @@
+<section id="a12-c4" class="" data-transition="fade">
+<p class="eyebrow">12차시 · 개념 4</p><h2>__str__ 특별 메서드</h2><div class="cols"><ul class="pts"><li>print(객체)는 __str__이 돌려준 글자를 보여 준다</li><li>__str__이 없으면 &lt;__main__.Point object at 0x…&gt;처럼 주소가 나온다</li><li>앞뒤 밑줄 두 개 = 파이썬이 이름을 정해 둔 특별 메서드</li><li>__len__, __eq__, __lt__ 등으로 len(), ==, &lt; 도 정할 수 있다</li></ul><div class="side mini"><div class="codebox"><p class="code s26"><span class="kw">class</span> Point:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, x, y):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.x, self.y = x, y<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __str__(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'(</span>{self.x}<span class="st">, </span>{self.y}<span class="st">)'</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> dist(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> (self.x ** <span class="nu">2</span> + self.y ** <span class="nu">2</span>) ** <span class="nu">0.5</span><br>&#160;<br>p = Point(<span class="nu">3</span>, <span class="nu">4</span>)<br><span class="bi">print</span>(p)<br><span class="bi">print</span>(<span class="st">'원점까지'</span>, p.dist())</p></div><div class="outbox"><p class="out">(3, 4)<br>원점까지 5.0</p></div></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>핵심: print(객체)는 __str__이 돌려준 글자를 보여 준다 / __str__이 없으면 &lt;__main__.Point object at 0x…&gt;처럼 주소가 나온다 / 앞뒤 밑줄 두 개 = 파이썬이 이름을 정해 둔 특별 메서드 / __len__, __eq__, __lt__ 등으로 len(), ==, &lt; 도 정할 수 있다
+
+실행 결과:
+(3, 4)
+원점까지 5.0</aside>
+</section>

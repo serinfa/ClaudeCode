@@ -1,8 +1,8 @@
 <section id="a03-e3-x1" class="" data-transition="fade">
-<p class="eyebrow">03차시 · 예제 3 코드 풀이</p><h2>분수 계산기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">as</td><td>약속된 말</td><td>‘별명을 붙여’. import random as rd → rd라는 짧은 이름으로 부른다</td></tr><tr><td style="color:var(--accent)">float()</td><td>명령어</td><td>‘소수가 있는 수로 바꿔 줘’. float('2.5') → 2.5</td></tr><tr><td style="color:var(--accent)">F</td><td>별명</td><td>Fraction을(를) 짧게 부르는 별명 (as)</td></tr></table>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
+<p class="eyebrow">03차시 · 예제 3 코드 풀이</p><h2>[[0]*3]*3 의 함정</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">bad</td><td>변수(상자)</td><td>잘못 만든 2차원 리스트 · 처음에 넣은 값: [[0] * 3] * 3 → 실행이 끝나면 [[1, 0, 0], [1, 0, 0]… (리스트)</td></tr><tr><td style="color:var(--accent)">good</td><td>변수(상자)</td><td>올바른 2차원 리스트 · 처음에 넣은 값: [[0] * 3 for _ in… → 실행이 끝나면 [[1, 0, 0], [0, 0, 0]… (리스트)</td></tr><tr><td style="color:var(--accent)">_</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · range(3)에서 하나씩 꺼낸 값이 들어온다</td></tr></table>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
 <aside>코드 풀이
-- as (약속된 말): ‘별명을 붙여’. import random as rd → rd라는 짧은 이름으로 부른다
-- float() (명령어): ‘소수가 있는 수로 바꿔 줘’. float(&#x27;2.5&#x27;) → 2.5
-- F (별명): Fraction을(를) 짧게 부르는 별명 (as)</aside>
+- bad (변수(상자)): 잘못 만든 2차원 리스트 · 처음에 넣은 값: [[0] * 3] * 3 → 실행이 끝나면 [[1, 0, 0], [1, 0, 0]… (리스트)
+- good (변수(상자)): 올바른 2차원 리스트 · 처음에 넣은 값: [[0] * 3 for _ in… → 실행이 끝나면 [[1, 0, 0], [0, 0, 0]… (리스트)
+- _ (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · range(3)에서 하나씩 꺼낸 값이 들어온다</aside>
 </section>

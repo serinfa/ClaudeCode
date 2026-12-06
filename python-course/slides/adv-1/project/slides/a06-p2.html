@@ -1,29 +1,31 @@
 <section id="a06-p2" class="" data-transition="fade">
-<p class="eyebrow">06차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>딕셔너리 {'하늘':85,'바다':92,'별':70}을 점수 높은 순으로 정렬해 출력하라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>영한 사전 {'cat':'고양이','dog':'개'}를 뒤집어 한영 사전을 만들어라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>0, '', '0', [], [[]], None, ' ' 각각의 bool 값을 표로 출력하고 이유를 설명하라.</p></div></div></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<p class="eyebrow">06차시 · 문제 풀이 (2/4)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>문자열 'Python Is Fun'에서 대문자 개수, 소문자 개수, 공백 개수를 for 한 번으로 세어라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>1~6 주사위 두 개의 모든 경우(36가지) 중 합이 각 값이 되는 경우의 수를 사전으로 세어라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>1, 2, 4, 8, … 처럼 2배씩 늘어날 때 처음으로 1000을 넘는 항과 그 순번을 구하라.</p></div></div></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
 <aside>[문제 4 예시 답안]
-d = {&#x27;하늘&#x27;: 85, &#x27;바다&#x27;: 92, &#x27;별&#x27;: 70}
-for k, v in sorted(d.items(), key=lambda x: x[1], reverse=True):
-    print(k, v)
-→ 결과: 바다 92
-하늘 85
-별 70
+up = low = sp = 0
+for ch in &#x27;Python Is Fun&#x27;:
+    if ch.isupper():
+        up += 1
+    elif ch.islower():
+        low += 1
+    elif ch == &#x27; &#x27;:
+        sp += 1
+print(up, low, sp)
+→ 결과: 3 8 2
 
 [문제 5 예시 답안]
-ek = {&#x27;cat&#x27;: &#x27;고양이&#x27;, &#x27;dog&#x27;: &#x27;개&#x27;}
-ke = {v: k for k, v in ek.items()}
-print(ke)
-→ 결과: {&#x27;고양이&#x27;: &#x27;cat&#x27;, &#x27;개&#x27;: &#x27;dog&#x27;}
+cnt = {}
+for a in range(1, 7):
+    for b in range(1, 7):
+        cnt[a + b] = cnt.get(a + b, 0) + 1
+print(cnt)
+→ 결과: {2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1}
 
 [문제 6 예시 답안]
-for v in [0, &#x27;&#x27;, &#x27;0&#x27;, [], [[]], None, &#x27; &#x27;]:
-    print(f&#x27;{v!r:&gt;6} → {bool(v)}&#x27;)
-# &#x27;0&#x27;·&#x27; &#x27;·[[]] 는 비어 있지 않으므로 참
-→ 결과:      0 → False
-    &#x27;&#x27; → False
-   &#x27;0&#x27; → True
-    [] → False
-  [[]] → True
-  None → False
-   &#x27; &#x27; → True</aside>
+x, k = 1, 1
+while x &lt;= 1000:
+    x *= 2
+    k += 1
+print(k, x)
+→ 결과: 11 1024</aside>
 </section>

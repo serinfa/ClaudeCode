@@ -1,22 +1,43 @@
 <section id="a05-p1" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>[3, 8, 1, 9, 4, 7]에서 짝수 번째 인덱스 원소와 역순 리스트를 슬라이싱으로 출력하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>1~20 중 홀수의 제곱만 모은 리스트를 컴프리헨션으로 만들어라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>3×3 성적표 [[90,85,77],[72,95,88],[64,70,99]]의 전체 최고점과 그 위치(행, 열)를 찾아라.</p></div></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<p class="eyebrow">05차시 · 문제 풀이 (1/4)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>BMI = 몸무게(kg) / 키(m)² 를 계산해 18.5 미만 저체중, 23 미만 정상, 25 미만 과체중, 그 외 비만으로 판정하는 함수를 만들고 경계값으로 테스트하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>아래 코드의 버그를 찾아 고쳐라: if s &gt;= 70: C / elif s &gt;= 80: B / elif s &gt;= 90: A</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>월(1~12)을 받아 계절을 돌려주는 함수를 만들고, 1~12월 전체를 테스트 표로 출력하라. (3–5 봄, 6–8 여름, 9–11 가을, 12–2 겨울)</p></div></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
 <aside>[문제 1 예시 답안]
-nums = [3, 8, 1, 9, 4, 7]
-print(nums[::2], nums[::-1])
-→ 결과: [3, 1, 4] [7, 4, 9, 1, 8, 3]
+def bmi_level(w, h):
+    bmi = w / h ** 2
+    if bmi &lt; 18.5:
+        return &#x27;저체중&#x27;
+    elif bmi &lt; 23:
+        return &#x27;정상&#x27;
+    elif bmi &lt; 25:
+        return &#x27;과체중&#x27;
+    return &#x27;비만&#x27;
+
+print(bmi_level(50, 1.65), bmi_level(68, 1.70), bmi_level(80, 1.70))
+→ 결과: 저체중 과체중 비만
 
 [문제 2 예시 답안]
-print([x * x for x in range(1, 21) if x % 2 == 1])
-→ 결과: [1, 9, 25, 49, 81, 121, 169, 225, 289, 361]
+def grade(s):
+    if s &gt;= 90:
+        return &#x27;A&#x27;
+    elif s &gt;= 80:
+        return &#x27;B&#x27;
+    elif s &gt;= 70:
+        return &#x27;C&#x27;
+    return &#x27;F&#x27;
+
+print([grade(s) for s in [95, 85, 75, 65]])
+→ 결과: [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;F&#x27;]
 
 [문제 3 예시 답안]
-t = [[90, 85, 77], [72, 95, 88], [64, 70, 99]]
-best = (t[0][0], 0, 0)
-for r in range(3):
-    for c in range(3):
-        if t[r][c] &gt; best[0]:
-            best = (t[r][c], r, c)
-print(best)
-→ 결과: (99, 2, 2)</aside>
+def season(m):
+    if 3 &lt;= m &lt;= 5:
+        return &#x27;봄&#x27;
+    elif 6 &lt;= m &lt;= 8:
+        return &#x27;여름&#x27;
+    elif 9 &lt;= m &lt;= 11:
+        return &#x27;가을&#x27;
+    return &#x27;겨울&#x27;
+
+print([(m, season(m)) for m in range(1, 13)])
+→ 결과: [(1, &#x27;겨울&#x27;), (2, &#x27;겨울&#x27;), (3, &#x27;봄&#x27;), (4, &#x27;봄&#x27;), (5, &#x27;봄&#x27;), (6, &#x27;여름&#x27;), (7, &#x27;여름&#x27;), (8, &#x27;여름&#x27;), (9, &#x27;가을&#x27;), (10, &#x27;가을&#x27;), (11, &#x27;가을&#x27;), (12, &#x27;겨울&#x27;)]</aside>
 </section>

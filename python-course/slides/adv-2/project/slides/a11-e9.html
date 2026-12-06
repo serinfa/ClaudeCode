@@ -1,0 +1,12 @@
+<section id="a11-e9" class="" data-transition="fade">
+<p class="eyebrow">11차시 · 예제 9</p><h2>CSV 파일을 표로 읽기</h2><p class="desc">pd.read_csv 한 줄로 CSV 파일을 DataFrame으로 읽는다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> pandas <span class="kw">as</span> pd<br><span class="kw">with</span> open(<span class="st">'class.csv'</span>, <span class="st">'w'</span>, encoding=<span class="st">'utf-8'</span>) <span class="kw">as</span> f:<br>&#160;&#160;&#160;&#160;f.write(<span class="st">'이름,키,몸무게\n하늘,152,45\n'</span>)<br>&#160;&#160;&#160;&#160;f.write(<span class="st">'바다,147,41\n별,158,50\n'</span>)<br>df = pd.read_csv(<span class="st">'class.csv'</span>)<br><span class="bi">print</span>(<span class="bi">len</span>(df), <span class="st">'명'</span>)<br><span class="bi">print</span>(df[<span class="st">'키'</span>].mean(), df[<span class="st">'몸무게'</span>].<span class="bi">max</span>())<br><span class="bi">print</span>(df.loc[df[<span class="st">'키'</span>].idxmax(), <span class="st">'이름'</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3 명<br>152.33333333333334 50<br>별</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>pd.read_csv 한 줄로 CSV 파일을 DataFrame으로 읽는다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+3 명
+152.33333333333334 50
+별</aside>
+</section>

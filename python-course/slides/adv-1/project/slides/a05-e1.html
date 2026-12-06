@@ -1,12 +1,17 @@
 <section id="a05-e1" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 예제 1</p><h2>성적표 (2차원)</h2><p class="desc">행: 학생, 열: 과목 → 학생별 합계</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">names = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>]<br>scores = [[<span class="nu">90</span>, <span class="nu">85</span>, <span class="nu">77</span>],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[<span class="nu">72</span>, <span class="nu">95</span>, <span class="nu">88</span>],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[<span class="nu">64</span>, <span class="nu">70</span>, <span class="nu">99</span>]]<br><span class="kw">for</span> name, row <span class="kw">in</span> <span class="bi">zip</span>(names, scores):<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(name, row, <span class="bi">sum</span>(row))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">하늘 [90, 85, 77] 252<br>바다 [72, 95, 88] 255<br>별 [64, 70, 99] 233</p></div></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
-<aside>행: 학생, 열: 과목 → 학생별 합계
+<p class="eyebrow">05차시 · 예제 1</p><h2>버스 요금 판별</h2><p class="desc">나이별 요금 + 경계값 확인</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">def</span> bus_fare(age):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> age &lt; <span class="nu">8</span> <span class="kw">or</span> age &gt;= <span class="nu">65</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> age &lt;= <span class="nu">12</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">450</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> age &lt;= <span class="nu">18</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">1000</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">1500</span><br>&#160;<br><span class="kw">for</span> age <span class="kw">in</span> [<span class="nu">7</span>, <span class="nu">8</span>, <span class="nu">12</span>, <span class="nu">13</span>, <span class="nu">18</span>, <span class="nu">19</span>, <span class="nu">64</span>, <span class="nu">65</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{age:<span class="st">&gt;2</span>}<span class="st">세 </span>{bus_fare(age):<span class="st">&gt;5</span>}<span class="st">원'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">&#160;7세&#160;&#160;&#160;&#160;&#160;0원<br>&#160;8세&#160;&#160;&#160;450원<br>12세&#160;&#160;&#160;450원<br>13세&#160;&#160;1000원<br>18세&#160;&#160;1000원<br>19세&#160;&#160;1500원<br>64세&#160;&#160;1500원<br>65세&#160;&#160;&#160;&#160;&#160;0원</p></div></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
+<aside>나이별 요금 + 경계값 확인
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-하늘 [90, 85, 77] 252
-바다 [72, 95, 88] 255
-별 [64, 70, 99] 233</aside>
+ 7세     0원
+ 8세   450원
+12세   450원
+13세  1000원
+18세  1000원
+19세  1500원
+64세  1500원
+65세     0원</aside>
 </section>

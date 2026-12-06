@@ -1,13 +1,11 @@
 <section id="a03-a2" class="alt" data-transition="fade">
-<p class="eyebrow">03차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">10을 2진수, 16진수로 바꾸고, 2진수 '101010'을 10진수로 바꿔라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="bi">print</span>(<span class="bi">bin</span>(<span class="nu">10</span>), <span class="bi">hex</span>(<span class="nu">10</span>))<br><span class="bi">print</span>(<span class="bi">int</span>(<span class="st">'101010'</span>, <span class="nu">2</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">0b1010 0xa<br>42</p></div></div>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
-<aside>[문제 2] 10을 2진수, 16진수로 바꾸고, 2진수 &#x27;101010&#x27;을 10진수로 바꿔라.
+<p class="eyebrow">03차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">1~20 중 홀수의 제곱만 모은 리스트를 컴프리헨션으로 만들어라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="bi">print</span>([x * x <span class="kw">for</span> x <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">21</span>) <span class="kw">if</span> x % <span class="nu">2</span> == <span class="nu">1</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[1, 9, 25, 49, 81, 121, 169, 225, 289, 361]</p></div></div>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>[문제 2] 1~20 중 홀수의 제곱만 모은 리스트를 컴프리헨션으로 만들어라.
 
 예시 답안:
-print(bin(10), hex(10))
-print(int(&#x27;101010&#x27;, 2))
+print([x * x for x in range(1, 21) if x % 2 == 1])
 
 실행 결과:
-0b1010 0xa
-42</aside>
+[1, 9, 25, 49, 81, 121, 169, 225, 289, 361]</aside>
 </section>

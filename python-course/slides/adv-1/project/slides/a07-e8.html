@@ -1,11 +1,13 @@
 <section id="a07-e8" class="alt" data-transition="fade">
-<p class="eyebrow">07차시 · 예제 8</p><h2>중첩 조건 줄이기</h2><p class="desc">중첩 if를 and로 펴서 읽기 쉽게 만든다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">age, member = <span class="nu">15</span>, <span class="kw">True</span><br><span class="kw">if</span> age &lt; <span class="nu">19</span>:<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> member:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'중첩: 할인'</span>)<br><span class="kw">if</span> age &lt; <span class="nu">19</span> <span class="kw">and</span> member:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'and: 할인'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">중첩: 할인<br>and: 할인</p></div></div>
-<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
-<aside>중첩 if를 and로 펴서 읽기 쉽게 만든다
+<p class="eyebrow">07차시 · 예제 8</p><h2>선택 정렬</h2><p class="desc">남은 부분의 최솟값을 찾아 앞자리와 바꾼다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">a = [<span class="nu">29</span>, <span class="nu">10</span>, <span class="nu">14</span>, <span class="nu">37</span>, <span class="nu">13</span>]<br><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(a) - <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;m = i<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> j <span class="kw">in</span> <span class="bi">range</span>(i + <span class="nu">1</span>, <span class="bi">len</span>(a)):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> a[j] &lt; a[m]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;m = j<br>&#160;&#160;&#160;&#160;a[i], a[m] = a[m], a[i]<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(i + <span class="nu">1</span>, <span class="st">'단계'</span>, a)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1 단계 [10, 29, 14, 37, 13]<br>2 단계 [10, 13, 14, 37, 29]<br>3 단계 [10, 13, 14, 37, 29]<br>4 단계 [10, 13, 14, 29, 37]</p></div></div>
+<p class="foot">심화 07차시 · break · continue와 기초 알고리즘</p>
+<aside>남은 부분의 최솟값을 찾아 앞자리와 바꾼다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-중첩: 할인
-and: 할인</aside>
+1 단계 [10, 29, 14, 37, 13]
+2 단계 [10, 13, 14, 37, 29]
+3 단계 [10, 13, 14, 37, 29]
+4 단계 [10, 13, 14, 29, 37]</aside>
 </section>

@@ -1,10 +1,11 @@
 <section id="a08-e2" class="alt" data-transition="fade">
-<p class="eyebrow">08차시 · 예제 2</p><h2>놀이공원 요금 계산기</h2><p class="desc">나이 구분 + 단체 할인</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> ticket(age, count):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> age &lt; <span class="nu">3</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;unit = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> age &lt; <span class="nu">13</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;unit = <span class="nu">15000</span><br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> age &lt; <span class="nu">19</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;unit = <span class="nu">25000</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;unit = <span class="nu">35000</span><br>&#160;&#160;&#160;&#160;total = unit * count<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> count &gt;= <span class="nu">10</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;total = <span class="bi">int</span>(total * <span class="nu">0.9</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> total<br>&#160;<br><span class="bi">print</span>(ticket(<span class="nu">10</span>, <span class="nu">4</span>), ticket(<span class="nu">10</span>, <span class="nu">12</span>), ticket(<span class="nu">30</span>, <span class="nu">2</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">60000 162000 70000</p></div></div>
-<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
-<aside>나이 구분 + 단체 할인
+<p class="eyebrow">08차시 · 예제 2</p><h2>키워드 인자와 기본값</h2><p class="desc">가정통신문 문구 만들기</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> notice(event, date, item=<span class="st">'없음'</span>, place=<span class="st">'운동장'</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'</span>{date}<span class="st"> </span>{event}<span class="st"> (장소: </span>{place}<span class="st">, 준비물: </span>{item}<span class="st">)'</span><br>&#160;<br><span class="bi">print</span>(notice(<span class="st">'체육대회'</span>, <span class="st">'5/3'</span>))<br><span class="bi">print</span>(notice(<span class="st">'현장체험'</span>, <span class="st">'6/12'</span>, item=<span class="st">'도시락'</span>, place=<span class="st">'과학관'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">5/3 체육대회 (장소: 운동장, 준비물: 없음)<br>6/12 현장체험 (장소: 과학관, 준비물: 도시락)</p></div></div>
+<p class="foot">심화 08차시 · 함수 I: 사용자 정의 함수와 설계</p>
+<aside>가정통신문 문구 만들기
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-60000 162000 70000</aside>
+5/3 체육대회 (장소: 운동장, 준비물: 없음)
+6/12 현장체험 (장소: 과학관, 준비물: 도시락)</aside>
 </section>

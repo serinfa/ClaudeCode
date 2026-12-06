@@ -1,8 +1,11 @@
 <section id="a11-e6-x1" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 예제 6 코드 풀이</p><h2>최댓값 위치 직접 찾기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">h</td><td>변수(상자)</td><td>처음에 넣은 값: [132, 141, 128, 1… → 실행이 끝나면 [132, 141, 128, 145, … (리스트)</td></tr><tr><td style="color:var(--accent)">best</td><td>변수(상자)</td><td>지금까지의 최댓값 · 처음에 넣은 값: 0 → 실행이 끝나면 3 (정수)</td></tr><tr><td style="color:var(--accent)">i</td><td>반복 상자</td><td>반복 번호(인덱스) · range(1, len(h))에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
+<p class="eyebrow">11차시 · 예제 6 코드 풀이</p><h2>주사위 6000번 (numpy)</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">range()</td><td>명령어</td><td>‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)</td></tr><tr><td style="color:var(--accent)">==</td><td>비교 기호</td><td>‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)</td></tr><tr><td style="color:var(--accent)">np</td><td>별명</td><td>numpy을(를) 짧게 부르는 별명 (as)</td></tr><tr><td style="color:var(--accent)">rng</td><td>변수(상자)</td><td>난수 생성기 · 처음에 넣은 값: np.random.default… → 실행이 끝나면 Generator(PCG64) at 0… (Generator)</td></tr><tr><td style="color:var(--accent)">dice</td><td>변수(상자)</td><td>처음에 넣은 값: rng.integers(1, 7… → 실행이 끝나면 array([6, 4, 4, ..., … (ndarray)</td></tr><tr><td style="color:var(--accent)">k</td><td>반복 상자</td><td>range(1, 7)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
 <aside>코드 풀이
-- h (변수(상자)): 처음에 넣은 값: [132, 141, 128, 1… → 실행이 끝나면 [132, 141, 128, 145, … (리스트)
-- best (변수(상자)): 지금까지의 최댓값 · 처음에 넣은 값: 0 → 실행이 끝나면 3 (정수)
-- i (반복 상자): 반복 번호(인덱스) · range(1, len(h))에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
+- range() (명령어): ‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)
+- == (비교 기호): ‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)
+- np (별명): numpy을(를) 짧게 부르는 별명 (as)
+- rng (변수(상자)): 난수 생성기 · 처음에 넣은 값: np.random.default… → 실행이 끝나면 Generator(PCG64) at 0… (Generator)
+- dice (변수(상자)): 처음에 넣은 값: rng.integers(1, 7… → 실행이 끝나면 array([6, 4, 4, ..., … (ndarray)
+- k (반복 상자): range(1, 7)에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
 </section>

@@ -1,14 +1,15 @@
 <section id="a12-e4-x1" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 예제 4 코드 풀이</p><h2>주사위 1000번 실험</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">random</td><td>도구 상자</td><td>무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다</td></tr><tr><td style="color:var(--accent)">random.seed()</td><td>랜덤 도구</td><td>무작위 결과를 매번 똑같이 나오게 고정한다 (수업에서 결과를 맞춰 보려고)</td></tr><tr><td style="color:var(--accent)">range()</td><td>명령어</td><td>‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)</td></tr><tr><td style="color:var(--accent)">random.randint()</td><td>랜덤 도구</td><td>‘a부터 b까지 중 아무 수 하나’. randint(1, 6) → 주사위 던지기</td></tr><tr><td style="color:var(--accent)">+=</td><td>줄임 기호</td><td>x += 1은 ‘x를 1 늘려’. x = x + 1을 줄여 쓴 것</td></tr><tr><td style="color:var(--accent)">//</td><td>계산 기호</td><td>나눗셈의 몫. 19 // 5 → 3</td></tr><tr><td style="color:var(--accent)">cnt</td><td>변수(상자)</td><td>개수 세기 · 처음에 넣은 값: [0] * 7 → 실행이 끝나면 [0, 160, 166, 165, 16… (리스트)</td></tr><tr><td style="color:var(--accent)">_</td><td>반복 상자</td><td>쓰지 않는 반복 변수 · range(1000)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">face</td><td>반복 상자</td><td>주사위 눈 · range(1, 7)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<p class="eyebrow">12차시 · 예제 4 코드 풀이 (1/2)</p><h2>객체를 리스트에 담기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">.title()</td><td>메서드</td><td>창 제목 줄의 글자를 정한다</td></tr><tr><td style="color:var(--accent)">컴프리헨션</td><td>한 줄 리스트</td><td>[무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다</td></tr><tr><td style="color:var(--accent)">&gt;=</td><td>비교 기호</td><td>‘왼쪽이 크거나 같니?’ (이상)</td></tr><tr><td style="color:var(--accent)">max()</td><td>명령어</td><td>‘가장 큰 것은?’ max([3, 9, 5]) → 9</td></tr><tr><td style="color:var(--accent)">lambda</td><td>약속된 말</td><td>lambda x: 식 → 이름 없이 그 자리에서 만드는 한 줄짜리 함수</td></tr><tr><td style="color:var(--accent)">Book</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Book(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">self</td><td>받는 상자</td><td>메서드를 부른 그 객체 자신이 들어온다</td></tr><tr><td style="color:var(--accent)">title</td><td>받는 상자</td><td>__init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">pages</td><td>받는 상자</td><td>__init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">books</td><td>변수(상자)</td><td>책 목록 · 처음에 넣은 값: [Book('어린 왕자', 12…</td></tr></table>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
 <aside>코드 풀이
-- random (도구 상자): 무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다
-- random.seed() (랜덤 도구): 무작위 결과를 매번 똑같이 나오게 고정한다 (수업에서 결과를 맞춰 보려고)
-- range() (명령어): ‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)
-- random.randint() (랜덤 도구): ‘a부터 b까지 중 아무 수 하나’. randint(1, 6) → 주사위 던지기
-- += (줄임 기호): x += 1은 ‘x를 1 늘려’. x = x + 1을 줄여 쓴 것
-- // (계산 기호): 나눗셈의 몫. 19 // 5 → 3
-- cnt (변수(상자)): 개수 세기 · 처음에 넣은 값: [0] * 7 → 실행이 끝나면 [0, 160, 166, 165, 16… (리스트)
-- _ (반복 상자): 쓰지 않는 반복 변수 · range(1000)에서 하나씩 꺼낸 값이 차례로 들어온다
-- face (반복 상자): 주사위 눈 · range(1, 7)에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
+- .title() (메서드): 창 제목 줄의 글자를 정한다
+- 컴프리헨션 (한 줄 리스트): [무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다
+- &gt;= (비교 기호): ‘왼쪽이 크거나 같니?’ (이상)
+- max() (명령어): ‘가장 큰 것은?’ max([3, 9, 5]) → 9
+- lambda (약속된 말): lambda x: 식 → 이름 없이 그 자리에서 만드는 한 줄짜리 함수
+- Book (내가 만든 설계도): class로 만든 클래스 · Book(…)으로 객체를 만든다
+- self (받는 상자): 메서드를 부른 그 객체 자신이 들어온다
+- title (받는 상자): __init__(…)에 넣어 준 값이 들어온다
+- pages (받는 상자): __init__(…)에 넣어 준 값이 들어온다
+- books (변수(상자)): 책 목록 · 처음에 넣은 값: [Book(&#x27;어린 왕자&#x27;, 12…</aside>
 </section>

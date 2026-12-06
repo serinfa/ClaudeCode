@@ -1,8 +1,8 @@
 <section id="a09-c2" class="" data-transition="fade">
-<p class="eyebrow">09차시 · 개념 2</p><h2>누적 패턴 4가지</h2><div class="cols"><ul class="pts"><li>합: total = 0 → total += x</li><li>곱: prod = 1 → prod *= x</li><li>개수: cnt = 0 → if 조건: cnt += 1</li><li>최댓값: best = 첫 원소 → if x &gt; best: best = x</li></ul><div class="side mini"><div class="codebox"><p class="code s26">nums = [<span class="nu">4</span>, <span class="nu">9</span>, <span class="nu">2</span>, <span class="nu">7</span>]<br>total, prod, cnt, best = <span class="nu">0</span>, <span class="nu">1</span>, <span class="nu">0</span>, nums[<span class="nu">0</span>]<br><span class="kw">for</span> x <span class="kw">in</span> nums:<br>&#160;&#160;&#160;&#160;total += x<br>&#160;&#160;&#160;&#160;prod *= x<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> x % <span class="nu">2</span> == <span class="nu">1</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cnt += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> x &gt; best:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = x<br><span class="bi">print</span>(total, prod, cnt, best)</p></div><div class="outbox"><p class="out">22 504 2 9</p></div></div></div>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
-<aside>핵심: 합: total = 0 → total += x / 곱: prod = 1 → prod *= x / 개수: cnt = 0 → if 조건: cnt += 1 / 최댓값: best = 첫 원소 → if x &gt; best: best = x
+<p class="eyebrow">09차시 · 개념 2</p><h2>재귀 함수</h2><div class="cols"><ul class="pts"><li>함수가 자기 자신을 호출 → 작은 같은 문제로 줄이기</li><li>반드시 종료 조건(base case)이 있어야 한다</li><li>n! = n × (n-1)!, 0! = 1</li><li>너무 깊으면 RecursionError (기본 약 1000단계)</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="kw">def</span> fact(n):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> n * fact(n - <span class="nu">1</span>)<br>&#160;<br><span class="bi">print</span>([fact(n) <span class="kw">for</span> n <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">7</span>)])</p></div><div class="outbox"><p class="out">[1, 1, 2, 6, 24, 120, 720]</p></div></div></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
+<aside>핵심: 함수가 자기 자신을 호출 → 작은 같은 문제로 줄이기 / 반드시 종료 조건(base case)이 있어야 한다 / n! = n × (n-1)!, 0! = 1 / 너무 깊으면 RecursionError (기본 약 1000단계)
 
 실행 결과:
-22 504 2 9</aside>
+[1, 1, 2, 6, 24, 120, 720]</aside>
 </section>

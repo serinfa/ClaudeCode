@@ -1,15 +1,11 @@
 <section id="a08-e2-x1" class="" data-transition="fade">
-<p class="eyebrow">08차시 · 예제 2 코드 풀이 (1/2)</p><h2>놀이공원 요금 계산기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">def</td><td>약속된 말</td><td>‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다</td></tr><tr><td style="color:var(--accent)">&lt;</td><td>비교 기호</td><td>‘왼쪽이 더 작니?’ (미만)</td></tr><tr><td style="color:var(--accent)">elif</td><td>약속된 말</td><td>‘아니면 혹시 ~라면’. 앞 조건이 틀렸을 때 다음 조건을 검사한다</td></tr><tr><td style="color:var(--accent)">else</td><td>약속된 말</td><td>‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다</td></tr><tr><td style="color:var(--accent)">*</td><td>계산 기호</td><td>곱하기. 글자 * 수는 반복: '-' * 3 → '---'</td></tr><tr><td style="color:var(--accent)">&gt;=</td><td>비교 기호</td><td>‘왼쪽이 크거나 같니?’ (이상)</td></tr><tr><td style="color:var(--accent)">return</td><td>약속된 말</td><td>‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다</td></tr><tr><td style="color:var(--accent)">ticket</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: age, count · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">age</td><td>받는 상자</td><td>나이 · ticket(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">count</td><td>받는 상자</td><td>개수 세기 · ticket(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr></table>
-<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<p class="eyebrow">08차시 · 예제 2 코드 풀이</p><h2>키워드 인자와 기본값</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">date()</td><td>날짜 도구</td><td>date(2026, 3, 2) → 2026년 3월 2일. 날짜끼리 빼면 며칠 차이인지 나온다</td></tr><tr><td style="color:var(--accent)">notice</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: event, date, item, place · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">event</td><td>받는 상자</td><td>notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">date</td><td>받는 상자</td><td>notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">item</td><td>받는 상자</td><td>notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">place</td><td>받는 상자</td><td>notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr></table>
+<p class="foot">심화 08차시 · 함수 I: 사용자 정의 함수와 설계</p>
 <aside>코드 풀이
-- def (약속된 말): ‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다
-- &lt; (비교 기호): ‘왼쪽이 더 작니?’ (미만)
-- elif (약속된 말): ‘아니면 혹시 ~라면’. 앞 조건이 틀렸을 때 다음 조건을 검사한다
-- else (약속된 말): ‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다
-- * (계산 기호): 곱하기. 글자 * 수는 반복: &#x27;-&#x27; * 3 → &#x27;---&#x27;
-- &gt;= (비교 기호): ‘왼쪽이 크거나 같니?’ (이상)
-- return (약속된 말): ‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다
-- ticket (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: age, count · 결과를 return으로 돌려줌
-- age (받는 상자): 나이 · ticket(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- count (받는 상자): 개수 세기 · ticket(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</aside>
+- date() (날짜 도구): date(2026, 3, 2) → 2026년 3월 2일. 날짜끼리 빼면 며칠 차이인지 나온다
+- notice (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: event, date, item, place · 결과를 return으로 돌려줌
+- event (받는 상자): notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- date (받는 상자): notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- item (받는 상자): notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- place (받는 상자): notice(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</aside>
 </section>

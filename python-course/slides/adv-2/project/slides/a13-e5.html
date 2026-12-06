@@ -1,10 +1,13 @@
 <section id="a13-e5" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 예제 5</p><h2>가변 인자 평균 함수</h2><p class="desc">*nums로 개수에 상관없이 받고, 빈 경우도 처리한다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> avg(*nums):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">sum</span>(nums) / <span class="bi">len</span>(nums) <span class="kw">if</span> nums <span class="kw">else</span> <span class="nu">0</span><br>&#160;<br><span class="bi">print</span>(avg(<span class="nu">90</span>, <span class="nu">80</span>), avg(<span class="nu">70</span>, <span class="nu">85</span>, <span class="nu">100</span>), avg())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">85.0 85.0 0</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>*nums로 개수에 상관없이 받고, 빈 경우도 처리한다
+<p class="eyebrow">13차시 · 예제 5</p><h2>대기 번호표</h2><p class="desc">클래스 변수 next_no를 모든 번호표가 함께 쓴다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">class</span> Ticket:<br>&#160;&#160;&#160;&#160;next_no = <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, name):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.name = name<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.no = Ticket.next_no<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;Ticket.next_no += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __str__(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'대기 </span>{self.no:<span class="st">03d</span>}<span class="st">번 </span>{self.name}<span class="st">'</span><br>&#160;<br><span class="kw">for</span> n <span class="kw">in</span> [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(Ticket(n))<br><span class="bi">print</span>(<span class="st">'다음 번호:'</span>, Ticket.next_no)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">대기 001번 하늘<br>대기 002번 바다<br>대기 003번 별<br>다음 번호: 4</p></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>클래스 변수 next_no를 모든 번호표가 함께 쓴다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-85.0 85.0 0</aside>
+대기 001번 하늘
+대기 002번 바다
+대기 003번 별
+다음 번호: 4</aside>
 </section>

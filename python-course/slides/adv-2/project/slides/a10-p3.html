@@ -1,28 +1,32 @@
 <section id="a10-p3" class="" data-transition="fade">
-<p class="eyebrow">10차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>매일 전날의 2배씩 읽어 첫날 1쪽부터 300쪽 책을 다 읽는 데 며칠 걸리는지 구하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>센티넬 'end'가 나올 때까지 리스트 ['사과', '배', 'end', '귤']의 값을 출력하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>12와 18의 최소공배수를 while로 (12의 배수 중 18로 나누어떨어지는 첫 수) 구하라.</p></div></div></div>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
+<p class="eyebrow">10차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>이름 리스트 ['하늘', '바다', '별']을 names.txt에 한 줄씩 저장하고, 다시 읽어 ‘1. 하늘’처럼 번호를 붙여 출력하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>사전 {'사과': 3, '배': 5, '귤': 10}을 fruit.json에 저장한 뒤 불러와 개수의 합을 출력하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>CSV 문자열 '이름,키\n하늘,138\n바다,129\n별,145'을 읽어 키 평균과 가장 큰 학생을 출력하라.</p></div></div></div>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
 <aside>[문제 7 예시 답안]
-day, page, total = 0, 1, 0
-while total &lt; 300:
-    day += 1
-    total += page
-    page *= 2
-print(day, &#x27;일&#x27;)
-→ 결과: 9 일
+names = [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;]
+with open(&#x27;names.txt&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    for n in names:
+        f.write(n + &#x27;\n&#x27;)
+
+with open(&#x27;names.txt&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    for i, line in enumerate(f, 1):
+        print(f&#x27;{i}. {line.strip()}&#x27;)
+→ 결과: 1. 하늘
+2. 바다
+3. 별
 
 [문제 8 예시 답안]
-items = [&#x27;사과&#x27;, &#x27;배&#x27;, &#x27;end&#x27;, &#x27;귤&#x27;]
-i = 0
-while items[i] != &#x27;end&#x27;:
-    print(items[i])
-    i += 1
-→ 결과: 사과
-배
+import json
+fruit = {&#x27;사과&#x27;: 3, &#x27;배&#x27;: 5, &#x27;귤&#x27;: 10}
+with open(&#x27;fruit.json&#x27;, &#x27;w&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    json.dump(fruit, f, ensure_ascii=False)
+with open(&#x27;fruit.json&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    print(sum(json.load(f).values()))
+→ 결과: 18
 
 [문제 9 예시 답안]
-n = 12
-while n % 18 != 0:
-    n += 12
-print(n)
-→ 결과: 36</aside>
+text = &#x27;이름,키\n하늘,138\n바다,129\n별,145&#x27;
+rows = [l.split(&#x27;,&#x27;) for l in text.split(&#x27;\n&#x27;)[1:]]
+h = {n: int(k) for n, k in rows}
+print(sum(h.values()) / len(h), max(h, key=h.get))
+→ 결과: 137.33333333333334 별</aside>
 </section>

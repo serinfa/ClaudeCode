@@ -1,9 +1,11 @@
 <section id="a01-c2" class="" data-transition="fade">
-<p class="eyebrow">01차시 · 개념 2</p><h2>실행 원리와 에러의 종류</h2><div class="cols"><ul class="pts"><li>파이썬은 한 줄씩 해석해 실행하는 인터프리터 언어</li><li>SyntaxError: 문법 오류 → 실행 전에 발견</li><li>NameError, TypeError, ZeroDivisionError: 실행 중 오류</li><li>에러 메시지의 마지막 줄 + 줄 번호를 먼저 읽는다</li></ul><div class="side mini"><div class="codebox"><p class="code s28"><span class="bi">print</span>(<span class="st">'시작'</span>)<br><span class="bi">print</span>(<span class="nu">10</span> / <span class="nu">0</span>)<br><span class="bi">print</span>(<span class="st">'끝'</span>)</p></div><div class="outbox"><p class="out">시작<br>ZeroDivisionError: division by zero</p></div></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>핵심: 파이썬은 한 줄씩 해석해 실행하는 인터프리터 언어 / SyntaxError: 문법 오류 → 실행 전에 발견 / NameError, TypeError, ZeroDivisionError: 실행 중 오류 / 에러 메시지의 마지막 줄 + 줄 번호를 먼저 읽는다
+<p class="eyebrow">01차시 · 개념 2</p><h2>f-문자열 서식</h2><div class="cols"><ul class="pts"><li>f'{값:&gt;8}' 오른쪽 정렬, {값:&lt;8} 왼쪽, {값:^8} 가운데</li><li>f'{값:.2f}' 소수 둘째 자리, f'{값:,}' 천 단위 쉼표</li><li>f'{값:05d}' 0으로 채운 다섯 자리</li><li>표 형태 출력은 폭을 고정하면 깔끔해진다</li></ul><div class="side mini"><div class="codebox"><p class="code s28">price = <span class="nu">1234567</span><br><span class="bi">print</span>(<span class="st">f'</span>{price:<span class="st">,</span>}<span class="st">원'</span>)<br><span class="bi">print</span>(<span class="st">f'</span>{<span class="nu">3.14159</span>:<span class="st">.2f</span>}<span class="st">'</span>)<br><span class="bi">print</span>(<span class="st">f'[</span>{<span class="st">"파이썬"</span>:<span class="st">^9</span>}<span class="st">]'</span>)<br><span class="bi">print</span>(<span class="st">f'</span>{<span class="nu">7</span>:<span class="st">03d</span>}<span class="st">'</span>)</p></div><div class="outbox"><p class="out">1,234,567원<br>3.14<br>[&#160;&#160;&#160;파이썬&#160;&#160;&#160;]<br>007</p></div></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>핵심: f&#x27;{값:&gt;8}&#x27; 오른쪽 정렬, {값:&lt;8} 왼쪽, {값:^8} 가운데 / f&#x27;{값:.2f}&#x27; 소수 둘째 자리, f&#x27;{값:,}&#x27; 천 단위 쉼표 / f&#x27;{값:05d}&#x27; 0으로 채운 다섯 자리 / 표 형태 출력은 폭을 고정하면 깔끔해진다
 
 실행 결과:
-시작
-ZeroDivisionError: division by zero</aside>
+1,234,567원
+3.14
+[   파이썬   ]
+007</aside>
 </section>

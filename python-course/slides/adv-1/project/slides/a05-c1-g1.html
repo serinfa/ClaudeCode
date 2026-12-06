@@ -1,14 +1,14 @@
 <section id="a05-c1-g1" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 개념 1 문법 자세히</p><h2>리스트 메서드 총정리</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">append / insert / extend</td><td>끝에 하나 / 자리에 하나 / 끝에 여러 개 추가</td><td class="tx">a.extend([7, 8])</td></tr><tr><td class="tf">remove / pop / del</td><td>값으로 삭제 / 위치로 꺼내며 삭제 / 위치로 삭제</td><td class="tx">a.pop() → 마지막 값</td></tr><tr><td class="tf">index / count / in</td><td>위치 / 개수 / 들어 있는지</td><td class="tx">[5, 3, 8].index(8), 3 in [5, 3] → 2, True</td></tr><tr><td class="tf">a.sort() vs sorted(a)</td><td>원본 정렬(None 반환) vs 새 정렬 리스트</td><td class="tx">sorted([5, 3, 8]) → [3, 5, 8]</td></tr><tr><td class="tf">a[::2] / a[::-1]</td><td>한 칸씩 건너뛰기 / 뒤집기</td><td class="tx">[5, 3, 8, 1][::2], [5, 3, 8][::-1] → [5, 8], [8, 3, 5]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· a = a.sort()라고 쓰면 a는 None이 된다</p><p>· remove는 처음 나온 값 하나만 지운다. 없는 값이면 ValueError</p></div>
-<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<p class="eyebrow">05차시 · 개념 1 문법 자세히</p><h2>elif 순서와 중첩</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">if / elif / else</td><td>위에서부터 처음 참인 한 곳만 실행한다</td><td class="tx">90점: &gt;= 90 → A (아래는 건너뜀)</td></tr><tr><td class="tf">범위 조건 순서</td><td>큰 기준부터(&gt;= 90 → &gt;= 80 …) 검사한다</td><td class="tx">&gt;= 60 먼저 → 95점도 D</td></tr><tr><td class="tf">if 여러 개</td><td>서로 상관없는 조건이면 각각 검사한다</td><td class="tx">if 짝수: … if 양수: …</td></tr><tr><td class="tf">값1 if 조건 else 값2</td><td>조건 표현식: 둘 중 하나를 고르는 식</td><td class="tx">'합격' if 95 &gt;= 70 else '불합격' → '합격'</td></tr><tr><td class="tf">중첩 if</td><td>if 안에 if. 들여쓰기로 단계가 정해진다</td><td class="tx">if 회원: if 쿠폰: …</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· elif 순서를 거꾸로 두면 작은 기준에서 먼저 걸려 버린다</p><p>· else 뒤에는 조건을 쓰지 않는다</p></div>
+<p class="foot">심화 05차시 · 조건문과 예외 처리</p>
 <aside>문법 자세히
-- append / insert / extend: 끝에 하나 / 자리에 하나 / 끝에 여러 개 추가 (예: a.extend([7, 8]))
-- remove / pop / del: 값으로 삭제 / 위치로 꺼내며 삭제 / 위치로 삭제 (예: a.pop() → 마지막 값)
-- index / count / in: 위치 / 개수 / 들어 있는지 (예: [5, 3, 8].index(8), 3 in [5, 3] → 2, True)
-- a.sort() vs sorted(a): 원본 정렬(None 반환) vs 새 정렬 리스트 (예: sorted([5, 3, 8]) → [3, 5, 8])
-- a[::2] / a[::-1]: 한 칸씩 건너뛰기 / 뒤집기 (예: [5, 3, 8, 1][::2], [5, 3, 8][::-1] → [5, 8], [8, 3, 5])
+- if / elif / else: 위에서부터 처음 참인 한 곳만 실행한다 (예: 90점: &gt;= 90 → A (아래는 건너뜀))
+- 범위 조건 순서: 큰 기준부터(&gt;= 90 → &gt;= 80 …) 검사한다 (예: &gt;= 60 먼저 → 95점도 D)
+- if 여러 개: 서로 상관없는 조건이면 각각 검사한다 (예: if 짝수: … if 양수: …)
+- 값1 if 조건 else 값2: 조건 표현식: 둘 중 하나를 고르는 식 (예: &#x27;합격&#x27; if 95 &gt;= 70 else &#x27;불합격&#x27; → &#x27;합격&#x27;)
+- 중첩 if: if 안에 if. 들여쓰기로 단계가 정해진다 (예: if 회원: if 쿠폰: …)
 
 자주 하는 실수:
-- a = a.sort()라고 쓰면 a는 None이 된다
-- remove는 처음 나온 값 하나만 지운다. 없는 값이면 ValueError</aside>
+- elif 순서를 거꾸로 두면 작은 기준에서 먼저 걸려 버린다
+- else 뒤에는 조건을 쓰지 않는다</aside>
 </section>

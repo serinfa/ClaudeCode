@@ -1,10 +1,7 @@
 <section id="a14-e6" class="alt" data-transition="fade">
-<p class="eyebrow">14차시 · 예제 6</p><h2>재귀로 거듭제곱</h2><p class="desc">aⁿ = a × aⁿ⁻¹, a⁰ = 1</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> power(a, n):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> a * power(a, n - <span class="nu">1</span>)<br>&#160;<br><span class="bi">print</span>(power(<span class="nu">2</span>, <span class="nu">10</span>), power(<span class="nu">3</span>, <span class="nu">4</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">1024 81</p></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
-<aside>aⁿ = a × aⁿ⁻¹, a⁰ = 1
+<p class="eyebrow">14차시 · 예제 6 · 코드</p><h2>명단 만들기 (Listbox)</h2><p class="desc">입력한 이름을 목록 상자에 추가하고 입력 칸을 비운다</p><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">def</span> add():<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> entry.get():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;box.insert(<span class="st">'end'</span>, entry.get())<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;entry.delete(<span class="nu">0</span>, <span class="st">'end'</span>)<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'명단 만들기'</span>)<br>entry = tk.Entry(root)<br>entry.grid(row=<span class="nu">0</span>, column=<span class="nu">0</span>, padx=<span class="nu">5</span>, pady=<span class="nu">5</span>)<br>tk.Button(root, text=<span class="st">'추가'</span>, command=add).grid(row=<span class="nu">0</span>, column=<span class="nu">1</span>)<br>box = tk.Listbox(root, height=<span class="nu">5</span>)<br>box.grid(row=<span class="nu">1</span>, column=<span class="nu">0</span>, columnspan=<span class="nu">2</span>, pady=<span class="nu">5</span>)<br>root.mainloop()</p></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>입력한 이름을 목록 상자에 추가하고 입력 칸을 비운다
 
-먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
-
-실행 결과:
-1024 81</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

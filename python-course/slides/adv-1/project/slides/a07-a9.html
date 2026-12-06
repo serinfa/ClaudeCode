@@ -1,15 +1,22 @@
 <section id="a07-a9" class="alt" data-transition="fade">
-<p class="eyebrow">07차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">잘못된 순서의 elif(&gt;= 60을 먼저 검사)를 고쳐 95점이 ‘A’가 나오게 하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">score = <span class="nu">95</span><br><span class="kw">if</span> score &gt;= <span class="nu">90</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'A'</span>)<br><span class="kw">elif</span> score &gt;= <span class="nu">60</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'D'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">A</p></div></div>
-<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
-<aside>[문제 9] 잘못된 순서의 elif(&gt;= 60을 먼저 검사)를 고쳐 95점이 ‘A’가 나오게 하라.
+<p class="eyebrow">07차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">버블 정렬에 교환이 없으면 멈추는 조기 종료를 넣고 [1, 2, 4, 3, 5]가 몇 바퀴 만에 끝나는지 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">a = [<span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">4</span>, <span class="nu">3</span>, <span class="nu">5</span>]<br>rounds = <span class="nu">0</span><br><span class="kw">for</span> end <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(a) - <span class="nu">1</span>, <span class="nu">0</span>, -<span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;rounds += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;swapped = <span class="kw">False</span><br>&#160;&#160;&#160;&#160;<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(end):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> a[i] &gt; a[i + <span class="nu">1</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;a[i], a[i + <span class="nu">1</span>] = a[i + <span class="nu">1</span>], a[i]<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;swapped = <span class="kw">True</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="kw">not</span> swapped:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br><span class="bi">print</span>(a, rounds, <span class="st">'바퀴'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">[1, 2, 3, 4, 5] 2 바퀴</p></div></div>
+<p class="foot">심화 07차시 · break · continue와 기초 알고리즘</p>
+<aside>[문제 9] 버블 정렬에 교환이 없으면 멈추는 조기 종료를 넣고 [1, 2, 4, 3, 5]가 몇 바퀴 만에 끝나는지 출력하라.
 
 예시 답안:
-score = 95
-if score &gt;= 90:
-    print(&#x27;A&#x27;)
-elif score &gt;= 60:
-    print(&#x27;D&#x27;)
+a = [1, 2, 4, 3, 5]
+rounds = 0
+for end in range(len(a) - 1, 0, -1):
+    rounds += 1
+    swapped = False
+    for i in range(end):
+        if a[i] &gt; a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+            swapped = True
+    if not swapped:
+        break
+print(a, rounds, &#x27;바퀴&#x27;)
 
 실행 결과:
-A</aside>
+[1, 2, 3, 4, 5] 2 바퀴</aside>
 </section>

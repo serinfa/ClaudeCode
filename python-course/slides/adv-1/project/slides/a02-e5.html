@@ -1,12 +1,10 @@
 <section id="a02-e5" class="" data-transition="fade">
-<p class="eyebrow">02차시 · 예제 5</p><h2>단어 빈도 세기</h2><p class="desc">split()으로 나눈 리스트에서 count()로 센다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">text = <span class="st">'사과 배 사과 귤 배 사과'</span><br>words = text.split()<br><span class="kw">for</span> w <span class="kw">in</span> [<span class="st">'사과'</span>, <span class="st">'배'</span>, <span class="st">'귤'</span>]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(w, words.count(w))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">사과 3<br>배 2<br>귤 1</p></div></div>
-<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
-<aside>split()으로 나눈 리스트에서 count()로 센다
+<p class="eyebrow">02차시 · 예제 5</p><h2>10진수 → 2진수 직접 바꾸기</h2><p class="desc">2로 나눈 나머지를 거꾸로 읽는다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">n, bits = <span class="nu">13</span>, <span class="st">''</span><br><span class="kw">while</span> n &gt; <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;bits = <span class="bi">str</span>(n % <span class="nu">2</span>) + bits<br>&#160;&#160;&#160;&#160;n //= <span class="nu">2</span><br><span class="bi">print</span>(bits, <span class="bi">bin</span>(<span class="nu">13</span>)[<span class="nu">2</span>:])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">1101 1101</p></div></div>
+<p class="foot">심화 02차시 · 숫자와 변수 심화: 진법, 오차, 참조</p>
+<aside>2로 나눈 나머지를 거꾸로 읽는다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-사과 3
-배 2
-귤 1</aside>
+1101 1101</aside>
 </section>

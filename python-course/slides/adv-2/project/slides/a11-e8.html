@@ -1,13 +1,17 @@
 <section id="a11-e8" class="alt" data-transition="fade">
-<p class="eyebrow">11차시 · 예제 8</p><h2>선택 정렬</h2><p class="desc">남은 부분의 최솟값을 찾아 앞자리와 바꾼다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">a = [<span class="nu">29</span>, <span class="nu">10</span>, <span class="nu">14</span>, <span class="nu">37</span>, <span class="nu">13</span>]<br><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(a) - <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;m = i<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> j <span class="kw">in</span> <span class="bi">range</span>(i + <span class="nu">1</span>, <span class="bi">len</span>(a)):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> a[j] &lt; a[m]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;m = j<br>&#160;&#160;&#160;&#160;a[i], a[m] = a[m], a[i]<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(i + <span class="nu">1</span>, <span class="st">'단계'</span>, a)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1 단계 [10, 29, 14, 37, 13]<br>2 단계 [10, 13, 14, 37, 29]<br>3 단계 [10, 13, 14, 37, 29]<br>4 단계 [10, 13, 14, 29, 37]</p></div></div>
-<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
-<aside>남은 부분의 최솟값을 찾아 앞자리와 바꾼다
+<p class="eyebrow">11차시 · 예제 8</p><h2>pandas 반별 평균</h2><p class="desc">groupby로 같은 반끼리 묶어 계산한다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">import</span> pandas <span class="kw">as</span> pd<br>df = pd.DataFrame({<span class="st">'반'</span>: [<span class="st">'1반'</span>, <span class="st">'2반'</span>, <span class="st">'1반'</span>, <span class="st">'2반'</span>, <span class="st">'1반'</span>],<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="st">'점수'</span>: [<span class="nu">80</span>, <span class="nu">92</span>, <span class="nu">75</span>, <span class="nu">88</span>, <span class="nu">95</span>]})<br><span class="bi">print</span>(df.groupby(<span class="st">'반'</span>)[<span class="st">'점수'</span>].mean())<br><span class="bi">print</span>(df.groupby(<span class="st">'반'</span>)[<span class="st">'점수'</span>].count())</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">반<br>1반&#160;&#160;&#160;&#160;83.333333<br>2반&#160;&#160;&#160;&#160;90.000000<br>Name: 점수, dtype: float64<br>반<br>1반&#160;&#160;&#160;&#160;3<br>2반&#160;&#160;&#160;&#160;2<br>Name: 점수, dtype: int64</p></div></div>
+<p class="foot">심화 11차시 · 라이브러리 II: 모듈 만들기와 외부 라이브러리</p>
+<aside>groupby로 같은 반끼리 묶어 계산한다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-1 단계 [10, 29, 14, 37, 13]
-2 단계 [10, 13, 14, 37, 29]
-3 단계 [10, 13, 14, 37, 29]
-4 단계 [10, 13, 14, 29, 37]</aside>
+반
+1반    83.333333
+2반    90.000000
+Name: 점수, dtype: float64
+반
+1반    3
+2반    2
+Name: 점수, dtype: int64</aside>
 </section>

@@ -1,14 +1,13 @@
 <section id="a12-c3-g1" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 개념 3 문법 자세히</p><h2>표준 모듈</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">import 모듈</td><td>모듈 전체를 불러와 모듈.이름으로 쓴다</td><td class="tx">math.sqrt(16), math.gcd(12, 18) → 4.0, 6</td></tr><tr><td class="tf">from 모듈 import 이름</td><td>이름만 불러와 바로 쓴다</td><td class="tx">from datetime import date</td></tr><tr><td class="tf">math.ceil / floor</td><td>올림 / 내림</td><td class="tx">math.ceil(2.1), math.floor(2.9) → 3, 2</td></tr><tr><td class="tf">날짜 - 날짜</td><td>두 날짜의 차이 (.days로 일 수)</td><td class="tx">(date(2026, 12, 25) - date(2026, 12, 6)).days → 19</td></tr><tr><td class="tf">d.weekday()</td><td>요일 번호. 0이 월요일, 6이 일요일</td><td class="tx">date(2026, 3, 2).weekday() → 0</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· random 결과는 실행마다 다르다. 같은 결과가 필요하면 random.seed(숫자)</p><p>· 파일 이름을 math.py, random.py로 지으면 모듈 대신 그 파일을 불러온다</p></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<p class="eyebrow">12차시 · 개념 3 문법 자세히</p><h2>메서드</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">def 메서드(self, …):</td><td>클래스 안에 들여 써서 만든 함수</td><td class="tx">def click(self):</td></tr><tr><td class="tf">객체.메서드(값)</td><td>메서드를 부른다. self는 자동으로 채워진다</td><td class="tx">c.click()</td></tr><tr><td class="tf">self.속성 += 1</td><td>메서드 안에서 그 객체의 속성을 바꾼다</td><td class="tx">self.count += 1</td></tr><tr><td class="tf">return 값</td><td>메서드도 함수처럼 결과를 돌려줄 수 있다</td><td class="tx">def area(self): return self.w * self.h</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 메서드를 만들 때 self를 빼먹으면 부를 때 TypeError (인자 개수 오류)</p><p>· c.click 처럼 괄호를 빼면 실행되지 않고 메서드 자체를 가리킨다</p></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
 <aside>문법 자세히
-- import 모듈: 모듈 전체를 불러와 모듈.이름으로 쓴다 (예: math.sqrt(16), math.gcd(12, 18) → 4.0, 6)
-- from 모듈 import 이름: 이름만 불러와 바로 쓴다 (예: from datetime import date)
-- math.ceil / floor: 올림 / 내림 (예: math.ceil(2.1), math.floor(2.9) → 3, 2)
-- 날짜 - 날짜: 두 날짜의 차이 (.days로 일 수) (예: (date(2026, 12, 25) - date(2026, 12, 6)).days → 19)
-- d.weekday(): 요일 번호. 0이 월요일, 6이 일요일 (예: date(2026, 3, 2).weekday() → 0)
+- def 메서드(self, …):: 클래스 안에 들여 써서 만든 함수 (예: def click(self):)
+- 객체.메서드(값): 메서드를 부른다. self는 자동으로 채워진다 (예: c.click())
+- self.속성 += 1: 메서드 안에서 그 객체의 속성을 바꾼다 (예: self.count += 1)
+- return 값: 메서드도 함수처럼 결과를 돌려줄 수 있다 (예: def area(self): return self.w * self.h)
 
 자주 하는 실수:
-- random 결과는 실행마다 다르다. 같은 결과가 필요하면 random.seed(숫자)
-- 파일 이름을 math.py, random.py로 지으면 모듈 대신 그 파일을 불러온다</aside>
+- 메서드를 만들 때 self를 빼먹으면 부를 때 TypeError (인자 개수 오류)
+- c.click 처럼 괄호를 빼면 실행되지 않고 메서드 자체를 가리킨다</aside>
 </section>

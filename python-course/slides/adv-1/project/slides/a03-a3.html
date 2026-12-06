@@ -1,14 +1,17 @@
 <section id="a03-a3" class="alt" data-transition="fade">
-<p class="eyebrow">03차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">0.1을 10번 더한 값이 1.0과 같은지 ==로 확인하고, 오차를 허용하는 비교로 다시 확인하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">s = <span class="nu">0</span><br><span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">10</span>):<br>&#160;&#160;&#160;&#160;s += <span class="nu">0.1</span><br><span class="bi">print</span>(s, s == <span class="nu">1.0</span>, <span class="bi">abs</span>(s - <span class="nu">1.0</span>) &lt; <span class="nu">1e-9</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">0.9999999999999999 False True</p></div></div>
-<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
-<aside>[문제 3] 0.1을 10번 더한 값이 1.0과 같은지 ==로 확인하고, 오차를 허용하는 비교로 다시 확인하라.
+<p class="eyebrow">03차시 · 문제 3 답</p><p class="desc" style="color:var(--ink);font-weight:600">3×3 성적표 [[90,85,77],[72,95,88],[64,70,99]]의 전체 최고점과 그 위치(행, 열)를 찾아라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">t = [[<span class="nu">90</span>, <span class="nu">85</span>, <span class="nu">77</span>], [<span class="nu">72</span>, <span class="nu">95</span>, <span class="nu">88</span>], [<span class="nu">64</span>, <span class="nu">70</span>, <span class="nu">99</span>]]<br>best = (t[<span class="nu">0</span>][<span class="nu">0</span>], <span class="nu">0</span>, <span class="nu">0</span>)<br><span class="kw">for</span> r <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> c <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> t[r][c] &gt; best[<span class="nu">0</span>]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best = (t[r][c], r, c)<br><span class="bi">print</span>(best)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">(99, 2, 2)</p></div></div>
+<p class="foot">심화 03차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>[문제 3] 3×3 성적표 [[90,85,77],[72,95,88],[64,70,99]]의 전체 최고점과 그 위치(행, 열)를 찾아라.
 
 예시 답안:
-s = 0
-for _ in range(10):
-    s += 0.1
-print(s, s == 1.0, abs(s - 1.0) &lt; 1e-9)
+t = [[90, 85, 77], [72, 95, 88], [64, 70, 99]]
+best = (t[0][0], 0, 0)
+for r in range(3):
+    for c in range(3):
+        if t[r][c] &gt; best[0]:
+            best = (t[r][c], r, c)
+print(best)
 
 실행 결과:
-0.9999999999999999 False True</aside>
+(99, 2, 2)</aside>
 </section>

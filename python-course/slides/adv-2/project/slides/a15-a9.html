@@ -1,24 +1,10 @@
 <section id="a15-a9" class="alt" data-transition="fade">
-<p class="eyebrow">15차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">메뉴 번호 리스트 ['1', '9', '2', '0']을 차례로 입력받은 것처럼 처리해 1=평균, 2=최고점, 0=종료, 그 밖은 ‘잘못된 번호’를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">scores = [<span class="nu">80</span>, <span class="nu">92</span>, <span class="nu">75</span>]<br><span class="kw">for</span> choice <span class="kw">in</span> [<span class="st">'1'</span>, <span class="st">'9'</span>, <span class="st">'2'</span>, <span class="st">'0'</span>]:<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> choice == <span class="st">'1'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'평균'</span>, <span class="bi">sum</span>(scores) / <span class="bi">len</span>(scores))<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> choice == <span class="st">'2'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'최고점'</span>, <span class="bi">max</span>(scores))<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> choice == <span class="st">'0'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'종료'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'잘못된 번호'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">평균 82.33333333333333<br>잘못된 번호<br>최고점 92<br>종료</p></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
-<aside>[문제 9] 메뉴 번호 리스트 [&#x27;1&#x27;, &#x27;9&#x27;, &#x27;2&#x27;, &#x27;0&#x27;]을 차례로 입력받은 것처럼 처리해 1=평균, 2=최고점, 0=종료, 그 밖은 ‘잘못된 번호’를 출력하라.
+<p class="eyebrow">15차시 · 문제 9 답 · 코드</p><h2>문제 9 답</h2><p class="desc" style="color:var(--ink);font-weight:600">‘오늘의 명언’ 버튼을 누르면 명언 하나를 messagebox.showinfo 알림창으로 보여 주는 앱을 만들어라.</p><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br><span class="kw">from</span> tkinter <span class="kw">import</span> messagebox<br><span class="kw">import</span> random<br>&#160;<br>sayings = [<span class="st">'천 리 길도 한 걸음부터'</span>, <span class="st">'시작이 반이다'</span>, <span class="st">'배움에는 끝이 없다'</span>]<br>&#160;<br><span class="kw">def</span> show():<br>&#160;&#160;&#160;&#160;messagebox.showinfo(<span class="st">'오늘의 명언'</span>, random.choice(sayings))<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'명언'</span>)<br>tk.Button(root, text=<span class="st">'오늘의 명언'</span>, command=show).pack(padx=<span class="nu">60</span>, pady=<span class="nu">30</span>)<br>root.mainloop()</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>‘오늘의 명언’ 버튼을 누르면 명언 하나를 messagebox.showinfo 알림창으로 보여 주는 앱을 만들어라.
 
-예시 답안:
-scores = [80, 92, 75]
-for choice in [&#x27;1&#x27;, &#x27;9&#x27;, &#x27;2&#x27;, &#x27;0&#x27;]:
-    if choice == &#x27;1&#x27;:
-        print(&#x27;평균&#x27;, sum(scores) / len(scores))
-    elif choice == &#x27;2&#x27;:
-        print(&#x27;최고점&#x27;, max(scores))
-    elif choice == &#x27;0&#x27;:
-        print(&#x27;종료&#x27;)
-        break
-    else:
-        print(&#x27;잘못된 번호&#x27;)
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.
 
-실행 결과:
-평균 82.33333333333333
-잘못된 번호
-최고점 92
-종료</aside>
+출력:
+[알림창] 오늘의 명언: 시작이 반이다</aside>
 </section>

@@ -1,16 +1,7 @@
 <section id="a14-a9" class="alt" data-transition="fade">
-<p class="eyebrow">14차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">최대공약수를 재귀 gcd(a, b)로 구현하라. (b가 0이면 a, 아니면 gcd(b, a % b))</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> gcd(a, b):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> b == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> a<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> gcd(b, a % b)<br>&#160;<br><span class="bi">print</span>(gcd(<span class="nu">84</span>, <span class="nu">36</span>), gcd(<span class="nu">17</span>, <span class="nu">5</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">12 1</p></div></div>
-<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
-<aside>[문제 9] 최대공약수를 재귀 gcd(a, b)로 구현하라. (b가 0이면 a, 아니면 gcd(b, a % b))
+<p class="eyebrow">14차시 · 문제 9 답 · 코드</p><h2>문제 9 답</h2><p class="desc" style="color:var(--ink);font-weight:600">0~100 슬라이더(Scale)를 움직이면 ‘점수: 85점 (B)’처럼 점수와 등급(90 A, 80 B, 70 C, 나머지 D)을 보여 주는 창을 만들어라.</p><div class="codebox"><p class="code s24"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br><span class="kw">def</span> show(v):<br>&#160;&#160;&#160;&#160;s = <span class="bi">int</span>(v)<br>&#160;&#160;&#160;&#160;g = <span class="st">'A'</span> <span class="kw">if</span> s &gt;= <span class="nu">90</span> <span class="kw">else</span> <span class="st">'B'</span> <span class="kw">if</span> s &gt;= <span class="nu">80</span> <span class="kw">else</span> <span class="st">'C'</span> <span class="kw">if</span> s &gt;= <span class="nu">70</span> <span class="kw">else</span> <span class="st">'D'</span><br>&#160;&#160;&#160;&#160;label.config(text=<span class="st">f'점수: </span>{s}<span class="st">점 (</span>{g}<span class="st">)'</span>)<br>&#160;<br>root = tk.Tk()<br>root.title(<span class="st">'등급 보기'</span>)<br>label = tk.Label(root, text=<span class="st">'점수: 0점 (D)'</span>, font=(<span class="st">'맑은 고딕'</span>, <span class="nu">16</span>))<br>label.pack(pady=<span class="nu">10</span>)<br>scale = tk.Scale(root, from_=<span class="nu">0</span>, to=<span class="nu">100</span>, orient=<span class="st">'horizontal'</span>,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;length=<span class="nu">250</span>, command=show)<br>scale.pack(padx=<span class="nu">20</span>, pady=(<span class="nu">0</span>, <span class="nu">10</span>))<br>root.mainloop()</p></div>
+<p class="foot">심화 14차시 · 윈도우 창 I: tkinter 기초</p>
+<aside>0~100 슬라이더(Scale)를 움직이면 ‘점수: 85점 (B)’처럼 점수와 등급(90 A, 80 B, 70 C, 나머지 D)을 보여 주는 창을 만들어라.
 
-예시 답안:
-def gcd(a, b):
-    if b == 0:
-        return a
-    return gcd(b, a % b)
-
-print(gcd(84, 36), gcd(17, 5))
-
-실행 결과:
-12 1</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

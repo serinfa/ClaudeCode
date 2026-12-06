@@ -1,13 +1,16 @@
 <section id="a09-a2" class="alt" data-transition="fade">
-<p class="eyebrow">09차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">이름 리스트와 생일 리스트를 zip으로 묶어 딕셔너리를 만들어라. ['하늘','바다'], ['03-28','11-02']</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">names = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>]<br>bdays = [<span class="st">'03-28'</span>, <span class="st">'11-02'</span>]<br><span class="bi">print</span>(<span class="bi">dict</span>(<span class="bi">zip</span>(names, bdays)))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">{'하늘': '03-28', '바다': '11-02'}</p></div></div>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
-<aside>[문제 2] 이름 리스트와 생일 리스트를 zip으로 묶어 딕셔너리를 만들어라. [&#x27;하늘&#x27;,&#x27;바다&#x27;], [&#x27;03-28&#x27;,&#x27;11-02&#x27;]
+<p class="eyebrow">09차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">1부터 n까지의 합을 재귀 함수 rsum(n)으로 구하라. (rsum(100))</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> rsum(n):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="nu">1</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> n + rsum(n - <span class="nu">1</span>)<br>&#160;<br><span class="bi">print</span>(rsum(<span class="nu">100</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">5050</p></div></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
+<aside>[문제 2] 1부터 n까지의 합을 재귀 함수 rsum(n)으로 구하라. (rsum(100))
 
 예시 답안:
-names = [&#x27;하늘&#x27;, &#x27;바다&#x27;]
-bdays = [&#x27;03-28&#x27;, &#x27;11-02&#x27;]
-print(dict(zip(names, bdays)))
+def rsum(n):
+    if n == 1:
+        return 1
+    return n + rsum(n - 1)
+
+print(rsum(100))
 
 실행 결과:
-{&#x27;하늘&#x27;: &#x27;03-28&#x27;, &#x27;바다&#x27;: &#x27;11-02&#x27;}</aside>
+5050</aside>
 </section>

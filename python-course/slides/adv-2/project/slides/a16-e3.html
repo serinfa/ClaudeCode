@@ -1,15 +1,11 @@
 <section id="a16-e3" class="" data-transition="fade">
-<p class="eyebrow">16차시 · 예제 3</p><h2>영어 단어 플래시카드</h2><p class="desc">영어: 틀린 단어만 다시 묻기 (예시 입력: 사과, 고양이, 포도, 개)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">cards = {<span class="st">'apple'</span>: <span class="st">'사과'</span>, <span class="st">'dog'</span>: <span class="st">'개'</span>, <span class="st">'grape'</span>: <span class="st">'포도'</span>}<br>queue = <span class="bi">list</span>(cards)<br><span class="kw">while</span> queue:<br>&#160;&#160;&#160;&#160;w = queue.pop(<span class="nu">0</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="bi">input</span>(<span class="st">f'</span>{w}<span class="st">? '</span>) != cards[w]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'&#160;&#160;다시!'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;queue.append(w)<br><span class="bi">print</span>(<span class="st">'모두 맞혔어요!'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">apple? 사과<br>dog? 고양이<br>&#160;&#160;다시!<br>grape? 포도<br>dog? 개<br>모두 맞혔어요!</p><p class="inp">입력 예시: 사과 / 고양이 / 포도 / 개</p></div></div>
-<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
-<aside>영어: 틀린 단어만 다시 묻기 (예시 입력: 사과, 고양이, 포도, 개)
+<p class="eyebrow">16차시 · 예제 3</p><h2>분수 크기 비교 학습기</h2><p class="desc">Fraction으로 두 분수를 비교하고 차이를 기약분수로 보여 준다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">from</span> fractions <span class="kw">import</span> Fraction<br>a, b = Fraction(<span class="nu">2</span>, <span class="nu">3</span>), Fraction(<span class="nu">3</span>, <span class="nu">5</span>)<br><span class="kw">if</span> a &gt; b:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a}<span class="st"> &gt; </span>{b}<span class="st">'</span>)<br><span class="kw">elif</span> a &lt; b:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a}<span class="st"> &lt; </span>{b}<span class="st">'</span>)<br><span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a}<span class="st"> = </span>{b}<span class="st">'</span>)<br><span class="bi">print</span>(<span class="st">'차이:'</span>, <span class="bi">abs</span>(a - b))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">2/3 &gt; 3/5<br>차이: 1/15</p></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트: 나만의 앱 만들기와 발표</p>
+<aside>Fraction으로 두 분수를 비교하고 차이를 기약분수로 보여 준다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-apple? 사과
-dog? 고양이
-  다시!
-grape? 포도
-dog? 개
-모두 맞혔어요!</aside>
+2/3 &gt; 3/5
+차이: 1/15</aside>
 </section>

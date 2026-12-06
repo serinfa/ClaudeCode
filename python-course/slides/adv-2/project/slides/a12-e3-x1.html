@@ -1,10 +1,15 @@
 <section id="a12-e3-x1" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 예제 3 코드 풀이</p><h2>방학까지 D-day와 요일</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">timedelta()</td><td>날짜 도구</td><td>timedelta(days=7) → ‘7일’이라는 기간. 날짜에 더하거나 뺀다</td></tr><tr><td style="color:var(--accent)">+</td><td>계산 기호</td><td>더하기. 글자끼리는 이어 붙이기: '파이' + '썬' → '파이썬'</td></tr><tr><td style="color:var(--accent)">start</td><td>변수(상자)</td><td>시작 날짜 · 처음에 넣은 값: date(2026, 12, 6) → 실행이 끝나면 datetime.date(2026, 1… (날짜 date)</td></tr><tr><td style="color:var(--accent)">vacation</td><td>변수(상자)</td><td>방학식 날짜 · 처음에 넣은 값: date(2027, 1, 8) → 실행이 끝나면 datetime.date(2027, 1… (날짜 date)</td></tr><tr><td style="color:var(--accent)">days</td><td>변수(상자)</td><td>처음에 넣은 값: '월화수목금토일' (글자)</td></tr></table>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<p class="eyebrow">12차시 · 예제 3 코드 풀이 (1/2)</p><h2>학생 성적 객체</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">.append()</td><td>리스트 명령</td><td>‘맨 뒤에 하나 추가해 줘’. 책장 끝에 책 한 권을 더 꽂는 것</td></tr><tr><td style="color:var(--accent)">sum()</td><td>명령어</td><td>‘모두 더해 줘’. sum([1, 2, 3]) → 6</td></tr><tr><td style="color:var(--accent)">/</td><td>계산 기호</td><td>나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0</td></tr><tr><td style="color:var(--accent)">len()</td><td>명령어</td><td>‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len('abc') → 3</td></tr><tr><td style="color:var(--accent)">round()</td><td>명령어</td><td>‘반올림해 줘’. round(3.141, 2) → 3.14 (뒤의 2는 소수 둘째 자리까지)</td></tr><tr><td style="color:var(--accent)">Student</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Student(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">self</td><td>받는 상자</td><td>메서드를 부른 그 객체 자신이 들어온다</td></tr><tr><td style="color:var(--accent)">name</td><td>받는 상자</td><td>이름 · __init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">add</td><td>메서드</td><td>Student 객체.add(…)으로 부르는 메서드 · 받는 값: score</td></tr><tr><td style="color:var(--accent)">score</td><td>받는 상자</td><td>점수 · add(…)에 넣어 준 값이 들어온다</td></tr></table>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
 <aside>코드 풀이
-- timedelta() (날짜 도구): timedelta(days=7) → ‘7일’이라는 기간. 날짜에 더하거나 뺀다
-- + (계산 기호): 더하기. 글자끼리는 이어 붙이기: &#x27;파이&#x27; + &#x27;썬&#x27; → &#x27;파이썬&#x27;
-- start (변수(상자)): 시작 날짜 · 처음에 넣은 값: date(2026, 12, 6) → 실행이 끝나면 datetime.date(2026, 1… (날짜 date)
-- vacation (변수(상자)): 방학식 날짜 · 처음에 넣은 값: date(2027, 1, 8) → 실행이 끝나면 datetime.date(2027, 1… (날짜 date)
-- days (변수(상자)): 처음에 넣은 값: &#x27;월화수목금토일&#x27; (글자)</aside>
+- .append() (리스트 명령): ‘맨 뒤에 하나 추가해 줘’. 책장 끝에 책 한 권을 더 꽂는 것
+- sum() (명령어): ‘모두 더해 줘’. sum([1, 2, 3]) → 6
+- / (계산 기호): 나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0
+- len() (명령어): ‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len(&#x27;abc&#x27;) → 3
+- round() (명령어): ‘반올림해 줘’. round(3.141, 2) → 3.14 (뒤의 2는 소수 둘째 자리까지)
+- Student (내가 만든 설계도): class로 만든 클래스 · Student(…)으로 객체를 만든다
+- self (받는 상자): 메서드를 부른 그 객체 자신이 들어온다
+- name (받는 상자): 이름 · __init__(…)에 넣어 준 값이 들어온다
+- add (메서드): Student 객체.add(…)으로 부르는 메서드 · 받는 값: score
+- score (받는 상자): 점수 · add(…)에 넣어 준 값이 들어온다</aside>
 </section>

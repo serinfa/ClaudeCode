@@ -1,10 +1,10 @@
 <section id="a06-t1" class="alt" data-transition="fade">
-<p class="eyebrow">06차시 · 용어 정리</p><h2>딕셔너리·집합·불리언 심화에서 쓰는 말</h2><table class="tg"><tr class="hd"><th style="width:20%">용어</th><th style="width:48%">뜻</th><th style="width:32%">예</th></tr><tr><td class="tn">항목 (item)</td><td>딕셔너리의 키와 값 한 쌍. items()로 (키, 값) 튜플을 꺼낸다</td><td class="tx">list({'a': 1}.items()) → [('a', 1)]</td></tr><tr><td class="tn">빈도</td><td>같은 값이 몇 번 나왔는지 센 수. 딕셔너리에 값별로 세어 둔다</td><td class="tx">{'짜장': 3, '피자': 2}</td></tr><tr><td class="tn">집합 (set)</td><td>중복 없이, 순서 없이 값을 담는 자료형. { }에 값만 쓴다</td><td class="tx">set([1, 1, 2]) → {1, 2}</td></tr><tr><td class="tn">참·거짓 판정 (truthiness)</td><td>if에 bool이 아닌 값을 넣으면 파이썬이 참·거짓으로 판정한다. 비어 있으면 거짓</td><td class="tx">bool([]), bool([0]) → False, True</td></tr><tr><td class="tn">단락 평가</td><td>and·or에서 앞쪽만 보고 결과가 정해지면 뒤쪽은 계산하지 않는 것</td><td class="tx">0 and 1 / 0 → 0</td></tr></table>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<p class="eyebrow">06차시 · 용어 정리 (1/2)</p><h2>반복문 심화: for와 while에서 쓰는 말</h2><table class="tg"><tr class="hd"><th style="width:20%">용어</th><th style="width:48%">뜻</th><th style="width:32%">예</th></tr><tr><td class="tn">순회</td><td>자료의 원소를 처음부터 끝까지 하나씩 꺼내 보는 것</td><td class="tx">for x in nums:</td></tr><tr><td class="tn">enumerate</td><td>원소에 번호를 붙여 (번호, 값) 쌍으로 꺼내 준다</td><td class="tx">list(enumerate('ab', start=1)) → [(1, 'a'), (2, 'b')]</td></tr><tr><td class="tn">zip</td><td>여러 자료의 같은 자리 원소를 묶어 튜플로 꺼내 준다</td><td class="tx">list(zip([1, 2], 'ab')) → [(1, 'a'), (2, 'b')]</td></tr><tr><td class="tn">누적 변수</td><td>반복하면서 값을 계속 더하거나 곱해 쌓아 가는 변수. 반복 전에 초기값을 정한다</td><td class="tx">total = 0 → total += x</td></tr><tr><td class="tn">시간 복잡도</td><td>자료가 n개일 때 실행 횟수가 얼마나 늘어나는지. 중첩 반복은 n×n번</td><td class="tx">10 × 10 = 100번</td></tr></table>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
 <aside>용어 정리
-- 항목 (item): 딕셔너리의 키와 값 한 쌍. items()로 (키, 값) 튜플을 꺼낸다 (예: list({&#x27;a&#x27;: 1}.items()) → [(&#x27;a&#x27;, 1)])
-- 빈도: 같은 값이 몇 번 나왔는지 센 수. 딕셔너리에 값별로 세어 둔다 (예: {&#x27;짜장&#x27;: 3, &#x27;피자&#x27;: 2})
-- 집합 (set): 중복 없이, 순서 없이 값을 담는 자료형. { }에 값만 쓴다 (예: set([1, 1, 2]) → {1, 2})
-- 참·거짓 판정 (truthiness): if에 bool이 아닌 값을 넣으면 파이썬이 참·거짓으로 판정한다. 비어 있으면 거짓 (예: bool([]), bool([0]) → False, True)
-- 단락 평가: and·or에서 앞쪽만 보고 결과가 정해지면 뒤쪽은 계산하지 않는 것 (예: 0 and 1 / 0 → 0)</aside>
+- 순회: 자료의 원소를 처음부터 끝까지 하나씩 꺼내 보는 것 (예: for x in nums:)
+- enumerate: 원소에 번호를 붙여 (번호, 값) 쌍으로 꺼내 준다 (예: list(enumerate(&#x27;ab&#x27;, start=1)) → [(1, &#x27;a&#x27;), (2, &#x27;b&#x27;)])
+- zip: 여러 자료의 같은 자리 원소를 묶어 튜플로 꺼내 준다 (예: list(zip([1, 2], &#x27;ab&#x27;)) → [(1, &#x27;a&#x27;), (2, &#x27;b&#x27;)])
+- 누적 변수: 반복하면서 값을 계속 더하거나 곱해 쌓아 가는 변수. 반복 전에 초기값을 정한다 (예: total = 0 → total += x)
+- 시간 복잡도: 자료가 n개일 때 실행 횟수가 얼마나 늘어나는지. 중첩 반복은 n×n번 (예: 10 × 10 = 100번)</aside>
 </section>

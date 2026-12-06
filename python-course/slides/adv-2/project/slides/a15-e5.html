@@ -1,10 +1,7 @@
 <section id="a15-e5" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 예제 5</p><h2>과제 미제출자 명단</h2><p class="desc">명단과 제출 집합을 비교해 빠진 학생을 찾는다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">names = [<span class="st">'하늘'</span>, <span class="st">'바다'</span>, <span class="st">'별'</span>, <span class="st">'달'</span>, <span class="st">'산'</span>]<br>submitted = {<span class="st">'바다'</span>, <span class="st">'달'</span>}<br>missing = [n <span class="kw">for</span> n <span class="kw">in</span> names <span class="kw">if</span> n <span class="kw">not</span> <span class="kw">in</span> submitted]<br><span class="bi">print</span>(<span class="st">f'미제출 </span>{<span class="bi">len</span>(missing)}<span class="st">명:'</span>, <span class="st">', '</span>.join(missing))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">미제출 3명: 하늘, 별, 산</p></div></div>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
-<aside>명단과 제출 집합을 비교해 빠진 학생을 찾는다
+<p class="eyebrow">15차시 · 예제 5 · 코드 1/2</p><h2>10초 타이머</h2><p class="desc">after로 1초마다 tick()을 다시 불러 숫자를 줄인다</p><div class="codebox"><p class="code s26"><span class="kw">import</span> tkinter <span class="kw">as</span> tk<br>&#160;<br>left = <span class="nu">10</span><br><span class="kw">def</span> tick():<br>&#160;&#160;&#160;&#160;<span class="kw">global</span> left<br>&#160;&#160;&#160;&#160;label.config(text=<span class="st">f'</span>{left}<span class="st">초 남음'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> left &gt; <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;left -= <span class="nu">1</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;root.after(<span class="nu">1000</span>, tick)<br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;label.config(text=<span class="st">'시간 끝!'</span>, fg=<span class="st">'red'</span>)</p></div>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
+<aside>after로 1초마다 tick()을 다시 불러 숫자를 줄인다
 
-먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
-
-실행 결과:
-미제출 3명: 하늘, 별, 산</aside>
+창을 띄우는 코드: 코랩에서는 실행되지 않는다. 내 컴퓨터의 IDLE·VS Code에서 실행한다.</aside>
 </section>

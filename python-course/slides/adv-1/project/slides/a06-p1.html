@@ -1,24 +1,32 @@
 <section id="a06-p1" class="" data-transition="fade">
-<p class="eyebrow">06차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>문장 'the cat and the hat and the bat'에서 단어별 빈도를 딕셔너리로 세어라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>문자열 'mississippi'에서 가장 많이 나온 글자와 횟수를 구하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>1~30 중 2의 배수 집합 A, 3의 배수 집합 B를 만들고 A∩B, A∪B의 원소 개수를 구하라.</p></div></div></div>
-<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<p class="eyebrow">06차시 · 문제 풀이 (1/4)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>리스트 [12, 7, 25, 3, 18]에서 max() 없이 최댓값과 그 인덱스를 함께 구하라. (enumerate 사용)</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>이름 리스트와 생일 리스트를 zip으로 묶어 딕셔너리를 만들어라. ['하늘','바다'], ['03-28','11-02']</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>1부터 n까지 홀수의 합이 n² 이 됨을 n = 1~8 에 대해 확인하라. (1, 1+3, 1+3+5, …)</p></div></div></div>
+<p class="foot">심화 06차시 · 반복문 심화: for와 while</p>
 <aside>[문제 1 예시 답안]
-cnt = {}
-for w in &#x27;the cat and the hat and the bat&#x27;.split():
-    cnt[w] = cnt.get(w, 0) + 1
-print(cnt)
-→ 결과: {&#x27;the&#x27;: 3, &#x27;cat&#x27;: 1, &#x27;and&#x27;: 2, &#x27;hat&#x27;: 1, &#x27;bat&#x27;: 1}
+nums = [12, 7, 25, 3, 18]
+best_i, best = 0, nums[0]
+for i, x in enumerate(nums):
+    if x &gt; best:
+        best_i, best = i, x
+print(best, best_i)
+→ 결과: 25 2
 
 [문제 2 예시 답안]
-cnt = {}
-for ch in &#x27;mississippi&#x27;:
-    cnt[ch] = cnt.get(ch, 0) + 1
-best = max(cnt, key=cnt.get)
-print(best, cnt[best])
-→ 결과: i 4
+names = [&#x27;하늘&#x27;, &#x27;바다&#x27;]
+bdays = [&#x27;03-28&#x27;, &#x27;11-02&#x27;]
+print(dict(zip(names, bdays)))
+→ 결과: {&#x27;하늘&#x27;: &#x27;03-28&#x27;, &#x27;바다&#x27;: &#x27;11-02&#x27;}
 
 [문제 3 예시 답안]
-A = set(range(2, 31, 2))
-B = set(range(3, 31, 3))
-print(sorted(A &amp; B), len(A &amp; B), len(A | B))
-→ 결과: [6, 12, 18, 24, 30] 5 20</aside>
+total = 0
+for n in range(1, 9):
+    total += 2 * n - 1
+    print(n, total, total == n * n)
+→ 결과: 1 1 True
+2 4 True
+3 9 True
+4 16 True
+5 25 True
+6 36 True
+7 49 True
+8 64 True</aside>
 </section>

@@ -1,27 +1,44 @@
 <section id="a12-p2" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>자신의 생일까지 남은 날 수와, 생일이 무슨 요일인지 datetime으로 구하라. (기준일 2026-12-06, 생일 2027-03-28)</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>동전 던지기 10000번 실험(seed 0)에서 앞면 비율을 구하고 0.5와의 차이를 출력하라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>all을 사용해 비밀번호 규칙(8자 이상, 숫자 포함, 영문 포함)을 검사하는 함수를 만들어라. ('abc12345', 'abcdefgh', '1234')</p></div></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<p class="eyebrow">12차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>up(), down() 메서드가 있는 Counter 클래스를 만들어라. 단, 0 아래로는 내려가지 않는다. (up 2번, down 3번 후 값)</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>이름과 국·영·수 점수를 받는 Student 클래스에 total()과 avg()를 만들고 하늘(90, 85, 77)을 출력하라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>Product(name, price) 객체 리스트(연필 500, 공책 1200, 가방 25000)의 가격 합계와 가장 비싼 상품 이름을 출력하라.</p></div></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
 <aside>[문제 4 예시 답안]
-from datetime import date
-today = date(2026, 12, 6)
-bday = date(2027, 3, 28)
-print((bday - today).days, &#x27;월화수목금토일&#x27;[bday.weekday()])
-→ 결과: 112 일
+class Counter:
+    def __init__(self):
+        self.n = 0
+    def up(self):
+        self.n += 1
+    def down(self):
+        if self.n &gt; 0:
+            self.n -= 1
+
+c = Counter()
+c.up(); c.up()
+c.down(); c.down(); c.down()
+print(c.n)
+→ 결과: 0
 
 [문제 5 예시 답안]
-import random
-random.seed(0)
-heads = sum(random.randint(0, 1) for _ in range(10000))
-print(heads / 10000, abs(heads / 10000 - 0.5))
-→ 결과: 0.498 0.0020000000000000018
+class Student:
+    def __init__(self, name, kor, eng, math):
+        self.name = name
+        self.scores = [kor, eng, math]
+    def total(self):
+        return sum(self.scores)
+    def avg(self):
+        return self.total() / 3
+
+s = Student(&#x27;하늘&#x27;, 90, 85, 77)
+print(s.name, s.total(), round(s.avg(), 1))
+→ 결과: 하늘 252 84.0
 
 [문제 6 예시 답안]
-def check_pw(pw):
-    rules = [len(pw) &gt;= 8,
-             any(c.isdigit() for c in pw),
-             any(c.isalpha() for c in pw)]
-    return all(rules)
+class Product:
+    def __init__(self, name, price):
+        self.name, self.price = name, price
 
-print([check_pw(p) for p in [&#x27;abc12345&#x27;, &#x27;abcdefgh&#x27;, &#x27;1234&#x27;]])
-→ 결과: [True, False, False]</aside>
+items = [Product(&#x27;연필&#x27;, 500), Product(&#x27;공책&#x27;, 1200), Product(&#x27;가방&#x27;, 25000)]
+print(sum(p.price for p in items))
+print(max(items, key=lambda p: p.price).name)
+→ 결과: 26700
+가방</aside>
 </section>

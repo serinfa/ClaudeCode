@@ -1,12 +1,15 @@
 <section id="a13-e7-x1" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 예제 7 코드 풀이</p><h2>키워드 인자 옵션</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">**</td><td>계산 기호</td><td>거듭제곱. 2 ** 3 = 2 × 2 × 2 = 8</td></tr><tr><td style="color:var(--accent)">+=</td><td>줄임 기호</td><td>x += 1은 ‘x를 1 늘려’. x = x + 1을 줄여 쓴 것</td></tr><tr><td style="color:var(--accent)">card</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: name · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">name</td><td>받는 상자</td><td>이름 · card(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">line</td><td>변수(상자)</td><td>한 줄 · 함수 card 안에서만 쓰는 상자 · 처음에 넣은 값: f'[{name}]'</td></tr><tr><td style="color:var(--accent)">k</td><td>반복 상자</td><td>opts.items()에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">v</td><td>반복 상자</td><td>opts.items()에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<p class="eyebrow">13차시 · 예제 7 코드 풀이 (1/2)</p><h2>학급 관리</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">.append()</td><td>리스트 명령</td><td>‘맨 뒤에 하나 추가해 줘’. 책장 끝에 책 한 권을 더 꽂는 것</td></tr><tr><td style="color:var(--accent)">/</td><td>계산 기호</td><td>나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0</td></tr><tr><td style="color:var(--accent)">len()</td><td>명령어</td><td>‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len('abc') → 3</td></tr><tr><td style="color:var(--accent)">round()</td><td>명령어</td><td>‘반올림해 줘’. round(3.141, 2) → 3.14 (뒤의 2는 소수 둘째 자리까지)</td></tr><tr><td style="color:var(--accent)">Student</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Student(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">self</td><td>받는 상자</td><td>메서드를 부른 그 객체 자신이 들어온다</td></tr><tr><td style="color:var(--accent)">name</td><td>받는 상자</td><td>이름 · __init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">score</td><td>받는 상자</td><td>점수 · __init__(…)에 넣어 준 값이 들어온다</td></tr><tr><td style="color:var(--accent)">Classroom</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Classroom(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">add</td><td>메서드</td><td>Classroom 객체.add(…)으로 부르는 메서드 · 받는 값: name, score</td></tr></table>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
 <aside>코드 풀이
-- ** (계산 기호): 거듭제곱. 2 ** 3 = 2 × 2 × 2 = 8
-- += (줄임 기호): x += 1은 ‘x를 1 늘려’. x = x + 1을 줄여 쓴 것
-- card (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: name · 결과를 return으로 돌려줌
-- name (받는 상자): 이름 · card(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- line (변수(상자)): 한 줄 · 함수 card 안에서만 쓰는 상자 · 처음에 넣은 값: f&#x27;[{name}]&#x27;
-- k (반복 상자): opts.items()에서 하나씩 꺼낸 값이 차례로 들어온다
-- v (반복 상자): opts.items()에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
+- .append() (리스트 명령): ‘맨 뒤에 하나 추가해 줘’. 책장 끝에 책 한 권을 더 꽂는 것
+- / (계산 기호): 나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0
+- len() (명령어): ‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len(&#x27;abc&#x27;) → 3
+- round() (명령어): ‘반올림해 줘’. round(3.141, 2) → 3.14 (뒤의 2는 소수 둘째 자리까지)
+- Student (내가 만든 설계도): class로 만든 클래스 · Student(…)으로 객체를 만든다
+- self (받는 상자): 메서드를 부른 그 객체 자신이 들어온다
+- name (받는 상자): 이름 · __init__(…)에 넣어 준 값이 들어온다
+- score (받는 상자): 점수 · __init__(…)에 넣어 준 값이 들어온다
+- Classroom (내가 만든 설계도): class로 만든 클래스 · Classroom(…)으로 객체를 만든다
+- add (메서드): Classroom 객체.add(…)으로 부르는 메서드 · 받는 값: name, score</aside>
 </section>

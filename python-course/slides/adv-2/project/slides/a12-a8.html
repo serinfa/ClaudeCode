@@ -1,12 +1,22 @@
 <section id="a12-a8" class="alt" data-transition="fade">
-<p class="eyebrow">12차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">all과 any로 [72, 85, 90]이 ‘모두 70 이상’인지, ‘90 이상이 하나라도 있는지’ 판단하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">s = [<span class="nu">72</span>, <span class="nu">85</span>, <span class="nu">90</span>]<br><span class="bi">print</span>(<span class="bi">all</span>(x &gt;= <span class="nu">70</span> <span class="kw">for</span> x <span class="kw">in</span> s), <span class="bi">any</span>(x &gt;= <span class="nu">90</span> <span class="kw">for</span> x <span class="kw">in</span> s))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">True True</p></div></div>
-<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
-<aside>[문제 8] all과 any로 [72, 85, 90]이 ‘모두 70 이상’인지, ‘90 이상이 하나라도 있는지’ 판단하라.
+<p class="eyebrow">12차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">Point 클래스에 __str__과 move(dx, dy)를 만들어 (1, 2)를 (3, -1)만큼 옮긴 결과를 print로 보여라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26"><span class="kw">class</span> Point:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, x, y):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.x, self.y = x, y<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __str__(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'(</span>{self.x}<span class="st">, </span>{self.y}<span class="st">)'</span><br>&#160;&#160;&#160;&#160;<span class="kw">def</span> move(self, dx, dy):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.x += dx<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.y += dy<br>&#160;<br>p = Point(<span class="nu">1</span>, <span class="nu">2</span>)<br>p.move(<span class="nu">3</span>, -<span class="nu">1</span>)<br><span class="bi">print</span>(p)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">(4, 1)</p></div></div>
+<p class="foot">심화 12차시 · 클래스 I: 객체 만들기</p>
+<aside>[문제 8] Point 클래스에 __str__과 move(dx, dy)를 만들어 (1, 2)를 (3, -1)만큼 옮긴 결과를 print로 보여라.
 
 예시 답안:
-s = [72, 85, 90]
-print(all(x &gt;= 70 for x in s), any(x &gt;= 90 for x in s))
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+    def __str__(self):
+        return f&#x27;({self.x}, {self.y})&#x27;
+    def move(self, dx, dy):
+        self.x += dx
+        self.y += dy
+
+p = Point(1, 2)
+p.move(3, -1)
+print(p)
 
 실행 결과:
-True True</aside>
+(4, 1)</aside>
 </section>

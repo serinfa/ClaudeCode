@@ -1,36 +1,50 @@
 <section id="a08-p2" class="" data-transition="fade">
-<p class="eyebrow">08차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>문자열이 올바른 시각 'HH:MM'(00~23, 00~59)인지 검사하는 함수를 만들어라. ('09:30', '24:00', '12:61', '9시')</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>딕셔너리 {'A':4.5,'B':3.5,'C':2.5,'F':0}로 학점 리스트 ['A','B','B','C']의 평균 평점을 구하라. 없는 학점이 있으면 무시하라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>try/except/else/finally 가 실행되는 순서를 int('7')과 int('칠') 두 경우로 출력해 비교하라.</p></div></div></div>
-<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<p class="eyebrow">08차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>‘구구단 퀴즈’를 make_question(), check(answer, correct), main() 세 함수로 분해해 구현하라. (seed 4, 3문제, 입력 예: 정답, 오답, 정답)</p><p class="pin">입력 예시: 8 / 1 / 18</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>문자열과 반복 횟수를 받아 꾸민 제목을 돌려주는 banner(text, ch='*', width=20)를 만들어라. (가운데 정렬)</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>리스트를 받아 원소마다 함수를 적용하는 my_map(f, xs)를 직접 만들고 len, str.upper에 적용하라.</p></div></div></div>
+<p class="foot">심화 08차시 · 함수 I: 사용자 정의 함수와 설계</p>
 <aside>[문제 4 예시 답안]
-def valid_time(s):
-    parts = s.split(&#x27;:&#x27;)
-    if len(parts) != 2 or not (parts[0].isdigit() and parts[1].isdigit()):
-        return False
-    h, m = int(parts[0]), int(parts[1])
-    return 0 &lt;= h &lt;= 23 and 0 &lt;= m &lt;= 59
+import random
+random.seed(4)
+def make_question():
+    a, b = random.randint(2, 9), random.randint(2, 9)
+    return f&#x27;{a} × {b} = &#x27;, a * b
 
-print([valid_time(t) for t in [&#x27;09:30&#x27;, &#x27;24:00&#x27;, &#x27;12:61&#x27;, &#x27;9시&#x27;]])
-→ 결과: [True, False, False, False]
+def check(answer, correct):
+    return answer == correct
+
+def main(n=3):
+    score = 0
+    for _ in range(n):
+        q, c = make_question()
+        if check(int(input(q)), c):
+            score += 1
+    print(f&#x27;{score}/{n}&#x27;)
+
+main()
+→ 결과: 5 × 6 = 8
+3 × 8 = 1
+9 × 4 = 18
+0/3
 
 [문제 5 예시 답안]
-gp = {&#x27;A&#x27;: 4.5, &#x27;B&#x27;: 3.5, &#x27;C&#x27;: 2.5, &#x27;F&#x27;: 0}
-grades = [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;Z&#x27;]
-valid = [gp[g] for g in grades if g in gp]
-print(round(sum(valid) / len(valid), 2))
-→ 결과: 3.5
+def banner(text, ch=&#x27;*&#x27;, width=20):
+    line = ch * width
+    return f&#x27;{line}\n{text:^{width}}\n{line}&#x27;
+
+print(banner(&#x27;우리 반&#x27;))
+print(banner(&#x27;공지&#x27;, ch=&#x27;=&#x27;, width=10))
+→ 결과: ********************
+        우리 반        
+********************
+==========
+    공지    
+==========
 
 [문제 6 예시 답안]
-for t in [&#x27;7&#x27;, &#x27;칠&#x27;]:
-    try:
-        n = int(t)
-    except ValueError:
-        print(t, &#x27;except&#x27;)
-    else:
-        print(t, &#x27;else&#x27;, n)
-    finally:
-        print(t, &#x27;finally&#x27;)
-→ 결과: 7 else 7
-7 finally
-칠 except
-칠 finally</aside>
+def my_map(f, xs):
+    return [f(x) for x in xs]
+
+print(my_map(len, [&#x27;a&#x27;, &#x27;bcd&#x27;, &#x27;ef&#x27;]))
+print(my_map(str.upper, [&#x27;hi&#x27;, &#x27;py&#x27;]))
+→ 결과: [1, 3, 2]
+[&#x27;HI&#x27;, &#x27;PY&#x27;]</aside>
 </section>

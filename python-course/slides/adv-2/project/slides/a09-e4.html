@@ -1,14 +1,11 @@
 <section id="a09-e4" class="alt" data-transition="fade">
-<p class="eyebrow">09차시 · 예제 4</p><h2>숫자 패턴 표</h2><p class="desc">중첩 반복 + 서식</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">6</span>):<br>&#160;&#160;&#160;&#160;row = <span class="st">''</span><br>&#160;&#160;&#160;&#160;<span class="kw">for</span> j <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, i + <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;row += <span class="st">f'</span>{j:<span class="st">3</span>}<span class="st">'</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(row)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">&#160;&#160;1<br>&#160;&#160;1&#160;&#160;2<br>&#160;&#160;1&#160;&#160;2&#160;&#160;3<br>&#160;&#160;1&#160;&#160;2&#160;&#160;3&#160;&#160;4<br>&#160;&#160;1&#160;&#160;2&#160;&#160;3&#160;&#160;4&#160;&#160;5</p></div></div>
-<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
-<aside>중첩 반복 + 서식
+<p class="eyebrow">09차시 · 예제 4</p><h2>재귀 vs 반복: 피보나치</h2><p class="desc">같은 계산을 반복하는 재귀는 느리다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">calls = <span class="nu">0</span><br><span class="kw">def</span> fib(n):<br>&#160;&#160;&#160;&#160;<span class="kw">global</span> calls<br>&#160;&#160;&#160;&#160;calls += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> n <span class="kw">if</span> n &lt; <span class="nu">2</span> <span class="kw">else</span> fib(n - <span class="nu">1</span>) + fib(n - <span class="nu">2</span>)<br>&#160;<br><span class="bi">print</span>(fib(<span class="nu">20</span>), <span class="st">'호출 수:'</span>, calls)<br>a, b = <span class="nu">0</span>, <span class="nu">1</span><br><span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">20</span>):<br>&#160;&#160;&#160;&#160;a, b = b, a + b<br><span class="bi">print</span>(a, <span class="st">'반복 20번'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">6765 호출 수: 21891<br>6765 반복 20번</p></div></div>
+<p class="foot">심화 09차시 · 함수 II: 변수 범위, 재귀, 람다</p>
+<aside>같은 계산을 반복하는 재귀는 느리다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-  1
-  1  2
-  1  2  3
-  1  2  3  4
-  1  2  3  4  5</aside>
+6765 호출 수: 21891
+6765 반복 20번</aside>
 </section>

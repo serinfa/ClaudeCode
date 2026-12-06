@@ -1,15 +1,8 @@
 <section id="a13-e1-x2" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 예제 1 코드 풀이 (2/2)</p><h2>원·직사각형·삼각형 넓이</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">r</td><td>받는 상자</td><td>circle(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">rect</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: w, h · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">w</td><td>받는 상자</td><td>rect(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">h</td><td>받는 상자</td><td>rect(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">tri</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: b, h · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">b</td><td>받는 상자</td><td>tri(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">shapes</td><td>변수(상자)</td><td>도형 목록 · 처음에 넣은 값: {'원': (circle, [3… → 실행이 끝나면 {'원': (&lt;function circ… (사전)</td></tr><tr><td style="color:var(--accent)">name</td><td>반복 상자</td><td>이름 · shapes.items()에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">f</td><td>반복 상자</td><td>shapes.items()에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">args</td><td>반복 상자</td><td>shapes.items()에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<p class="eyebrow">13차시 · 예제 1 코드 풀이 (2/2)</p><h2>도형 상속</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">area</td><td>메서드</td><td>Rect 객체.area(…)으로 부르는 메서드 · 받는 값: 없음 (self만)</td></tr><tr><td style="color:var(--accent)">Circle</td><td>내가 만든 설계도</td><td>class로 만든 클래스 · Shape을(를) 물려받음 · Circle(…)으로 객체를 만든다</td></tr><tr><td style="color:var(--accent)">r</td><td>받는 상자</td><td>__init__(…)에 넣어 준 값이 들어온다</td></tr></table>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
 <aside>코드 풀이
-- r (받는 상자): circle(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- rect (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: w, h · 결과를 return으로 돌려줌
-- w (받는 상자): rect(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- h (받는 상자): rect(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- tri (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: b, h · 결과를 return으로 돌려줌
-- b (받는 상자): tri(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
-- shapes (변수(상자)): 도형 목록 · 처음에 넣은 값: {&#x27;원&#x27;: (circle, [3… → 실행이 끝나면 {&#x27;원&#x27;: (&lt;function circ… (사전)
-- name (반복 상자): 이름 · shapes.items()에서 하나씩 꺼낸 값이 차례로 들어온다
-- f (반복 상자): shapes.items()에서 하나씩 꺼낸 값이 차례로 들어온다
-- args (반복 상자): shapes.items()에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
+- area (메서드): Rect 객체.area(…)으로 부르는 메서드 · 받는 값: 없음 (self만)
+- Circle (내가 만든 설계도): class로 만든 클래스 · Shape을(를) 물려받음 · Circle(…)으로 객체를 만든다
+- r (받는 상자): __init__(…)에 넣어 준 값이 들어온다</aside>
 </section>

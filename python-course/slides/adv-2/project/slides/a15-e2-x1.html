@@ -1,15 +1,15 @@
 <section id="a15-e2-x1" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 예제 2 코드 풀이 (1/2)</p><h2>순위표 만들기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">딕셔너리</td><td>묶음: 사전</td><td>{이름표: 값} 쌍으로 담는 사전. 이름표로 값을 찾는다</td></tr><tr><td style="color:var(--accent)">+</td><td>계산 기호</td><td>더하기. 글자끼리는 이어 붙이기: '파이' + '썬' → '파이썬'</td></tr><tr><td style="color:var(--accent)">/</td><td>계산 기호</td><td>나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0</td></tr><tr><td style="color:var(--accent)">enumerate()</td><td>명령어</td><td>‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)</td></tr><tr><td style="color:var(--accent)">sorted()</td><td>명령어</td><td>‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로</td></tr><tr><td style="color:var(--accent)">키워드 인자</td><td>옵션 정하기</td><td>명령(이름=값): 명령에 옵션을 정해 준다. 예: sep='-'(사이 글자), reverse=True(큰 것부터)</td></tr><tr><td style="color:var(--accent)">True</td><td>참·거짓</td><td>참(맞다)</td></tr><tr><td style="color:var(--accent)">f-문자열</td><td>글자 끼우기</td><td>f'…{상자}…' → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지</td></tr><tr><td style="color:var(--accent)">data</td><td>변수(상자)</td><td>자료 · 처음에 넣은 값: [{'이름': '하늘', '국어… → 실행이 끝나면 [{'이름': '하늘', '국어': 9… (리스트)</td></tr><tr><td style="color:var(--accent)">avg</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: s · 결과를 return으로 돌려줌</td></tr></table>
-<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<p class="eyebrow">15차시 · 예제 2 코드 풀이 (1/2)</p><h2>BMI 계산기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">**</td><td>계산 기호</td><td>거듭제곱. 2 ** 3 = 2 × 2 × 2 = 8</td></tr><tr><td style="color:var(--accent)">if</td><td>약속된 말</td><td>‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다</td></tr><tr><td style="color:var(--accent)">&lt;</td><td>비교 기호</td><td>‘왼쪽이 더 작니?’ (미만)</td></tr><tr><td style="color:var(--accent)">else</td><td>약속된 말</td><td>‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다</td></tr><tr><td style="color:var(--accent)">tk</td><td>별명</td><td>tkinter을(를) 짧게 부르는 별명 (as)</td></tr><tr><td style="color:var(--accent)">bmi</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: 없음 · 화면에 보여 주기만 하고 돌려주는 값은 없음</td></tr><tr><td style="color:var(--accent)">h</td><td>변수(상자)</td><td>함수 bmi 안에서만 쓰는 상자 · 처음에 넣은 값: float(eh.get()) /…</td></tr><tr><td style="color:var(--accent)">v</td><td>변수(상자)</td><td>함수 bmi 안에서만 쓰는 상자 · 처음에 넣은 값: float(ew.get()) /…</td></tr><tr><td style="color:var(--accent)">msg</td><td>변수(상자)</td><td>메시지 · 함수 bmi 안에서만 쓰는 상자 · 처음에 넣은 값: '저체중' if v &lt; 18.5…</td></tr><tr><td style="color:var(--accent)">root</td><td>변수(상자)</td><td>기본 창 · 처음에 넣은 값: tk.Tk()</td></tr></table>
+<p class="foot">심화 15차시 · 윈도우 창 II: 쉬운 앱 만들기</p>
 <aside>코드 풀이
-- 딕셔너리 (묶음: 사전): {이름표: 값} 쌍으로 담는 사전. 이름표로 값을 찾는다
-- + (계산 기호): 더하기. 글자끼리는 이어 붙이기: &#x27;파이&#x27; + &#x27;썬&#x27; → &#x27;파이썬&#x27;
-- / (계산 기호): 나누기. 결과는 항상 소수로 나온다: 6 / 2 → 3.0
-- enumerate() (명령어): ‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)
-- sorted() (명령어): ‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로
-- 키워드 인자 (옵션 정하기): 명령(이름=값): 명령에 옵션을 정해 준다. 예: sep=&#x27;-&#x27;(사이 글자), reverse=True(큰 것부터)
-- True (참·거짓): 참(맞다)
-- f-문자열 (글자 끼우기): f&#x27;…{상자}…&#x27; → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지
-- data (변수(상자)): 자료 · 처음에 넣은 값: [{&#x27;이름&#x27;: &#x27;하늘&#x27;, &#x27;국어… → 실행이 끝나면 [{&#x27;이름&#x27;: &#x27;하늘&#x27;, &#x27;국어&#x27;: 9… (리스트)
-- avg (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: s · 결과를 return으로 돌려줌</aside>
+- ** (계산 기호): 거듭제곱. 2 ** 3 = 2 × 2 × 2 = 8
+- if (약속된 말): ‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다
+- &lt; (비교 기호): ‘왼쪽이 더 작니?’ (미만)
+- else (약속된 말): ‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다
+- tk (별명): tkinter을(를) 짧게 부르는 별명 (as)
+- bmi (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: 없음 · 화면에 보여 주기만 하고 돌려주는 값은 없음
+- h (변수(상자)): 함수 bmi 안에서만 쓰는 상자 · 처음에 넣은 값: float(eh.get()) /…
+- v (변수(상자)): 함수 bmi 안에서만 쓰는 상자 · 처음에 넣은 값: float(ew.get()) /…
+- msg (변수(상자)): 메시지 · 함수 bmi 안에서만 쓰는 상자 · 처음에 넣은 값: &#x27;저체중&#x27; if v &lt; 18.5…
+- root (변수(상자)): 기본 창 · 처음에 넣은 값: tk.Tk()</aside>
 </section>

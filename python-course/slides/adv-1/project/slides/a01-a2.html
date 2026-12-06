@@ -1,16 +1,16 @@
 <section id="a01-a2" class="alt" data-transition="fade">
-<p class="eyebrow">01차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">for와 end를 이용해 1부터 10까지 ‘1, 2, …, 10’처럼 쉼표로 구분해 한 줄에 출력하라. (마지막 쉼표 없음)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">11</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> i &lt; <span class="nu">10</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(i, end=<span class="st">', '</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(i)<br><span class="cm"># 또는 print(*range(1, 11), sep=', ')</span></p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">1, 2, 3, 4, 5, 6, 7, 8, 9, 10</p></div></div>
-<p class="foot">심화 01차시 · 개발 환경 비교와 출력 심화</p>
-<aside>[문제 2] for와 end를 이용해 1부터 10까지 ‘1, 2, …, 10’처럼 쉼표로 구분해 한 줄에 출력하라. (마지막 쉼표 없음)
+<p class="eyebrow">01차시 · 문제 2 답</p><p class="desc" style="color:var(--ink);font-weight:600">원주율 3.141592653을 소수 첫째·셋째·다섯째 자리까지 각각 f-문자열로 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">pi = <span class="nu">3.141592653</span><br><span class="bi">print</span>(<span class="st">f'</span>{pi:<span class="st">.1f</span>}<span class="st">'</span>)<br><span class="bi">print</span>(<span class="st">f'</span>{pi:<span class="st">.3f</span>}<span class="st">'</span>)<br><span class="bi">print</span>(<span class="st">f'</span>{pi:<span class="st">.5f</span>}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">3.1<br>3.142<br>3.14159</p></div></div>
+<p class="foot">심화 01차시 · 출력과 문자열 심화</p>
+<aside>[문제 2] 원주율 3.141592653을 소수 첫째·셋째·다섯째 자리까지 각각 f-문자열로 출력하라.
 
 예시 답안:
-for i in range(1, 11):
-    if i &lt; 10:
-        print(i, end=&#x27;, &#x27;)
-    else:
-        print(i)
-# 또는 print(*range(1, 11), sep=&#x27;, &#x27;)
+pi = 3.141592653
+print(f&#x27;{pi:.1f}&#x27;)
+print(f&#x27;{pi:.3f}&#x27;)
+print(f&#x27;{pi:.5f}&#x27;)
 
 실행 결과:
-1, 2, 3, 4, 5, 6, 7, 8, 9, 10</aside>
+3.1
+3.142
+3.14159</aside>
 </section>

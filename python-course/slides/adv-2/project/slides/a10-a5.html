@@ -1,19 +1,13 @@
 <section id="a10-a5" class="alt" data-transition="fade">
-<p class="eyebrow">10차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">콜라츠 수열에서 1~30 중 1에 도달하는 단계 수가 가장 긴 시작수를 찾아라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> steps(n):<br>&#160;&#160;&#160;&#160;c = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">while</span> n != <span class="nu">1</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;n = n // <span class="nu">2</span> <span class="kw">if</span> n % <span class="nu">2</span> == <span class="nu">0</span> <span class="kw">else</span> <span class="nu">3</span> * n + <span class="nu">1</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;c += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> c<br>&#160;<br>best = <span class="bi">max</span>(<span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">31</span>), key=steps)<br><span class="bi">print</span>(best, steps(best))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">27 111</p></div></div>
-<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
-<aside>[문제 5] 콜라츠 수열에서 1~30 중 1에 도달하는 단계 수가 가장 긴 시작수를 찾아라.
+<p class="eyebrow">10차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">statistics로 [3, 7, 7, 2, 9, 7, 4]의 평균, 중앙값, 최빈값을 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">import</span> statistics <span class="kw">as</span> st<br>data = [<span class="nu">3</span>, <span class="nu">7</span>, <span class="nu">7</span>, <span class="nu">2</span>, <span class="nu">9</span>, <span class="nu">7</span>, <span class="nu">4</span>]<br><span class="bi">print</span>(st.mean(data), st.median(data), st.mode(data))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">5.571428571428571 7 7</p></div></div>
+<p class="foot">심화 10차시 · 라이브러리 I: 표준 라이브러리와 파일</p>
+<aside>[문제 5] statistics로 [3, 7, 7, 2, 9, 7, 4]의 평균, 중앙값, 최빈값을 구하라.
 
 예시 답안:
-def steps(n):
-    c = 0
-    while n != 1:
-        n = n // 2 if n % 2 == 0 else 3 * n + 1
-        c += 1
-    return c
-
-best = max(range(1, 31), key=steps)
-print(best, steps(best))
+import statistics as st
+data = [3, 7, 7, 2, 9, 7, 4]
+print(st.mean(data), st.median(data), st.mode(data))
 
 실행 결과:
-27 111</aside>
+5.571428571428571 7 7</aside>
 </section>

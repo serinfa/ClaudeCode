@@ -1,11 +1,11 @@
 <section id="a13-e8" class="alt" data-transition="fade">
-<p class="eyebrow">13차시 · 예제 8</p><h2>분해해서 만든 성적 보고</h2><p class="desc">작은 함수 세 개를 main에서 차례로 부른다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> load():<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> {<span class="st">'하늘'</span>: [<span class="nu">90</span>, <span class="nu">80</span>], <span class="st">'바다'</span>: [<span class="nu">70</span>, <span class="nu">95</span>]}<br>&#160;<br><span class="kw">def</span> average(nums):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="bi">sum</span>(nums) / <span class="bi">len</span>(nums)<br>&#160;<br><span class="kw">def</span> report(data):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> name, nums <span class="kw">in</span> data.items():<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{name}<span class="st">: </span>{average(nums):<span class="st">.1f</span>}<span class="st">'</span>)<br>&#160;<br><span class="kw">def</span> main():<br>&#160;&#160;&#160;&#160;report(load())<br>&#160;<br>main()</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">하늘: 85.0<br>바다: 82.5</p></div></div>
-<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
-<aside>작은 함수 세 개를 main에서 차례로 부른다
+<p class="eyebrow">13차시 · 예제 8</p><h2>직원 급여</h2><p class="desc">자식 클래스가 pay()를 오버라이딩해 수당을 더한다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">class</span> Worker:<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> __init__(self, name, hours):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.name, self.hours = name, hours<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> pay(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> self.hours * <span class="nu">10000</span><br><span class="kw">class</span> Manager(Worker):<br>&#160;&#160;&#160;&#160;<span class="kw">def</span> pay(self):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> super().pay() + <span class="nu">200000</span><br>&#160;<br><span class="kw">for</span> p <span class="kw">in</span> [Worker(<span class="st">'하늘'</span>, <span class="nu">80</span>), Manager(<span class="st">'바다'</span>, <span class="nu">80</span>)]:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{p.name}<span class="st"> </span>{<span class="bi">type</span>(p).__name__:<span class="st">&gt;8</span>}{p.pay():<span class="st">&gt;11,</span>}<span class="st">원'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">하늘&#160;&#160;&#160;Worker&#160;&#160;&#160;&#160;800,000원<br>바다&#160;&#160;Manager&#160;&#160;1,000,000원</p></div></div>
+<p class="foot">심화 13차시 · 클래스 II: 상속과 객체 설계</p>
+<aside>자식 클래스가 pay()를 오버라이딩해 수당을 더한다
 
 먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
 
 실행 결과:
-하늘: 85.0
-바다: 82.5</aside>
+하늘   Worker    800,000원
+바다  Manager  1,000,000원</aside>
 </section>
