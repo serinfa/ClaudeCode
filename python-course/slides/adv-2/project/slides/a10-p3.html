@@ -1,0 +1,28 @@
+<section id="a10-p3" class="" data-transition="fade">
+<p class="eyebrow">10차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>매일 전날의 2배씩 읽어 첫날 1쪽부터 300쪽 책을 다 읽는 데 며칠 걸리는지 구하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>센티넬 'end'가 나올 때까지 리스트 ['사과', '배', 'end', '귤']의 값을 출력하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>12와 18의 최소공배수를 while로 (12의 배수 중 18로 나누어떨어지는 첫 수) 구하라.</p></div></div></div>
+<p class="foot">심화 10차시 · while 반복문 심화: 조건 반복과 시뮬레이션</p>
+<aside>[문제 7 예시 답안]
+day, page, total = 0, 1, 0
+while total &lt; 300:
+    day += 1
+    total += page
+    page *= 2
+print(day, &#x27;일&#x27;)
+→ 결과: 9 일
+
+[문제 8 예시 답안]
+items = [&#x27;사과&#x27;, &#x27;배&#x27;, &#x27;end&#x27;, &#x27;귤&#x27;]
+i = 0
+while items[i] != &#x27;end&#x27;:
+    print(items[i])
+    i += 1
+→ 결과: 사과
+배
+
+[문제 9 예시 답안]
+n = 12
+while n % 18 != 0:
+    n += 12
+print(n)
+→ 결과: 36</aside>
+</section>

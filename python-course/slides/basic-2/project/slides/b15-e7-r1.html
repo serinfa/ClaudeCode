@@ -1,0 +1,11 @@
+<section id="b15-e7-r1" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 7 한 줄씩 읽기</p><h2>미달 학생 찾기</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:25px">scores = {<span class="st">'하늘'</span>: <span class="nu">85</span>, <span class="st">'바다'</span>: <span class="nu">58</span>, <span class="st">'별'</span>: <span class="nu">72</span>, <span class="st">'달'</span>: <span class="nu">49</span>}</p></td><td class="rt">이름과 점수를 사전에 넣어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px">low = []</p></td><td class="rt">보충 대상을 모을 빈 리스트를 준비해요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px"><span class="kw">for</span> name, s <span class="kw">in</span> scores.items():</p></td><td class="rt">이름과 점수를 한 쌍씩 꺼내요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px">&#160;&#160;&#160;&#160;<span class="kw">if</span> s &lt; <span class="nu">60</span>:</p></td><td class="rt">60점 미만이면</td></tr><tr><td class="rc"><p class="code" style="font-size:25px">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;low.append(name)</p></td><td class="rt">이름을 리스트에 넣어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px"><span class="bi">print</span>(<span class="st">'보충 대상:'</span>, low)</p></td><td class="rt">→ 보충 대상: ['바다', '달']</td></tr></table>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>한 줄씩 읽기
+- scores = {&#x27;하늘&#x27;: 85, &#x27;바다&#x27;: 58, &#x27;별&#x27;: 72, &#x27;달&#x27;: 49}  →  이름과 점수를 사전에 넣어요.
+- low = []  →  보충 대상을 모을 빈 리스트를 준비해요.
+- for name, s in scores.items():  →  이름과 점수를 한 쌍씩 꺼내요.
+- if s &lt; 60:  →  60점 미만이면
+- low.append(name)  →  이름을 리스트에 넣어요.
+- print(&#x27;보충 대상:&#x27;, low)  →  → 보충 대상: [&#x27;바다&#x27;, &#x27;달&#x27;]</aside>
+</section>

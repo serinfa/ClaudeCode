@@ -1,0 +1,19 @@
+<section id="a08-a8" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">딕셔너리에 없는 키를 찾을 때 KeyError를 잡아 ‘없는 상품’을 출력하는 함수 price_of(name)을 만들어라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">PRICE = {<span class="st">'우유'</span>: <span class="nu">1500</span>, <span class="st">'빵'</span>: <span class="nu">2500</span>}<br>&#160;<br><span class="kw">def</span> price_of(name):<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> PRICE[name]<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> KeyError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'없는 상품'</span><br>&#160;<br><span class="bi">print</span>(price_of(<span class="st">'빵'</span>), price_of(<span class="st">'콜라'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">2500 없는 상품</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>[문제 8] 딕셔너리에 없는 키를 찾을 때 KeyError를 잡아 ‘없는 상품’을 출력하는 함수 price_of(name)을 만들어라.
+
+예시 답안:
+PRICE = {&#x27;우유&#x27;: 1500, &#x27;빵&#x27;: 2500}
+
+def price_of(name):
+    try:
+        return PRICE[name]
+    except KeyError:
+        return &#x27;없는 상품&#x27;
+
+print(price_of(&#x27;빵&#x27;), price_of(&#x27;콜라&#x27;))
+
+실행 결과:
+2500 없는 상품</aside>
+</section>

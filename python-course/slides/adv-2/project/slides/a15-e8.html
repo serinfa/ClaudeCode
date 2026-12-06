@@ -1,0 +1,11 @@
+<section id="a15-e8" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 8</p><h2>결석·지각 집계</h2><p class="desc">딕셔너리로 상태별 횟수를 세고 기준 이상만 고른다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">log = [<span class="st">'하늘:결석'</span>, <span class="st">'바다:지각'</span>, <span class="st">'하늘:지각'</span>, <span class="st">'별:결석'</span>, <span class="st">'하늘:결석'</span>]<br>count = {}<br><span class="kw">for</span> item <span class="kw">in</span> log:<br>&#160;&#160;&#160;&#160;name, kind = item.split(<span class="st">':'</span>)<br>&#160;&#160;&#160;&#160;person = count.setdefault(name, {})<br>&#160;&#160;&#160;&#160;person[kind] = person.get(kind, <span class="nu">0</span>) + <span class="nu">1</span><br><span class="bi">print</span>(count)<br><span class="bi">print</span>([n <span class="kw">for</span> n, c <span class="kw">in</span> count.items() <span class="kw">if</span> c.get(<span class="st">'결석'</span>, <span class="nu">0</span>) &gt;= <span class="nu">2</span>])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">{'하늘': {'결석': 2, '지각': 1}, '바다': {'지각': 1}, '별': {'결석': 1}}<br>['하늘']</p></div></div>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<aside>딕셔너리로 상태별 횟수를 세고 기준 이상만 고른다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+{&#x27;하늘&#x27;: {&#x27;결석&#x27;: 2, &#x27;지각&#x27;: 1}, &#x27;바다&#x27;: {&#x27;지각&#x27;: 1}, &#x27;별&#x27;: {&#x27;결석&#x27;: 1}}
+[&#x27;하늘&#x27;]</aside>
+</section>

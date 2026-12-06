@@ -1,0 +1,16 @@
+<section id="a09-a8" class="alt" data-transition="fade">
+<p class="eyebrow">09차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">[7, 3, 9, 4, 9, 2]에서 최댓값과 그 첫 위치를 for 하나로 구하라. (max, index 없이)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">a = [<span class="nu">7</span>, <span class="nu">3</span>, <span class="nu">9</span>, <span class="nu">4</span>, <span class="nu">9</span>, <span class="nu">2</span>]<br>best, pos = a[<span class="nu">0</span>], <span class="nu">0</span><br><span class="kw">for</span> i, x <span class="kw">in</span> <span class="bi">enumerate</span>(a):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> x &gt; best:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;best, pos = x, i<br><span class="bi">print</span>(best, pos)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">9 2</p></div></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>[문제 8] [7, 3, 9, 4, 9, 2]에서 최댓값과 그 첫 위치를 for 하나로 구하라. (max, index 없이)
+
+예시 답안:
+a = [7, 3, 9, 4, 9, 2]
+best, pos = a[0], 0
+for i, x in enumerate(a):
+    if x &gt; best:
+        best, pos = x, i
+print(best, pos)
+
+실행 결과:
+9 2</aside>
+</section>

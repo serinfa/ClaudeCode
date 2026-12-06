@@ -1,0 +1,34 @@
+<section id="b14-p1" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>정수 n이 짝수면 True를 돌려주는 함수 is_even(n)을 만들고 7, 10으로 확인하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>밑변과 높이를 받아 삼각형 넓이를 돌려주는 tri_area(b, h)를 만들어라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>점수를 받아 학점(A/B/C/F)을 돌려주는 grade(score)를 만들고 [95, 83, 71, 40]에 적용하라.</p></div></div></div>
+<p class="foot">기초 14차시 · 사용자 정의 함수와 변수의 범위</p>
+<aside>[문제 1 예시 답안]
+def is_even(n):
+    return n % 2 == 0
+
+print(is_even(7), is_even(10))
+→ 결과: False True
+
+[문제 2 예시 답안]
+def tri_area(b, h):
+    return b * h / 2
+
+print(tri_area(6, 4))
+→ 결과: 12.0
+
+[문제 3 예시 답안]
+def grade(score):
+    if score &gt;= 90:
+        return &#x27;A&#x27;
+    elif score &gt;= 80:
+        return &#x27;B&#x27;
+    elif score &gt;= 70:
+        return &#x27;C&#x27;
+    return &#x27;F&#x27;
+
+for s in [95, 83, 71, 40]:
+    print(s, grade(s))
+→ 결과: 95 A
+83 B
+71 C
+40 F</aside>
+</section>

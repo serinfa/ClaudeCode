@@ -1,0 +1,19 @@
+<section id="b12-a7" class="alt" data-transition="fade">
+<p class="eyebrow">12차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">1~30 중 약수가 정확히 2개인 수(소수)를 리스트에 모아 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">primes = []<br><span class="kw">for</span> n <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">2</span>, <span class="nu">31</span>):<br>&#160;&#160;&#160;&#160;cnt = <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">for</span> d <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, n + <span class="nu">1</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> n % d == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cnt += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> cnt == <span class="nu">2</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;primes.append(n)<br><span class="bi">print</span>(primes)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</p></div></div>
+<p class="foot">기초 12차시 · 반복 응용: 중첩 반복과 패턴</p>
+<aside>[문제 7] 1~30 중 약수가 정확히 2개인 수(소수)를 리스트에 모아 출력하라.
+
+예시 답안:
+primes = []
+for n in range(2, 31):
+    cnt = 0
+    for d in range(1, n + 1):
+        if n % d == 0:
+            cnt += 1
+    if cnt == 2:
+        primes.append(n)
+print(primes)
+
+실행 결과:
+[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</aside>
+</section>

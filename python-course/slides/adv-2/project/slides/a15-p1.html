@@ -1,0 +1,26 @@
+<section id="a15-p1" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>CSV 문자열 '이름,키\n하늘,138\n바다,129\n별,145'을 읽어 키 평균과 가장 큰 학생을 출력하라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>학생별 국·수·과 점수 딕셔너리에서 과목별 최고점 학생을 구하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>결석 3일 이상인 학생에게 보낼 안내 문구를 함수로 만들어라. (예: ‘바다 학생은 이번 달 3일 결석했습니다.’)</p></div></div></div>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<aside>[문제 1 예시 답안]
+text = &#x27;이름,키\n하늘,138\n바다,129\n별,145&#x27;
+rows = [l.split(&#x27;,&#x27;) for l in text.split(&#x27;\n&#x27;)[1:]]
+h = {n: int(k) for n, k in rows}
+print(sum(h.values()) / len(h), max(h, key=h.get))
+→ 결과: 137.33333333333334 별
+
+[문제 2 예시 답안]
+data = {&#x27;하늘&#x27;: [90, 85, 77], &#x27;바다&#x27;: [72, 95, 88], &#x27;별&#x27;: [64, 70, 99]}
+for i, sub in enumerate([&#x27;국어&#x27;, &#x27;수학&#x27;, &#x27;과학&#x27;]):
+    best = max(data, key=lambda n: data[n][i])
+    print(sub, best, data[best][i])
+→ 결과: 국어 하늘 90
+수학 바다 95
+과학 별 99
+
+[문제 3 예시 답안]
+def notice(count, limit=3):
+    return [f&#x27;{n} 학생은 이번 달 {c}일 결석했습니다.&#x27; for n, c in count.items() if c &gt;= limit]
+
+print(notice({&#x27;바다&#x27;: 3, &#x27;별&#x27;: 1, &#x27;달&#x27;: 4}))
+→ 결과: [&#x27;바다 학생은 이번 달 3일 결석했습니다.&#x27;, &#x27;달 학생은 이번 달 4일 결석했습니다.&#x27;]</aside>
+</section>

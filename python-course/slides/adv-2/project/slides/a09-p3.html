@@ -1,0 +1,24 @@
+<section id="a09-p3" class="" data-transition="fade">
+<p class="eyebrow">09차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>이름 ['하늘','바다','별']과 점수 [88, 92, 75]를 zip으로 묶어 사전으로 만들어라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>[7, 3, 9, 4, 9, 2]에서 최댓값과 그 첫 위치를 for 하나로 구하라. (max, index 없이)</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>1~6 주사위 두 개의 모든 경우(36가지) 중 합이 각 값이 되는 경우의 수를 사전으로 세어라.</p></div></div></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>[문제 7 예시 답안]
+print(dict(zip([&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;], [88, 92, 75])))
+→ 결과: {&#x27;하늘&#x27;: 88, &#x27;바다&#x27;: 92, &#x27;별&#x27;: 75}
+
+[문제 8 예시 답안]
+a = [7, 3, 9, 4, 9, 2]
+best, pos = a[0], 0
+for i, x in enumerate(a):
+    if x &gt; best:
+        best, pos = x, i
+print(best, pos)
+→ 결과: 9 2
+
+[문제 9 예시 답안]
+cnt = {}
+for a in range(1, 7):
+    for b in range(1, 7):
+        cnt[a + b] = cnt.get(a + b, 0) + 1
+print(cnt)
+→ 결과: {2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1}</aside>
+</section>

@@ -1,0 +1,14 @@
+<section id="a09-e7-x1" class="" data-transition="fade">
+<p class="eyebrow">09차시 · 예제 7 코드 풀이</p><h2>달리기 기록 순위</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">딕셔너리</td><td>묶음: 사전</td><td>{이름표: 값} 쌍으로 담는 사전. 이름표로 값을 찾는다</td></tr><tr><td style="color:var(--accent)">sorted()</td><td>명령어</td><td>‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로</td></tr><tr><td style="color:var(--accent)">.items()</td><td>사전 명령</td><td>‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다</td></tr><tr><td style="color:var(--accent)">lambda</td><td>약속된 말</td><td>lambda x: 식 → 이름 없이 그 자리에서 만드는 한 줄짜리 함수</td></tr><tr><td style="color:var(--accent)">records</td><td>변수(상자)</td><td>처음에 넣은 값: {'하늘': 9.8, '바다':… → 실행이 끝나면 {'하늘': 9.8, '바다': 10.… (사전)</td></tr><tr><td style="color:var(--accent)">ranked</td><td>변수(상자)</td><td>점수순 이름 · 처음에 넣은 값: sorted(records.it… → 실행이 끝나면 [('별', 9.5), ('하늘', 9… (리스트)</td></tr><tr><td style="color:var(--accent)">rank</td><td>반복 상자</td><td>등수 · enumerate(ranked, start…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">name</td><td>반복 상자</td><td>이름 · enumerate(ranked, start…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">sec</td><td>반복 상자</td><td>enumerate(ranked, start…에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>코드 풀이
+- 딕셔너리 (묶음: 사전): {이름표: 값} 쌍으로 담는 사전. 이름표로 값을 찾는다
+- sorted() (명령어): ‘차례대로 정리해 줘’. 작은 것부터. reverse=True를 넣으면 큰 것부터. 원래 리스트는 그대로
+- .items() (사전 명령): ‘이름표와 값을 짝지어 모두 보여 줘’. for k, v in d.items(): 로 함께 꺼낸다
+- lambda (약속된 말): lambda x: 식 → 이름 없이 그 자리에서 만드는 한 줄짜리 함수
+- records (변수(상자)): 처음에 넣은 값: {&#x27;하늘&#x27;: 9.8, &#x27;바다&#x27;:… → 실행이 끝나면 {&#x27;하늘&#x27;: 9.8, &#x27;바다&#x27;: 10.… (사전)
+- ranked (변수(상자)): 점수순 이름 · 처음에 넣은 값: sorted(records.it… → 실행이 끝나면 [(&#x27;별&#x27;, 9.5), (&#x27;하늘&#x27;, 9… (리스트)
+- rank (반복 상자): 등수 · enumerate(ranked, start…에서 하나씩 꺼낸 값이 차례로 들어온다
+- name (반복 상자): 이름 · enumerate(ranked, start…에서 하나씩 꺼낸 값이 차례로 들어온다
+- sec (반복 상자): enumerate(ranked, start…에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
+</section>

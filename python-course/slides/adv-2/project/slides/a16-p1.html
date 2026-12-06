@@ -1,0 +1,46 @@
+<section id="a16-p1" class="" data-transition="fade">
+<p class="eyebrow">16차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>[주제 A] 세 자리 수 뺄셈의 받아내림 과정을 자리별로 보여 주는 함수 show_sub(a, b)를 만들어라. (a ≥ b, 523 − 278)</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>[주제 B] 낱말 리스트를 받아 가나다순 정렬, 글자 수별 분류(딕셔너리)를 하는 ‘낱말 정리기’를 만들어라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>[주제 C] 시계 읽기 퀴즈: 시·분을 무작위로 만들어 ‘오전/오후 ○시 ○분’ 문장으로 바꾸는 함수를 만들어라. (seed 2, 3문제)</p></div></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
+<aside>[문제 1 예시 답안]
+def show_sub(a, b):
+    borrow, digits = 0, []
+    for place in [&#x27;일&#x27;, &#x27;십&#x27;, &#x27;백&#x27;]:
+        x, y = a % 10 - borrow, b % 10
+        borrow = 1 if x &lt; y else 0
+        d = x + 10 * borrow - y
+        print(f&#x27;{place}의 자리: {x + 10 * borrow} - {y} = {d}&#x27;)
+        digits.append(d)
+        a, b = a // 10, b // 10
+    return int(&#x27;&#x27;.join(map(str, digits[::-1])))
+
+print(show_sub(523, 278))
+→ 결과: 일의 자리: 13 - 8 = 5
+십의 자리: 11 - 7 = 4
+백의 자리: 4 - 2 = 2
+245
+
+[문제 2 예시 답안]
+def organize(words):
+    by_len = {}
+    for w in sorted(words):
+        by_len.setdefault(len(w), []).append(w)
+    return sorted(words), by_len
+
+print(organize([&#x27;나비&#x27;, &#x27;사과&#x27;, &#x27;코끼리&#x27;, &#x27;가방&#x27;, &#x27;토끼&#x27;, &#x27;무지개&#x27;]))
+→ 결과: ([&#x27;가방&#x27;, &#x27;나비&#x27;, &#x27;무지개&#x27;, &#x27;사과&#x27;, &#x27;코끼리&#x27;, &#x27;토끼&#x27;], {2: [&#x27;가방&#x27;, &#x27;나비&#x27;, &#x27;사과&#x27;, &#x27;토끼&#x27;], 3: [&#x27;무지개&#x27;, &#x27;코끼리&#x27;]})
+
+[문제 3 예시 답안]
+import random
+random.seed(2)
+def to_korean(h, m):
+    ampm = &#x27;오전&#x27; if h &lt; 12 else &#x27;오후&#x27;
+    h12 = h % 12 or 12
+    return f&#x27;{ampm} {h12}시 {m}분&#x27;
+
+for _ in range(3):
+    h, m = random.randint(0, 23), random.choice(range(0, 60, 5))
+    print(f&#x27;{h:02d}:{m:02d} →&#x27;, to_korean(h, m))
+→ 결과: 01:05 → 오전 1시 5분
+02:25 → 오전 2시 25분
+05:55 → 오전 5시 55분</aside>
+</section>

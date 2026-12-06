@@ -1,0 +1,11 @@
+<section id="b09-e5-r1" class="" data-transition="fade">
+<p class="eyebrow">09차시 · 예제 5 한 줄씩 읽기</p><h2>뺄셈 퀴즈 한 문제</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:23px"><span class="kw">import</span> random</p></td><td class="rt">random(무작위) 도구 상자를 불러와요.</td></tr><tr><td class="rc"><p class="code" style="font-size:23px">random.seed(<span class="nu">3</span>)</p></td><td class="rt">seed(3)은 무작위 순서를 고정해요. 실행할 때마다 같은 문제가 나와요.</td></tr><tr><td class="rc"><p class="code" style="font-size:23px">a, b = random.randint(<span class="nu">1</span>, <span class="nu">9</span>), random.randint(<span class="nu">1</span>, <span class="nu">9</span>)</p></td><td class="rt">1~9 중 두 수를 뽑아 a, b에 넣어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:23px">big, small = <span class="bi">max</span>(a, b), <span class="bi">min</span>(a, b)</p></td><td class="rt">큰 수와 작은 수를 나눠 담아요. 그래야 답이 음수가 안 돼요.</td></tr><tr><td class="rc"><p class="code" style="font-size:23px">ans = <span class="bi">int</span>(<span class="bi">input</span>(<span class="st">f'</span>{big}<span class="st"> - </span>{small}<span class="st"> = '</span>))</p></td><td class="rt">문제를 보여 주고 답을 숫자로 받아요.</td></tr><tr><td class="rc"><p class="code" style="font-size:23px"><span class="bi">print</span>(<span class="st">'정답!'</span> <span class="kw">if</span> ans == big - small <span class="kw">else</span> <span class="st">f'답은 </span>{big - small}<span class="st">'</span>)</p></td><td class="rt">맞으면 ‘정답!’, 틀리면 진짜 답을 보여 줘요.</td></tr></table>
+<p class="foot">기초 09차시 · 중간 프로젝트: 연산 퀴즈 프로그램</p>
+<aside>한 줄씩 읽기
+- import random  →  random(무작위) 도구 상자를 불러와요.
+- random.seed(3)  →  seed(3)은 무작위 순서를 고정해요. 실행할 때마다 같은 문제가 나와요.
+- a, b = random.randint(1, 9), random.randint(1, 9)  →  1~9 중 두 수를 뽑아 a, b에 넣어요.
+- big, small = max(a, b), min(a, b)  →  큰 수와 작은 수를 나눠 담아요. 그래야 답이 음수가 안 돼요.
+- ans = int(input(f&#x27;{big} - {small} = &#x27;))  →  문제를 보여 주고 답을 숫자로 받아요.
+- print(&#x27;정답!&#x27; if ans == big - small else f&#x27;답은 {big - small}&#x27;)  →  맞으면 ‘정답!’, 틀리면 진짜 답을 보여 줘요.</aside>
+</section>

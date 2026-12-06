@@ -1,0 +1,17 @@
+<section id="a05-a7" class="alt" data-transition="fade">
+<p class="eyebrow">05차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">3×4 표를 0으로 만든 뒤 [1][2] 칸만 7로 바꿔 출력하라. ([[0]*4]*3을 쓰면 어떻게 되는지도 비교)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">good = [[<span class="nu">0</span>] * <span class="nu">4</span> <span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>)]<br>good[<span class="nu">1</span>][<span class="nu">2</span>] = <span class="nu">7</span><br>bad = [[<span class="nu">0</span>] * <span class="nu">4</span>] * <span class="nu">3</span><br>bad[<span class="nu">1</span>][<span class="nu">2</span>] = <span class="nu">7</span><br><span class="bi">print</span>(good)<br><span class="bi">print</span>(bad)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[[0, 0, 0, 0], [0, 0, 7, 0], [0, 0, 0, 0]]<br>[[0, 0, 7, 0], [0, 0, 7, 0], [0, 0, 7, 0]]</p></div></div>
+<p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
+<aside>[문제 7] 3×4 표를 0으로 만든 뒤 [1][2] 칸만 7로 바꿔 출력하라. ([[0]*4]*3을 쓰면 어떻게 되는지도 비교)
+
+예시 답안:
+good = [[0] * 4 for _ in range(3)]
+good[1][2] = 7
+bad = [[0] * 4] * 3
+bad[1][2] = 7
+print(good)
+print(bad)
+
+실행 결과:
+[[0, 0, 0, 0], [0, 0, 7, 0], [0, 0, 0, 0]]
+[[0, 0, 7, 0], [0, 0, 7, 0], [0, 0, 7, 0]]</aside>
+</section>

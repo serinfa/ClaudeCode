@@ -1,0 +1,21 @@
+<section id="b12-a8" class="alt" data-transition="fade">
+<p class="eyebrow">12차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">2단~4단에서 곱이 20 이상인 식만 ‘a × b = c’ 형식으로 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">for</span> a <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">2</span>, <span class="nu">5</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> b <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">10</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> a * b &gt;= <span class="nu">20</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{a}<span class="st"> × </span>{b}<span class="st"> = </span>{a * b}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3 × 7 = 21<br>3 × 8 = 24<br>3 × 9 = 27<br>4 × 5 = 20<br>4 × 6 = 24<br>4 × 7 = 28<br>4 × 8 = 32<br>4 × 9 = 36</p></div></div>
+<p class="foot">기초 12차시 · 반복 응용: 중첩 반복과 패턴</p>
+<aside>[문제 8] 2단~4단에서 곱이 20 이상인 식만 ‘a × b = c’ 형식으로 출력하라.
+
+예시 답안:
+for a in range(2, 5):
+    for b in range(1, 10):
+        if a * b &gt;= 20:
+            print(f&#x27;{a} × {b} = {a * b}&#x27;)
+
+실행 결과:
+3 × 7 = 21
+3 × 8 = 24
+3 × 9 = 27
+4 × 5 = 20
+4 × 6 = 24
+4 × 7 = 28
+4 × 8 = 32
+4 × 9 = 36</aside>
+</section>

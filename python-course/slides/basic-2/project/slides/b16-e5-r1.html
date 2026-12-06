@@ -1,0 +1,10 @@
+<section id="b16-e5-r1" class="" data-transition="fade">
+<p class="eyebrow">16차시 · 예제 5 한 줄씩 읽기</p><h2>약수와 소수 판별</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:23px"><span class="kw">def</span> divisors(n):</p></td><td class="rt">divisors 함수: n을 받아요.</td></tr><tr><td class="rc"><p class="code" style="font-size:23px">&#160;&#160;&#160;&#160;<span class="kw">return</span> [d <span class="kw">for</span> d <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, n + <span class="nu">1</span>) <span class="kw">if</span> n % d == <span class="nu">0</span>]</p></td><td class="rt">1부터 n까지 중 n을 나누어떨어지게 하는 수만 모아 돌려줘요.</td></tr><tr><td class="rc"><p class="code" style="font-size:23px"><span class="kw">for</span> n <span class="kw">in</span> [<span class="nu">12</span>, <span class="nu">13</span>]:</p></td><td class="rt">12와 13을 차례로 확인해요.</td></tr><tr><td class="rc"><p class="code" style="font-size:23px">&#160;&#160;&#160;&#160;d = divisors(n)</p></td><td class="rt">약수 리스트를 구해요.</td></tr><tr><td class="rc"><p class="code" style="font-size:23px">&#160;&#160;&#160;&#160;<span class="bi">print</span>(n, d, <span class="st">'소수'</span> <span class="kw">if</span> <span class="bi">len</span>(d) == <span class="nu">2</span> <span class="kw">else</span> <span class="st">'소수 아님'</span>)</p></td><td class="rt">약수가 2개(1과 자기 자신)면 소수예요. → 13만 소수</td></tr></table>
+<p class="foot">기초 16차시 · 최종 프로젝트: 수학 학습 도우미</p>
+<aside>한 줄씩 읽기
+- def divisors(n):  →  divisors 함수: n을 받아요.
+- return [d for d in range(1, n + 1) if n % d == 0]  →  1부터 n까지 중 n을 나누어떨어지게 하는 수만 모아 돌려줘요.
+- for n in [12, 13]:  →  12와 13을 차례로 확인해요.
+- d = divisors(n)  →  약수 리스트를 구해요.
+- print(n, d, &#x27;소수&#x27; if len(d) == 2 else &#x27;소수 아님&#x27;)  →  약수가 2개(1과 자기 자신)면 소수예요. → 13만 소수</aside>
+</section>

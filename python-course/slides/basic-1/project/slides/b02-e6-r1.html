@@ -1,0 +1,9 @@
+<section id="b02-e6-r1" class="" data-transition="fade">
+<p class="eyebrow">02차시 · 예제 6 한 줄씩 읽기</p><h2>이메일 주소 나누기</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:27px">email = <span class="st">'haneul@school.kr'</span></p></td><td class="rt">email 상자에 이메일 주소를 글자로 넣어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">at = email.find(<span class="st">'@'</span>)</p></td><td class="rt">find('@')는 ‘@’가 몇 번 자리에 있는지 찾아 줘요. → 6</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(<span class="st">'아이디:'</span>, email[:at])</p></td><td class="rt">처음부터 6번 자리 앞까지 → haneul</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(<span class="st">'주소:'</span>, email[at + <span class="nu">1</span>:])</p></td><td class="rt">@ 다음 자리(7번)부터 끝까지 → school.kr</td></tr></table>
+<p class="foot">기초 02차시 · 문자 데이터 다루기</p>
+<aside>한 줄씩 읽기
+- email = &#x27;haneul@school.kr&#x27;  →  email 상자에 이메일 주소를 글자로 넣어요.
+- at = email.find(&#x27;@&#x27;)  →  find(&#x27;@&#x27;)는 ‘@’가 몇 번 자리에 있는지 찾아 줘요. → 6
+- print(&#x27;아이디:&#x27;, email[:at])  →  처음부터 6번 자리 앞까지 → haneul
+- print(&#x27;주소:&#x27;, email[at + 1:])  →  @ 다음 자리(7번)부터 끝까지 → school.kr</aside>
+</section>

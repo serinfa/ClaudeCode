@@ -1,0 +1,10 @@
+<section id="a09-e8" class="alt" data-transition="fade">
+<p class="eyebrow">09차시 · 예제 8</p><h2>이동 평균</h2><p class="desc">슬라이싱으로 연속 3개씩 평균을 구한다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">temps = [<span class="nu">12</span>, <span class="nu">15</span>, <span class="nu">14</span>, <span class="nu">18</span>, <span class="nu">20</span>, <span class="nu">17</span>]<br>avg3 = []<br><span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(temps) - <span class="nu">2</span>):<br>&#160;&#160;&#160;&#160;avg3.append(<span class="bi">round</span>(<span class="bi">sum</span>(temps[i:i + <span class="nu">3</span>]) / <span class="nu">3</span>, <span class="nu">1</span>))<br><span class="bi">print</span>(avg3)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[13.7, 15.7, 17.3, 18.3]</p></div></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>슬라이싱으로 연속 3개씩 평균을 구한다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+[13.7, 15.7, 17.3, 18.3]</aside>
+</section>

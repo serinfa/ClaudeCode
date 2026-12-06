@@ -1,0 +1,16 @@
+<section id="a13-a8" class="alt" data-transition="fade">
+<p class="eyebrow">13차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">docstring이 있는 함수 c_to_f(c)를 만들고 __doc__과 assert c_to_f(100) == 212로 확인하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> c_to_f(c):<br>&#160;&#160;&#160;&#160;<span class="st">"""섭씨를 화씨로 바꾼다. 예: c_to_f(100) → 212"""</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> c * <span class="nu">9</span> / <span class="nu">5</span> + <span class="nu">32</span><br>&#160;<br><span class="kw">assert</span> c_to_f(<span class="nu">100</span>) == <span class="nu">212</span><br><span class="bi">print</span>(c_to_f.__doc__)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">섭씨를 화씨로 바꾼다. 예: c_to_f(100) → 212</p></div></div>
+<p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
+<aside>[문제 8] docstring이 있는 함수 c_to_f(c)를 만들고 __doc__과 assert c_to_f(100) == 212로 확인하라.
+
+예시 답안:
+def c_to_f(c):
+    &quot;&quot;&quot;섭씨를 화씨로 바꾼다. 예: c_to_f(100) → 212&quot;&quot;&quot;
+    return c * 9 / 5 + 32
+
+assert c_to_f(100) == 212
+print(c_to_f.__doc__)
+
+실행 결과:
+섭씨를 화씨로 바꾼다. 예: c_to_f(100) → 212</aside>
+</section>

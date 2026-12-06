@@ -1,0 +1,37 @@
+<section id="a16-p2" class="" data-transition="fade">
+<p class="eyebrow">16차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>[주제 D] 사회: 지역별 인구 딕셔너리(가상)로 인구가 많은 순 정렬과 전체 대비 비율(%)을 출력하라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>[주제 E] 영어 단어 퀴즈: 단어장 사전에서 seed 3으로 2개를 골라 뜻을 묻고 맞힌 개수를 출력하라. (입력 예: 사과, 개)</p><p class="pin">입력 예시: 사과 / 개</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>[주제 F] 과학: 물체의 무게(kg)를 받아 달에서의 무게(지구의 1/6)를 소수 첫째 자리로 돌려주는 함수를 만들고 잘못된 값은 안내하라.</p></div></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
+<aside>[문제 4 예시 답안]
+pop = {&#x27;가동&#x27;: 32000, &#x27;나동&#x27;: 18500, &#x27;다동&#x27;: 41200, &#x27;라동&#x27;: 9800}
+total = sum(pop.values())
+for name, p in sorted(pop.items(), key=lambda x: -x[1]):
+    print(f&#x27;{name} {p:&gt;7,}명 {p / total * 100:5.1f}%&#x27;)
+→ 결과: 다동  41,200명  40.6%
+가동  32,000명  31.5%
+나동  18,500명  18.2%
+라동   9,800명   9.7%
+
+[문제 5 예시 답안]
+import random
+random.seed(3)
+words = {&#x27;apple&#x27;: &#x27;사과&#x27;, &#x27;dog&#x27;: &#x27;개&#x27;, &#x27;sun&#x27;: &#x27;해&#x27;, &#x27;book&#x27;: &#x27;책&#x27;}
+score = 0
+for w in random.sample(list(words), 2):
+    if input(w + &#x27; 뜻: &#x27;) == words[w]:
+        score += 1
+print(score, &#x27;/ 2&#x27;)
+→ 결과: dog 뜻: 사과
+sun 뜻: 개
+0 / 2
+
+[문제 6 예시 답안]
+def moon_weight(kg):
+    try:
+        kg = float(kg)
+    except ValueError:
+        return &#x27;숫자를 입력하세요&#x27;
+    return round(kg / 6, 1)
+
+print(moon_weight(&#x27;60&#x27;), moon_weight(&#x27;육십&#x27;))
+→ 결과: 10.0 숫자를 입력하세요</aside>
+</section>

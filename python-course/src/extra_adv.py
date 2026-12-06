@@ -100,3 +100,9 @@ X = {
              code="for m in [75, 130, 605]:\n    h, mm = divmod(m, 60)\n    print(f'자정부터 {m}분 → {h}시 {mm:02d}분')"),
     ],
 }
+
+
+# 추가 예제 2 (extra2_adv.py)
+from extra2_adv import X2 as _X2  # noqa: E402
+for _k, _v in _X2.items():
+    X[_k] = X.get(_k, []) + _v

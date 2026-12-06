@@ -1,0 +1,9 @@
+<section id="b16-e6-r1" class="" data-transition="fade">
+<p class="eyebrow">16차시 · 예제 6 한 줄씩 읽기</p><h2>단위 변환기</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:27px">RATE = {<span class="st">'km'</span>: <span class="nu">1000</span>, <span class="st">'m'</span>: <span class="nu">1</span>, <span class="st">'cm'</span>: <span class="nu">0.01</span>}</p></td><td class="rt">단위마다 1에 해당하는 미터 수를 사전에 넣어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="kw">def</span> to_m(value, unit):</p></td><td class="rt">to_m 함수: 값과 단위를 받아요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">&#160;&#160;&#160;&#160;<span class="kw">return</span> value * RATE[unit]</p></td><td class="rt">값 × 비율 = 미터로 바꾼 값을 돌려줘요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(to_m(<span class="nu">3</span>, <span class="st">'km'</span>), to_m(<span class="nu">250</span>, <span class="st">'cm'</span>))</p></td><td class="rt">→ 3000 2.5</td></tr></table>
+<p class="foot">기초 16차시 · 최종 프로젝트: 수학 학습 도우미</p>
+<aside>한 줄씩 읽기
+- RATE = {&#x27;km&#x27;: 1000, &#x27;m&#x27;: 1, &#x27;cm&#x27;: 0.01}  →  단위마다 1에 해당하는 미터 수를 사전에 넣어요.
+- def to_m(value, unit):  →  to_m 함수: 값과 단위를 받아요.
+- return value * RATE[unit]  →  값 × 비율 = 미터로 바꾼 값을 돌려줘요.
+- print(to_m(3, &#x27;km&#x27;), to_m(250, &#x27;cm&#x27;))  →  → 3000 2.5</aside>
+</section>

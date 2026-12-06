@@ -444,8 +444,10 @@ def E(s):
     return html.escape(s, quote=False)
 
 
-def build_deck(mod, outdir):
+def build_deck(mod, outdir, part):
     C, S = mod.COURSE, mod.S
+    rng = "1–8" if part == 1 else "9–16"
+    S_part = [s for s in S if (s["no"] <= 8) == (part == 1)]
     t = THEMES[C["id"]]
     pre = C["id"][0]  # b / a
     slides, order, sections = {}, [], {}
@@ -459,6 +461,7 @@ def build_deck(mod, outdir):
     add("cover", sec("cover", "dark",
         f'<p class="eyebrow">파이썬 {t["label"]}과정 · 『기초 정수론과 파이썬』 1부</p>'
         f'<h1>{E(C["title"])}</h1>'
+        f'<p class="cover-sub" style="font-weight:700">{rng}차시</p>'
         f'<p class="cover-sub">{E(C["subtitle"])}</p>'
         f'<p class="cover-meta">교재: 『기초 정수론과 파이썬』(최근배·최은선·박남제, 홍릉) 제1부 파이썬 코딩 기초 · 실습 환경: 구글 코랩</p>',
         "", f"{C['title']} 과정 소개. 대상: {C['audience']}"))
@@ -486,7 +489,7 @@ def build_deck(mod, outdir):
         f"{t['label']}과정 · 수업 방법", "매 차시 예제 → 실행 → 문제 → 답 확인 순서로 진행한다."))
     sections["s0"] = {"description": f"{C['title']} 과정 소개와 수업 방법", "start": "cover"}
 
-    for s in S:
+    for s in S_part:
         no = s["no"]
         tag = f"{pre}{no:02d}"
         foot = f"{t['label']} {no:02d}차시 · {s['title']}"
@@ -580,7 +583,7 @@ def build_deck(mod, outdir):
     deck = {
         "v": 5, "createdOnFiles": {"v": 1, "at": NOW}, "lists": "css",
         "format": {"v": 1, "shared": ["project/deck.css"]},
-        "title": f"{C['title']} ({C['hours']}시간 × 16차시)",
+        "title": f"{C['title']} {rng}차시 ({C['hours']}시간)",
         "order": order, "sections": sections, "cover": "cover",
         "faces": {
             "ibm-plex-sans-kr": {"family": "IBM Plex Sans KR",
@@ -727,7 +730,7 @@ def build_guide(mod, path):
 if __name__ == "__main__":
     for mod in (content_basic, content_adv):
         cid = mod.COURSE["id"]
-        n = build_deck(mod, os.path.join(OUT, "slides", cid))
+        n = [build_deck(mod, os.path.join(OUT, "slides", f"{cid}-{k}"), k) for k in (1, 2)]
         build_notebooks(mod, os.path.join(ROOT, "notebooks", cid))
         build_guide(mod, os.path.join(ROOT, f"guide_{cid}.md"))
         print(cid, "slides:", n)

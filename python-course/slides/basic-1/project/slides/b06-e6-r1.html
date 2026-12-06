@@ -1,0 +1,11 @@
+<section id="b06-e6-r1" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 예제 6 한 줄씩 읽기</p><h2>재고 관리 사전</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:27px">stock = {<span class="st">'연필'</span>: <span class="nu">10</span>, <span class="st">'지우개'</span>: <span class="nu">4</span>}</p></td><td class="rt">stock 사전에 물건 이름(키)과 개수(값)를 넣어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">stock[<span class="st">'연필'</span>] -= <span class="nu">3</span></p></td><td class="rt">‘연필’의 값에서 3을 빼요. → 7</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">stock[<span class="st">'자'</span>] = <span class="nu">6</span></p></td><td class="rt">없던 키 ‘자’를 새로 넣어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(stock)</p></td><td class="rt">→ {'연필': 7, '지우개': 4, '자': 6}</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(<span class="bi">list</span>(stock.keys()))</p></td><td class="rt">키만 모아 리스트로 → ['연필', '지우개', '자']</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(<span class="bi">sum</span>(stock.values()))</p></td><td class="rt">값만 모아 더해요. 7 + 4 + 6 → 17</td></tr></table>
+<p class="foot">기초 06차시 · 딕셔너리와 불리언</p>
+<aside>한 줄씩 읽기
+- stock = {&#x27;연필&#x27;: 10, &#x27;지우개&#x27;: 4}  →  stock 사전에 물건 이름(키)과 개수(값)를 넣어요.
+- stock[&#x27;연필&#x27;] -= 3  →  ‘연필’의 값에서 3을 빼요. → 7
+- stock[&#x27;자&#x27;] = 6  →  없던 키 ‘자’를 새로 넣어요.
+- print(stock)  →  → {&#x27;연필&#x27;: 7, &#x27;지우개&#x27;: 4, &#x27;자&#x27;: 6}
+- print(list(stock.keys()))  →  키만 모아 리스트로 → [&#x27;연필&#x27;, &#x27;지우개&#x27;, &#x27;자&#x27;]
+- print(sum(stock.values()))  →  값만 모아 더해요. 7 + 4 + 6 → 17</aside>
+</section>

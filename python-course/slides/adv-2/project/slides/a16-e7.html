@@ -1,0 +1,11 @@
+<section id="a16-e7" class="" data-transition="fade">
+<p class="eyebrow">16차시 · 예제 7</p><h2>받아쓰기 채점기</h2><p class="desc">정답과 답안을 글자 단위로 비교해 틀린 자리를 알려 준다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> check(answer, typed):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="bi">len</span>(answer) != <span class="bi">len</span>(typed):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'글자 수가 달라요'</span><br>&#160;&#160;&#160;&#160;wrong = [i <span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="bi">len</span>(answer)) <span class="kw">if</span> answer[i] != typed[i]]<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> wrong:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">f'</span>{wrong[<span class="nu">0</span>] + <span class="nu">1</span>}<span class="st">번째 글자를 확인하세요'</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="st">'정답!'</span><br>&#160;<br><span class="bi">print</span>(check(<span class="st">'학교'</span>, <span class="st">'학교'</span>))<br><span class="bi">print</span>(check(<span class="st">'나뭇잎'</span>, <span class="st">'나무잎'</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">정답!<br>2번째 글자를 확인하세요</p></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
+<aside>정답과 답안을 글자 단위로 비교해 틀린 자리를 알려 준다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+정답!
+2번째 글자를 확인하세요</aside>
+</section>

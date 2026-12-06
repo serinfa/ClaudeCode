@@ -1,0 +1,24 @@
+<section id="b06-p2" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>bool(''), bool(' '), bool(0), bool([0]) 의 결과를 예측하고 확인하라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>{'봄': 3, '여름': 6, '가을': 9, '겨울': 12}에서 ‘가을’의 시작 달을 출력하라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>단어장 {'cat': '고양이', 'dog': '개'}에 'bird': '새'를 추가하고 단어 수를 출력하라.</p></div></div></div>
+<p class="foot">기초 06차시 · 딕셔너리와 불리언</p>
+<aside>[문제 4 예시 답안]
+print(bool(&#x27;&#x27;))    # 빈 문자열 → False
+print(bool(&#x27; &#x27;))   # 공백 한 칸도 값 → True
+print(bool(0))     # 0 → False
+print(bool([0]))   # 원소가 하나 있는 리스트 → True
+→ 결과: False
+True
+False
+True
+
+[문제 5 예시 답안]
+season = {&#x27;봄&#x27;: 3, &#x27;여름&#x27;: 6, &#x27;가을&#x27;: 9, &#x27;겨울&#x27;: 12}
+print(season[&#x27;가을&#x27;])
+→ 결과: 9
+
+[문제 6 예시 답안]
+words = {&#x27;cat&#x27;: &#x27;고양이&#x27;, &#x27;dog&#x27;: &#x27;개&#x27;}
+words[&#x27;bird&#x27;] = &#x27;새&#x27;
+print(words, len(words))
+→ 결과: {&#x27;cat&#x27;: &#x27;고양이&#x27;, &#x27;dog&#x27;: &#x27;개&#x27;, &#x27;bird&#x27;: &#x27;새&#x27;} 3</aside>
+</section>

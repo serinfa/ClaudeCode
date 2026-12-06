@@ -1,0 +1,16 @@
+<section id="b16-a4" class="alt" data-transition="fade">
+<p class="eyebrow">16차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">[주제 예시 D] 받아올림 덧셈 연습: 두 자리 수 두 개를 seed 8로 뽑아 문제를 내고, 입력한 답을 채점하라. (입력 예: 100)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">import</span> random<br>random.seed(<span class="nu">8</span>)<br>a, b = random.randint(<span class="nu">10</span>, <span class="nu">99</span>), random.randint(<span class="nu">10</span>, <span class="nu">99</span>)<br>ans = <span class="bi">int</span>(<span class="bi">input</span>(<span class="st">f'</span>{a}<span class="st"> + </span>{b}<span class="st"> = '</span>))<br><span class="bi">print</span>(<span class="st">'정답!'</span> <span class="kw">if</span> ans == a + b <span class="kw">else</span> <span class="st">f'답은 </span>{a + b}<span class="st">'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">39 + 57 = 100<br>답은 96</p><p class="inp">입력 예시: 100</p></div></div>
+<p class="foot">기초 16차시 · 최종 프로젝트: 수학 학습 도우미</p>
+<aside>[문제 4] [주제 예시 D] 받아올림 덧셈 연습: 두 자리 수 두 개를 seed 8로 뽑아 문제를 내고, 입력한 답을 채점하라. (입력 예: 100)
+
+예시 답안:
+import random
+random.seed(8)
+a, b = random.randint(10, 99), random.randint(10, 99)
+ans = int(input(f&#x27;{a} + {b} = &#x27;))
+print(&#x27;정답!&#x27; if ans == a + b else f&#x27;답은 {a + b}&#x27;)
+
+실행 결과:
+39 + 57 = 100
+답은 96</aside>
+</section>

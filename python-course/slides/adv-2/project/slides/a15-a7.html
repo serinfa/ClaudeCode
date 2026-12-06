@@ -1,0 +1,16 @@
+<section id="a15-a7" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">CSV '이름,점수\n하늘,88\n바다,95\n별,72'를 딕셔너리 리스트로 바꾸고 점수 높은 순으로 이름을 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32">csv = <span class="st">'이름,점수\n하늘,88\n바다,95\n별,72'</span><br>lines = csv.split(<span class="st">'\n'</span>)<br>head = lines[<span class="nu">0</span>].split(<span class="st">','</span>)<br>rows = [<span class="bi">dict</span>(<span class="bi">zip</span>(head, l.split(<span class="st">','</span>))) <span class="kw">for</span> l <span class="kw">in</span> lines[<span class="nu">1</span>:]]<br>rows.sort(key=<span class="kw">lambda</span> r: -<span class="bi">int</span>(r[<span class="st">'점수'</span>]))<br><span class="bi">print</span>([r[<span class="st">'이름'</span>] <span class="kw">for</span> r <span class="kw">in</span> rows])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">['바다', '하늘', '별']</p></div></div>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<aside>[문제 7] CSV &#x27;이름,점수\n하늘,88\n바다,95\n별,72&#x27;를 딕셔너리 리스트로 바꾸고 점수 높은 순으로 이름을 출력하라.
+
+예시 답안:
+csv = &#x27;이름,점수\n하늘,88\n바다,95\n별,72&#x27;
+lines = csv.split(&#x27;\n&#x27;)
+head = lines[0].split(&#x27;,&#x27;)
+rows = [dict(zip(head, l.split(&#x27;,&#x27;))) for l in lines[1:]]
+rows.sort(key=lambda r: -int(r[&#x27;점수&#x27;]))
+print([r[&#x27;이름&#x27;] for r in rows])
+
+실행 결과:
+[&#x27;바다&#x27;, &#x27;하늘&#x27;, &#x27;별&#x27;]</aside>
+</section>

@@ -1,0 +1,32 @@
+<section id="a09-p1" class="" data-transition="fade">
+<p class="eyebrow">09차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>리스트 [12, 7, 25, 3, 18]에서 max() 없이 최댓값과 그 인덱스를 함께 구하라. (enumerate 사용)</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>이름 리스트와 생일 리스트를 zip으로 묶어 딕셔너리를 만들어라. ['하늘','바다'], ['03-28','11-02']</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>1부터 n까지 홀수의 합이 n² 이 됨을 n = 1~8 에 대해 확인하라. (1, 1+3, 1+3+5, …)</p></div></div></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>[문제 1 예시 답안]
+nums = [12, 7, 25, 3, 18]
+best_i, best = 0, nums[0]
+for i, x in enumerate(nums):
+    if x &gt; best:
+        best_i, best = i, x
+print(best, best_i)
+→ 결과: 25 2
+
+[문제 2 예시 답안]
+names = [&#x27;하늘&#x27;, &#x27;바다&#x27;]
+bdays = [&#x27;03-28&#x27;, &#x27;11-02&#x27;]
+print(dict(zip(names, bdays)))
+→ 결과: {&#x27;하늘&#x27;: &#x27;03-28&#x27;, &#x27;바다&#x27;: &#x27;11-02&#x27;}
+
+[문제 3 예시 답안]
+total = 0
+for n in range(1, 9):
+    total += 2 * n - 1
+    print(n, total, total == n * n)
+→ 결과: 1 1 True
+2 4 True
+3 9 True
+4 16 True
+5 25 True
+6 36 True
+7 49 True
+8 64 True</aside>
+</section>

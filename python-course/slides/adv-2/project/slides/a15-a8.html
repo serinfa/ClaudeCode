@@ -1,0 +1,16 @@
+<section id="a15-a8" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">학생 8명을 점수순 지그재그로 3모둠에 배정하라. 점수 [95, 90, 88, 80, 75, 70, 65, 60]</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">scores = [<span class="nu">95</span>, <span class="nu">90</span>, <span class="nu">88</span>, <span class="nu">80</span>, <span class="nu">75</span>, <span class="nu">70</span>, <span class="nu">65</span>, <span class="nu">60</span>]<br>groups = [[], [], []]<br>order = [<span class="nu">0</span>, <span class="nu">1</span>, <span class="nu">2</span>, <span class="nu">2</span>, <span class="nu">1</span>, <span class="nu">0</span>]<br><span class="kw">for</span> i, s <span class="kw">in</span> <span class="bi">enumerate</span>(scores):<br>&#160;&#160;&#160;&#160;groups[order[i % <span class="nu">6</span>]].append(s)<br><span class="bi">print</span>(groups, [<span class="bi">sum</span>(g) <span class="kw">for</span> g <span class="kw">in</span> groups])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[[95, 70, 65], [90, 75, 60], [88, 80]] [230, 225, 168]</p></div></div>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<aside>[문제 8] 학생 8명을 점수순 지그재그로 3모둠에 배정하라. 점수 [95, 90, 88, 80, 75, 70, 65, 60]
+
+예시 답안:
+scores = [95, 90, 88, 80, 75, 70, 65, 60]
+groups = [[], [], []]
+order = [0, 1, 2, 2, 1, 0]
+for i, s in enumerate(scores):
+    groups[order[i % 6]].append(s)
+print(groups, [sum(g) for g in groups])
+
+실행 결과:
+[[95, 70, 65], [90, 75, 60], [88, 80]] [230, 225, 168]</aside>
+</section>

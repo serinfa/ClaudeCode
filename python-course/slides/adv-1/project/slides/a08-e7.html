@@ -1,0 +1,14 @@
+<section id="a08-e7" class="" data-transition="fade">
+<p class="eyebrow">08차시 · 예제 7</p><h2>안전한 나눗셈 함수</h2><p class="desc">try-except-else-finally의 실행 순서를 본다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24"><span class="kw">def</span> safe_div(a, b):<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;r = a / b<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ZeroDivisionError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'0으로 나눌 수 없음'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="kw">None</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> r<br>&#160;&#160;&#160;&#160;<span class="kw">finally</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'계산 끝'</span>)<br>&#160;<br><span class="bi">print</span>(safe_div(<span class="nu">10</span>, <span class="nu">4</span>))<br><span class="bi">print</span>(safe_div(<span class="nu">1</span>, <span class="nu">0</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">계산 끝<br>2.5<br>0으로 나눌 수 없음<br>계산 끝<br>None</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>try-except-else-finally의 실행 순서를 본다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+계산 끝
+2.5
+0으로 나눌 수 없음
+계산 끝
+None</aside>
+</section>

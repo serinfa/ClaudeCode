@@ -1,0 +1,19 @@
+<section id="a03-p3" class="" data-transition="fade">
+<p class="eyebrow">03차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>(-3) ** 2, -3 ** 2, 2 ** -1 의 결과를 예측하고 확인하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>16진수 색상 'ff8800'을 빨강·초록·파랑 세 값(10진수)으로 나눠라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>0.1을 10번 더한 값이 1.0과 같은지 ==와 abs 비교 두 방법으로 확인하라.</p></div></div></div>
+<p class="foot">심화 03차시 · 숫자 심화: 연산, 진법, 실수 오차</p>
+<aside>[문제 7 예시 답안]
+print((-3) ** 2, -3 ** 2, 2 ** -1)
+→ 결과: 9 -9 0.5
+
+[문제 8 예시 답안]
+c = &#x27;ff8800&#x27;
+print(int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16))
+→ 결과: 255 136 0
+
+[문제 9 예시 답안]
+total = 0
+for _ in range(10):
+    total += 0.1
+print(total == 1.0, abs(total - 1.0) &lt; 1e-9)
+→ 결과: False True</aside>
+</section>

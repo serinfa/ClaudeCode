@@ -1,0 +1,30 @@
+<section id="b16-p2" class="" data-transition="fade">
+<p class="eyebrow">16차시 · 문제 풀이 (2/2)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>[주제 예시 D] 받아올림 덧셈 연습: 두 자리 수 두 개를 seed 8로 뽑아 문제를 내고, 입력한 답을 채점하라. (입력 예: 100)</p><p class="pin">입력 예시: 100</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>[주제 예시 E] 도형 계산기: 도형 이름('정사각형'/'직사각형')과 길이를 받아 넓이를 돌려주는 함수를 만들어라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>[주제 예시 F] 배수 찾기: n과 범위 끝 m을 받아 n의 배수를 리스트로 돌려주는 함수를 만들어라. (n=6, m=40)</p></div></div></div>
+<p class="foot">기초 16차시 · 최종 프로젝트: 수학 학습 도우미</p>
+<aside>[문제 4 예시 답안]
+import random
+random.seed(8)
+a, b = random.randint(10, 99), random.randint(10, 99)
+ans = int(input(f&#x27;{a} + {b} = &#x27;))
+print(&#x27;정답!&#x27; if ans == a + b else f&#x27;답은 {a + b}&#x27;)
+→ 결과: 39 + 57 = 100
+답은 96
+
+[문제 5 예시 답안]
+def area(shape, a, b=None):
+    if shape == &#x27;정사각형&#x27;:
+        return a * a
+    elif shape == &#x27;직사각형&#x27;:
+        return a * b
+    return &#x27;모르는 도형&#x27;
+
+print(area(&#x27;정사각형&#x27;, 5), area(&#x27;직사각형&#x27;, 4, 7), area(&#x27;원&#x27;, 3))
+→ 결과: 25 28 모르는 도형
+
+[문제 6 예시 답안]
+def multiples(n, m):
+    return [x for x in range(n, m + 1, n)]
+
+print(multiples(6, 40))
+→ 결과: [6, 12, 18, 24, 30, 36]</aside>
+</section>

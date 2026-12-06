@@ -1,0 +1,18 @@
+<section id="b14-a8" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">리스트를 받아 그중 짝수만 모은 리스트를 돌려주는 evens(nums)를 만들어라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> evens(nums):<br>&#160;&#160;&#160;&#160;result = []<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> n <span class="kw">in</span> nums:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> n % <span class="nu">2</span> == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;result.append(n)<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> result<br>&#160;<br><span class="bi">print</span>(evens([<span class="nu">3</span>, <span class="nu">8</span>, <span class="nu">10</span>, <span class="nu">15</span>, <span class="nu">22</span>]))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[8, 10, 22]</p></div></div>
+<p class="foot">기초 14차시 · 사용자 정의 함수와 변수의 범위</p>
+<aside>[문제 8] 리스트를 받아 그중 짝수만 모은 리스트를 돌려주는 evens(nums)를 만들어라.
+
+예시 답안:
+def evens(nums):
+    result = []
+    for n in nums:
+        if n % 2 == 0:
+            result.append(n)
+    return result
+
+print(evens([3, 8, 10, 15, 22]))
+
+실행 결과:
+[8, 10, 22]</aside>
+</section>

@@ -1,0 +1,33 @@
+<section id="b08-p2" class="" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 풀이 (2/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>놀이기구: 키 130 이상이면 ‘탑승 가능’, 120 이상이면 ‘보호자와 탑승’, 그 외 ‘탑승 불가’. height=124</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>정수를 입력받아 3의 배수이면 ‘박수’, 아니면 숫자를 그대로 출력하라. (입력 예: 9)</p><p class="pin">입력 예시: 9</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>온도를 입력받아 30 이상 ‘덥다’, 15 이상 ‘좋다’, 그 밖은 ‘춥다’를 출력하라. (입력 예: 22)</p><p class="pin">입력 예시: 22</p></div></div></div>
+<p class="foot">기초 08차시 · 조건문 if · elif · else</p>
+<aside>[문제 4 예시 답안]
+height = 124
+if height &gt;= 130:
+    print(&#x27;탑승 가능&#x27;)
+elif height &gt;= 120:
+    print(&#x27;보호자와 탑승&#x27;)
+else:
+    print(&#x27;탑승 불가&#x27;)
+→ 결과: 보호자와 탑승
+
+[문제 5 예시 답안]
+n = int(input(&#x27;수: &#x27;))
+if n % 3 == 0:
+    print(&#x27;박수&#x27;)
+else:
+    print(n)
+→ 결과: 수: 9
+박수
+
+[문제 6 예시 답안]
+t = int(input(&#x27;온도: &#x27;))
+if t &gt;= 30:
+    print(&#x27;덥다&#x27;)
+elif t &gt;= 15:
+    print(&#x27;좋다&#x27;)
+else:
+    print(&#x27;춥다&#x27;)
+→ 결과: 온도: 22
+좋다</aside>
+</section>

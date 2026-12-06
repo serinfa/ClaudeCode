@@ -1,0 +1,16 @@
+<section id="b13-p3" class="" data-transition="fade">
+<p class="eyebrow">13차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>학생 ['하늘', '바다', '별', '달']을 random.shuffle로 섞어 발표 순서를 정하라. (seed 4)</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>max와 min으로 [17, 3, 42, 8]의 최댓값과 최솟값의 차를 구하라.</p></div></div></div>
+<p class="foot">기초 13차시 · 내장 함수와 모듈</p>
+<aside>[문제 7 예시 답안]
+import random
+random.seed(4)
+order = [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;, &#x27;달&#x27;]
+random.shuffle(order)
+print(order)
+→ 결과: [&#x27;별&#x27;, &#x27;하늘&#x27;, &#x27;달&#x27;, &#x27;바다&#x27;]
+
+[문제 8 예시 답안]
+nums = [17, 3, 42, 8]
+print(max(nums) - min(nums))
+→ 결과: 39</aside>
+</section>

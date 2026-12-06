@@ -1,0 +1,30 @@
+<section id="a11-p1" class="" data-transition="fade">
+<p class="eyebrow">11차시 · 문제 풀이 (1/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">1</p><div class="ptxt"><p>리스트 [3, 8, 15, 4, 22, 9]에서 처음으로 10보다 큰 수와 그 위치를 찾고 즉시 멈춰라.</p></div></div><div class="prob"><p class="pnum">2</p><div class="ptxt"><p>for-else를 사용해 명단에 ‘별’이 있으면 ‘출석’, 없으면 ‘결석’을 출력하라.</p></div></div><div class="prob"><p class="pnum">3</p><div class="ptxt"><p>1~50 중 3의 배수와 5의 배수는 continue로 건너뛰고 나머지 수의 합을 구하라.</p></div></div></div>
+<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
+<aside>[문제 1 예시 답안]
+nums = [3, 8, 15, 4, 22, 9]
+for i, x in enumerate(nums):
+    if x &gt; 10:
+        print(x, i)
+        break
+→ 결과: 15 2
+
+[문제 2 예시 답안]
+roster = [&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;달&#x27;]
+for n in roster:
+    if n == &#x27;별&#x27;:
+        print(&#x27;출석&#x27;)
+        break
+else:
+    print(&#x27;결석&#x27;)
+→ 결과: 결석
+
+[문제 3 예시 답안]
+total = 0
+for i in range(1, 51):
+    if i % 3 == 0 or i % 5 == 0:
+        continue
+    total += i
+print(total)
+→ 결과: 682</aside>
+</section>

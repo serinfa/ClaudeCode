@@ -878,3 +878,9 @@ from extra_adv import X as _X  # noqa: E402
 
 for _s in S:
     _s["examples"] += _X.get(_s["no"], [])
+
+# ---------------------------------------------------------------- 추가 문제 (extra2_adv.py)
+from extra2_adv import P2 as _P2  # noqa: E402
+
+for _s in S:
+    _s["problems"] += _P2.get(_s["no"], [])

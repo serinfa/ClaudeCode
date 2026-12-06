@@ -1,0 +1,23 @@
+<section id="a11-a8" class="alt" data-transition="fade">
+<p class="eyebrow">11차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">정렬된 [3, 8, 15, 21, 30, 42, 57]에서 30을 선형 탐색할 때와 이분 탐색할 때의 비교 횟수를 각각 세어라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s24">a = [<span class="nu">3</span>, <span class="nu">8</span>, <span class="nu">15</span>, <span class="nu">21</span>, <span class="nu">30</span>, <span class="nu">42</span>, <span class="nu">57</span>]<br>linear = a.index(<span class="nu">30</span>) + <span class="nu">1</span><br>lo, hi, steps = <span class="nu">0</span>, <span class="bi">len</span>(a) - <span class="nu">1</span>, <span class="nu">0</span><br><span class="kw">while</span> lo &lt;= hi:<br>&#160;&#160;&#160;&#160;steps += <span class="nu">1</span><br>&#160;&#160;&#160;&#160;mid = (lo + hi) // <span class="nu">2</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> a[mid] == <span class="nu">30</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="kw">if</span> a[mid] &lt; <span class="nu">30</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;lo = mid + <span class="nu">1</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;hi = mid - <span class="nu">1</span><br><span class="bi">print</span>(linear, steps)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s24">5 3</p></div></div>
+<p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
+<aside>[문제 8] 정렬된 [3, 8, 15, 21, 30, 42, 57]에서 30을 선형 탐색할 때와 이분 탐색할 때의 비교 횟수를 각각 세어라.
+
+예시 답안:
+a = [3, 8, 15, 21, 30, 42, 57]
+linear = a.index(30) + 1
+lo, hi, steps = 0, len(a) - 1, 0
+while lo &lt;= hi:
+    steps += 1
+    mid = (lo + hi) // 2
+    if a[mid] == 30:
+        break
+    if a[mid] &lt; 30:
+        lo = mid + 1
+    else:
+        hi = mid - 1
+print(linear, steps)
+
+실행 결과:
+5 3</aside>
+</section>

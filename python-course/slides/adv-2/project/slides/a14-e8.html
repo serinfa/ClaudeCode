@@ -1,0 +1,17 @@
+<section id="a14-e8" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 예제 8</p><h2>하노이 탑</h2><p class="desc">n개를 옮기는 문제를 n-1개 두 번 + 1번으로 나눈다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> hanoi(n, a, b, c):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> n == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">0</span><br>&#160;&#160;&#160;&#160;moves = hanoi(n - <span class="nu">1</span>, a, c, b)<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">f'</span>{n}<span class="st">번 원판: </span>{a}<span class="st"> → </span>{c}<span class="st">'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> moves + <span class="nu">1</span> + hanoi(n - <span class="nu">1</span>, b, a, c)<br>&#160;<br><span class="bi">print</span>(<span class="st">'총'</span>, hanoi(<span class="nu">3</span>, <span class="st">'A'</span>, <span class="st">'B'</span>, <span class="st">'C'</span>), <span class="st">'번'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">1번 원판: A → C<br>2번 원판: A → B<br>1번 원판: C → B<br>3번 원판: A → C<br>1번 원판: B → A<br>2번 원판: B → C<br>1번 원판: A → C<br>총 7 번</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>n개를 옮기는 문제를 n-1개 두 번 + 1번으로 나눈다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+1번 원판: A → C
+2번 원판: A → B
+1번 원판: C → B
+3번 원판: A → C
+1번 원판: B → A
+2번 원판: B → C
+1번 원판: A → C
+총 7 번</aside>
+</section>

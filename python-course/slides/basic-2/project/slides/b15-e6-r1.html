@@ -1,0 +1,9 @@
+<section id="b15-e6-r1" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 예제 6 한 줄씩 읽기</p><h2>과목별 최고점</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:25px">scores = {<span class="st">'국어'</span>: [<span class="nu">85</span>, <span class="nu">92</span>, <span class="nu">78</span>], <span class="st">'수학'</span>: [<span class="nu">90</span>, <span class="nu">67</span>, <span class="nu">88</span>]}</p></td><td class="rt">과목 이름(키)과 점수 리스트(값)를 사전에 넣어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px"><span class="kw">for</span> subject, nums <span class="kw">in</span> scores.items():</p></td><td class="rt">과목과 점수 리스트를 한 쌍씩 꺼내 반복해요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px">&#160;&#160;&#160;&#160;avg = <span class="bi">round</span>(<span class="bi">sum</span>(nums) / <span class="bi">len</span>(nums), <span class="nu">1</span>)</p></td><td class="rt">평균을 소수 첫째 자리까지 반올림해 avg에 넣어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px">&#160;&#160;&#160;&#160;<span class="bi">print</span>(subject, <span class="st">'최고'</span>, <span class="bi">max</span>(nums), <span class="st">'평균'</span>, avg)</p></td><td class="rt">최고점과 평균을 보여 줘요. → 국어 최고 92 평균 85.0</td></tr></table>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>한 줄씩 읽기
+- scores = {&#x27;국어&#x27;: [85, 92, 78], &#x27;수학&#x27;: [90, 67, 88]}  →  과목 이름(키)과 점수 리스트(값)를 사전에 넣어요.
+- for subject, nums in scores.items():  →  과목과 점수 리스트를 한 쌍씩 꺼내 반복해요.
+- avg = round(sum(nums) / len(nums), 1)  →  평균을 소수 첫째 자리까지 반올림해 avg에 넣어요.
+- print(subject, &#x27;최고&#x27;, max(nums), &#x27;평균&#x27;, avg)  →  최고점과 평균을 보여 줘요. → 국어 최고 92 평균 85.0</aside>
+</section>

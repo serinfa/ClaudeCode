@@ -1,0 +1,17 @@
+<section id="a02-p3" class="" data-transition="fade">
+<p class="eyebrow">02차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>문장 'the quick brown fox'의 각 단어 첫 글자를 대문자로 바꿔 다시 이어라. (split, capitalize, join)</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>문자열 'a1b2c3d4'에서 숫자만 골라 합을 구하라. (isdigit 사용)</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>한글은 받침 28가지마다 다음 모음으로 넘어간다. ‘가’부터 28칸 간격으로 5글자를 chr로 출력하라.</p></div></div></div>
+<p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
+<aside>[문제 7 예시 답안]
+s = &#x27;the quick brown fox&#x27;
+print(&#x27; &#x27;.join(w.capitalize() for w in s.split()))
+→ 결과: The Quick Brown Fox
+
+[문제 8 예시 답안]
+s = &#x27;a1b2c3d4&#x27;
+print(sum(int(ch) for ch in s if ch.isdigit()))
+→ 결과: 10
+
+[문제 9 예시 답안]
+print([chr(ord(&#x27;가&#x27;) + 28 * i) for i in range(5)])
+→ 결과: [&#x27;가&#x27;, &#x27;개&#x27;, &#x27;갸&#x27;, &#x27;걔&#x27;, &#x27;거&#x27;]</aside>
+</section>

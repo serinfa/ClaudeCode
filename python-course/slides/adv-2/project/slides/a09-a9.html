@@ -1,0 +1,15 @@
+<section id="a09-a9" class="alt" data-transition="fade">
+<p class="eyebrow">09차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">1~6 주사위 두 개의 모든 경우(36가지) 중 합이 각 값이 되는 경우의 수를 사전으로 세어라.</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">cnt = {}<br><span class="kw">for</span> a <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">7</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> b <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">1</span>, <span class="nu">7</span>):<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cnt[a + b] = cnt.get(a + b, <span class="nu">0</span>) + <span class="nu">1</span><br><span class="bi">print</span>(cnt)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">{2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1}</p></div></div>
+<p class="foot">심화 09차시 · for 반복문 심화: 순회 도구와 누적 패턴</p>
+<aside>[문제 9] 1~6 주사위 두 개의 모든 경우(36가지) 중 합이 각 값이 되는 경우의 수를 사전으로 세어라.
+
+예시 답안:
+cnt = {}
+for a in range(1, 7):
+    for b in range(1, 7):
+        cnt[a + b] = cnt.get(a + b, 0) + 1
+print(cnt)
+
+실행 결과:
+{2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1}</aside>
+</section>

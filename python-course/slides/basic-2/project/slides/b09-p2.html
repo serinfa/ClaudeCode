@@ -1,0 +1,26 @@
+<section id="b09-p2" class="" data-transition="fade">
+<p class="eyebrow">09차시 · 문제 풀이 (2/2)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">4</p><div class="ptxt"><p>random.seed(1) 후 1~6 주사위를 3번 굴려 눈을 리스트로 모아 출력하라.</p></div></div><div class="prob"><p class="pnum">5</p><div class="ptxt"><p>답 리스트 [12, 7, 30]과 정답 [12, 8, 30]을 비교해 맞힌 개수를 출력하라.</p></div></div><div class="prob"><p class="pnum">6</p><div class="ptxt"><p>random.choice로 ['가위', '바위', '보'] 중 하나를 골라 출력하라. (seed 5)</p></div></div></div>
+<p class="foot">기초 09차시 · 중간 프로젝트: 연산 퀴즈 프로그램</p>
+<aside>[문제 4 예시 답안]
+import random
+random.seed(1)
+rolls = [random.randint(1, 6) for _ in range(3)]
+print(rolls)
+→ 결과: [2, 5, 1]
+
+[문제 5 예시 답안]
+answers = [12, 7, 30]
+keys = [12, 8, 30]
+correct = 0
+for a, k in zip(answers, keys):
+    if a == k:
+        correct += 1
+print(correct, &#x27;개 정답&#x27;)
+→ 결과: 2 개 정답
+
+[문제 6 예시 답안]
+import random
+random.seed(5)
+print(random.choice([&#x27;가위&#x27;, &#x27;바위&#x27;, &#x27;보&#x27;]))
+→ 결과: 보</aside>
+</section>

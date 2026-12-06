@@ -1,0 +1,42 @@
+<section id="a08-p3" class="" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>['3', 'x', '0', '5']의 각 값으로 12를 나누되 ValueError·ZeroDivisionError를 각각 안내하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>딕셔너리에 없는 키를 찾을 때 KeyError를 잡아 ‘없는 상품’을 출력하는 함수 price_of(name)을 만들어라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>학년 입력이 1~6 사이 숫자가 될 때까지 다시 묻는 코드를 작성하라. (입력 예: 7, 셋, 3)</p><p class="pin">입력 예시: 7 / 셋 / 3</p></div></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>[문제 7 예시 답안]
+for t in [&#x27;3&#x27;, &#x27;x&#x27;, &#x27;0&#x27;, &#x27;5&#x27;]:
+    try:
+        print(12 / int(t))
+    except ValueError:
+        print(t, &#x27;숫자 아님&#x27;)
+    except ZeroDivisionError:
+        print(&#x27;0으로 나눌 수 없음&#x27;)
+→ 결과: 4.0
+x 숫자 아님
+0으로 나눌 수 없음
+2.4
+
+[문제 8 예시 답안]
+PRICE = {&#x27;우유&#x27;: 1500, &#x27;빵&#x27;: 2500}
+
+def price_of(name):
+    try:
+        return PRICE[name]
+    except KeyError:
+        return &#x27;없는 상품&#x27;
+
+print(price_of(&#x27;빵&#x27;), price_of(&#x27;콜라&#x27;))
+→ 결과: 2500 없는 상품
+
+[문제 9 예시 답안]
+while True:
+    s = input(&#x27;학년: &#x27;)
+    if s.isdigit() and 1 &lt;= int(s) &lt;= 6:
+        break
+    print(&#x27;1~6 사이 숫자를 입력하세요&#x27;)
+print(int(s), &#x27;학년&#x27;)
+→ 결과: 학년: 7
+1~6 사이 숫자를 입력하세요
+학년: 셋
+1~6 사이 숫자를 입력하세요
+학년: 3
+3 학년</aside>
+</section>

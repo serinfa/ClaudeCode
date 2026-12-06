@@ -1,0 +1,12 @@
+<section id="a16-e8" class="alt" data-transition="fade">
+<p class="eyebrow">16차시 · 예제 8</p><h2>단원 퀴즈 은행</h2><p class="desc">문제 사전에서 무작위로 골라 출제하고 채점한다 (입력 예: 4, 9)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">import</span> random<br>random.seed(<span class="nu">4</span>)<br>bank = {<span class="st">'2 × 2'</span>: <span class="nu">4</span>, <span class="st">'3 × 3'</span>: <span class="nu">9</span>, <span class="st">'4 × 4'</span>: <span class="nu">16</span>, <span class="st">'5 × 5'</span>: <span class="nu">25</span>}<br>score = <span class="nu">0</span><br><span class="kw">for</span> q <span class="kw">in</span> random.sample(<span class="bi">list</span>(bank), <span class="nu">2</span>):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> <span class="bi">int</span>(<span class="bi">input</span>(q + <span class="st">' = '</span>)) == bank[q]:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;score += <span class="nu">1</span><br><span class="bi">print</span>(<span class="st">'점수:'</span>, score, <span class="st">'/ 2'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3 × 3 = 4<br>5 × 5 = 9<br>점수: 0 / 2</p><p class="inp">입력 예시: 4 / 9</p></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
+<aside>문제 사전에서 무작위로 골라 출제하고 채점한다 (입력 예: 4, 9)
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+3 × 3 = 4
+5 × 5 = 9
+점수: 0 / 2</aside>
+</section>

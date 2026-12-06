@@ -1,0 +1,22 @@
+<section id="a06-p3" class="" data-transition="fade">
+<p class="eyebrow">06차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>문장 'to be or not to be'의 단어 빈도를 딕셔너리로 세고 많이 나온 순으로 정렬하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>두 반의 방과후 신청자 {'하늘','바다','별'}과 {'별','달','해'}에서 한 반에만 있는 학생(대칭차집합 ^)을 구하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>이름 입력이 빈 문자열이면 ‘익명’을 쓰도록 or를 사용해 두 경우를 출력하라.</p></div></div></div>
+<p class="foot">심화 06차시 · 딕셔너리·집합·불리언 심화</p>
+<aside>[문제 7 예시 답안]
+cnt = {}
+for w in &#x27;to be or not to be&#x27;.split():
+    cnt[w] = cnt.get(w, 0) + 1
+print(sorted(cnt.items(), key=lambda x: -x[1]))
+→ 결과: [(&#x27;to&#x27;, 2), (&#x27;be&#x27;, 2), (&#x27;or&#x27;, 1), (&#x27;not&#x27;, 1)]
+
+[문제 8 예시 답안]
+a = {&#x27;하늘&#x27;, &#x27;바다&#x27;, &#x27;별&#x27;}
+b = {&#x27;별&#x27;, &#x27;달&#x27;, &#x27;해&#x27;}
+print(sorted(a ^ b))
+→ 결과: [&#x27;달&#x27;, &#x27;바다&#x27;, &#x27;하늘&#x27;, &#x27;해&#x27;]
+
+[문제 9 예시 답안]
+for name in [&#x27;하늘&#x27;, &#x27;&#x27;]:
+    print(name or &#x27;익명&#x27;)
+→ 결과: 하늘
+익명</aside>
+</section>

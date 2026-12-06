@@ -1,0 +1,20 @@
+<section id="a08-a7" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 7 답</p><p class="desc" style="color:var(--ink);font-weight:600">['3', 'x', '0', '5']의 각 값으로 12를 나누되 ValueError·ZeroDivisionError를 각각 안내하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">for</span> t <span class="kw">in</span> [<span class="st">'3'</span>, <span class="st">'x'</span>, <span class="st">'0'</span>, <span class="st">'5'</span>]:<br>&#160;&#160;&#160;&#160;<span class="kw">try</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="nu">12</span> / <span class="bi">int</span>(t))<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ValueError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(t, <span class="st">'숫자 아님'</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">except</span> ZeroDivisionError:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'0으로 나눌 수 없음'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">4.0<br>x 숫자 아님<br>0으로 나눌 수 없음<br>2.4</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>[문제 7] [&#x27;3&#x27;, &#x27;x&#x27;, &#x27;0&#x27;, &#x27;5&#x27;]의 각 값으로 12를 나누되 ValueError·ZeroDivisionError를 각각 안내하라.
+
+예시 답안:
+for t in [&#x27;3&#x27;, &#x27;x&#x27;, &#x27;0&#x27;, &#x27;5&#x27;]:
+    try:
+        print(12 / int(t))
+    except ValueError:
+        print(t, &#x27;숫자 아님&#x27;)
+    except ZeroDivisionError:
+        print(&#x27;0으로 나눌 수 없음&#x27;)
+
+실행 결과:
+4.0
+x 숫자 아님
+0으로 나눌 수 없음
+2.4</aside>
+</section>

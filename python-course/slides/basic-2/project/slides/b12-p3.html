@@ -1,0 +1,29 @@
+<section id="b12-p3" class="" data-transition="fade">
+<p class="eyebrow">12차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>1~30 중 약수가 정확히 2개인 수(소수)를 리스트에 모아 출력하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>2단~4단에서 곱이 20 이상인 식만 ‘a × b = c’ 형식으로 출력하라.</p></div></div></div>
+<p class="foot">기초 12차시 · 반복 응용: 중첩 반복과 패턴</p>
+<aside>[문제 7 예시 답안]
+primes = []
+for n in range(2, 31):
+    cnt = 0
+    for d in range(1, n + 1):
+        if n % d == 0:
+            cnt += 1
+    if cnt == 2:
+        primes.append(n)
+print(primes)
+→ 결과: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+
+[문제 8 예시 답안]
+for a in range(2, 5):
+    for b in range(1, 10):
+        if a * b &gt;= 20:
+            print(f&#x27;{a} × {b} = {a * b}&#x27;)
+→ 결과: 3 × 7 = 21
+3 × 8 = 24
+3 × 9 = 27
+4 × 5 = 20
+4 × 6 = 24
+4 × 7 = 28
+4 × 8 = 32
+4 × 9 = 36</aside>
+</section>

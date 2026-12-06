@@ -1,0 +1,9 @@
+<section id="a16-p3" class="" data-transition="fade">
+<p class="eyebrow">16차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>[주제 G] 사회: 도시별 강수량 사전에서 평균보다 많은 도시를 많은 순으로 출력하라. {'가시': 120, '나시': 85, '다시': 150, '라시': 95}</p></div></div></div>
+<p class="foot">심화 16차시 · 종합 프로젝트 II: 학습용 프로그램 발표</p>
+<aside>[문제 7 예시 답안]
+rain = {&#x27;가시&#x27;: 120, &#x27;나시&#x27;: 85, &#x27;다시&#x27;: 150, &#x27;라시&#x27;: 95}
+avg = sum(rain.values()) / len(rain)
+print([c for c, r in sorted(rain.items(), key=lambda x: -x[1]) if r &gt; avg])
+→ 결과: [&#x27;다시&#x27;, &#x27;가시&#x27;]</aside>
+</section>

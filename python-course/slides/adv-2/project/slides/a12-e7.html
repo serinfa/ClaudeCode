@@ -1,0 +1,10 @@
+<section id="a12-e7" class="" data-transition="fade">
+<p class="eyebrow">12차시 · 예제 7</p><h2>여러 기준 정렬</h2><p class="desc">key가 튜플이면 첫 값, 같으면 둘째 값으로 비교한다</p><div class="run stack"><div class="codebox"><p class="lbl">코드</p><p class="code s28">students = [(<span class="st">'하늘'</span>, <span class="nu">90</span>), (<span class="st">'바다'</span>, <span class="nu">85</span>), (<span class="st">'별'</span>, <span class="nu">90</span>), (<span class="st">'달'</span>, <span class="nu">85</span>)]<br><span class="bi">print</span>(<span class="bi">sorted</span>(students, key=<span class="kw">lambda</span> x: (-x[<span class="nu">1</span>], x[<span class="nu">0</span>])))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">[('별', 90), ('하늘', 90), ('달', 85), ('바다', 85)]</p></div></div>
+<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<aside>key가 튜플이면 첫 값, 같으면 둘째 값으로 비교한다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+[(&#x27;별&#x27;, 90), (&#x27;하늘&#x27;, 90), (&#x27;달&#x27;, 85), (&#x27;바다&#x27;, 85)]</aside>
+</section>

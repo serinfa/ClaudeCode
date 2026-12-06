@@ -1,0 +1,17 @@
+<section id="a14-a8" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 8 답</p><p class="desc" style="color:var(--ink);font-weight:600">global 없이 카운터를 늘리는 함수 inc(c)를 만들어 세 번 호출한 결과를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> inc(c):<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> c + <span class="nu">1</span><br>&#160;<br>count = <span class="nu">0</span><br><span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>):<br>&#160;&#160;&#160;&#160;count = inc(count)<br><span class="bi">print</span>(count)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">3</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>[문제 8] global 없이 카운터를 늘리는 함수 inc(c)를 만들어 세 번 호출한 결과를 출력하라.
+
+예시 답안:
+def inc(c):
+    return c + 1
+
+count = 0
+for _ in range(3):
+    count = inc(count)
+print(count)
+
+실행 결과:
+3</aside>
+</section>

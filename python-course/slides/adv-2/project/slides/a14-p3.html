@@ -1,0 +1,31 @@
+<section id="a14-p3" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>리스트의 합을 재귀로 구하는 rsum(a)를 만들어라. (빈 리스트면 0)</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>global 없이 카운터를 늘리는 함수 inc(c)를 만들어 세 번 호출한 결과를 출력하라.</p></div></div><div class="prob"><p class="pnum">9</p><div class="ptxt"><p>최대공약수를 재귀 gcd(a, b)로 구현하라. (b가 0이면 a, 아니면 gcd(b, a % b))</p></div></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>[문제 7 예시 답안]
+def rsum(a):
+    if not a:
+        return 0
+    return a[0] + rsum(a[1:])
+
+print(rsum([3, 5, 7, 9]))
+→ 결과: 24
+
+[문제 8 예시 답안]
+def inc(c):
+    return c + 1
+
+count = 0
+for _ in range(3):
+    count = inc(count)
+print(count)
+→ 결과: 3
+
+[문제 9 예시 답안]
+def gcd(a, b):
+    if b == 0:
+        return a
+    return gcd(b, a % b)
+
+print(gcd(84, 36), gcd(17, 5))
+→ 결과: 12 1</aside>
+</section>

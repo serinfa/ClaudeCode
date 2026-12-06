@@ -1,0 +1,14 @@
+<section id="b09-a4" class="alt" data-transition="fade">
+<p class="eyebrow">09차시 · 문제 4 답</p><p class="desc" style="color:var(--ink);font-weight:600">random.seed(1) 후 1~6 주사위를 3번 굴려 눈을 리스트로 모아 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">import</span> random<br>random.seed(<span class="nu">1</span>)<br>rolls = [random.randint(<span class="nu">1</span>, <span class="nu">6</span>) <span class="kw">for</span> _ <span class="kw">in</span> <span class="bi">range</span>(<span class="nu">3</span>)]<br><span class="bi">print</span>(rolls)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">[2, 5, 1]</p></div></div>
+<p class="foot">기초 09차시 · 중간 프로젝트: 연산 퀴즈 프로그램</p>
+<aside>[문제 4] random.seed(1) 후 1~6 주사위를 3번 굴려 눈을 리스트로 모아 출력하라.
+
+예시 답안:
+import random
+random.seed(1)
+rolls = [random.randint(1, 6) for _ in range(3)]
+print(rolls)
+
+실행 결과:
+[2, 5, 1]</aside>
+</section>

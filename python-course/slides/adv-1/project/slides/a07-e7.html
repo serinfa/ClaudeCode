@@ -1,0 +1,13 @@
+<section id="a07-e7" class="" data-transition="fade">
+<p class="eyebrow">07차시 · 예제 7</p><h2>요금 함수 테스트 표</h2><p class="desc">(입력, 기대값) 쌍으로 여러 경우를 한 번에 검사한다</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28"><span class="kw">def</span> parking(minutes):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> minutes &lt;= <span class="nu">30</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">0</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> <span class="nu">1000</span> + (minutes - <span class="nu">31</span>) // <span class="nu">10</span> * <span class="nu">500</span><br>&#160;<br>cases = [(<span class="nu">30</span>, <span class="nu">0</span>), (<span class="nu">31</span>, <span class="nu">1000</span>), (<span class="nu">40</span>, <span class="nu">1000</span>), (<span class="nu">41</span>, <span class="nu">1500</span>)]<br><span class="kw">for</span> m, want <span class="kw">in</span> cases:<br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(m, parking(m), parking(m) == want)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">30 0 True<br>31 1000 True<br>40 1000 True<br>41 1500 True</p></div></div>
+<p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
+<aside>(입력, 기대값) 쌍으로 여러 경우를 한 번에 검사한다
+
+먼저 학생들에게 결과를 예측하게 한 뒤 실행한다.
+
+실행 결과:
+30 0 True
+31 1000 True
+40 1000 True
+41 1500 True</aside>
+</section>

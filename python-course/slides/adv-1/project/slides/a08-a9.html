@@ -1,0 +1,21 @@
+<section id="a08-a9" class="alt" data-transition="fade">
+<p class="eyebrow">08차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">학년 입력이 1~6 사이 숫자가 될 때까지 다시 묻는 코드를 작성하라. (입력 예: 7, 셋, 3)</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">while</span> <span class="kw">True</span>:<br>&#160;&#160;&#160;&#160;s = <span class="bi">input</span>(<span class="st">'학년: '</span>)<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> s.isdigit() <span class="kw">and</span> <span class="nu">1</span> &lt;= <span class="bi">int</span>(s) &lt;= <span class="nu">6</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'1~6 사이 숫자를 입력하세요'</span>)<br><span class="bi">print</span>(<span class="bi">int</span>(s), <span class="st">'학년'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">학년: 7<br>1~6 사이 숫자를 입력하세요<br>학년: 셋<br>1~6 사이 숫자를 입력하세요<br>학년: 3<br>3 학년</p><p class="inp">입력 예시: 7 / 셋 / 3</p></div></div>
+<p class="foot">심화 08차시 · 조건문 응용과 예외 처리</p>
+<aside>[문제 9] 학년 입력이 1~6 사이 숫자가 될 때까지 다시 묻는 코드를 작성하라. (입력 예: 7, 셋, 3)
+
+예시 답안:
+while True:
+    s = input(&#x27;학년: &#x27;)
+    if s.isdigit() and 1 &lt;= int(s) &lt;= 6:
+        break
+    print(&#x27;1~6 사이 숫자를 입력하세요&#x27;)
+print(int(s), &#x27;학년&#x27;)
+
+실행 결과:
+학년: 7
+1~6 사이 숫자를 입력하세요
+학년: 셋
+1~6 사이 숫자를 입력하세요
+학년: 3
+3 학년</aside>
+</section>

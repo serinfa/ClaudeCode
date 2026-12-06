@@ -263,3 +263,9 @@ X = {
                    "12 × 18 ÷ 6 = 36 → 최소공배수"]),
     ],
 }
+
+
+# 추가 예제 2 (extra2_basic.py)
+from extra2_basic import X2 as _X2  # noqa: E402
+for _k, _v in _X2.items():
+    X[_k] = X.get(_k, []) + _v

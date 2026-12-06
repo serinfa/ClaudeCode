@@ -1,0 +1,17 @@
+<section id="b09-a5" class="alt" data-transition="fade">
+<p class="eyebrow">09차시 · 문제 5 답</p><p class="desc" style="color:var(--ink);font-weight:600">답 리스트 [12, 7, 30]과 정답 [12, 8, 30]을 비교해 맞힌 개수를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s28">answers = [<span class="nu">12</span>, <span class="nu">7</span>, <span class="nu">30</span>]<br>keys = [<span class="nu">12</span>, <span class="nu">8</span>, <span class="nu">30</span>]<br>correct = <span class="nu">0</span><br><span class="kw">for</span> a, k <span class="kw">in</span> <span class="bi">zip</span>(answers, keys):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> a == k:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;correct += <span class="nu">1</span><br><span class="bi">print</span>(correct, <span class="st">'개 정답'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s28">2 개 정답</p></div></div>
+<p class="foot">기초 09차시 · 중간 프로젝트: 연산 퀴즈 프로그램</p>
+<aside>[문제 5] 답 리스트 [12, 7, 30]과 정답 [12, 8, 30]을 비교해 맞힌 개수를 출력하라.
+
+예시 답안:
+answers = [12, 7, 30]
+keys = [12, 8, 30]
+correct = 0
+for a, k in zip(answers, keys):
+    if a == k:
+        correct += 1
+print(correct, &#x27;개 정답&#x27;)
+
+실행 결과:
+2 개 정답</aside>
+</section>

@@ -1,0 +1,16 @@
+<section id="a14-a9" class="alt" data-transition="fade">
+<p class="eyebrow">14차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">최대공약수를 재귀 gcd(a, b)로 구현하라. (b가 0이면 a, 아니면 gcd(b, a % b))</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">def</span> gcd(a, b):<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> b == <span class="nu">0</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">return</span> a<br>&#160;&#160;&#160;&#160;<span class="kw">return</span> gcd(b, a % b)<br>&#160;<br><span class="bi">print</span>(gcd(<span class="nu">84</span>, <span class="nu">36</span>), gcd(<span class="nu">17</span>, <span class="nu">5</span>))</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">12 1</p></div></div>
+<p class="foot">심화 14차시 · 변수의 범위와 재귀 함수</p>
+<aside>[문제 9] 최대공약수를 재귀 gcd(a, b)로 구현하라. (b가 0이면 a, 아니면 gcd(b, a % b))
+
+예시 답안:
+def gcd(a, b):
+    if b == 0:
+        return a
+    return gcd(b, a % b)
+
+print(gcd(84, 36), gcd(17, 5))
+
+실행 결과:
+12 1</aside>
+</section>

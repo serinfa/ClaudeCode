@@ -1,0 +1,13 @@
+<section id="a12-a9" class="alt" data-transition="fade">
+<p class="eyebrow">12차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">2026년 3월 2일부터 2026년 7월 17일까지 며칠인지, 7월 17일은 무슨 요일인지 구하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s32"><span class="kw">from</span> datetime <span class="kw">import</span> date<br>d1, d2 = date(<span class="nu">2026</span>, <span class="nu">3</span>, <span class="nu">2</span>), date(<span class="nu">2026</span>, <span class="nu">7</span>, <span class="nu">17</span>)<br><span class="bi">print</span>((d2 - d1).days, <span class="st">'월화수목금토일'</span>[d2.weekday()])</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s32">137 금</p></div></div>
+<p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
+<aside>[문제 9] 2026년 3월 2일부터 2026년 7월 17일까지 며칠인지, 7월 17일은 무슨 요일인지 구하라.
+
+예시 답안:
+from datetime import date
+d1, d2 = date(2026, 3, 2), date(2026, 7, 17)
+print((d2 - d1).days, &#x27;월화수목금토일&#x27;[d2.weekday()])
+
+실행 결과:
+137 금</aside>
+</section>

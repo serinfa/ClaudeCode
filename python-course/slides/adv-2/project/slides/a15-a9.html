@@ -1,0 +1,24 @@
+<section id="a15-a9" class="alt" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 9 답</p><p class="desc" style="color:var(--ink);font-weight:600">메뉴 번호 리스트 ['1', '9', '2', '0']을 차례로 입력받은 것처럼 처리해 1=평균, 2=최고점, 0=종료, 그 밖은 ‘잘못된 번호’를 출력하라.</p><div class="run side"><div class="codebox"><p class="lbl">코드</p><p class="code s26">scores = [<span class="nu">80</span>, <span class="nu">92</span>, <span class="nu">75</span>]<br><span class="kw">for</span> choice <span class="kw">in</span> [<span class="st">'1'</span>, <span class="st">'9'</span>, <span class="st">'2'</span>, <span class="st">'0'</span>]:<br>&#160;&#160;&#160;&#160;<span class="kw">if</span> choice == <span class="st">'1'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'평균'</span>, <span class="bi">sum</span>(scores) / <span class="bi">len</span>(scores))<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> choice == <span class="st">'2'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'최고점'</span>, <span class="bi">max</span>(scores))<br>&#160;&#160;&#160;&#160;<span class="kw">elif</span> choice == <span class="st">'0'</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'종료'</span>)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">break</span><br>&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="bi">print</span>(<span class="st">'잘못된 번호'</span>)</p></div><div class="outbox"><p class="lbl">실행 결과</p><p class="out s26">평균 82.33333333333333<br>잘못된 번호<br>최고점 92<br>종료</p></div></div>
+<p class="foot">심화 15차시 · 종합 프로젝트 I: 반복 업무 자동화</p>
+<aside>[문제 9] 메뉴 번호 리스트 [&#x27;1&#x27;, &#x27;9&#x27;, &#x27;2&#x27;, &#x27;0&#x27;]을 차례로 입력받은 것처럼 처리해 1=평균, 2=최고점, 0=종료, 그 밖은 ‘잘못된 번호’를 출력하라.
+
+예시 답안:
+scores = [80, 92, 75]
+for choice in [&#x27;1&#x27;, &#x27;9&#x27;, &#x27;2&#x27;, &#x27;0&#x27;]:
+    if choice == &#x27;1&#x27;:
+        print(&#x27;평균&#x27;, sum(scores) / len(scores))
+    elif choice == &#x27;2&#x27;:
+        print(&#x27;최고점&#x27;, max(scores))
+    elif choice == &#x27;0&#x27;:
+        print(&#x27;종료&#x27;)
+        break
+    else:
+        print(&#x27;잘못된 번호&#x27;)
+
+실행 결과:
+평균 82.33333333333333
+잘못된 번호
+최고점 92
+종료</aside>
+</section>

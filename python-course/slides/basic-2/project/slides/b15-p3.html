@@ -1,0 +1,18 @@
+<section id="b15-p3" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 문제 풀이 (3/3)</p><h2>직접 풀어 보기</h2><div class="probs"><div class="prob"><p class="pnum">7</p><div class="ptxt"><p>위 점수 사전의 모든 점수에 5점을 더한 새 사전을 만들어 출력하라.</p></div></div><div class="prob"><p class="pnum">8</p><div class="ptxt"><p>학생별 점수 리스트 {'하늘': [80, 90], '바다': [70, 75]}로 학생별 평균을 출력하라.</p></div></div></div>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>[문제 7 예시 답안]
+scores = {&#x27;하늘&#x27;: 85, &#x27;바다&#x27;: 92, &#x27;별&#x27;: 70}
+new = {}
+for name, s in scores.items():
+    new[name] = s + 5
+print(new)
+→ 결과: {&#x27;하늘&#x27;: 90, &#x27;바다&#x27;: 97, &#x27;별&#x27;: 75}
+
+[문제 8 예시 답안]
+data = {&#x27;하늘&#x27;: [80, 90], &#x27;바다&#x27;: [70, 75]}
+for name, nums in data.items():
+    print(name, sum(nums) / len(nums))
+→ 결과: 하늘 85.0
+바다 72.5</aside>
+</section>
