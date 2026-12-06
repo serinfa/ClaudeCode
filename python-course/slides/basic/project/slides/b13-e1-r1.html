@@ -1,0 +1,9 @@
+<section id="b13-e1-r1" class="" data-transition="fade">
+<p class="eyebrow">13차시 · 예제 1 한 줄씩 읽기</p><h2>성적 처리 한 번에</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:25px">scores = [<span class="nu">72</span>, <span class="nu">95</span>, <span class="nu">88</span>, <span class="nu">61</span>, <span class="nu">99</span>, <span class="nu">84</span>]</p></td><td class="rt">여섯 학생의 점수를 리스트에 담아요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px"><span class="bi">print</span>(<span class="st">'높은 순:'</span>, <span class="bi">sorted</span>(scores, reverse=<span class="kw">True</span>))</p></td><td class="rt">큰 점수부터 차례대로 정리해서 보여 줘요.</td></tr><tr><td class="rc"><p class="code" style="font-size:25px"><span class="bi">print</span>(<span class="st">'상위 3:'</span>, <span class="bi">sorted</span>(scores, reverse=<span class="kw">True</span>)[:<span class="nu">3</span>])</p></td><td class="rt">정리한 뒤 [:3]으로 앞에서 세 개만 잘라요. → 상위 3명 점수</td></tr><tr><td class="rc"><p class="code" style="font-size:25px"><span class="bi">print</span>(<span class="st">'평균:'</span>, <span class="bi">round</span>(<span class="bi">sum</span>(scores) / <span class="bi">len</span>(scores), <span class="nu">1</span>))</p></td><td class="rt">합 ÷ 사람 수 = 평균, 소수 첫째 자리까지 반올림해요.</td></tr></table>
+<p class="foot">기초 13차시 · 내장 함수와 모듈</p>
+<aside>한 줄씩 읽기
+- scores = [72, 95, 88, 61, 99, 84]  →  여섯 학생의 점수를 리스트에 담아요.
+- print(&#x27;높은 순:&#x27;, sorted(scores, reverse=True))  →  큰 점수부터 차례대로 정리해서 보여 줘요.
+- print(&#x27;상위 3:&#x27;, sorted(scores, reverse=True)[:3])  →  정리한 뒤 [:3]으로 앞에서 세 개만 잘라요. → 상위 3명 점수
+- print(&#x27;평균:&#x27;, round(sum(scores) / len(scores), 1))  →  합 ÷ 사람 수 = 평균, 소수 첫째 자리까지 반올림해요.</aside>
+</section>

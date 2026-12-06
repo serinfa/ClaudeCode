@@ -1,15 +1,15 @@
 <section id="a16-e1-x1" class="" data-transition="fade">
-<p class="eyebrow">16차시 · 예제 1 코드 풀이 (1/2)</p><h2>끝말잇기 판정기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">def</td><td>키워드</td><td>함수를 정의(만들기)한다. def 이름(매개변수):</td></tr><tr><td style="color:var(--accent)">들여쓰기</td><td>문법</td><td>if·for·def 아래 줄은 4칸 들여써서 ‘안쪽 코드’임을 표시한다</td></tr><tr><td style="color:var(--accent)">for</td><td>키워드</td><td>for 변수 in 자료: 자료의 원소를 하나씩 변수에 넣으며 반복한다</td></tr><tr><td style="color:var(--accent)">in</td><td>키워드</td><td>for의 순회 대상 지정, 또는 ‘값 in 자료’로 포함 여부 검사</td></tr><tr><td style="color:var(--accent)">zip()</td><td>내장 함수</td><td>여러 리스트의 같은 위치 원소를 짝지어 묶는다</td></tr><tr><td style="color:var(--accent)">슬라이싱</td><td>슬라이싱</td><td>자료[시작:끝:간격]: 일부분을 잘라 낸다 (끝 번호는 포함 안 함)</td></tr><tr><td style="color:var(--accent)">if</td><td>키워드</td><td>조건이 참(True)일 때만 아래 들여쓴 코드를 실행한다</td></tr><tr><td style="color:var(--accent)">인덱스</td><td>인덱싱</td><td>자료[번호]: 번호 위치의 원소 (0부터 시작, -1은 마지막). 딕셔너리는 자료[키]</td></tr><tr><td style="color:var(--accent)">-</td><td>산술 연산자</td><td>뺄셈 (수 앞에 붙으면 음수)</td></tr><tr><td style="color:var(--accent)">!=</td><td>비교 연산자</td><td>두 값이 다르면 True</td></tr></table>
+<p class="eyebrow">16차시 · 예제 1 코드 풀이 (1/2)</p><h2>끝말잇기 판정기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">def</td><td>약속된 말</td><td>‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다</td></tr><tr><td style="color:var(--accent)">들여쓰기</td><td>쓰는 규칙</td><td>if·for·while·def 아래 줄은 4칸 들여 쓴다. 들여 쓴 줄만 그 안에 속한다</td></tr><tr><td style="color:var(--accent)">for</td><td>약속된 말</td><td>‘하나씩 꺼내며 반복해’. for 상자 in 묶음: → 묶음에서 하나씩 꺼내 상자에 넣고 아래 줄을 반복</td></tr><tr><td style="color:var(--accent)">in</td><td>약속된 말</td><td>‘~ 안에서’ 또는 ‘~ 안에 있니?’. 3 in [1, 2, 3] → True</td></tr><tr><td style="color:var(--accent)">zip()</td><td>명령어</td><td>‘같은 자리끼리 짝지어 줘’. 두 리스트의 첫째끼리, 둘째끼리 묶는다</td></tr><tr><td style="color:var(--accent)">슬라이싱</td><td>잘라 내기</td><td>묶음[시작:끝] → 시작부터 끝 바로 앞까지 잘라 낸다. [::-1]은 거꾸로</td></tr><tr><td style="color:var(--accent)">if</td><td>약속된 말</td><td>‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다</td></tr><tr><td style="color:var(--accent)">인덱스</td><td>자리 번호</td><td>묶음[번호] → 그 자리의 값. 번호는 0부터 센다! [-1]은 맨 끝. 사전은 [이름표]</td></tr><tr><td style="color:var(--accent)">-</td><td>계산 기호</td><td>빼기 (수 앞에 붙으면 음수: -7)</td></tr><tr><td style="color:var(--accent)">!=</td><td>비교 기호</td><td>‘다르니?’ 다르면 True</td></tr></table>
 <p class="foot">심화 16차시 · 종합 프로젝트 II: 초등 학습용 프로그램 발표</p>
 <aside>코드 풀이
-- def (키워드): 함수를 정의(만들기)한다. def 이름(매개변수):
-- 들여쓰기 (문법): if·for·def 아래 줄은 4칸 들여써서 ‘안쪽 코드’임을 표시한다
-- for (키워드): for 변수 in 자료: 자료의 원소를 하나씩 변수에 넣으며 반복한다
-- in (키워드): for의 순회 대상 지정, 또는 ‘값 in 자료’로 포함 여부 검사
-- zip() (내장 함수): 여러 리스트의 같은 위치 원소를 짝지어 묶는다
-- 슬라이싱 (슬라이싱): 자료[시작:끝:간격]: 일부분을 잘라 낸다 (끝 번호는 포함 안 함)
-- if (키워드): 조건이 참(True)일 때만 아래 들여쓴 코드를 실행한다
-- 인덱스 (인덱싱): 자료[번호]: 번호 위치의 원소 (0부터 시작, -1은 마지막). 딕셔너리는 자료[키]
-- - (산술 연산자): 뺄셈 (수 앞에 붙으면 음수)
-- != (비교 연산자): 두 값이 다르면 True</aside>
+- def (약속된 말): ‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다
+- 들여쓰기 (쓰는 규칙): if·for·while·def 아래 줄은 4칸 들여 쓴다. 들여 쓴 줄만 그 안에 속한다
+- for (약속된 말): ‘하나씩 꺼내며 반복해’. for 상자 in 묶음: → 묶음에서 하나씩 꺼내 상자에 넣고 아래 줄을 반복
+- in (약속된 말): ‘~ 안에서’ 또는 ‘~ 안에 있니?’. 3 in [1, 2, 3] → True
+- zip() (명령어): ‘같은 자리끼리 짝지어 줘’. 두 리스트의 첫째끼리, 둘째끼리 묶는다
+- 슬라이싱 (잘라 내기): 묶음[시작:끝] → 시작부터 끝 바로 앞까지 잘라 낸다. [::-1]은 거꾸로
+- if (약속된 말): ‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다
+- 인덱스 (자리 번호): 묶음[번호] → 그 자리의 값. 번호는 0부터 센다! [-1]은 맨 끝. 사전은 [이름표]
+- - (계산 기호): 빼기 (수 앞에 붙으면 음수: -7)
+- != (비교 기호): ‘다르니?’ 다르면 True</aside>
 </section>

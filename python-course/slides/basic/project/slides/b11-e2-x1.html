@@ -1,14 +1,13 @@
 <section id="b11-e2-x1" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 예제 2 코드 풀이</p><h2>업다운 숫자 맞히기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">True</td><td>불리언 값</td><td>참</td></tr><tr><td style="color:var(--accent)">int()</td><td>내장 함수</td><td>값을 정수로 바꾼다. int('12') → 12, int(3.7) → 3 (소수점 버림)</td></tr><tr><td style="color:var(--accent)">input()</td><td>내장 함수</td><td>키보드 입력을 받아 항상 문자열(str)로 돌려준다. 괄호 안 글자는 안내문</td></tr><tr><td style="color:var(--accent)">elif</td><td>키워드</td><td>앞의 조건이 거짓일 때 다음 조건을 검사한다 (else if)</td></tr><tr><td style="color:var(--accent)">&lt;</td><td>비교 연산자</td><td>왼쪽이 작으면 True</td></tr><tr><td style="color:var(--accent)">else</td><td>키워드</td><td>앞의 조건이 모두 거짓일 때 실행한다</td></tr><tr><td style="color:var(--accent)">answer</td><td>변수</td><td>정답 · 처음 값 37 (정수 int)</td></tr><tr><td style="color:var(--accent)">tries</td><td>변수</td><td>시도 횟수 · 처음 값 0 → 마지막 값 3 (정수 int)</td></tr><tr><td style="color:var(--accent)">guess</td><td>변수</td><td>추측한 수 · 처음 값 int(input('숫자? ')) → 마지막 값 37 (정수 int)</td></tr></table>
+<p class="eyebrow">11차시 · 예제 2 새로 나온 말 (1/2)</p><h2>업다운 숫자 맞히기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">True</td><td>참·거짓</td><td>참(맞다)</td></tr><tr><td style="color:var(--accent)">int()</td><td>명령어</td><td>‘정수(소수점 없는 수)로 바꿔 줘’. int('12') → 12. 입력받은 글자를 계산에 쓸 때 꼭 필요</td></tr><tr><td style="color:var(--accent)">input()</td><td>명령어</td><td>‘키보드로 입력받아 줘’. 괄호 안 글은 안내문. 입력한 것은 숫자라도 글자로 들어온다</td></tr><tr><td style="color:var(--accent)">elif</td><td>약속된 말</td><td>‘아니면 혹시 ~라면’. 앞 조건이 틀렸을 때 다음 조건을 검사한다</td></tr><tr><td style="color:var(--accent)">&lt;</td><td>비교 기호</td><td>‘왼쪽이 더 작니?’ (미만)</td></tr><tr><td style="color:var(--accent)">else</td><td>약속된 말</td><td>‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다</td></tr><tr><td style="color:var(--accent)">answer</td><td>변수(상자)</td><td>정답 · 처음에 넣은 값: 37 (정수)</td></tr><tr><td style="color:var(--accent)">tries</td><td>변수(상자)</td><td>시도 횟수 · 처음에 넣은 값: 0 → 실행이 끝나면 3 (정수)</td></tr></table>
 <p class="foot">기초 11차시 · while 반복문과 break · continue</p>
-<aside>코드 풀이
-- True (불리언 값): 참
-- int() (내장 함수): 값을 정수로 바꾼다. int(&#x27;12&#x27;) → 12, int(3.7) → 3 (소수점 버림)
-- input() (내장 함수): 키보드 입력을 받아 항상 문자열(str)로 돌려준다. 괄호 안 글자는 안내문
-- elif (키워드): 앞의 조건이 거짓일 때 다음 조건을 검사한다 (else if)
-- &lt; (비교 연산자): 왼쪽이 작으면 True
-- else (키워드): 앞의 조건이 모두 거짓일 때 실행한다
-- answer (변수): 정답 · 처음 값 37 (정수 int)
-- tries (변수): 시도 횟수 · 처음 값 0 → 마지막 값 3 (정수 int)
-- guess (변수): 추측한 수 · 처음 값 int(input(&#x27;숫자? &#x27;)) → 마지막 값 37 (정수 int)</aside>
+<aside>새로 나온 말
+- True (참·거짓): 참(맞다)
+- int() (명령어): ‘정수(소수점 없는 수)로 바꿔 줘’. int(&#x27;12&#x27;) → 12. 입력받은 글자를 계산에 쓸 때 꼭 필요
+- input() (명령어): ‘키보드로 입력받아 줘’. 괄호 안 글은 안내문. 입력한 것은 숫자라도 글자로 들어온다
+- elif (약속된 말): ‘아니면 혹시 ~라면’. 앞 조건이 틀렸을 때 다음 조건을 검사한다
+- &lt; (비교 기호): ‘왼쪽이 더 작니?’ (미만)
+- else (약속된 말): ‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다
+- answer (변수(상자)): 정답 · 처음에 넣은 값: 37 (정수)
+- tries (변수(상자)): 시도 횟수 · 처음에 넣은 값: 0 → 실행이 끝나면 3 (정수)</aside>
 </section>

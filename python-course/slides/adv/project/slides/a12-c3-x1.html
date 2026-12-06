@@ -1,13 +1,13 @@
 <section id="a12-c3-x1" class="" data-transition="fade">
-<p class="eyebrow">12차시 · 개념 3 코드 풀이</p><h2>표준 모듈</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">from</td><td>키워드</td><td>from 모듈 import 이름: 모듈에서 필요한 것만 불러온다</td></tr><tr><td style="color:var(--accent)">datetime</td><td>모듈</td><td>날짜·시간 계산 기능 (date, timedelta)</td></tr><tr><td style="color:var(--accent)">import</td><td>키워드</td><td>모듈(기능 묶음)을 불러온다. import 모듈 / from 모듈 import 이름</td></tr><tr><td style="color:var(--accent)">date()</td><td>datetime 클래스</td><td>date(연, 월, 일): 날짜를 만든다. 날짜끼리 빼면 기간</td></tr><tr><td style="color:var(--accent)">-</td><td>산술 연산자</td><td>뺄셈 (수 앞에 붙으면 음수)</td></tr><tr><td style="color:var(--accent)">.weekday()</td><td>날짜 메서드</td><td>요일 번호를 돌려준다 (0=월요일 … 6=일요일)</td></tr><tr><td style="color:var(--accent)">#</td><td>주석</td><td># 뒤는 사람을 위한 설명. 컴퓨터는 실행하지 않는다</td></tr><tr><td style="color:var(--accent)">d</td><td>변수</td><td>처음 값 date(2026, 12, 25… → 마지막 값 datetime.timedelta(da… (timedelta)</td></tr></table>
+<p class="eyebrow">12차시 · 개념 3 코드 풀이</p><h2>표준 모듈</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">from</td><td>약속된 말</td><td>from 도구상자 import 도구: 상자에서 필요한 도구만 꺼내 온다</td></tr><tr><td style="color:var(--accent)">datetime</td><td>도구 상자</td><td>날짜 계산 도구 상자. 날짜 만들기, 며칠 남았는지 세기 등</td></tr><tr><td style="color:var(--accent)">import</td><td>약속된 말</td><td>‘도구 상자를 가져와’. import math → 수학 도구 상자를 쓸 수 있게 된다</td></tr><tr><td style="color:var(--accent)">date()</td><td>날짜 도구</td><td>date(2026, 3, 2) → 2026년 3월 2일. 날짜끼리 빼면 며칠 차이인지 나온다</td></tr><tr><td style="color:var(--accent)">-</td><td>계산 기호</td><td>빼기 (수 앞에 붙으면 음수: -7)</td></tr><tr><td style="color:var(--accent)">.weekday()</td><td>날짜 명령</td><td>‘무슨 요일이야?’ 0=월요일, 1=화요일 … 6=일요일</td></tr><tr><td style="color:var(--accent)">#</td><td>메모</td><td># 뒤는 사람이 읽는 메모. 컴퓨터는 읽지 않고 건너뛴다</td></tr><tr><td style="color:var(--accent)">d</td><td>변수(상자)</td><td>처음에 넣은 값: date(2026, 12, 25… → 실행이 끝나면 datetime.timedelta(da… (timedelta)</td></tr></table>
 <p class="foot">심화 12차시 · 내장 함수 심화와 모듈 활용</p>
 <aside>코드 풀이
-- from (키워드): from 모듈 import 이름: 모듈에서 필요한 것만 불러온다
-- datetime (모듈): 날짜·시간 계산 기능 (date, timedelta)
-- import (키워드): 모듈(기능 묶음)을 불러온다. import 모듈 / from 모듈 import 이름
-- date() (datetime 클래스): date(연, 월, 일): 날짜를 만든다. 날짜끼리 빼면 기간
-- - (산술 연산자): 뺄셈 (수 앞에 붙으면 음수)
-- .weekday() (날짜 메서드): 요일 번호를 돌려준다 (0=월요일 … 6=일요일)
-- # (주석): # 뒤는 사람을 위한 설명. 컴퓨터는 실행하지 않는다
-- d (변수): 처음 값 date(2026, 12, 25… → 마지막 값 datetime.timedelta(da… (timedelta)</aside>
+- from (약속된 말): from 도구상자 import 도구: 상자에서 필요한 도구만 꺼내 온다
+- datetime (도구 상자): 날짜 계산 도구 상자. 날짜 만들기, 며칠 남았는지 세기 등
+- import (약속된 말): ‘도구 상자를 가져와’. import math → 수학 도구 상자를 쓸 수 있게 된다
+- date() (날짜 도구): date(2026, 3, 2) → 2026년 3월 2일. 날짜끼리 빼면 며칠 차이인지 나온다
+- - (계산 기호): 빼기 (수 앞에 붙으면 음수: -7)
+- .weekday() (날짜 명령): ‘무슨 요일이야?’ 0=월요일, 1=화요일 … 6=일요일
+- # (메모): # 뒤는 사람이 읽는 메모. 컴퓨터는 읽지 않고 건너뛴다
+- d (변수(상자)): 처음에 넣은 값: date(2026, 12, 25… → 실행이 끝나면 datetime.timedelta(da… (timedelta)</aside>
 </section>

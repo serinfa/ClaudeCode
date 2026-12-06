@@ -1,15 +1,15 @@
 <section id="a13-c1-x1" class="" data-transition="fade">
-<p class="eyebrow">13차시 · 개념 1 코드 풀이 (1/2)</p><h2>매개변수의 종류</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">def</td><td>키워드</td><td>함수를 정의(만들기)한다. def 이름(매개변수):</td></tr><tr><td style="color:var(--accent)">*나머지</td><td>언패킹</td><td>*이름: 남은 값을 모두 모아 받는다 (함수 매개변수면 가변 인자)</td></tr><tr><td style="color:var(--accent)">키워드 인자</td><td>함수 옵션</td><td>함수(이름=값): 이름을 붙여 값을 넘긴다. 예: sep='-', reverse=True</td></tr><tr><td style="color:var(--accent)">따옴표</td><td>문자열</td><td>'…' 또는 "…"로 감싼 글자 = 문자열(str)</td></tr><tr><td style="color:var(--accent)">들여쓰기</td><td>문법</td><td>if·for·def 아래 줄은 4칸 들여써서 ‘안쪽 코드’임을 표시한다</td></tr><tr><td style="color:var(--accent)">return</td><td>키워드</td><td>함수의 결과값을 호출한 곳으로 돌려주고 함수를 끝낸다</td></tr><tr><td style="color:var(--accent)">f-문자열</td><td>문자열 서식</td><td>f'…{값}…': 중괄호 안의 값·식을 문장에 끼워 넣는다. {값:.1f}는 소수 첫째 자리</td></tr><tr><td style="color:var(--accent)">sum()</td><td>내장 함수</td><td>숫자들의 합계를 돌려준다</td></tr><tr><td style="color:var(--accent)">print()</td><td>내장 함수</td><td>괄호 안의 값을 화면에 출력한다. 쉼표로 여러 값, sep=사이 글자, end=줄 끝 글자</td></tr><tr><td style="color:var(--accent)">total</td><td>함수(직접 만듦)</td><td>def로 만든 함수 · 매개변수 (*nums) · 결과를 return으로 돌려줌</td></tr></table>
+<p class="eyebrow">13차시 · 개념 1 코드 풀이 (1/2)</p><h2>매개변수의 종류</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">def</td><td>약속된 말</td><td>‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다</td></tr><tr><td style="color:var(--accent)">*나머지</td><td>나머지 모으기</td><td>*이름: 남은 값을 모두 모아 하나의 리스트로 받는다</td></tr><tr><td style="color:var(--accent)">키워드 인자</td><td>옵션 정하기</td><td>명령(이름=값): 명령에 옵션을 정해 준다. 예: sep='-'(사이 글자), reverse=True(큰 것부터)</td></tr><tr><td style="color:var(--accent)">따옴표</td><td>글자(문자열)</td><td>'…'나 "…"로 감싸면 글자로 취급한다. 감싸지 않으면 컴퓨터는 이름(변수)으로 안다</td></tr><tr><td style="color:var(--accent)">들여쓰기</td><td>쓰는 규칙</td><td>if·for·while·def 아래 줄은 4칸 들여 쓴다. 들여 쓴 줄만 그 안에 속한다</td></tr><tr><td style="color:var(--accent)">return</td><td>약속된 말</td><td>‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다</td></tr><tr><td style="color:var(--accent)">f-문자열</td><td>글자 끼우기</td><td>f'…{상자}…' → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지</td></tr><tr><td style="color:var(--accent)">sum()</td><td>명령어</td><td>‘모두 더해 줘’. sum([1, 2, 3]) → 6</td></tr><tr><td style="color:var(--accent)">print()</td><td>명령어</td><td>‘화면에 보여 줘’. 괄호 안의 값을 화면에 띄운다. 쉼표로 여러 개를 넣으면 한 칸씩 띄워 보여 준다</td></tr><tr><td style="color:var(--accent)">total</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: *nums · 결과를 return으로 돌려줌</td></tr></table>
 <p class="foot">심화 13차시 · 사용자 정의 함수 심화: 설계와 분해</p>
 <aside>코드 풀이
-- def (키워드): 함수를 정의(만들기)한다. def 이름(매개변수):
-- *나머지 (언패킹): *이름: 남은 값을 모두 모아 받는다 (함수 매개변수면 가변 인자)
-- 키워드 인자 (함수 옵션): 함수(이름=값): 이름을 붙여 값을 넘긴다. 예: sep=&#x27;-&#x27;, reverse=True
-- 따옴표 (문자열): &#x27;…&#x27; 또는 &quot;…&quot;로 감싼 글자 = 문자열(str)
-- 들여쓰기 (문법): if·for·def 아래 줄은 4칸 들여써서 ‘안쪽 코드’임을 표시한다
-- return (키워드): 함수의 결과값을 호출한 곳으로 돌려주고 함수를 끝낸다
-- f-문자열 (문자열 서식): f&#x27;…{값}…&#x27;: 중괄호 안의 값·식을 문장에 끼워 넣는다. {값:.1f}는 소수 첫째 자리
-- sum() (내장 함수): 숫자들의 합계를 돌려준다
-- print() (내장 함수): 괄호 안의 값을 화면에 출력한다. 쉼표로 여러 값, sep=사이 글자, end=줄 끝 글자
-- total (함수(직접 만듦)): def로 만든 함수 · 매개변수 (*nums) · 결과를 return으로 돌려줌</aside>
+- def (약속된 말): ‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다
+- *나머지 (나머지 모으기): *이름: 남은 값을 모두 모아 하나의 리스트로 받는다
+- 키워드 인자 (옵션 정하기): 명령(이름=값): 명령에 옵션을 정해 준다. 예: sep=&#x27;-&#x27;(사이 글자), reverse=True(큰 것부터)
+- 따옴표 (글자(문자열)): &#x27;…&#x27;나 &quot;…&quot;로 감싸면 글자로 취급한다. 감싸지 않으면 컴퓨터는 이름(변수)으로 안다
+- 들여쓰기 (쓰는 규칙): if·for·while·def 아래 줄은 4칸 들여 쓴다. 들여 쓴 줄만 그 안에 속한다
+- return (약속된 말): ‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다
+- f-문자열 (글자 끼우기): f&#x27;…{상자}…&#x27; → 중괄호 자리에 상자의 값이 끼워진다. {값:.1f}는 소수 첫째 자리까지
+- sum() (명령어): ‘모두 더해 줘’. sum([1, 2, 3]) → 6
+- print() (명령어): ‘화면에 보여 줘’. 괄호 안의 값을 화면에 띄운다. 쉼표로 여러 개를 넣으면 한 칸씩 띄워 보여 준다
+- total (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: *nums · 결과를 return으로 돌려줌</aside>
 </section>

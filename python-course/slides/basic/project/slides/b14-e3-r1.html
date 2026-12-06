@@ -1,0 +1,11 @@
+<section id="b14-e3-r1" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 예제 3 한 줄씩 읽기</p><h2>global 사용하기</h2><table class="rd"><tr><td class="rc"><p class="code" style="font-size:27px">visitors = <span class="nu">0</span></p></td><td class="rt">방문자 수를 0에서 시작해요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="kw">def</span> visit():</p></td><td class="rt">visit 함수를 만들어요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">&#160;&#160;&#160;&#160;<span class="kw">global</span> visitors</p></td><td class="rt">global은 ‘바깥에 있는 visitors를 그대로 쓸게’라는 선언이에요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">&#160;&#160;&#160;&#160;visitors += <span class="nu">1</span></p></td><td class="rt">바깥 visitors를 1 늘려요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px">visit(); visit(); visit()</p></td><td class="rt">; 로 한 줄에 여러 명령을 쓸 수 있어요. 함수를 세 번 불러요.</td></tr><tr><td class="rc"><p class="code" style="font-size:27px"><span class="bi">print</span>(<span class="st">'방문자:'</span>, visitors)</p></td><td class="rt">→ 방문자: 3</td></tr></table>
+<p class="foot">기초 14차시 · 사용자 정의 함수와 변수의 범위</p>
+<aside>한 줄씩 읽기
+- visitors = 0  →  방문자 수를 0에서 시작해요.
+- def visit():  →  visit 함수를 만들어요.
+- global visitors  →  global은 ‘바깥에 있는 visitors를 그대로 쓸게’라는 선언이에요.
+- visitors += 1  →  바깥 visitors를 1 늘려요.
+- visit(); visit(); visit()  →  ; 로 한 줄에 여러 명령을 쓸 수 있어요. 함수를 세 번 불러요.
+- print(&#x27;방문자:&#x27;, visitors)  →  → 방문자: 3</aside>
+</section>

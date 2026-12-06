@@ -1,14 +1,14 @@
 <section id="a05-e4-x1" class="" data-transition="fade">
-<p class="eyebrow">05차시 · 예제 4 코드 풀이</p><h2>좌석 자리 바꾸기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">import</td><td>키워드</td><td>모듈(기능 묶음)을 불러온다. import 모듈 / from 모듈 import 이름</td></tr><tr><td style="color:var(--accent)">random</td><td>모듈</td><td>무작위(난수) 기능 모음. import random으로 불러옴</td></tr><tr><td style="color:var(--accent)">random.seed()</td><td>random 함수</td><td>난수의 시작점을 고정해 매번 같은 결과가 나오게 한다</td></tr><tr><td style="color:var(--accent)">random.shuffle()</td><td>random 함수</td><td>리스트의 순서를 무작위로 섞는다 (원본이 바뀜)</td></tr><tr><td style="color:var(--accent)">+</td><td>산술 연산자</td><td>덧셈. 문자열·리스트끼리는 이어 붙이기</td></tr><tr><td style="color:var(--accent)">kids</td><td>변수</td><td>학생 목록 · 처음 값 ['가', '나', '다', '… → 마지막 값 ['나', '가', '라', '바', … (리스트 list)</td></tr><tr><td style="color:var(--accent)">seats</td><td>변수</td><td>좌석표 · 처음 값 [kids[i:i + 3] fo… → 마지막 값 [['나', '가', '라'], ['바… (리스트 list)</td></tr><tr><td style="color:var(--accent)">i</td><td>임시 변수</td><td>컴프리헨션 안에서 range(0, 6, 3)의 값을 하나씩 받음</td></tr><tr><td style="color:var(--accent)">row</td><td>반복 변수</td><td>한 행 · seats의 값을 하나씩 받으며 반복</td></tr></table>
+<p class="eyebrow">05차시 · 예제 4 코드 풀이</p><h2>좌석 자리 바꾸기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">import</td><td>약속된 말</td><td>‘도구 상자를 가져와’. import math → 수학 도구 상자를 쓸 수 있게 된다</td></tr><tr><td style="color:var(--accent)">random</td><td>도구 상자</td><td>무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다</td></tr><tr><td style="color:var(--accent)">random.seed()</td><td>랜덤 도구</td><td>무작위 결과를 매번 똑같이 나오게 고정한다 (수업에서 결과를 맞춰 보려고)</td></tr><tr><td style="color:var(--accent)">random.shuffle()</td><td>랜덤 도구</td><td>‘리스트 순서를 섞어 줘’ (카드 섞기). 리스트 자체가 바뀐다</td></tr><tr><td style="color:var(--accent)">+</td><td>계산 기호</td><td>더하기. 글자끼리는 이어 붙이기: '파이' + '썬' → '파이썬'</td></tr><tr><td style="color:var(--accent)">kids</td><td>변수(상자)</td><td>학생 목록 · 처음에 넣은 값: ['가', '나', '다', '… → 실행이 끝나면 ['나', '가', '라', '바', … (리스트)</td></tr><tr><td style="color:var(--accent)">seats</td><td>변수(상자)</td><td>좌석표 · 처음에 넣은 값: [kids[i:i + 3] fo… → 실행이 끝나면 [['나', '가', '라'], ['바… (리스트)</td></tr><tr><td style="color:var(--accent)">i</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · range(0, 6, 3)에서 하나씩 꺼낸 값이 들어온다</td></tr><tr><td style="color:var(--accent)">row</td><td>반복 상자</td><td>한 행 · seats에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
 <p class="foot">심화 05차시 · 리스트 심화: 2차원 리스트와 컴프리헨션</p>
 <aside>코드 풀이
-- import (키워드): 모듈(기능 묶음)을 불러온다. import 모듈 / from 모듈 import 이름
-- random (모듈): 무작위(난수) 기능 모음. import random으로 불러옴
-- random.seed() (random 함수): 난수의 시작점을 고정해 매번 같은 결과가 나오게 한다
-- random.shuffle() (random 함수): 리스트의 순서를 무작위로 섞는다 (원본이 바뀜)
-- + (산술 연산자): 덧셈. 문자열·리스트끼리는 이어 붙이기
-- kids (변수): 학생 목록 · 처음 값 [&#x27;가&#x27;, &#x27;나&#x27;, &#x27;다&#x27;, &#x27;… → 마지막 값 [&#x27;나&#x27;, &#x27;가&#x27;, &#x27;라&#x27;, &#x27;바&#x27;, … (리스트 list)
-- seats (변수): 좌석표 · 처음 값 [kids[i:i + 3] fo… → 마지막 값 [[&#x27;나&#x27;, &#x27;가&#x27;, &#x27;라&#x27;], [&#x27;바… (리스트 list)
-- i (임시 변수): 컴프리헨션 안에서 range(0, 6, 3)의 값을 하나씩 받음
-- row (반복 변수): 한 행 · seats의 값을 하나씩 받으며 반복</aside>
+- import (약속된 말): ‘도구 상자를 가져와’. import math → 수학 도구 상자를 쓸 수 있게 된다
+- random (도구 상자): 무작위(랜덤) 도구 상자. 주사위 굴리기, 제비뽑기 등. import random으로 가져온다
+- random.seed() (랜덤 도구): 무작위 결과를 매번 똑같이 나오게 고정한다 (수업에서 결과를 맞춰 보려고)
+- random.shuffle() (랜덤 도구): ‘리스트 순서를 섞어 줘’ (카드 섞기). 리스트 자체가 바뀐다
+- + (계산 기호): 더하기. 글자끼리는 이어 붙이기: &#x27;파이&#x27; + &#x27;썬&#x27; → &#x27;파이썬&#x27;
+- kids (변수(상자)): 학생 목록 · 처음에 넣은 값: [&#x27;가&#x27;, &#x27;나&#x27;, &#x27;다&#x27;, &#x27;… → 실행이 끝나면 [&#x27;나&#x27;, &#x27;가&#x27;, &#x27;라&#x27;, &#x27;바&#x27;, … (리스트)
+- seats (변수(상자)): 좌석표 · 처음에 넣은 값: [kids[i:i + 3] fo… → 실행이 끝나면 [[&#x27;나&#x27;, &#x27;가&#x27;, &#x27;라&#x27;], [&#x27;바… (리스트)
+- i (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · range(0, 6, 3)에서 하나씩 꺼낸 값이 들어온다
+- row (반복 상자): 한 행 · seats에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
 </section>

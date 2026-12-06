@@ -12,8 +12,8 @@ import tokenize
 
 from glossary import G, VAR_MEANING
 
-G.setdefault("키워드 인자", ("함수 옵션", "함수(이름=값): 이름을 붙여 값을 넘긴다. 예: sep='-', reverse=True"))
-G.setdefault("*나머지", ("언패킹", "*이름: 남은 값을 모두 모아 받는다 (함수 매개변수면 가변 인자)"))
+G.setdefault("키워드 인자", ("옵션 정하기", "명령(이름=값): 명령에 옵션을 정해 준다. 예: sep='-'(사이 글자), reverse=True(큰 것부터)"))
+G.setdefault("*나머지", ("나머지 모으기", "*이름: 남은 값을 모두 모아 하나의 리스트로 받는다"))
 
 MODULES = {"math", "random", "fractions", "datetime"}
 
@@ -46,8 +46,8 @@ def _short(v, n=22):
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
-TYPE_KO = {"int": "정수 int", "float": "실수 float", "str": "문자열 str", "list": "리스트 list",
-           "dict": "딕셔너리 dict", "tuple": "튜플 tuple", "bool": "불리언 bool", "set": "집합 set",
+TYPE_KO = {"int": "정수", "float": "소수", "str": "글자", "list": "리스트",
+           "dict": "사전", "tuple": "튜플", "bool": "참·거짓", "set": "집합",
            "NoneType": "None", "Fraction": "분수 Fraction", "date": "날짜 date"}
 
 
@@ -134,8 +134,8 @@ def _term_rows(code):
 
 
 def _display(key):
-    kind = G[key][0]
-    if kind in ("내장 함수", "math 함수", "random 함수") or key in ("Fraction", "date", "timedelta"):
+    if (key in dir(builtins) and callable(getattr(builtins, key)) and key not in ("True", "False", "None")) \
+            or key in ("Fraction", "date", "timedelta") or (key.startswith(("math.", "random.")) and key != "math.pi"):
         return key + "()"
     if key.startswith("."):
         return key + "()"
@@ -167,7 +167,7 @@ def _var_rows(code, ns):
         s = _short(v)
         if s is None:
             return ""
-        return f" → 마지막 값 {s} ({TYPE_KO.get(type(v).__name__, type(v).__name__)})"
+        return f" → 실행이 끝나면 {s} ({TYPE_KO.get(type(v).__name__, type(v).__name__)})"
 
     def add(pos, name, kind, desc):
         if name in seen or name.startswith("__"):
@@ -190,22 +190,22 @@ def _var_rows(code, ns):
         if isinstance(n, ast.FunctionDef):
             args = [a.arg for a in n.args.args] + ([("*" + n.args.vararg.arg)] if n.args.vararg else [])
             has_ret = any(isinstance(x, ast.Return) and x.value is not None for x in ast.walk(n))
-            add(pos, n.name, "함수(직접 만듦)",
-                f"def로 만든 함수 · 매개변수 ({', '.join(args) or '없음'}) · " +
-                ("결과를 return으로 돌려줌" if has_ret else "출력만 하고 돌려주는 값 없음"))
+            add(pos, n.name, "내가 만든 명령",
+                f"def로 직접 만든 명령(함수) · 받는 값: {', '.join(args) or '없음'} · " +
+                ("결과를 return으로 돌려줌" if has_ret else "화면에 보여 주기만 하고 돌려주는 값은 없음"))
             for a in n.args.args + ([n.args.vararg] if n.args.vararg else []) + n.args.kwonlyargs:
                 m = VAR_MEANING.get(a.arg)
-                add((a.lineno, a.col_offset), a.arg, "매개변수",
-                    f"함수 {n.name}의 매개변수{f'({m})' if m else ''}: 호출할 때 넘겨준 값을 받는다")
+                add((a.lineno, a.col_offset), a.arg, "받는 상자",
+                    f"{f'{m} · ' if m else ''}{n.name}(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다")
         elif isinstance(n, ast.For):
             for t in names_in(n.target):
                 m = VAR_MEANING.get(t.id)
-                add((t.lineno, t.col_offset), t.id, "반복 변수",
-                    f"{f'{m} · ' if m else ''}{_unparse(n.iter)}의 값을 하나씩 받으며 반복")
+                add((t.lineno, t.col_offset), t.id, "반복 상자",
+                    f"{f'{m} · ' if m else ''}{_unparse(n.iter)}에서 하나씩 꺼낸 값이 차례로 들어온다")
         elif isinstance(n, ast.comprehension):
             for t in names_in(n.target):
-                add((t.lineno, t.col_offset), t.id, "임시 변수",
-                    f"컴프리헨션 안에서 {_unparse(n.iter)}의 값을 하나씩 받음")
+                add((t.lineno, t.col_offset), t.id, "잠깐 쓰는 상자",
+                    f"[ ] 안에서만 쓰는 상자 · {_unparse(n.iter)}에서 하나씩 꺼낸 값이 들어온다")
         elif isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
             targets = n.targets if isinstance(n, ast.Assign) else [n.target]
             fn = enclosing_fn(n)
@@ -214,26 +214,26 @@ def _var_rows(code, ns):
                 for t in names_in(tg):
                     m = VAR_MEANING.get(t.id)
                     head = f"{m} · " if m else ""
-                    where = f"함수 {fn} 안의 지역 변수 · " if fn else ""
+                    where = f"함수 {fn} 안에서만 쓰는 상자 · " if fn else ""
                     if multi:
-                        src = f"여러 값을 나눠 받음: {_unparse(n.value, 18)}"
+                        src = f"{_unparse(n.value, 18)}의 값을 나눠 담음"
                     elif isinstance(n, ast.AugAssign):
-                        src = "기존 값을 갱신"
+                        src = "들어 있던 값을 바꿔 넣음"
                     else:
-                        src = f"처음 값 {_unparse(n.value, 18)}"
+                        src = f"처음에 넣은 값: {_unparse(n.value, 18)}"
                     fin = final(t.id, fn)
                     if not multi and not isinstance(n, ast.AugAssign) and t.id in ns and _short(ns[t.id]) == _unparse(n.value, 18):
                         fin = f" ({TYPE_KO.get(type(ns[t.id]).__name__, type(ns[t.id]).__name__)})"
-                    add((t.lineno, t.col_offset), t.id, "변수", head + where + src + fin)
+                    add((t.lineno, t.col_offset), t.id, "변수(상자)", head + where + src + fin)
         elif isinstance(n, ast.Global):
             for g in n.names:
                 pass
         elif isinstance(n, ast.ImportFrom) or isinstance(n, ast.Import):
             for a in n.names:
                 if a.asname:
-                    add(pos, a.asname, "별명", f"{a.name}을(를) 짧게 부르는 이름 (as)")
+                    add(pos, a.asname, "별명", f"{a.name}을(를) 짧게 부르는 별명 (as)")
         elif isinstance(n, ast.ExceptHandler) and n.name:
-            add(pos, n.name, "변수", "except … as e: 발생한 에러 정보를 담는다")
+            add(pos, n.name, "변수(상자)", "에러가 났을 때 그 에러의 내용이 담기는 상자")
     rows.sort(key=lambda r: r[0])
     return [(name, kind, desc) for _, name, kind, desc in rows]
 

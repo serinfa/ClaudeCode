@@ -1,15 +1,15 @@
 <section id="a02-c1-x1" class="" data-transition="fade">
-<p class="eyebrow">02차시 · 개념 1 코드 풀이 (1/2)</p><h2>자주 쓰는 문자열 메서드</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">=</td><td>대입</td><td>오른쪽 값을 왼쪽 변수에 저장한다 (수학의 ‘같다’가 아님)</td></tr><tr><td style="color:var(--accent)">따옴표</td><td>문자열</td><td>'…' 또는 "…"로 감싼 글자 = 문자열(str)</td></tr><tr><td style="color:var(--accent)">print()</td><td>내장 함수</td><td>괄호 안의 값을 화면에 출력한다. 쉼표로 여러 값, sep=사이 글자, end=줄 끝 글자</td></tr><tr><td style="color:var(--accent)">.strip()</td><td>문자열 메서드</td><td>앞뒤 공백(빈칸·줄바꿈)을 없앤 새 문자열을 돌려준다</td></tr><tr><td style="color:var(--accent)">.upper()</td><td>문자열 메서드</td><td>영문을 모두 대문자로 바꾼 새 문자열을 돌려준다</td></tr><tr><td style="color:var(--accent)">.count()</td><td>메서드</td><td>어떤 값(글자)이 몇 번 나오는지 센다</td></tr><tr><td style="color:var(--accent)">.find()</td><td>문자열 메서드</td><td>글자가 처음 나오는 위치(인덱스). 없으면 -1</td></tr><tr><td style="color:var(--accent)">.split()</td><td>문자열 메서드</td><td>구분자(생략하면 공백)로 잘라 리스트로 돌려준다</td></tr><tr><td style="color:var(--accent)">.join()</td><td>문자열 메서드</td><td>'구분자'.join(리스트): 원소들을 구분자로 이어 한 문자열로</td></tr><tr><td style="color:var(--accent)">리스트</td><td>자료형</td><td>[ ] 안에 쉼표로 여러 값을 순서대로 저장 (바꿀 수 있음)</td></tr></table>
+<p class="eyebrow">02차시 · 개념 1 코드 풀이 (1/2)</p><h2>자주 쓰는 문자열 메서드</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">=</td><td>넣기 기호</td><td>‘오른쪽 값을 왼쪽 상자에 넣어’. 수학의 ‘같다’가 아니다. x = 5 → x 상자에 5를 넣음</td></tr><tr><td style="color:var(--accent)">따옴표</td><td>글자(문자열)</td><td>'…'나 "…"로 감싸면 글자로 취급한다. 감싸지 않으면 컴퓨터는 이름(변수)으로 안다</td></tr><tr><td style="color:var(--accent)">print()</td><td>명령어</td><td>‘화면에 보여 줘’. 괄호 안의 값을 화면에 띄운다. 쉼표로 여러 개를 넣으면 한 칸씩 띄워 보여 준다</td></tr><tr><td style="color:var(--accent)">.strip()</td><td>글자 명령</td><td>‘앞뒤 빈칸 지워 줘’. '  hi '.strip() → 'hi'</td></tr><tr><td style="color:var(--accent)">.upper()</td><td>글자 명령</td><td>‘모두 대문자로’. 'abc'.upper() → 'ABC'</td></tr><tr><td style="color:var(--accent)">.count()</td><td>세기 명령</td><td>‘몇 번 나와?’ 'banana'.count('a') → 3</td></tr><tr><td style="color:var(--accent)">.find()</td><td>글자 명령</td><td>‘몇 번 자리에 있어?’ 처음 나오는 자리 번호. 없으면 -1</td></tr><tr><td style="color:var(--accent)">.split()</td><td>글자 명령</td><td>‘잘라서 리스트로’. 'a b c'.split() → ['a', 'b', 'c'] (괄호 안 글자로 자를 수도 있다)</td></tr><tr><td style="color:var(--accent)">.join()</td><td>글자 명령</td><td>‘이어 붙여 하나로’. '-'.join(['a', 'b']) → 'a-b'</td></tr><tr><td style="color:var(--accent)">리스트</td><td>묶음: 리스트</td><td>[ ] 안에 여러 값을 순서대로 담는 책장. 넣고 빼고 바꿀 수 있다</td></tr></table>
 <p class="foot">심화 02차시 · 문자열 심화: 메서드와 처리</p>
 <aside>코드 풀이
-- = (대입): 오른쪽 값을 왼쪽 변수에 저장한다 (수학의 ‘같다’가 아님)
-- 따옴표 (문자열): &#x27;…&#x27; 또는 &quot;…&quot;로 감싼 글자 = 문자열(str)
-- print() (내장 함수): 괄호 안의 값을 화면에 출력한다. 쉼표로 여러 값, sep=사이 글자, end=줄 끝 글자
-- .strip() (문자열 메서드): 앞뒤 공백(빈칸·줄바꿈)을 없앤 새 문자열을 돌려준다
-- .upper() (문자열 메서드): 영문을 모두 대문자로 바꾼 새 문자열을 돌려준다
-- .count() (메서드): 어떤 값(글자)이 몇 번 나오는지 센다
-- .find() (문자열 메서드): 글자가 처음 나오는 위치(인덱스). 없으면 -1
-- .split() (문자열 메서드): 구분자(생략하면 공백)로 잘라 리스트로 돌려준다
-- .join() (문자열 메서드): &#x27;구분자&#x27;.join(리스트): 원소들을 구분자로 이어 한 문자열로
-- 리스트 (자료형): [ ] 안에 쉼표로 여러 값을 순서대로 저장 (바꿀 수 있음)</aside>
+- = (넣기 기호): ‘오른쪽 값을 왼쪽 상자에 넣어’. 수학의 ‘같다’가 아니다. x = 5 → x 상자에 5를 넣음
+- 따옴표 (글자(문자열)): &#x27;…&#x27;나 &quot;…&quot;로 감싸면 글자로 취급한다. 감싸지 않으면 컴퓨터는 이름(변수)으로 안다
+- print() (명령어): ‘화면에 보여 줘’. 괄호 안의 값을 화면에 띄운다. 쉼표로 여러 개를 넣으면 한 칸씩 띄워 보여 준다
+- .strip() (글자 명령): ‘앞뒤 빈칸 지워 줘’. &#x27;  hi &#x27;.strip() → &#x27;hi&#x27;
+- .upper() (글자 명령): ‘모두 대문자로’. &#x27;abc&#x27;.upper() → &#x27;ABC&#x27;
+- .count() (세기 명령): ‘몇 번 나와?’ &#x27;banana&#x27;.count(&#x27;a&#x27;) → 3
+- .find() (글자 명령): ‘몇 번 자리에 있어?’ 처음 나오는 자리 번호. 없으면 -1
+- .split() (글자 명령): ‘잘라서 리스트로’. &#x27;a b c&#x27;.split() → [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;] (괄호 안 글자로 자를 수도 있다)
+- .join() (글자 명령): ‘이어 붙여 하나로’. &#x27;-&#x27;.join([&#x27;a&#x27;, &#x27;b&#x27;]) → &#x27;a-b&#x27;
+- 리스트 (묶음: 리스트): [ ] 안에 여러 값을 순서대로 담는 책장. 넣고 빼고 바꿀 수 있다</aside>
 </section>

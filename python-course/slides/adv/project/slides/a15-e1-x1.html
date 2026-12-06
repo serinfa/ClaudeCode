@@ -1,15 +1,15 @@
 <section id="a15-e1-x1" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 예제 1 코드 풀이 (1/2)</p><h2>CSV 성적 자료 읽기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">def</td><td>키워드</td><td>함수를 정의(만들기)한다. def 이름(매개변수):</td></tr><tr><td style="color:var(--accent)">컴프리헨션</td><td>리스트 컴프리헨션</td><td>[식 for 변수 in 자료 if 조건]: 반복하며 만든 값들로 새 리스트</td></tr><tr><td style="color:var(--accent)">.strip()</td><td>문자열 메서드</td><td>앞뒤 공백(빈칸·줄바꿈)을 없앤 새 문자열을 돌려준다</td></tr><tr><td style="color:var(--accent)">return</td><td>키워드</td><td>함수의 결과값을 호출한 곳으로 돌려주고 함수를 끝낸다</td></tr><tr><td style="color:var(--accent)">int()</td><td>내장 함수</td><td>값을 정수로 바꾼다. int('12') → 12, int(3.7) → 3 (소수점 버림)</td></tr><tr><td style="color:var(--accent)">CSV</td><td>변수</td><td>처음 값 '이름,국어,수학,과학\n하늘,… → 마지막 값 '이름,국어,수학,과학\n하늘,90,8… (문자열 str)</td></tr><tr><td style="color:var(--accent)">load</td><td>함수(직접 만듦)</td><td>def로 만든 함수 · 매개변수 (text) · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">text</td><td>매개변수</td><td>함수 load의 매개변수(문장(문자열)): 호출할 때 넘겨준 값을 받는다</td></tr><tr><td style="color:var(--accent)">rows</td><td>변수</td><td>행 목록 · 함수 load 안의 지역 변수 · 처음 값 [l.split(',') for…</td></tr><tr><td style="color:var(--accent)">l</td><td>임시 변수</td><td>컴프리헨션 안에서 text.strip().split('\n')의 값을 하나씩 받음</td></tr></table>
+<p class="eyebrow">15차시 · 예제 1 코드 풀이 (1/2)</p><h2>CSV 성적 자료 읽기</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">def</td><td>약속된 말</td><td>‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다</td></tr><tr><td style="color:var(--accent)">컴프리헨션</td><td>한 줄 리스트</td><td>[무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다</td></tr><tr><td style="color:var(--accent)">.strip()</td><td>글자 명령</td><td>‘앞뒤 빈칸 지워 줘’. '  hi '.strip() → 'hi'</td></tr><tr><td style="color:var(--accent)">return</td><td>약속된 말</td><td>‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다</td></tr><tr><td style="color:var(--accent)">int()</td><td>명령어</td><td>‘정수(소수점 없는 수)로 바꿔 줘’. int('12') → 12. 입력받은 글자를 계산에 쓸 때 꼭 필요</td></tr><tr><td style="color:var(--accent)">CSV</td><td>변수(상자)</td><td>처음에 넣은 값: '이름,국어,수학,과학\n하늘,… → 실행이 끝나면 '이름,국어,수학,과학\n하늘,90,8… (글자)</td></tr><tr><td style="color:var(--accent)">load</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: text · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">text</td><td>받는 상자</td><td>문장(문자열) · load(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">rows</td><td>변수(상자)</td><td>행 목록 · 함수 load 안에서만 쓰는 상자 · 처음에 넣은 값: [l.split(',') for…</td></tr><tr><td style="color:var(--accent)">l</td><td>잠깐 쓰는 상자</td><td>[ ] 안에서만 쓰는 상자 · text.strip().split('\n')에서 하나씩 꺼낸 값이 들어온다</td></tr></table>
 <p class="foot">심화 15차시 · 종합 프로젝트 I: 교실 업무 자동화</p>
 <aside>코드 풀이
-- def (키워드): 함수를 정의(만들기)한다. def 이름(매개변수):
-- 컴프리헨션 (리스트 컴프리헨션): [식 for 변수 in 자료 if 조건]: 반복하며 만든 값들로 새 리스트
-- .strip() (문자열 메서드): 앞뒤 공백(빈칸·줄바꿈)을 없앤 새 문자열을 돌려준다
-- return (키워드): 함수의 결과값을 호출한 곳으로 돌려주고 함수를 끝낸다
-- int() (내장 함수): 값을 정수로 바꾼다. int(&#x27;12&#x27;) → 12, int(3.7) → 3 (소수점 버림)
-- CSV (변수): 처음 값 &#x27;이름,국어,수학,과학\n하늘,… → 마지막 값 &#x27;이름,국어,수학,과학\n하늘,90,8… (문자열 str)
-- load (함수(직접 만듦)): def로 만든 함수 · 매개변수 (text) · 결과를 return으로 돌려줌
-- text (매개변수): 함수 load의 매개변수(문장(문자열)): 호출할 때 넘겨준 값을 받는다
-- rows (변수): 행 목록 · 함수 load 안의 지역 변수 · 처음 값 [l.split(&#x27;,&#x27;) for…
-- l (임시 변수): 컴프리헨션 안에서 text.strip().split(&#x27;\n&#x27;)의 값을 하나씩 받음</aside>
+- def (약속된 말): ‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다
+- 컴프리헨션 (한 줄 리스트): [무엇을 for 상자 in 묶음 if 조건] → 반복하며 나온 값들로 리스트를 한 줄에 만든다
+- .strip() (글자 명령): ‘앞뒤 빈칸 지워 줘’. &#x27;  hi &#x27;.strip() → &#x27;hi&#x27;
+- return (약속된 말): ‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다
+- int() (명령어): ‘정수(소수점 없는 수)로 바꿔 줘’. int(&#x27;12&#x27;) → 12. 입력받은 글자를 계산에 쓸 때 꼭 필요
+- CSV (변수(상자)): 처음에 넣은 값: &#x27;이름,국어,수학,과학\n하늘,… → 실행이 끝나면 &#x27;이름,국어,수학,과학\n하늘,90,8… (글자)
+- load (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: text · 결과를 return으로 돌려줌
+- text (받는 상자): 문장(문자열) · load(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- rows (변수(상자)): 행 목록 · 함수 load 안에서만 쓰는 상자 · 처음에 넣은 값: [l.split(&#x27;,&#x27;) for…
+- l (잠깐 쓰는 상자): [ ] 안에서만 쓰는 상자 · text.strip().split(&#x27;\n&#x27;)에서 하나씩 꺼낸 값이 들어온다</aside>
 </section>

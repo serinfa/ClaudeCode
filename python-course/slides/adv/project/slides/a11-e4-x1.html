@@ -1,15 +1,15 @@
 <section id="a11-e4-x1" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 예제 4 코드 풀이 (1/2)</p><h2>탐색 횟수 비교</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">list()</td><td>내장 함수</td><td>range·문자열 등 여러 값을 담은 것을 리스트로 바꾼다</td></tr><tr><td style="color:var(--accent)">.index()</td><td>리스트 메서드</td><td>값이 처음 나오는 위치(인덱스)를 돌려준다</td></tr><tr><td style="color:var(--accent)">while</td><td>키워드</td><td>조건이 참인 동안 계속 반복한다</td></tr><tr><td style="color:var(--accent)">&lt;=</td><td>비교 연산자</td><td>왼쪽이 작거나 같으면(이하) True</td></tr><tr><td style="color:var(--accent)">//</td><td>산술 연산자</td><td>나눗셈의 몫 (소수점 아래 버림). 19 // 5 → 3</td></tr><tr><td style="color:var(--accent)">data</td><td>변수</td><td>자료 · 처음 값 list(range(1, 102… → 마지막 값 [1, 2, 3, 4, 5, 6, 7,… (리스트 list)</td></tr><tr><td style="color:var(--accent)">t1</td><td>변수</td><td>처음 값 data.index(1000) … → 마지막 값 1000 (정수 int)</td></tr><tr><td style="color:var(--accent)">lo</td><td>변수</td><td>탐색 범위의 아래 끝 · 여러 값을 나눠 받음: (0, len(data) - 1… → 마지막 값 992 (정수 int)</td></tr><tr><td style="color:var(--accent)">hi</td><td>변수</td><td>탐색 범위의 위 끝 · 여러 값을 나눠 받음: (0, len(data) - 1… → 마지막 값 1006 (정수 int)</td></tr><tr><td style="color:var(--accent)">t2</td><td>변수</td><td>여러 값을 나눠 받음: (0, len(data) - 1… → 마지막 값 7 (정수 int)</td></tr></table>
+<p class="eyebrow">11차시 · 예제 4 코드 풀이 (1/2)</p><h2>탐색 횟수 비교</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">list()</td><td>명령어</td><td>‘리스트로 바꿔 줘’. 안에 든 값들을 [ ] 모양으로 펼쳐 보여 준다</td></tr><tr><td style="color:var(--accent)">.index()</td><td>리스트 명령</td><td>‘이 값은 몇 번 자리야?’</td></tr><tr><td style="color:var(--accent)">while</td><td>약속된 말</td><td>‘~인 동안 계속 반복해’. 조건이 맞는 동안 아래 줄을 되풀이한다</td></tr><tr><td style="color:var(--accent)">&lt;=</td><td>비교 기호</td><td>‘왼쪽이 작거나 같니?’ (이하)</td></tr><tr><td style="color:var(--accent)">//</td><td>계산 기호</td><td>나눗셈의 몫. 19 // 5 → 3</td></tr><tr><td style="color:var(--accent)">data</td><td>변수(상자)</td><td>자료 · 처음에 넣은 값: list(range(1, 102… → 실행이 끝나면 [1, 2, 3, 4, 5, 6, 7,… (리스트)</td></tr><tr><td style="color:var(--accent)">t1</td><td>변수(상자)</td><td>처음에 넣은 값: data.index(1000) … → 실행이 끝나면 1000 (정수)</td></tr><tr><td style="color:var(--accent)">lo</td><td>변수(상자)</td><td>탐색 범위의 아래 끝 · (0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 992 (정수)</td></tr><tr><td style="color:var(--accent)">hi</td><td>변수(상자)</td><td>탐색 범위의 위 끝 · (0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 1006 (정수)</td></tr><tr><td style="color:var(--accent)">t2</td><td>변수(상자)</td><td>(0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 7 (정수)</td></tr></table>
 <p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
 <aside>코드 풀이
-- list() (내장 함수): range·문자열 등 여러 값을 담은 것을 리스트로 바꾼다
-- .index() (리스트 메서드): 값이 처음 나오는 위치(인덱스)를 돌려준다
-- while (키워드): 조건이 참인 동안 계속 반복한다
-- &lt;= (비교 연산자): 왼쪽이 작거나 같으면(이하) True
-- // (산술 연산자): 나눗셈의 몫 (소수점 아래 버림). 19 // 5 → 3
-- data (변수): 자료 · 처음 값 list(range(1, 102… → 마지막 값 [1, 2, 3, 4, 5, 6, 7,… (리스트 list)
-- t1 (변수): 처음 값 data.index(1000) … → 마지막 값 1000 (정수 int)
-- lo (변수): 탐색 범위의 아래 끝 · 여러 값을 나눠 받음: (0, len(data) - 1… → 마지막 값 992 (정수 int)
-- hi (변수): 탐색 범위의 위 끝 · 여러 값을 나눠 받음: (0, len(data) - 1… → 마지막 값 1006 (정수 int)
-- t2 (변수): 여러 값을 나눠 받음: (0, len(data) - 1… → 마지막 값 7 (정수 int)</aside>
+- list() (명령어): ‘리스트로 바꿔 줘’. 안에 든 값들을 [ ] 모양으로 펼쳐 보여 준다
+- .index() (리스트 명령): ‘이 값은 몇 번 자리야?’
+- while (약속된 말): ‘~인 동안 계속 반복해’. 조건이 맞는 동안 아래 줄을 되풀이한다
+- &lt;= (비교 기호): ‘왼쪽이 작거나 같니?’ (이하)
+- // (계산 기호): 나눗셈의 몫. 19 // 5 → 3
+- data (변수(상자)): 자료 · 처음에 넣은 값: list(range(1, 102… → 실행이 끝나면 [1, 2, 3, 4, 5, 6, 7,… (리스트)
+- t1 (변수(상자)): 처음에 넣은 값: data.index(1000) … → 실행이 끝나면 1000 (정수)
+- lo (변수(상자)): 탐색 범위의 아래 끝 · (0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 992 (정수)
+- hi (변수(상자)): 탐색 범위의 위 끝 · (0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 1006 (정수)
+- t2 (변수(상자)): (0, len(data) - 1…의 값을 나눠 담음 → 실행이 끝나면 7 (정수)</aside>
 </section>

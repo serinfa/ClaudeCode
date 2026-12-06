@@ -18,7 +18,11 @@ import content_basic
 from runner import run
 from explain import explain
 
+from lines_basic import L as LINE_READ
+
 ROWS_PER_SLIDE = 10
+READ_ROWS = 7        # 한 줄씩 읽기: 슬라이드당 최대 행 수
+READ_LINES = 9       # 한 줄씩 읽기: 슬라이드당 최대 코드 줄 수
 
 
 def explain_rows(code, inputs, seen):
@@ -26,32 +30,97 @@ def explain_rows(code, inputs, seen):
     return terms + vars_
 
 
+def line_groups(sid, code):
+    """[(코드 줄 목록, 쉬운 말 풀이)] — 기초과정에만 있다."""
+    reads = LINE_READ.get(sid)
+    if not reads:
+        return []
+    lines = [l for l in code.split("\n") if l.strip()]
+    assert len(lines) == len(reads), (sid, len(lines), len(reads))
+    groups = []
+    for line, r in zip(lines, reads):
+        if r == "" and groups:
+            groups[-1][0].append(line)
+        else:
+            groups.append(([line], r))
+    return groups
+
+
+def _read_pages(groups):
+    pages, cur, n = [], [], 0
+    for g in groups:
+        if cur and (len(cur) >= READ_ROWS or n + len(g[-1]) > READ_LINES):
+            pages.append(cur)
+            cur, n = [], 0
+        cur.append(g)
+        n += len(g[-1])
+    if cur:
+        pages.append(cur)
+    return pages
+
+
+def read_slides(add, sec, sid_base, no, label, title, code, foot):
+    groups = line_groups(sid_base, code)
+    if not groups:
+        return
+    # 들여쓰기 유지: 전체를 한 번에 색칠한 뒤 줄 단위로 나눈다
+    nonblank = [l for l in code.split("\n") if l.strip()]
+    hl = highlight("\n".join(nonblank)).split("<br>")
+    k = 0
+    hgroups = []
+    for lines, r in groups:
+        hgroups.append(("<br>".join(hl[k:k + len(lines)]), r, lines))
+        k += len(lines)
+    pages = _read_pages(hgroups)
+    for pi, page in enumerate(pages, 1):
+        sid = f"{sid_base}-r{pi}"
+        more = f" ({pi}/{len(pages)})" if len(pages) > 1 else ""
+        mx = max(len(x) for _, _, ls in page for x in ls)
+        fs = 27 if mx <= 40 else 25 if mx <= 50 else 23
+        trs = "".join(f'<tr><td class="rc"><p class="code" style="font-size:{fs}px">{h}</p></td><td class="rt">{E(r)}</td></tr>'
+                      for h, r, _ in page)
+        notes = "한 줄씩 읽기\n" + "\n".join(f"- {' / '.join(x.strip() for x in ls)}  →  {r}" for _, r, ls in page)
+        add(sid, sec(sid, "",
+            f'<p class="eyebrow">{no:02d}차시 · {label} 한 줄씩 읽기{more}</p><h2>{E(title)}</h2>'
+            f'<table class="rd">{trs}</table>', foot, notes))
+
+
 def explain_slides(add, sec, tag, sid_base, no, label, title, code, inputs, seen, foot):
+    read_slides(add, sec, sid_base, no, label, title, code, foot)
     rows = explain_rows(code, inputs, seen)
     if not rows:
         return
-    pages = [rows[i:i + ROWS_PER_SLIDE] for i in range(0, len(rows), ROWS_PER_SLIDE)]
+    basic = sid_base in LINE_READ
+    name = "새로 나온 말" if basic else "코드 풀이"
+    per = 8 if basic else ROWS_PER_SLIDE
+    pages = [rows[i:i + per] for i in range(0, len(rows), per)]
     for pi, page in enumerate(pages, 1):
         sid = f"{sid_base}-x{pi}"
         more = f" ({pi}/{len(pages)})" if len(pages) > 1 else ""
         trs = "".join(
             f'<tr><td style="color:var(--accent)">{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>'
             for a, b, c in page)
-        notes = "코드 풀이\n" + "\n".join(f"- {a} ({b}): {c}" for a, b, c in page)
+        notes = name + "\n" + "\n".join(f"- {a} ({b}): {c}" for a, b, c in page)
         add(sid, sec(sid, "",
-            f'<p class="eyebrow">{no:02d}차시 · {label} 코드 풀이{more}</p><h2>{E(title)}</h2>'
+            f'<p class="eyebrow">{no:02d}차시 · {label} {name}{more}</p><h2>{E(title)}</h2>'
             f'<table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th>'
-            f'<th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr>{trs}</table>',
+            f'<th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr>{trs}</table>',
             foot, notes))
 
 
-def md_explain(code, inputs, seen):
-    rows = explain_rows(code, inputs, seen)
-    if not rows:
-        return ""
+def md_explain(code, inputs, seen, sid=None):
+    out = []
+    groups = line_groups(sid, code) if sid else []
     esc = lambda t: t.replace("|", "\\|")
-    return ("**코드 풀이**\n\n| 항목 | 종류 | 설명 |\n|---|---|---|\n" +
-            "\n".join(f"| `{esc(a)}` | {esc(b)} | {esc(c)} |" for a, b, c in rows))
+    if groups:
+        out.append("**한 줄씩 읽기**\n\n| 코드 | 무슨 뜻일까? |\n|---|---|\n" + "\n".join(
+            f"| {'<br>'.join('`' + esc(l) + '`' for l in ls)} | {esc(r)} |" for ls, r in groups))
+    rows = explain_rows(code, inputs, seen)
+    if rows:
+        title = "새로 나온 말" if groups or (sid and sid in LINE_READ) else "코드 풀이"
+        out.append(f"**{title}**\n\n| 항목 | 종류 | 쉬운 설명 |\n|---|---|---|\n" +
+                   "\n".join(f"| `{esc(a)}` | {esc(b)} | {esc(c)} |" for a, b, c in rows))
+    return "\n\n".join(out)
 
 NOW = "2026-12-06T10:09:28Z"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -249,6 +318,11 @@ ol.goals {{ font-size:30px; line-height:1.45; margin:0; padding-left:40px; color
 table.xp {{ font-size:27px; width:100%; color:var(--ink); }}
 .xp td, .xp th {{ padding:9px 14px; }}
 .xp tr.hd {{ background:var(--soft); }}
+table.rd {{ width:100%; border-collapse:separate; border-spacing:0 10px; margin-top:-6px; }}
+.rd td {{ vertical-align:middle; }}
+.rd td.rc {{ width:52%; background:var(--code); border-radius:12px 0 0 12px; padding:12px 22px; }}
+.rd td.rc .code {{ font-size:27px; line-height:1.38; }}
+.rd td.rt {{ background:#FFFFFF; border-radius:0 12px 12px 0; padding:12px 26px; font-size:29px; line-height:1.4; color:var(--ink); border-left:6px solid var(--accent); }}
 table.syl {{ font-size:30px; width:100%; color:var(--ink); }}
 .cover-sub {{ font-size:36px; color:#C9D3DB; }}
 .cover-meta {{ font-size:26px; color:#9DB0BF; }}
@@ -445,12 +519,12 @@ def build_notebooks(mod, outdir):
             cells = [md(head)]
             seen = set()
             cells.append(md("## 1. 개념"))
-            for c in s["concepts"]:
+            for ci, c in enumerate(s["concepts"], 1):
                 cells.append(md(f"### {c['title']}\n" + "\n".join(f"- {p}" for p in c["points"])))
                 if c.get("code"):
                     out, _ = run(c["code"], c.get("inputs"), c.get("error", False))
                     cells.append(codecell(c["code"], out if sol else None))
-                    x = md_explain(c["code"], c.get("inputs"), seen)
+                    x = md_explain(c["code"], c.get("inputs"), seen, f"{C['id'][0]}{no:02d}-c{ci}")
                     if x:
                         cells.append(md(x))
             cells.append(md("## 2. 예제 (먼저 결과를 예측해 보세요)"))
@@ -459,7 +533,7 @@ def build_notebooks(mod, outdir):
                 cells.append(md(f"### 예제 {i}. {e['title']}\n{e['desc']}{note}"))
                 out, _ = run(e["code"], e.get("inputs"), e.get("error", False))
                 cells.append(codecell(e["code"], out if sol else None))
-                x = md_explain(e["code"], e.get("inputs"), seen)
+                x = md_explain(e["code"], e.get("inputs"), seen, f"{C['id'][0]}{no:02d}-e{i}")
                 if x:
                     cells.append(md(x))
             cells.append(md("## 3. 문제"))
@@ -494,16 +568,17 @@ def build_guide(mod, path):
           "| 출석·수업 참여(손코딩 노트) | 20% |", "| 차시 과제 | 30% |",
           "| 중간 프로젝트 | 20% |", "| 최종 프로젝트(발표·지도안) | 30% |", ""]
     for s in S:
+        no = s["no"]
         L += ["---", "", f"## {s['no']:02d}차시. {s['title']}", "", f"교재: {s['book']}", "", "**학습 목표**", ""]
         L += [f"{i}. {g}" for i, g in enumerate(s["goals"], 1)]
         L += ["", "### 개념", ""]
         seen = set()
-        for c in s["concepts"]:
+        for ci, c in enumerate(s["concepts"], 1):
             L += [f"**{c['title']}**", ""] + [f"- {p}" for p in c["points"]] + [""]
             if c.get("code"):
                 out, _ = run(c["code"], c.get("inputs"), c.get("error", False))
                 L += ["```python", c["code"], "```", "", "실행 결과:", "", "```text", out, "```", ""]
-                x = md_explain(c["code"], c.get("inputs"), seen)
+                x = md_explain(c["code"], c.get("inputs"), seen, f"{C['id'][0]}{no:02d}-c{ci}")
                 if x:
                     L += [x, ""]
         L += ["### 예제", ""]
@@ -511,7 +586,7 @@ def build_guide(mod, path):
             out, _ = run(e["code"], e.get("inputs"), e.get("error", False))
             inp = f" (입력 예시: {' / '.join(e['inputs'])})" if e.get("inputs") else ""
             L += [f"**예제 {i}. {e['title']}** — {e['desc']}{inp}", "", "```python", e["code"], "```", "", "실행 결과:", "", "```text", out, "```", ""]
-            x = md_explain(e["code"], e.get("inputs"), seen)
+            x = md_explain(e["code"], e.get("inputs"), seen, f"{C['id'][0]}{no:02d}-e{i}")
             if x:
                 L += [x, ""]
         L += ["### 문제와 해설", ""]

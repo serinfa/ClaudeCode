@@ -1,14 +1,14 @@
 <section id="a11-c2-x1" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 개념 2 코드 풀이</p><h2>탐색 알고리즘</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">def</td><td>키워드</td><td>함수를 정의(만들기)한다. def 이름(매개변수):</td></tr><tr><td style="color:var(--accent)">enumerate()</td><td>내장 함수</td><td>(번호, 값) 쌍을 차례로 만든다. start= 로 시작 번호 지정</td></tr><tr><td style="color:var(--accent)">return</td><td>키워드</td><td>함수의 결과값을 호출한 곳으로 돌려주고 함수를 끝낸다</td></tr><tr><td style="color:var(--accent)">-</td><td>산술 연산자</td><td>뺄셈 (수 앞에 붙으면 음수)</td></tr><tr><td style="color:var(--accent)">linear_search</td><td>함수(직접 만듦)</td><td>def로 만든 함수 · 매개변수 (lst, target) · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">lst</td><td>매개변수</td><td>함수 linear_search의 매개변수: 호출할 때 넘겨준 값을 받는다</td></tr><tr><td style="color:var(--accent)">target</td><td>매개변수</td><td>함수 linear_search의 매개변수: 호출할 때 넘겨준 값을 받는다</td></tr><tr><td style="color:var(--accent)">i</td><td>반복 변수</td><td>반복 번호(인덱스) · enumerate(lst)의 값을 하나씩 받으며 반복</td></tr><tr><td style="color:var(--accent)">x</td><td>반복 변수</td><td>enumerate(lst)의 값을 하나씩 받으며 반복</td></tr></table>
+<p class="eyebrow">11차시 · 개념 2 코드 풀이</p><h2>탐색 알고리즘</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">def</td><td>약속된 말</td><td>‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다</td></tr><tr><td style="color:var(--accent)">enumerate()</td><td>명령어</td><td>‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)</td></tr><tr><td style="color:var(--accent)">return</td><td>약속된 말</td><td>‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다</td></tr><tr><td style="color:var(--accent)">-</td><td>계산 기호</td><td>빼기 (수 앞에 붙으면 음수: -7)</td></tr><tr><td style="color:var(--accent)">linear_search</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: lst, target · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">lst</td><td>받는 상자</td><td>linear_search(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">target</td><td>받는 상자</td><td>linear_search(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr><tr><td style="color:var(--accent)">i</td><td>반복 상자</td><td>반복 번호(인덱스) · enumerate(lst)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">x</td><td>반복 상자</td><td>enumerate(lst)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
 <p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
 <aside>코드 풀이
-- def (키워드): 함수를 정의(만들기)한다. def 이름(매개변수):
-- enumerate() (내장 함수): (번호, 값) 쌍을 차례로 만든다. start= 로 시작 번호 지정
-- return (키워드): 함수의 결과값을 호출한 곳으로 돌려주고 함수를 끝낸다
-- - (산술 연산자): 뺄셈 (수 앞에 붙으면 음수)
-- linear_search (함수(직접 만듦)): def로 만든 함수 · 매개변수 (lst, target) · 결과를 return으로 돌려줌
-- lst (매개변수): 함수 linear_search의 매개변수: 호출할 때 넘겨준 값을 받는다
-- target (매개변수): 함수 linear_search의 매개변수: 호출할 때 넘겨준 값을 받는다
-- i (반복 변수): 반복 번호(인덱스) · enumerate(lst)의 값을 하나씩 받으며 반복
-- x (반복 변수): enumerate(lst)의 값을 하나씩 받으며 반복</aside>
+- def (약속된 말): ‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다
+- enumerate() (명령어): ‘번호를 붙여 줘’. 값마다 1, 2, 3… 번호를 짝지어 준다 (start=1이면 1부터)
+- return (약속된 말): ‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다
+- - (계산 기호): 빼기 (수 앞에 붙으면 음수: -7)
+- linear_search (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: lst, target · 결과를 return으로 돌려줌
+- lst (받는 상자): linear_search(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- target (받는 상자): linear_search(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다
+- i (반복 상자): 반복 번호(인덱스) · enumerate(lst)에서 하나씩 꺼낸 값이 차례로 들어온다
+- x (반복 상자): enumerate(lst)에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
 </section>

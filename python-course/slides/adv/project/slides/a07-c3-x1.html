@@ -1,15 +1,15 @@
 <section id="a07-c3-x1" class="" data-transition="fade">
-<p class="eyebrow">07차시 · 개념 3 코드 풀이 (1/2)</p><h2>경계값 테스트</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">def</td><td>키워드</td><td>함수를 정의(만들기)한다. def 이름(매개변수):</td></tr><tr><td style="color:var(--accent)">&lt;</td><td>비교 연산자</td><td>왼쪽이 작으면 True</td></tr><tr><td style="color:var(--accent)">return</td><td>키워드</td><td>함수의 결과값을 호출한 곳으로 돌려주고 함수를 끝낸다</td></tr><tr><td style="color:var(--accent)">for</td><td>키워드</td><td>for 변수 in 자료: 자료의 원소를 하나씩 변수에 넣으며 반복한다</td></tr><tr><td style="color:var(--accent)">in</td><td>키워드</td><td>for의 순회 대상 지정, 또는 ‘값 in 자료’로 포함 여부 검사</td></tr><tr><td style="color:var(--accent)">리스트</td><td>자료형</td><td>[ ] 안에 쉼표로 여러 값을 순서대로 저장 (바꿀 수 있음)</td></tr><tr><td style="color:var(--accent)">assert</td><td>키워드</td><td>assert 조건: 조건이 거짓이면 AssertionError로 알려 준다 (테스트)</td></tr><tr><td style="color:var(--accent)">==</td><td>비교 연산자</td><td>두 값이 같으면 True</td></tr><tr><td style="color:var(--accent)">fare</td><td>함수(직접 만듦)</td><td>def로 만든 함수 · 매개변수 (age) · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">age</td><td>매개변수</td><td>함수 fare의 매개변수(나이): 호출할 때 넘겨준 값을 받는다</td></tr></table>
+<p class="eyebrow">07차시 · 개념 3 코드 풀이 (1/2)</p><h2>경계값 테스트</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">def</td><td>약속된 말</td><td>‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다</td></tr><tr><td style="color:var(--accent)">&lt;</td><td>비교 기호</td><td>‘왼쪽이 더 작니?’ (미만)</td></tr><tr><td style="color:var(--accent)">return</td><td>약속된 말</td><td>‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다</td></tr><tr><td style="color:var(--accent)">for</td><td>약속된 말</td><td>‘하나씩 꺼내며 반복해’. for 상자 in 묶음: → 묶음에서 하나씩 꺼내 상자에 넣고 아래 줄을 반복</td></tr><tr><td style="color:var(--accent)">in</td><td>약속된 말</td><td>‘~ 안에서’ 또는 ‘~ 안에 있니?’. 3 in [1, 2, 3] → True</td></tr><tr><td style="color:var(--accent)">리스트</td><td>묶음: 리스트</td><td>[ ] 안에 여러 값을 순서대로 담는 책장. 넣고 빼고 바꿀 수 있다</td></tr><tr><td style="color:var(--accent)">assert</td><td>약속된 말</td><td>‘이건 꼭 맞아야 해’. 틀리면 에러로 알려 준다 (내 코드 검사용)</td></tr><tr><td style="color:var(--accent)">==</td><td>비교 기호</td><td>‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)</td></tr><tr><td style="color:var(--accent)">fare</td><td>내가 만든 명령</td><td>def로 직접 만든 명령(함수) · 받는 값: age · 결과를 return으로 돌려줌</td></tr><tr><td style="color:var(--accent)">age</td><td>받는 상자</td><td>나이 · fare(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</td></tr></table>
 <p class="foot">심화 07차시 · 조건문 심화: 판단 설계와 테스트</p>
 <aside>코드 풀이
-- def (키워드): 함수를 정의(만들기)한다. def 이름(매개변수):
-- &lt; (비교 연산자): 왼쪽이 작으면 True
-- return (키워드): 함수의 결과값을 호출한 곳으로 돌려주고 함수를 끝낸다
-- for (키워드): for 변수 in 자료: 자료의 원소를 하나씩 변수에 넣으며 반복한다
-- in (키워드): for의 순회 대상 지정, 또는 ‘값 in 자료’로 포함 여부 검사
-- 리스트 (자료형): [ ] 안에 쉼표로 여러 값을 순서대로 저장 (바꿀 수 있음)
-- assert (키워드): assert 조건: 조건이 거짓이면 AssertionError로 알려 준다 (테스트)
-- == (비교 연산자): 두 값이 같으면 True
-- fare (함수(직접 만듦)): def로 만든 함수 · 매개변수 (age) · 결과를 return으로 돌려줌
-- age (매개변수): 함수 fare의 매개변수(나이): 호출할 때 넘겨준 값을 받는다</aside>
+- def (약속된 말): ‘새 명령(함수)을 만들자’. def 이름(받을 값): 다음 줄부터 할 일을 들여 쓴다
+- &lt; (비교 기호): ‘왼쪽이 더 작니?’ (미만)
+- return (약속된 말): ‘이 값을 결과로 돌려줘’. 함수를 부른 자리로 결과를 보내고 함수를 끝낸다
+- for (약속된 말): ‘하나씩 꺼내며 반복해’. for 상자 in 묶음: → 묶음에서 하나씩 꺼내 상자에 넣고 아래 줄을 반복
+- in (약속된 말): ‘~ 안에서’ 또는 ‘~ 안에 있니?’. 3 in [1, 2, 3] → True
+- 리스트 (묶음: 리스트): [ ] 안에 여러 값을 순서대로 담는 책장. 넣고 빼고 바꿀 수 있다
+- assert (약속된 말): ‘이건 꼭 맞아야 해’. 틀리면 에러로 알려 준다 (내 코드 검사용)
+- == (비교 기호): ‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)
+- fare (내가 만든 명령): def로 직접 만든 명령(함수) · 받는 값: age · 결과를 return으로 돌려줌
+- age (받는 상자): 나이 · fare(…)을 부를 때 괄호 안에 넣어 준 값이 이 상자에 들어온다</aside>
 </section>

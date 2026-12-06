@@ -1,15 +1,15 @@
 <section id="a15-c3-x1" class="" data-transition="fade">
-<p class="eyebrow">15차시 · 개념 3 코드 풀이 (1/2)</p><h2>모둠 편성 알고리즘</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">리스트</td><td>자료형</td><td>[ ] 안에 쉼표로 여러 값을 순서대로 저장 (바꿀 수 있음)</td></tr><tr><td style="color:var(--accent)">range()</td><td>내장 함수</td><td>연속된 정수를 만든다. range(시작, 끝, 간격) — 끝 수는 포함하지 않음</td></tr><tr><td style="color:var(--accent)">+=</td><td>복합 대입</td><td>x += 1 은 x = x + 1 (현재 값에 더해서 다시 저장)</td></tr><tr><td style="color:var(--accent)">if</td><td>키워드</td><td>조건이 참(True)일 때만 아래 들여쓴 코드를 실행한다</td></tr><tr><td style="color:var(--accent)">%</td><td>산술 연산자</td><td>나눗셈의 나머지. 19 % 5 → 4 / n % 2 == 0이면 짝수</td></tr><tr><td style="color:var(--accent)">==</td><td>비교 연산자</td><td>두 값이 같으면 True</td></tr><tr><td style="color:var(--accent)">else</td><td>키워드</td><td>앞의 조건이 모두 거짓일 때 실행한다</td></tr><tr><td style="color:var(--accent)">-</td><td>산술 연산자</td><td>뺄셈 (수 앞에 붙으면 음수)</td></tr><tr><td style="color:var(--accent)">order</td><td>변수</td><td>배정 순서 · 처음 값 [] → 마지막 값 [1, 2, 3, 3, 2, 1, 1,… (리스트 list)</td></tr><tr><td style="color:var(--accent)">r</td><td>반복 변수</td><td>range(3)의 값을 하나씩 받으며 반복</td></tr></table>
+<p class="eyebrow">15차시 · 개념 3 코드 풀이 (1/2)</p><h2>모둠 편성 알고리즘</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">리스트</td><td>묶음: 리스트</td><td>[ ] 안에 여러 값을 순서대로 담는 책장. 넣고 빼고 바꿀 수 있다</td></tr><tr><td style="color:var(--accent)">range()</td><td>명령어</td><td>‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)</td></tr><tr><td style="color:var(--accent)">+=</td><td>줄임 기호</td><td>x += 1은 ‘x를 1 늘려’. x = x + 1을 줄여 쓴 것</td></tr><tr><td style="color:var(--accent)">if</td><td>약속된 말</td><td>‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다</td></tr><tr><td style="color:var(--accent)">%</td><td>계산 기호</td><td>나눗셈의 나머지. 19 % 5 → 4. (n % 2 == 0이면 n은 짝수)</td></tr><tr><td style="color:var(--accent)">==</td><td>비교 기호</td><td>‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)</td></tr><tr><td style="color:var(--accent)">else</td><td>약속된 말</td><td>‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다</td></tr><tr><td style="color:var(--accent)">-</td><td>계산 기호</td><td>빼기 (수 앞에 붙으면 음수: -7)</td></tr><tr><td style="color:var(--accent)">order</td><td>변수(상자)</td><td>배정 순서 · 처음에 넣은 값: [] → 실행이 끝나면 [1, 2, 3, 3, 2, 1, 1,… (리스트)</td></tr><tr><td style="color:var(--accent)">r</td><td>반복 상자</td><td>range(3)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
 <p class="foot">심화 15차시 · 종합 프로젝트 I: 교실 업무 자동화</p>
 <aside>코드 풀이
-- 리스트 (자료형): [ ] 안에 쉼표로 여러 값을 순서대로 저장 (바꿀 수 있음)
-- range() (내장 함수): 연속된 정수를 만든다. range(시작, 끝, 간격) — 끝 수는 포함하지 않음
-- += (복합 대입): x += 1 은 x = x + 1 (현재 값에 더해서 다시 저장)
-- if (키워드): 조건이 참(True)일 때만 아래 들여쓴 코드를 실행한다
-- % (산술 연산자): 나눗셈의 나머지. 19 % 5 → 4 / n % 2 == 0이면 짝수
-- == (비교 연산자): 두 값이 같으면 True
-- else (키워드): 앞의 조건이 모두 거짓일 때 실행한다
-- - (산술 연산자): 뺄셈 (수 앞에 붙으면 음수)
-- order (변수): 배정 순서 · 처음 값 [] → 마지막 값 [1, 2, 3, 3, 2, 1, 1,… (리스트 list)
-- r (반복 변수): range(3)의 값을 하나씩 받으며 반복</aside>
+- 리스트 (묶음: 리스트): [ ] 안에 여러 값을 순서대로 담는 책장. 넣고 빼고 바꿀 수 있다
+- range() (명령어): ‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)
+- += (줄임 기호): x += 1은 ‘x를 1 늘려’. x = x + 1을 줄여 쓴 것
+- if (약속된 말): ‘만약 ~라면’. 조건이 맞을 때만 아래 들여 쓴 줄을 실행한다. 끝에 : 을 꼭 붙인다
+- % (계산 기호): 나눗셈의 나머지. 19 % 5 → 4. (n % 2 == 0이면 n은 짝수)
+- == (비교 기호): ‘같니?’ 같으면 True. (= 하나는 ‘넣기’, == 두 개는 ‘비교’)
+- else (약속된 말): ‘그것도 아니면’. 앞의 조건이 모두 틀렸을 때 실행한다
+- - (계산 기호): 빼기 (수 앞에 붙으면 음수: -7)
+- order (변수(상자)): 배정 순서 · 처음에 넣은 값: [] → 실행이 끝나면 [1, 2, 3, 3, 2, 1, 1,… (리스트)
+- r (반복 상자): range(3)에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
 </section>

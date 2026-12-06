@@ -1,13 +1,13 @@
 <section id="a11-c3-x1" class="" data-transition="fade">
-<p class="eyebrow">11차시 · 개념 3 코드 풀이</p><h2>정렬 알고리즘</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">설명</th></tr><tr><td style="color:var(--accent)">range()</td><td>내장 함수</td><td>연속된 정수를 만든다. range(시작, 끝, 간격) — 끝 수는 포함하지 않음</td></tr><tr><td style="color:var(--accent)">len()</td><td>내장 함수</td><td>문자열·리스트·딕셔너리의 길이(원소 개수)를 정수로 돌려준다</td></tr><tr><td style="color:var(--accent)">인덱스</td><td>인덱싱</td><td>자료[번호]: 번호 위치의 원소 (0부터 시작, -1은 마지막). 딕셔너리는 자료[키]</td></tr><tr><td style="color:var(--accent)">&gt;</td><td>비교 연산자</td><td>왼쪽이 크면 True</td></tr><tr><td style="color:var(--accent)">+</td><td>산술 연산자</td><td>덧셈. 문자열·리스트끼리는 이어 붙이기</td></tr><tr><td style="color:var(--accent)">a</td><td>변수</td><td>처음 값 [5, 2, 4, 1] → 마지막 값 [1, 2, 4, 5] (리스트 list)</td></tr><tr><td style="color:var(--accent)">end</td><td>반복 변수</td><td>range(len(a) - 1, 0, -1)의 값을 하나씩 받으며 반복</td></tr><tr><td style="color:var(--accent)">i</td><td>반복 변수</td><td>반복 번호(인덱스) · range(end)의 값을 하나씩 받으며 반복</td></tr></table>
+<p class="eyebrow">11차시 · 개념 3 코드 풀이</p><h2>정렬 알고리즘</h2><table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th><th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr><tr><td style="color:var(--accent)">range()</td><td>명령어</td><td>‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)</td></tr><tr><td style="color:var(--accent)">len()</td><td>명령어</td><td>‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len('abc') → 3</td></tr><tr><td style="color:var(--accent)">인덱스</td><td>자리 번호</td><td>묶음[번호] → 그 자리의 값. 번호는 0부터 센다! [-1]은 맨 끝. 사전은 [이름표]</td></tr><tr><td style="color:var(--accent)">&gt;</td><td>비교 기호</td><td>‘왼쪽이 더 크니?’ (초과)</td></tr><tr><td style="color:var(--accent)">+</td><td>계산 기호</td><td>더하기. 글자끼리는 이어 붙이기: '파이' + '썬' → '파이썬'</td></tr><tr><td style="color:var(--accent)">a</td><td>변수(상자)</td><td>처음에 넣은 값: [5, 2, 4, 1] → 실행이 끝나면 [1, 2, 4, 5] (리스트)</td></tr><tr><td style="color:var(--accent)">end</td><td>반복 상자</td><td>range(len(a) - 1, 0, -1)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr><tr><td style="color:var(--accent)">i</td><td>반복 상자</td><td>반복 번호(인덱스) · range(end)에서 하나씩 꺼낸 값이 차례로 들어온다</td></tr></table>
 <p class="foot">심화 11차시 · break · continue와 기초 알고리즘</p>
 <aside>코드 풀이
-- range() (내장 함수): 연속된 정수를 만든다. range(시작, 끝, 간격) — 끝 수는 포함하지 않음
-- len() (내장 함수): 문자열·리스트·딕셔너리의 길이(원소 개수)를 정수로 돌려준다
-- 인덱스 (인덱싱): 자료[번호]: 번호 위치의 원소 (0부터 시작, -1은 마지막). 딕셔너리는 자료[키]
-- &gt; (비교 연산자): 왼쪽이 크면 True
-- + (산술 연산자): 덧셈. 문자열·리스트끼리는 이어 붙이기
-- a (변수): 처음 값 [5, 2, 4, 1] → 마지막 값 [1, 2, 4, 5] (리스트 list)
-- end (반복 변수): range(len(a) - 1, 0, -1)의 값을 하나씩 받으며 반복
-- i (반복 변수): 반복 번호(인덱스) · range(end)의 값을 하나씩 받으며 반복</aside>
+- range() (명령어): ‘번호를 차례로 만들어 줘’. range(1, 5) → 1, 2, 3, 4 (끝 수 5는 빠진다)
+- len() (명령어): ‘몇 개야?’ 글자 수나 리스트에 든 값의 개수를 센다. len(&#x27;abc&#x27;) → 3
+- 인덱스 (자리 번호): 묶음[번호] → 그 자리의 값. 번호는 0부터 센다! [-1]은 맨 끝. 사전은 [이름표]
+- &gt; (비교 기호): ‘왼쪽이 더 크니?’ (초과)
+- + (계산 기호): 더하기. 글자끼리는 이어 붙이기: &#x27;파이&#x27; + &#x27;썬&#x27; → &#x27;파이썬&#x27;
+- a (변수(상자)): 처음에 넣은 값: [5, 2, 4, 1] → 실행이 끝나면 [1, 2, 4, 5] (리스트)
+- end (반복 상자): range(len(a) - 1, 0, -1)에서 하나씩 꺼낸 값이 차례로 들어온다
+- i (반복 상자): 반복 번호(인덱스) · range(end)에서 하나씩 꺼낸 값이 차례로 들어온다</aside>
 </section>
