@@ -1,0 +1,14 @@
+<section id="b03-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">03차시 · 개념 2 문법 자세히</p><h2>실수 오차와 형 변환</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">type(값)</td><td>값의 자료형을 알려 준다</td><td class="tx">type(3), type(3.0), type('3') → &lt;class 'int'&gt;, &lt;class 'float'&gt;, &lt;class 'str'&gt;</td></tr><tr><td class="tf">int(값)</td><td>정수로 바꾼다. 실수는 소수점 아래를 버린다</td><td class="tx">int('42'), int(3.9) → 42, 3</td></tr><tr><td class="tf">float(값)</td><td>실수로 바꾼다</td><td class="tx">float('2.5'), float(3) → 2.5, 3.0</td></tr><tr><td class="tf">str(값)</td><td>문자열로 바꾼다</td><td class="tx">str(25) + '살' → '25살'</td></tr><tr><td class="tf">round(값, 자릿수)</td><td>자릿수까지 반올림. 자릿수를 빼면 정수로 반올림</td><td class="tx">round(3.14159, 2), round(2.7) → 3.14, 3</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· int('3.5')처럼 소수 모양 글자를 바로 정수로 바꾸면 ValueError → float()를 먼저 쓴다</p><p>· 실수끼리 == 로 비교하면 오차 때문에 틀릴 수 있다 → round()로 맞춘 뒤 비교</p></div>
+<p class="foot">기초 03차시 · 숫자 데이터와 연산</p>
+<aside>문법 자세히
+- type(값): 값의 자료형을 알려 준다 (예: type(3), type(3.0), type(&#x27;3&#x27;) → &lt;class &#x27;int&#x27;&gt;, &lt;class &#x27;float&#x27;&gt;, &lt;class &#x27;str&#x27;&gt;)
+- int(값): 정수로 바꾼다. 실수는 소수점 아래를 버린다 (예: int(&#x27;42&#x27;), int(3.9) → 42, 3)
+- float(값): 실수로 바꾼다 (예: float(&#x27;2.5&#x27;), float(3) → 2.5, 3.0)
+- str(값): 문자열로 바꾼다 (예: str(25) + &#x27;살&#x27; → &#x27;25살&#x27;)
+- round(값, 자릿수): 자릿수까지 반올림. 자릿수를 빼면 정수로 반올림 (예: round(3.14159, 2), round(2.7) → 3.14, 3)
+
+자주 하는 실수:
+- int(&#x27;3.5&#x27;)처럼 소수 모양 글자를 바로 정수로 바꾸면 ValueError → float()를 먼저 쓴다
+- 실수끼리 == 로 비교하면 오차 때문에 틀릴 수 있다 → round()로 맞춘 뒤 비교</aside>
+</section>

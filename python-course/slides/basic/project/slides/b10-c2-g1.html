@@ -1,0 +1,14 @@
+<section id="b10-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">10차시 · 개념 2 문법 자세히</p><h2>range()</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">range(끝)</td><td>0부터 끝-1까지</td><td class="tx">list(range(5)) → [0, 1, 2, 3, 4]</td></tr><tr><td class="tf">range(시작, 끝)</td><td>시작부터 끝-1까지</td><td class="tx">list(range(3, 7)) → [3, 4, 5, 6]</td></tr><tr><td class="tf">range(시작, 끝, 간격)</td><td>간격만큼 건너뛰며</td><td class="tx">list(range(1, 10, 3)) → [1, 4, 7]</td></tr><tr><td class="tf">거꾸로 세기</td><td>간격을 음수로 하면 큰 수에서 작은 수로. 끝은 시작보다 작게</td><td class="tx">list(range(5, 0, -1)) → [5, 4, 3, 2, 1]</td></tr><tr><td class="tf">반복 횟수</td><td>for i in range(n): 은 n번 반복한다</td><td class="tx">len(range(10)) → 10</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 1부터 10까지는 range(1, 11) — 끝 수는 포함되지 않는다</p><p>· range(5, 1)처럼 시작이 끝보다 크면 아무것도 만들지 않는다 (간격 -1 필요)</p></div>
+<p class="foot">기초 10차시 · for 반복문과 range()</p>
+<aside>문법 자세히
+- range(끝): 0부터 끝-1까지 (예: list(range(5)) → [0, 1, 2, 3, 4])
+- range(시작, 끝): 시작부터 끝-1까지 (예: list(range(3, 7)) → [3, 4, 5, 6])
+- range(시작, 끝, 간격): 간격만큼 건너뛰며 (예: list(range(1, 10, 3)) → [1, 4, 7])
+- 거꾸로 세기: 간격을 음수로 하면 큰 수에서 작은 수로. 끝은 시작보다 작게 (예: list(range(5, 0, -1)) → [5, 4, 3, 2, 1])
+- 반복 횟수: for i in range(n): 은 n번 반복한다 (예: len(range(10)) → 10)
+
+자주 하는 실수:
+- 1부터 10까지는 range(1, 11) — 끝 수는 포함되지 않는다
+- range(5, 1)처럼 시작이 끝보다 크면 아무것도 만들지 않는다 (간격 -1 필요)</aside>
+</section>

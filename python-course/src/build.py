@@ -85,10 +85,10 @@ def read_slides(add, sec, sid_base, no, label, title, code, foot):
             f'<table class="rd">{trs}</table>', foot, notes))
 
 
-def explain_slides(add, sec, tag, sid_base, no, label, title, code, inputs, seen, foot):
+def explain_slides(add, sec, tag, sid_base, no, label, title, code, inputs, seen, foot, words=True):
     read_slides(add, sec, sid_base, no, label, title, code, foot)
     rows = explain_rows(code, inputs, seen)
-    if not rows:
+    if not rows or not words:
         return
     basic = sid_base in LINE_READ
     name = "새로 나온 말" if basic else "코드 풀이"
@@ -106,6 +106,92 @@ def explain_slides(add, sec, tag, sid_base, no, label, title, code, inputs, seen
             f'<table class="xp"><tr class="hd"><th style="width:19%;text-align:left">항목</th>'
             f'<th style="width:17%;text-align:left">종류</th><th style="width:64%;text-align:left">쉬운 설명</th></tr>{trs}</table>',
             foot, notes))
+
+
+import ast as _ast
+import math as _math
+from grammar_basic import TERMS, GRAM
+
+TERM_ROWS = 5
+GRAM_ROWS = 5
+
+
+def ex_text(ex):
+    """예시 칸: '!'로 시작하면 그대로, 아니면 실행해 ‘식 → 결과’."""
+    if ex.startswith("!"):
+        return ex[1:]
+    try:
+        r = eval(ex, {"math": _math})
+        node = _ast.parse(ex, mode="eval").body
+        if isinstance(r, tuple) and isinstance(node, _ast.Tuple) and not ex.lstrip().startswith("("):
+            shown = ", ".join(repr(x) for x in r)
+        else:
+            shown = repr(r)
+    except Exception as e:  # noqa: BLE001
+        shown = type(e).__name__
+    return f"{ex} → {shown}"
+
+
+def term_slides(add, sec, tag, no, title, foot):
+    rows = TERMS.get(no)
+    if not rows:
+        return
+    pages = [rows[i:i + TERM_ROWS] for i in range(0, len(rows), TERM_ROWS)]
+    for pi, page in enumerate(pages, 1):
+        sid = f"{tag}-t{pi}"
+        more = f" ({pi}/{len(pages)})" if len(pages) > 1 else ""
+        trs = "".join(f'<tr><td class="tn">{E(a)}</td><td>{E(b)}</td><td class="tx">{E(ex_text(c))}</td></tr>'
+                      for a, b, c in page)
+        notes = "용어 정리\n" + "\n".join(f"- {a}: {b} (예: {ex_text(c)})" for a, b, c in page)
+        add(sid, sec(sid, "alt",
+            f'<p class="eyebrow">{no:02d}차시 · 용어 정리{more}</p><h2>{E(title)}에서 쓰는 말</h2>'
+            f'<table class="tg"><tr class="hd"><th style="width:20%">용어</th><th style="width:48%">뜻</th>'
+            f'<th style="width:32%">예</th></tr>{trs}</table>', foot, notes))
+
+
+def gram_slides(add, sec, sid_base, no, label, title, foot):
+    g = GRAM.get(sid_base)
+    if not g:
+        return
+    rows = g["rows"]
+    pages = [rows[i:i + GRAM_ROWS] for i in range(0, len(rows), GRAM_ROWS)]
+    for pi, page in enumerate(pages, 1):
+        sid = f"{sid_base}-g{pi}"
+        more = f" ({pi}/{len(pages)})" if len(pages) > 1 else ""
+        trs = "".join(f'<tr><td class="tf">{E(a)}</td><td>{E(b)}</td><td class="tx">{E(ex_text(c))}</td></tr>'
+                      for a, b, c in page)
+        warn = ""
+        if pi == len(pages) and g.get("warn"):
+            warn = ('<div class="warn"><p class="wt">자주 하는 실수</p>' +
+                    "".join(f"<p>· {E(w)}</p>" for w in g["warn"]) + "</div>")
+        notes = "문법 자세히\n" + "\n".join(f"- {a}: {b} (예: {ex_text(c)})" for a, b, c in page)
+        if warn:
+            notes += "\n\n자주 하는 실수:\n" + "\n".join(f"- {w}" for w in g["warn"])
+        add(sid, sec(sid, "",
+            f'<p class="eyebrow">{no:02d}차시 · {label} 문법 자세히{more}</p><h2>{E(title)}</h2>'
+            f'<table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th>'
+            f'<th style="width:30%">예 → 결과</th></tr>{trs}</table>{warn}', foot, notes))
+
+
+def md_terms(no):
+    rows = TERMS.get(no)
+    if not rows:
+        return ""
+    esc = lambda t: t.replace("|", "\\|")
+    return ("**용어 정리**\n\n| 용어 | 뜻 | 예 |\n|---|---|---|\n" +
+            "\n".join(f"| **{esc(a)}** | {esc(b)} | `{esc(ex_text(c))}` |" for a, b, c in rows))
+
+
+def md_gram(sid):
+    g = GRAM.get(sid)
+    if not g:
+        return ""
+    esc = lambda t: t.replace("|", "\\|")
+    out = ("**문법 자세히**\n\n| 형식 | 뜻과 규칙 | 예 → 결과 |\n|---|---|---|\n" +
+           "\n".join(f"| `{esc(a)}` | {esc(b)} | `{esc(ex_text(c))}` |" for a, b, c in g["rows"]))
+    if g.get("warn"):
+        out += "\n\n> **자주 하는 실수**\n" + "\n".join(f"> - {esc(w)}" for w in g["warn"])
+    return out
 
 
 def md_explain(code, inputs, seen, sid=None):
@@ -318,6 +404,15 @@ ol.goals {{ font-size:30px; line-height:1.45; margin:0; padding-left:40px; color
 table.xp {{ font-size:27px; width:100%; color:var(--ink); }}
 .xp td, .xp th {{ padding:9px 14px; }}
 .xp tr.hd {{ background:var(--soft); }}
+table.tg {{ width:100%; font-size:25px; color:var(--ink); border-collapse:collapse; }}
+.tg th {{ text-align:left; padding:10px 14px; font-size:24px; }}
+.tg td {{ padding:10px 14px; vertical-align:top; line-height:1.38; border-bottom:1px solid #DDD6C8; }}
+.tg tr.hd {{ background:var(--soft); }}
+.tg td.tn {{ font-weight:700; color:var(--accent); }}
+.tg td.tf {{ font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace; font-size:23px; color:var(--accent); }}
+.tg td.tx {{ font-family:'IBM Plex Mono','IBM Plex Sans KR',monospace; font-size:21px; color:#3B4B5A; }}
+.warn {{ background:#FFF4E5; border-left:8px solid #D9822B; border-radius:10px; padding:14px 22px; font-size:24px; line-height:1.4; color:var(--ink); display:flex; flex-direction:column; gap:4px; }}
+.warn .wt {{ font-weight:700; color:#B5531A; }}
 table.rd {{ width:100%; border-collapse:separate; border-spacing:0 10px; margin-top:-6px; }}
 .rd td {{ vertical-align:middle; }}
 .rd td.rc {{ width:52%; background:var(--code); border-radius:12px 0 0 12px; padding:12px 22px; }}
@@ -357,7 +452,7 @@ def build_deck(mod, outdir):
 
     # cover
     add("cover", sec("cover", "dark",
-        f'<p class="eyebrow">교육대학교 예비교사 대상 · 파이썬 {t["label"]}과정</p>'
+        f'<p class="eyebrow">파이썬 {t["label"]}과정 · 『기초 정수론과 파이썬』 1부</p>'
         f'<h1>{E(C["title"])}</h1>'
         f'<p class="cover-sub">{E(C["subtitle"])}</p>'
         f'<p class="cover-meta">교재: 『기초 정수론과 파이썬』(최근배·최은선·박남제, 홍릉) 제1부 파이썬 코딩 기초 · 실습 환경: 구글 코랩</p>',
@@ -403,6 +498,8 @@ def build_deck(mod, outdir):
             "", f"{no}차시 도입. 지난 차시 과제를 2~3명 발표시키고 학습 목표를 함께 읽는다."))
         sections[f"s{no}"] = {"description": f"{no}차시 {s['title']}", "start": sid}
         seen = set()
+        if pre == "b":
+            term_slides(add, sec, tag, no, s["title"], foot)
         # concepts
         for ci, c in enumerate(s["concepts"], 1):
             sid = f"{tag}-c{ci}"
@@ -421,8 +518,10 @@ def build_deck(mod, outdir):
                 body = f'<div class="grid4">{cards}</div>'
                 notes = "핵심: " + " / ".join(c["points"])
             add(sid, sec(sid, "", head + body, foot, notes))
+            gram_slides(add, sec, sid, no, f"개념 {ci}", c["title"], foot)
             if c.get("code"):
-                explain_slides(add, sec, tag, sid, no, f"개념 {ci}", c["title"], c["code"], c.get("inputs"), seen, foot)
+                explain_slides(add, sec, tag, sid, no, f"개념 {ci}", c["title"], c["code"], c.get("inputs"), seen, foot,
+                               words=not (pre == "b" and sid in GRAM))
         # examples
         for ei, e in enumerate(s["examples"], 1):
             sid = f"{tag}-e{ei}"
@@ -526,9 +625,14 @@ def build_notebooks(mod, outdir):
             sol = kind == "해설"
             cells = [md(head)]
             seen = set()
+            if md_terms(no) and C["id"] == "basic":
+                cells.append(md(md_terms(no)))
             cells.append(md("## 1. 개념"))
             for ci, c in enumerate(s["concepts"], 1):
                 cells.append(md(f"### {c['title']}\n" + "\n".join(f"- {p}" for p in c["points"])))
+                g = md_gram(f"{C['id'][0]}{no:02d}-c{ci}")
+                if g:
+                    cells.append(md(g))
                 if c.get("code"):
                     out, _ = run(c["code"], c.get("inputs"), c.get("error", False))
                     cells.append(codecell(c["code"], out if sol else None))
@@ -574,15 +678,20 @@ def build_guide(mod, path):
     L += [f"| {s['no']:02d} | {s['title']} | {s['book']} | {len(s['examples'])} | {len(s['problems'])} |" for s in S]
     L += ["", "## 평가 (예시)", "", "| 항목 | 비율 |", "|---|---|",
           "| 출석·수업 참여(실습 노트) | 20% |", "| 차시 과제 | 30% |",
-          "| 중간 프로젝트 | 20% |", "| 최종 프로젝트(발표·지도안) | 30% |", ""]
+          "| 중간 프로젝트 | 20% |", "| 최종 프로젝트(발표·설명서) | 30% |", ""]
     for s in S:
         no = s["no"]
         L += ["---", "", f"## {s['no']:02d}차시. {s['title']}", "", f"교재: {s['book']}", "", "**학습 목표**", ""]
         L += [f"{i}. {g}" for i, g in enumerate(s["goals"], 1)]
+        if md_terms(no) and C["id"] == "basic":
+            L += ["", md_terms(no)]
         L += ["", "### 개념", ""]
         seen = set()
         for ci, c in enumerate(s["concepts"], 1):
             L += [f"**{c['title']}**", ""] + [f"- {p}" for p in c["points"]] + [""]
+            g = md_gram(f"{C['id'][0]}{no:02d}-c{ci}")
+            if g:
+                L += [g, ""]
             if c.get("code"):
                 out, _ = run(c["code"], c.get("inputs"), c.get("error", False))
                 L += ["```python", c["code"], "```", "", "실행 결과:", "", "```text", out, "```", ""]

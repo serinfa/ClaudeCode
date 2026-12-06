@@ -11,7 +11,7 @@
    "project/deck.css"
   ]
  },
- "title": "교대생을 위한 파이썬 심화 (3시간 × 16차시)",
+ "title": "파이썬 심화 (3시간 × 16차시)",
  "order": [
   "cover",
   "overview1",
@@ -486,7 +486,7 @@
  ],
  "sections": {
   "s0": {
-   "description": "교대생을 위한 파이썬 심화 과정 소개와 수업 방법",
+   "description": "파이썬 심화 과정 소개와 수업 방법",
    "start": "cover"
   },
   "s1": {

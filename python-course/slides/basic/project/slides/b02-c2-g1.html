@@ -1,0 +1,14 @@
+<section id="b02-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">02차시 · 개념 2 문법 자세히</p><h2>인덱스와 슬라이싱</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">문자열[번호]</td><td>번호 자리의 글자 하나를 꺼낸다. 번호(인덱스)는 0부터 센다</td><td class="tx">'Python'[0] → 'P'</td></tr><tr><td class="tf">문자열[-번호]</td><td>음수 번호는 뒤에서부터 센다. -1이 맨 끝 글자</td><td class="tx">'Python'[-1] → 'n'</td></tr><tr><td class="tf">문자열[시작:끝]</td><td>시작 번호부터 끝 번호 ‘바로 앞’까지 잘라 낸다</td><td class="tx">'Python'[1:4] → 'yth'</td></tr><tr><td class="tf">[:끝] / [시작:]</td><td>시작을 비우면 맨 처음부터, 끝을 비우면 맨 끝까지</td><td class="tx">'Python'[:2], 'Python'[4:] → 'Py', 'on'</td></tr><tr><td class="tf">[시작:끝:간격]</td><td>간격만큼 건너뛰며 잘라 낸다. 간격이 -1이면 거꾸로</td><td class="tx">'Python'[::2], 'Python'[::-1] → 'Pto', 'nohtyP'</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 글자 수보다 큰 번호로 꺼내면 IndexError ('abc'[3]). 슬라이싱은 범위를 넘어도 에러가 없다</p><p>· 끝 번호 자리는 포함되지 않는다: [0:3]은 0, 1, 2번 세 글자</p></div>
+<p class="foot">기초 02차시 · 문자 데이터 다루기</p>
+<aside>문법 자세히
+- 문자열[번호]: 번호 자리의 글자 하나를 꺼낸다. 번호(인덱스)는 0부터 센다 (예: &#x27;Python&#x27;[0] → &#x27;P&#x27;)
+- 문자열[-번호]: 음수 번호는 뒤에서부터 센다. -1이 맨 끝 글자 (예: &#x27;Python&#x27;[-1] → &#x27;n&#x27;)
+- 문자열[시작:끝]: 시작 번호부터 끝 번호 ‘바로 앞’까지 잘라 낸다 (예: &#x27;Python&#x27;[1:4] → &#x27;yth&#x27;)
+- [:끝] / [시작:]: 시작을 비우면 맨 처음부터, 끝을 비우면 맨 끝까지 (예: &#x27;Python&#x27;[:2], &#x27;Python&#x27;[4:] → &#x27;Py&#x27;, &#x27;on&#x27;)
+- [시작:끝:간격]: 간격만큼 건너뛰며 잘라 낸다. 간격이 -1이면 거꾸로 (예: &#x27;Python&#x27;[::2], &#x27;Python&#x27;[::-1] → &#x27;Pto&#x27;, &#x27;nohtyP&#x27;)
+
+자주 하는 실수:
+- 글자 수보다 큰 번호로 꺼내면 IndexError (&#x27;abc&#x27;[3]). 슬라이싱은 범위를 넘어도 에러가 없다
+- 끝 번호 자리는 포함되지 않는다: [0:3]은 0, 1, 2번 세 글자</aside>
+</section>

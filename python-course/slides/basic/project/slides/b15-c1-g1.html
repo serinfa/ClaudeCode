@@ -1,0 +1,14 @@
+<section id="b15-c1-g1" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 개념 1 문법 자세히</p><h2>자료 구조 설계</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">{'이름': …, '국어': …}</td><td>학생 한 명의 정보를 딕셔너리 하나로</td><td class="tx">{'이름': '하늘', '국어': 90}</td></tr><tr><td class="tf">[{…}, {…}, …]</td><td>학생 여러 명 = 딕셔너리들의 리스트</td><td class="tx">students = [{…}, {…}]</td></tr><tr><td class="tf">for s in students:</td><td>학생(딕셔너리)을 한 명씩 꺼낸다</td><td class="tx">s → {'이름': '하늘', …}</td></tr><tr><td class="tf">s['국어']</td><td>꺼낸 학생의 과목 점수</td><td class="tx">[{'국어': 90}][0]['국어'] → 90</td></tr><tr><td class="tf">여러 줄에 걸쳐 쓰기</td><td>[ ], { } 안에서는 줄을 바꿔도 하나의 문장으로 이어진다</td><td class="tx">students = [ (줄 바꿈) {…}, (줄 바꿈) ]</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 키 이름의 띄어쓰기·철자가 하나라도 다르면 KeyError ('국어 ' ≠ '국어')</p><p>· 리스트는 번호로, 딕셔너리는 키로 꺼낸다: students[0]['이름']</p></div>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>문법 자세히
+- {&#x27;이름&#x27;: …, &#x27;국어&#x27;: …}: 학생 한 명의 정보를 딕셔너리 하나로 (예: {&#x27;이름&#x27;: &#x27;하늘&#x27;, &#x27;국어&#x27;: 90})
+- [{…}, {…}, …]: 학생 여러 명 = 딕셔너리들의 리스트 (예: students = [{…}, {…}])
+- for s in students:: 학생(딕셔너리)을 한 명씩 꺼낸다 (예: s → {&#x27;이름&#x27;: &#x27;하늘&#x27;, …})
+- s[&#x27;국어&#x27;]: 꺼낸 학생의 과목 점수 (예: [{&#x27;국어&#x27;: 90}][0][&#x27;국어&#x27;] → 90)
+- 여러 줄에 걸쳐 쓰기: [ ], { } 안에서는 줄을 바꿔도 하나의 문장으로 이어진다 (예: students = [ (줄 바꿈) {…}, (줄 바꿈) ])
+
+자주 하는 실수:
+- 키 이름의 띄어쓰기·철자가 하나라도 다르면 KeyError (&#x27;국어 &#x27; ≠ &#x27;국어&#x27;)
+- 리스트는 번호로, 딕셔너리는 키로 꺼낸다: students[0][&#x27;이름&#x27;]</aside>
+</section>

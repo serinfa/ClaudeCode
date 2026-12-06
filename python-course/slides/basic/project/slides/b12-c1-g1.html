@@ -1,0 +1,13 @@
+<section id="b12-c1-g1" class="" data-transition="fade">
+<p class="eyebrow">12차시 · 개념 1 문법 자세히</p><h2>중첩 반복</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">for 바깥: → for 안쪽:</td><td>바깥 반복이 한 번 돌 때마다 안쪽 반복이 처음부터 끝까지 돈다</td><td class="tx">for r in range(3): for c in range(3):</td></tr><tr><td class="tf">실행 횟수</td><td>안쪽 블록은 바깥 횟수 × 안쪽 횟수만큼 실행된다</td><td class="tx">len([(r, c) for r in range(3) for c in range(4)]) → 12</td></tr><tr><td class="tf">print(…, end='\t')</td><td>줄을 바꾸지 않고 탭으로 칸을 띄운다</td><td class="tx">print(r * c, end='\t')</td></tr><tr><td class="tf">print() 위치</td><td>안쪽 반복이 끝난 뒤(바깥 블록 들여쓰기)에 두어 한 줄을 마친다</td><td class="tx">    print()</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 안쪽과 바깥 반복 변수 이름을 같게 쓰면 값이 섞인다 (r, c처럼 다르게)</p><p>· print()의 들여쓰기 위치가 바뀌면 표 모양이 완전히 달라진다</p></div>
+<p class="foot">기초 12차시 · 반복 응용: 중첩 반복과 패턴</p>
+<aside>문법 자세히
+- for 바깥: → for 안쪽:: 바깥 반복이 한 번 돌 때마다 안쪽 반복이 처음부터 끝까지 돈다 (예: for r in range(3): for c in range(3):)
+- 실행 횟수: 안쪽 블록은 바깥 횟수 × 안쪽 횟수만큼 실행된다 (예: len([(r, c) for r in range(3) for c in range(4)]) → 12)
+- print(…, end=&#x27;\t&#x27;): 줄을 바꾸지 않고 탭으로 칸을 띄운다 (예: print(r * c, end=&#x27;\t&#x27;))
+- print() 위치: 안쪽 반복이 끝난 뒤(바깥 블록 들여쓰기)에 두어 한 줄을 마친다 (예:     print())
+
+자주 하는 실수:
+- 안쪽과 바깥 반복 변수 이름을 같게 쓰면 값이 섞인다 (r, c처럼 다르게)
+- print()의 들여쓰기 위치가 바뀌면 표 모양이 완전히 달라진다</aside>
+</section>

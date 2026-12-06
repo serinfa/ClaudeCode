@@ -1,0 +1,15 @@
+<section id="b14-c1-g1" class="" data-transition="fade">
+<p class="eyebrow">14차시 · 개념 1 문법 자세히</p><h2>함수 정의하기</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">def 이름(매개변수):</td><td>함수를 만든다. 이름은 변수 이름 규칙과 같다. 끝에 콜론</td><td class="tx">def rect_area(w, h):</td></tr><tr><td class="tf">    본문</td><td>들여 쓴 줄들이 함수가 할 일. 정의만 해서는 실행되지 않는다</td><td class="tx">    return w * h</td></tr><tr><td class="tf">return 값</td><td>결과를 돌려주고 함수를 끝낸다. 쉼표로 여러 값을 돌려주면 튜플</td><td class="tx">return a // b, a % b</td></tr><tr><td class="tf">이름(인자)</td><td>함수를 부른다. 인자가 순서대로 매개변수에 들어간다</td><td class="tx">rect_area(4, 5) → 20</td></tr><tr><td class="tf">def f(x=기본값):</td><td>인자를 생략하면 기본값을 쓴다. 기본값 매개변수는 뒤쪽에 둔다</td><td class="tx">greet() → 친구</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· 함수를 정의하기 전에 부르면 NameError — def가 위, 호출이 아래</p><p>· print만 하고 return이 없는 함수의 결과는 None — 계산에 쓰려면 return</p><p>· 매개변수 개수와 인자 개수가 다르면 TypeError</p></div>
+<p class="foot">기초 14차시 · 사용자 정의 함수와 변수의 범위</p>
+<aside>문법 자세히
+- def 이름(매개변수):: 함수를 만든다. 이름은 변수 이름 규칙과 같다. 끝에 콜론 (예: def rect_area(w, h):)
+-     본문: 들여 쓴 줄들이 함수가 할 일. 정의만 해서는 실행되지 않는다 (예:     return w * h)
+- return 값: 결과를 돌려주고 함수를 끝낸다. 쉼표로 여러 값을 돌려주면 튜플 (예: return a // b, a % b)
+- 이름(인자): 함수를 부른다. 인자가 순서대로 매개변수에 들어간다 (예: rect_area(4, 5) → 20)
+- def f(x=기본값):: 인자를 생략하면 기본값을 쓴다. 기본값 매개변수는 뒤쪽에 둔다 (예: greet() → 친구)
+
+자주 하는 실수:
+- 함수를 정의하기 전에 부르면 NameError — def가 위, 호출이 아래
+- print만 하고 return이 없는 함수의 결과는 None — 계산에 쓰려면 return
+- 매개변수 개수와 인자 개수가 다르면 TypeError</aside>
+</section>

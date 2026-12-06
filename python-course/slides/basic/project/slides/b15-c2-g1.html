@@ -1,0 +1,13 @@
+<section id="b15-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">15차시 · 개념 2 문법 자세히</p><h2>계산 기능을 함수로</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">def average(nums):</td><td>점수 리스트를 받아 평균을 돌려주는 함수</td><td class="tx">return sum(nums) / len(nums)</td></tr><tr><td class="tf">함수 안에서 함수 쓰기</td><td>만든 함수 안에서 sum, len 같은 다른 함수를 불러 쓸 수 있다</td><td class="tx">sum(nums) / len(nums)</td></tr><tr><td class="tf">f'{값:.1f}'</td><td>소수 첫째 자리까지 반올림해 보여 준다. .2f면 둘째 자리</td><td class="tx">f'{84.3333:.1f}', f'{2/3:.2f}' → '84.3', '0.67'</td></tr><tr><td class="tf">f'{값:5}'</td><td>다섯 칸 너비에 맞춰 보여 준다 (숫자는 오른쪽 정렬)</td><td class="tx">f'[{42:5}]' → '[   42]'</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· :.1f는 보여 주는 모양만 바꾼다. 실제 값은 그대로</p><p>· 함수 이름과 변수 이름을 같게 지으면(average = average(…)) 함수가 덮어써진다</p></div>
+<p class="foot">기초 15차시 · 종합 응용: 학급 성적 처리 프로그램</p>
+<aside>문법 자세히
+- def average(nums):: 점수 리스트를 받아 평균을 돌려주는 함수 (예: return sum(nums) / len(nums))
+- 함수 안에서 함수 쓰기: 만든 함수 안에서 sum, len 같은 다른 함수를 불러 쓸 수 있다 (예: sum(nums) / len(nums))
+- f&#x27;{값:.1f}&#x27;: 소수 첫째 자리까지 반올림해 보여 준다. .2f면 둘째 자리 (예: f&#x27;{84.3333:.1f}&#x27;, f&#x27;{2/3:.2f}&#x27; → &#x27;84.3&#x27;, &#x27;0.67&#x27;)
+- f&#x27;{값:5}&#x27;: 다섯 칸 너비에 맞춰 보여 준다 (숫자는 오른쪽 정렬) (예: f&#x27;[{42:5}]&#x27; → &#x27;[   42]&#x27;)
+
+자주 하는 실수:
+- :.1f는 보여 주는 모양만 바꾼다. 실제 값은 그대로
+- 함수 이름과 변수 이름을 같게 지으면(average = average(…)) 함수가 덮어써진다</aside>
+</section>

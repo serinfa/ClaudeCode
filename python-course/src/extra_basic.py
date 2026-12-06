@@ -7,9 +7,9 @@ X[차시] = [dict(title, desc, code, inputs?, read=[줄별 풀이])]
 X = {
     1: [
         dict(title="자기소개 카드 출력", desc="쉼표로 항목 이름과 내용을 함께 출력한다",
-             code="print('이름:', '김하늘')\nprint('학교:', '한국교대')\nprint('좋아하는 과목:', '수학')",
+             code="print('이름:', '김하늘')\nprint('학교:', '한국대학교')\nprint('좋아하는 과목:', '수학')",
              read=["‘이름:’과 ‘김하늘’을 한 칸 띄워 한 줄에 보여 줘요.",
-                   "다음 print는 새 줄에 나와요. → 학교: 한국교대",
+                   "다음 print는 새 줄에 나와요. → 학교: 한국대학교",
                    "글자 안의 띄어쓰기도 그대로 나와요. → 좋아하는 과목: 수학"]),
         dict(title="날짜·시각 모양 만들기", desc="sep와 end로 구분 기호를 바꾼다",
              code="print(2026, 12, 6, sep='.')\nprint(9, 30, sep=':')\nprint('파이썬', end='')\nprint('교실')",
@@ -124,7 +124,7 @@ X = {
         dict(title="주사위 두 개 굴리기", desc="두 눈이 같으면 ‘더블’, 다르면 합계를 알려 준다",
              code="import random\nrandom.seed(5)\nd1 = random.randint(1, 6)\nd2 = random.randint(1, 6)\nprint('주사위:', d1, d2)\nif d1 == d2:\n    print('더블! 한 번 더')\nelse:\n    print('합계:', d1 + d2)",
              read=["무작위 도구 상자를 가져와요.",
-                   "수업에서 결과를 맞추려고 시작점을 고정해요.",
+                   "결과를 매번 똑같이 하려고 시작점을 고정해요.",
                    "1~6 중 하나를 뽑아 첫째 주사위 d1에 넣어요.",
                    "둘째 주사위 d2도 뽑아요.",
                    "두 주사위 눈을 보여 줘요.",

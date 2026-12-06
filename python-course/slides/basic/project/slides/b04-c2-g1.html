@@ -1,0 +1,14 @@
+<section id="b04-c2-g1" class="" data-transition="fade">
+<p class="eyebrow">04차시 · 개념 2 문법 자세히</p><h2>input()과 f-문자열</h2><table class="tg"><tr class="hd"><th style="width:27%">형식</th><th style="width:43%">뜻과 규칙</th><th style="width:30%">예 → 결과</th></tr><tr><td class="tf">input('안내문')</td><td>안내문을 보여 주고 키보드 입력을 기다린다. 입력한 내용을 문자열로 돌려준다</td><td class="tx">name = input('이름: ')</td></tr><tr><td class="tf">int(input(…))</td><td>입력받은 글자를 바로 정수로 바꾼다. 계산에 쓸 때 필수</td><td class="tx">age = int(input('나이: '))</td></tr><tr><td class="tf">f'…{변수}…'</td><td>{ } 자리에 변수의 값이 들어간다</td><td class="tx">f'{name}님 안녕' → 하늘님 안녕</td></tr><tr><td class="tf">f'{식}'</td><td>{ } 안에 계산식을 써도 된다</td><td class="tx">f'{3 + 4}점' → '7점'</td></tr><tr><td class="tf">x = x + 1 / x += 1</td><td>지금 값에 1을 더해 다시 넣는다. +=, -=, *= 는 줄임 표현</td><td class="tx">x=5 → x += 1 → 6</td></tr></table><div class="warn"><p class="wt">자주 하는 실수</p><p>· input()으로 받은 '3' + '4'는 '34' — 숫자 계산 전에 int()로 바꾸기</p><p>· f를 빼먹으면 {name}이 글자 그대로 출력된다</p></div>
+<p class="foot">기초 04차시 · 변수와 입력</p>
+<aside>문법 자세히
+- input(&#x27;안내문&#x27;): 안내문을 보여 주고 키보드 입력을 기다린다. 입력한 내용을 문자열로 돌려준다 (예: name = input(&#x27;이름: &#x27;))
+- int(input(…)): 입력받은 글자를 바로 정수로 바꾼다. 계산에 쓸 때 필수 (예: age = int(input(&#x27;나이: &#x27;)))
+- f&#x27;…{변수}…&#x27;: { } 자리에 변수의 값이 들어간다 (예: f&#x27;{name}님 안녕&#x27; → 하늘님 안녕)
+- f&#x27;{식}&#x27;: { } 안에 계산식을 써도 된다 (예: f&#x27;{3 + 4}점&#x27; → &#x27;7점&#x27;)
+- x = x + 1 / x += 1: 지금 값에 1을 더해 다시 넣는다. +=, -=, *= 는 줄임 표현 (예: x=5 → x += 1 → 6)
+
+자주 하는 실수:
+- input()으로 받은 &#x27;3&#x27; + &#x27;4&#x27;는 &#x27;34&#x27; — 숫자 계산 전에 int()로 바꾸기
+- f를 빼먹으면 {name}이 글자 그대로 출력된다</aside>
+</section>
