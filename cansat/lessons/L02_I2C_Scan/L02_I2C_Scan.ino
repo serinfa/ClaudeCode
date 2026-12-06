@@ -8,6 +8,8 @@
 //
 //  연결 (쉴드의 IIC 단자에 꽂기)
 //    AHT20+BMP280 모듈, MPU6050, 카메라의 SDA/SCL/VCC/GND
+//    ★ 보라색 AHT20+BMP280 모듈은 핀 순서가 VDD·SDA·GND·SCL 로 쉴드(SDA·SCL·5v·G)와 다릅니다.
+//      4핀 선을 순서대로 그대로 꽂지 말고, 글자를 보고 한 가닥씩 맞춰 꽂으세요.
 //
 //  예상 결과
 //    0x30 = 카메라   0x38 = AHT20(온습도)   0x68 = MPU6050(자이로)   0x76/0x77 = BMP280(기압)
@@ -96,6 +98,9 @@ void loop() {
     if (sdaLevel == 0 || sclLevel == 0) {
       Serial.println(" 1) SDA나 SCL이 0이에요 → 센서 전원(VCC·GND)이 빠졌거나,");
       Serial.println("    SDA/SCL 선이 VCC·GND 자리에 꽂혔어요. 선 색과 글자를 다시 맞추세요.");
+      Serial.println("    ★ 보라색 온습도·기압 모듈은 핀 순서가 VDD·SDA·GND·SCL 이라");
+      Serial.println("      쉴드(SDA·SCL·5v·G)와 달라요. 4핀 선을 그대로 꽂으면 모든 센서가 멈춰요.");
+      Serial.println("      모듈 글자를 보고 VDD→5v, GND→G, SDA→SDA, SCL→SCL 한 가닥씩 꽂으세요.");
     } else {
       Serial.println(" 1) SDA와 SCL을 서로 바꿔 꽂았는지 (가장 흔한 실수)");
     }
