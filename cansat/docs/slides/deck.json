@@ -43,6 +43,7 @@
     "s2-w-gps",
     "s2-w-cam",
     "s2-w-power",
+    "s2-download",
     "ard-ide",
     "ard-lib",
     "ard-upload",
