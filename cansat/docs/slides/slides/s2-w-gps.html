@@ -1,0 +1,24 @@
+<section id="s2-w-gps">
+<p class="eyebrow">② 캔위성 구성과 조립 · 선 연결</p>
+<h2>GPS(NEO-7M) 연결</h2>
+<div class="wire-row">
+<div class="photos">
+<figure class="photo sm rise" style="--i:1"><img src="/_blob/5abed6a430d2d6501d20fde520e91cde" alt="GPS 모듈의 GND TX RX VCC 핀에 4핀 점퍼선을 꽂은 모습"><p>핀: GND · TX · RX · VCC</p></figure>
+<figure class="photo sm rise" style="--i:2"><img src="/_blob/80519da86b9854bbcc62a144c467133c" alt="GPS 모듈과 4핀 케이블을 나란히 놓은 모습"><p>GPS 모듈과 케이블</p></figure>
+<figure class="photo sm rise" style="--i:3"><img src="/_blob/601a947244594dccf002e3088dc16f4c" alt="GPS 모듈과 양 끝이 검은 4핀 점퍼선"><p>케이블 전체 모습</p></figure>
+</div>
+<div class="wire-side">
+<p class="tag" style="font-size:24px; font-weight:700; color:#B4530B">UART 단자 · 노랑 상자</p>
+<table class="pins">
+<tr><th>모듈 핀</th><th>선 색</th><th>쉴드에 꽂는 곳</th></tr>
+<tr><td><b>GND</b></td><td><span class="dot" style="background:#222222"></span> 검정</td><td>G</td></tr>
+<tr><td><b>TX</b></td><td><span class="dot" style="background:#FDD835"></span> 노랑</td><td>RX (D0)</td></tr>
+<tr><td><b>RX</b></td><td><span class="dot" style="background:#FFFFFF"></span> 하양</td><td>비워요</td></tr>
+<tr><td><b>VCC</b></td><td><span class="dot" style="background:#E53935"></span> 빨강</td><td>5v</td></tr>
+</table>
+<p class="warn">GPS의 TX는 쉴드의 RX로! TX끼리 꽂으면 신호가 안 들어와요.</p>
+<p class="note">세라믹 안테나(네모난 면)는 하늘을 보게 뚜껑 위에 달아요.</p>
+</div>
+</div>
+<aside>GPS 모듈 핀은 GND, TX, RX, VCC 순서이고 선 색은 검정, 노랑, 하양, 빨강입니다. GPS가 말하는 선(TX, 노랑)을 아두이노가 듣는 선(RX, D0)에 연결합니다. 하양(RX)은 쓰지 않으니 비워 둡니다. UART 바로 아래 CAN 단자에 꽂지 않도록 다시 확인합니다. GPS는 실내에서는 위치를 잘 못 잡으니 운동장에서 확인합니다.</aside>
+</section>

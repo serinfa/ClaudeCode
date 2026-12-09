@@ -116,3 +116,14 @@ section p.code-lg { font-size: 26px; line-height: 1.45; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 .rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+/* 부품 연결 사진 슬라이드 */
+.wire-row { display: flex; gap: 48px; align-items: flex-start; }
+.photos { display: flex; gap: 20px; flex: none; }
+.photo { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.photo img { display: block; width: 420px; height: 560px; object-fit: cover; border-radius: 20px; border: 2px solid var(--line); background: #fff; }
+.photo.sm img { width: 300px; height: 400px; }
+section .photo p { font-size: 24px; text-align: center; color: var(--soft); }
+.wire-side { display: flex; flex-direction: column; gap: 20px; flex: 1; }
+.dot { display: inline-block; width: 26px; height: 26px; border-radius: 50%; vertical-align: -4px; border: 2px solid #9AA3B2; }
+.pins th, .pins td { text-align: left; padding: 6px 10px; }

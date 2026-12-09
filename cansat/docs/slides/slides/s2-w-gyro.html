@@ -1,0 +1,23 @@
+<section id="s2-w-gyro">
+<p class="eyebrow">② 캔위성 구성과 조립 · 선 연결</p>
+<h2>기울기 센서(MPU6050) 연결</h2>
+<div class="wire-row">
+<div class="photos">
+<figure class="photo rise" style="--i:1"><img src="/_blob/1a6fcb375382c93b51e00832dedd3a5a" alt="파란 MPU6050 모듈의 VCC GND SCL SDA 핀에 4핀 점퍼선을 꽂은 모습"><p>앞의 4핀(VCC·GND·SCL·SDA)만 써요</p></figure>
+<figure class="photo rise" style="--i:2"><img src="/_blob/3ff289f2d18e857a52acdba6a666a026" alt="MPU6050 모듈과 4가닥 점퍼선 전체 모습"><p>반대쪽 끝은 쉴드 IIC 단자로</p></figure>
+</div>
+<div class="wire-side">
+<p class="tag" style="font-size:24px; font-weight:700; color:#B4530B">IIC 단자 · 보라 상자</p>
+<table class="pins">
+<tr><th>모듈 핀</th><th>선 색</th><th>쉴드에 꽂는 곳</th></tr>
+<tr><td><b>VCC</b></td><td><span class="dot" style="background:#E53935"></span> 빨강</td><td>5v</td></tr>
+<tr><td><b>GND</b></td><td><span class="dot" style="background:#222222"></span> 검정</td><td>G</td></tr>
+<tr><td><b>SCL</b></td><td><span class="dot" style="background:#1E88E5"></span> 파랑</td><td>SCL</td></tr>
+<tr><td><b>SDA</b></td><td><span class="dot" style="background:#8E24AA"></span> 보라</td><td>SDA</td></tr>
+</table>
+<p class="note">나머지 핀 XDA · XCL · ADD · INT는 비워 둬요.</p>
+<p class="warn">파랑(SCL)과 보라(SDA)가 바뀌지 않게 조심!</p>
+</div>
+</div>
+<aside>MPU6050은 8핀 중 앞의 4핀(VCC, GND, SCL, SDA)만 씁니다. 선 색은 빨강, 검정, 파랑, 보라입니다. 온습도·기압 센서와 같은 IIC 단자에 함께 꽂습니다. I2C는 주소로 구별하므로 같은 선에 여러 개가 매달려도 괜찮다는 앞 슬라이드 내용을 다시 짚어 줍니다.</aside>
+</section>

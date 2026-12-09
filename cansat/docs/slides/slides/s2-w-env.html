@@ -1,0 +1,22 @@
+<section id="s2-w-env">
+<p class="eyebrow">② 캔위성 구성과 조립 · 선 연결</p>
+<h2>온습도·기압 센서(AHT20+BMP280) 연결</h2>
+<div class="wire-row">
+<div class="photos">
+<figure class="photo rise" style="--i:1"><img src="/_blob/396718a7a00c93d94c20db9491d7def1" alt="보라색 AHT20+BMP280 모듈에 4핀 점퍼선을 꽂은 모습. 핀 글자 VDD SDA GND SCL"><p>핀 글자를 먼저 읽어요</p></figure>
+<figure class="photo rise" style="--i:2"><img src="/_blob/21afbb70ad72b85e39d1b1f6912d8d50" alt="AHT20+BMP280 모듈과 4가닥 점퍼선 전체 모습"><p>반대쪽 끝은 쉴드 IIC 단자로</p></figure>
+</div>
+<div class="wire-side">
+<p class="tag" style="font-size:24px; font-weight:700; color:#B4530B">IIC 단자 · 보라 상자</p>
+<table class="pins">
+<tr><th>모듈 핀</th><th>선 색</th><th>쉴드에 꽂는 곳</th></tr>
+<tr><td><b>VDD</b></td><td><span class="dot" style="background:#E53935"></span> 빨강</td><td>5v</td></tr>
+<tr><td><b>SDA</b></td><td><span class="dot" style="background:#43A047"></span> 초록</td><td>SDA</td></tr>
+<tr><td><b>GND</b></td><td><span class="dot" style="background:#222222"></span> 검정</td><td>G</td></tr>
+<tr><td><b>SCL</b></td><td><span class="dot" style="background:#FB8C00"></span> 주황</td><td>SCL</td></tr>
+</table>
+<p class="warn">이 모듈은 핀 순서가 VDD·SDA·GND·SCL로 쉴드와 달라요. 반대쪽 끝은 쉴드 순서에 맞춰 바꿔 두었으니 색깔을 보고 꽂아요!</p>
+</div>
+</div>
+<aside>보라색 AHT20+BMP280 모듈입니다. 모듈 쪽 핀 순서는 VDD, SDA, GND, SCL이고 선 색은 빨강, 초록, 검정, 주황입니다. 쉴드 IIC 단자는 SDA, SCL, 5v, G 순서라서 반대쪽 커넥터의 선 순서를 쉴드에 맞게 바꿔 두었습니다. 아이들이 커넥터를 뒤집어 꽂지 않도록 빨강=5v, 검정=G를 먼저 확인하게 합니다. 잘못 꽂으면 I2C 전체가 멈춰 다른 센서도 안 보입니다.</aside>
+</section>

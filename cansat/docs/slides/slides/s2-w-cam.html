@@ -1,0 +1,25 @@
+<section id="s2-w-cam">
+<p class="eyebrow">② 캔위성 구성과 조립 · 선 연결</p>
+<h2>카메라(ArduCAM) 연결: 선 8가닥, 두 곳에</h2>
+<div class="wire-row">
+<div class="photos">
+<figure class="photo rise" style="--i:1"><img src="/_blob/fab069dc3c1a1adb1a1de1609fb3bee9" alt="ArduCAM 카메라 모듈의 8핀에 색색의 점퍼선을 꽂은 모습"><p>핀: SCL SDA VCC GND SCK MISO MOSI CS</p></figure>
+<figure class="photo rise" style="--i:2"><img src="/_blob/ee0b7f2cb5c2945ce1d05c0e3169b8da" alt="ArduCAM 카메라와 8가닥 점퍼선 전체 모습"><p>반대쪽은 IIC 4가닥 + SPI 4가닥</p></figure>
+</div>
+<div class="wire-side">
+<table class="pins">
+<tr><th>모듈 핀</th><th>선 색</th><th>쉴드에 꽂는 곳</th></tr>
+<tr><td><b>SCL</b></td><td><span class="dot" style="background:#FB8C00"></span> 주황</td><td>IIC · SCL</td></tr>
+<tr><td><b>SDA</b></td><td><span class="dot" style="background:#8E24AA"></span> 보라</td><td>IIC · SDA</td></tr>
+<tr><td><b>VCC</b></td><td><span class="dot" style="background:#E53935"></span> 빨강</td><td>IIC · 5v</td></tr>
+<tr><td><b>GND</b></td><td><span class="dot" style="background:#222222"></span> 검정</td><td>IIC · G</td></tr>
+<tr><td><b>SCK</b></td><td><span class="dot" style="background:#795548"></span> 갈색</td><td>SPI · SCK</td></tr>
+<tr><td><b>MISO</b></td><td><span class="dot" style="background:#1E88E5"></span> 파랑</td><td>SPI · MISO</td></tr>
+<tr><td><b>MOSI</b></td><td><span class="dot" style="background:#43A047"></span> 초록</td><td>SPI · MOSI</td></tr>
+<tr><td><b>CS</b></td><td><span class="dot" style="background:#FDD835"></span> 노랑</td><td>SPI · SS (D10)</td></tr>
+</table>
+<p class="warn">앞 4가닥은 IIC(설정), 뒤 4가닥은 SPI(사진)!</p>
+</div>
+</div>
+<aside>카메라는 선이 8가닥입니다. 모듈 쪽 순서는 SCL, SDA, VCC, GND, SCK, MISO, MOSI, CS이고 선 색은 주황, 보라, 빨강, 검정, 갈색, 파랑, 초록, 노랑입니다. 반대쪽 끝은 두 덩어리로 나뉘어 앞 4가닥(주황·보라·빨강·검정)은 IIC 단자에, 뒤 4가닥(갈색·파랑·초록·노랑)은 SPI 단자에 꽂습니다. 카메라는 I2C로 설정을 받고 SPI로 사진을 보낸다는 점을 연결합니다. 노랑 CS는 SS(D10) 자리입니다.</aside>
+</section>
