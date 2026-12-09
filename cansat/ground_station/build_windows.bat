@@ -1,53 +1,48 @@
 @echo off
 rem ============================================================
-rem  CanSat ground station: build the Windows program (.exe)
+rem  CanSat ground station: build a single Windows program (.exe)
 rem  Double-click this file. Result: dist\CanSatGroundStation.exe
 rem  Needs: Python 3.9+ (tick "Add python.exe to PATH" when installing)
-rem  Keep comments ASCII: Korean text in rem lines after "chcp 65001"
-rem  makes cmd misread the file and run pieces of the comments.
+rem  This file is ASCII only, on purpose: Windows cmd misreads batch
+rem  files that hold Korean (UTF-8) text and runs broken fragments.
 rem ============================================================
-chcp 65001 > nul
+setlocal
 cd /d "%~dp0"
 
-set PY=
-where py >nul 2>nul && set PY=py -3
+set "PY="
+where py >nul 2>nul && set "PY=py -3"
+if not defined PY where python >nul 2>nul && set "PY=python"
 if not defined PY (
-  where python >nul 2>nul && set PY=python
-)
-if not defined PY (
-  echo [오류] Python 을 찾을 수 없습니다.
-  echo        https://www.python.org/downloads/ 에서 설치하고
-  echo        설치 화면에서 "Add python.exe to PATH" 를 꼭 체크하세요.
+  echo [ERROR] Python not found.
+  echo         Install it from https://www.python.org/downloads/
+  echo         and tick "Add python.exe to PATH" during setup.
   pause
   exit /b 1
 )
 
-echo [1/2] 필요한 패키지 설치 중...
+echo [1/2] Installing Python packages...
 %PY% -m pip install --upgrade pip
 %PY% -m pip install -r requirements.txt pyinstaller
 if errorlevel 1 (
-  echo [오류] 패키지 설치 실패. 인터넷 연결을 확인하세요.
+  echo [ERROR] Package install failed. Check the internet connection.
   pause
   exit /b 1
 )
 
-echo [2/2] exe 만드는 중... (1~3분)
-%PY% -m PyInstaller --noconfirm --clean --onefile --windowed ^
-  --name CanSatGroundStation ^
-  --icon icon.ico ^
-  --add-data "icon.ico;." ^
-  cansat_ground_station.py
+echo.
+echo [2/2] Building the exe (1-3 minutes)...
+%PY% -m PyInstaller --noconfirm --clean --onefile --windowed --name CanSatGroundStation --icon icon.ico --add-data "icon.ico;." cansat_ground_station.py
 if errorlevel 1 (
-  echo [오류] exe 만들기 실패. 위의 메시지를 확인하세요.
+  echo [ERROR] Build failed. Read the messages above.
   pause
   exit /b 1
 )
 
 echo.
 echo ============================================================
-echo  완료!  dist\CanSatGroundStation.exe
-echo  이 exe 하나만 복사하면 Python 없는 PC 에서도 실행됩니다.
-echo  기록은 [문서\CanSat_logs] 폴더에 저장됩니다.
+echo  DONE:  dist\CanSatGroundStation.exe
+echo  This one exe runs on PCs without Python.
+echo  Logs are saved in Documents\CanSat_logs.
 echo ============================================================
 explorer dist
 pause

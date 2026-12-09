@@ -3,72 +3,74 @@ rem ============================================================
 rem  CanSat ground station: build the installer (Setup.exe)
 rem  Needs: Python 3.9+ on PATH, Inno Setup 6 (https://jrsoftware.org/isdl.php)
 rem  Result: dist\CanSatGroundStation-Setup-1.0.0.exe
-rem  Keep comments ASCII: Korean text in rem lines after "chcp 65001"
-rem  makes cmd misread the file and run pieces of the comments.
+rem  This file is ASCII only, on purpose: Windows cmd misreads batch
+rem  files that hold Korean (UTF-8) text and runs broken fragments.
 rem ============================================================
-chcp 65001 > nul
+setlocal
 cd /d "%~dp0"
 
-set PY=
-where py >nul 2>nul && set PY=py -3
+set "PY="
+where py >nul 2>nul && set "PY=py -3"
+if not defined PY where python >nul 2>nul && set "PY=python"
 if not defined PY (
-  where python >nul 2>nul && set PY=python
-)
-if not defined PY (
-  echo [오류] Python 을 찾을 수 없습니다. python.org 에서 설치하고 "Add python.exe to PATH" 를 체크하세요.
+  echo [ERROR] Python not found.
+  echo         Install it from https://www.python.org/downloads/
+  echo         and tick "Add python.exe to PATH" during setup.
   pause
   exit /b 1
 )
 
-set ISCC=
-for %%v in (6 7) do (
-  if exist "%ProgramFiles(x86)%\Inno Setup %%v\ISCC.exe" set ISCC="%ProgramFiles(x86)%\Inno Setup %%v\ISCC.exe"
-  if exist "%ProgramFiles%\Inno Setup %%v\ISCC.exe" set ISCC="%ProgramFiles%\Inno Setup %%v\ISCC.exe"
-  if exist "%LocalAppData%\Programs\Inno Setup %%v\ISCC.exe" set ISCC="%LocalAppData%\Programs\Inno Setup %%v\ISCC.exe"
-)
+set "ISCC="
+if exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" set "ISCC=%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
+if exist "%ProgramFiles%\Inno Setup 6\ISCC.exe" set "ISCC=%ProgramFiles%\Inno Setup 6\ISCC.exe"
+if exist "%LocalAppData%\Programs\Inno Setup 6\ISCC.exe" set "ISCC=%LocalAppData%\Programs\Inno Setup 6\ISCC.exe"
+if exist "%ProgramFiles(x86)%\Inno Setup 7\ISCC.exe" set "ISCC=%ProgramFiles(x86)%\Inno Setup 7\ISCC.exe"
+if exist "%ProgramFiles%\Inno Setup 7\ISCC.exe" set "ISCC=%ProgramFiles%\Inno Setup 7\ISCC.exe"
+if exist "%LocalAppData%\Programs\Inno Setup 7\ISCC.exe" set "ISCC=%LocalAppData%\Programs\Inno Setup 7\ISCC.exe"
+if not defined ISCC for /f "delims=" %%i in ('where ISCC 2^>nul') do set "ISCC=%%i"
 if not defined ISCC (
-  for /f "delims=" %%i in ('where ISCC 2^>nul') do set ISCC="%%i"
-)
-if not defined ISCC (
-  for %%k in (HKLM\SOFTWARE\WOW6432Node HKLM\SOFTWARE HKCU\SOFTWARE) do (
-    for /f "tokens=2,*" %%a in ('reg query "%%k\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 6_is1" /v InstallLocation 2^>nul ^| find "InstallLocation"') do (
-      if exist "%%bISCC.exe" set ISCC="%%bISCC.exe"
-    )
-  )
-)
-if not defined ISCC (
-  echo [오류] Inno Setup 6 을 찾을 수 없습니다.
-  echo        https://jrsoftware.org/isdl.php 에서 설치한 뒤 다시 실행하세요.
+  echo [ERROR] Inno Setup 6 not found.
+  echo         Install it from https://jrsoftware.org/isdl.php and run this file again.
+  echo         If it is installed, open the folder that holds ISCC.exe and
+  echo         tell us its path.
   pause
   exit /b 1
 )
+echo Using Python : %PY%
+echo Using ISCC   : "%ISCC%"
 
-echo [1/3] 필요한 패키지 설치 중...
+echo.
+echo [1/3] Installing Python packages...
 %PY% -m pip install -r requirements.txt pyinstaller
-if errorlevel 1 goto fail
+if errorlevel 1 (
+  echo [ERROR] Package install failed. Check the internet connection.
+  pause
+  exit /b 1
+)
 
-echo [2/3] 프로그램 빌드 중... (1~3분)
-%PY% -m PyInstaller --noconfirm --clean --onedir --windowed ^
-  --name CanSatGroundStation ^
-  --icon icon.ico ^
-  --add-data "icon.ico;." ^
-  cansat_ground_station.py
-if errorlevel 1 goto fail
+echo.
+echo [2/3] Building the program (1-3 minutes)...
+%PY% -m PyInstaller --noconfirm --clean --onedir --windowed --name CanSatGroundStation --icon icon.ico --add-data "icon.ico;." cansat_ground_station.py
+if errorlevel 1 (
+  echo [ERROR] Build failed. Read the messages above.
+  pause
+  exit /b 1
+)
 
-echo [3/3] 설치 프로그램 만드는 중...
-%ISCC% installer\CanSatGroundStation.iss
-if errorlevel 1 goto fail
+echo.
+echo [3/3] Making the installer...
+"%ISCC%" installer\CanSatGroundStation.iss
+if errorlevel 1 (
+  echo [ERROR] Installer step failed. Read the messages above.
+  pause
+  exit /b 1
+)
 
 echo.
 echo ============================================================
-echo  완료!  dist\CanSatGroundStation-Setup-1.0.0.exe
-echo  이 파일을 다른 PC 로 복사해서 실행하면 설치됩니다.
+echo  DONE:  dist\CanSatGroundStation-Setup-1.0.0.exe
+echo  Copy this file to each laptop and run it to install.
 echo ============================================================
-explorer dist
+if exist "dist" explorer "dist"
 pause
 exit /b 0
-
-:fail
-echo [오류] 실패했습니다. 위의 메시지를 확인하세요.
-pause
-exit /b 1
