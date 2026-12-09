@@ -28,8 +28,11 @@ if exist "%ProgramFiles(x86)%\Inno Setup 7\ISCC.exe" set "ISCC=%ProgramFiles(x86
 if exist "%ProgramFiles%\Inno Setup 7\ISCC.exe" set "ISCC=%ProgramFiles%\Inno Setup 7\ISCC.exe"
 if exist "%LocalAppData%\Programs\Inno Setup 7\ISCC.exe" set "ISCC=%LocalAppData%\Programs\Inno Setup 7\ISCC.exe"
 if not defined ISCC for /f "delims=" %%i in ('where ISCC 2^>nul') do set "ISCC=%%i"
+if not defined ISCC for %%v in (6 7) do for %%k in (HKLM\SOFTWARE\WOW6432Node HKLM\SOFTWARE HKCU\SOFTWARE) do for /f "tokens=2,*" %%a in ('reg query "%%k\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup %%v_is1" /v InstallLocation 2^>nul ^| find "InstallLocation"') do if exist "%%bISCC.exe" set "ISCC=%%bISCC.exe"
+rem Last try: follow the Start Menu shortcut "Inno Setup Compiler" to its folder
+if not defined ISCC for /f "delims=" %%i in ('powershell -NoProfile -Command "$s=New-Object -ComObject WScript.Shell; Get-ChildItem -Recurse -Filter *.lnk -Path @([Environment]::GetFolderPath('CommonPrograms'), [Environment]::GetFolderPath('Programs')) -ErrorAction SilentlyContinue | Where-Object { $_.FullName -like '*Inno Setup*' } | ForEach-Object { $d=Split-Path $s.CreateShortcut($_.FullName).TargetPath; $p=Join-Path $d 'ISCC.exe'; if (Test-Path $p) { $p } } | Select-Object -First 1"') do set "ISCC=%%i"
 if not defined ISCC (
-  echo [ERROR] Inno Setup 6 not found.
+  echo [ERROR] Inno Setup ISCC.exe not found.
   echo         Install it from https://jrsoftware.org/isdl.php and run this file again.
   echo         If it is installed, open the folder that holds ISCC.exe and
   echo         tell us its path.
