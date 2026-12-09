@@ -1,10 +1,12 @@
 @echo off
+rem ============================================================
+rem  CanSat ground station: build the Windows program (.exe)
+rem  Double-click this file. Result: dist\CanSatGroundStation.exe
+rem  Needs: Python 3.9+ (tick "Add python.exe to PATH" when installing)
+rem  Keep comments ASCII: Korean text in rem lines after "chcp 65001"
+rem  makes cmd misread the file and run pieces of the comments.
+rem ============================================================
 chcp 65001 > nul
-rem ============================================================
-rem  CanSat 지상국 Windows 실행 파일(.exe) 만들기
-rem  이 파일을 더블클릭하면 dist\CanSatGroundStation.exe 가 만들어집니다.
-rem  필요: Python 3.9 이상 (python.org 설치 시 "Add python.exe to PATH" 체크)
-rem ============================================================
 cd /d "%~dp0"
 
 set PY=

@@ -1,10 +1,12 @@
 @echo off
+rem ============================================================
+rem  CanSat ground station: build the installer (Setup.exe)
+rem  Needs: Python 3.9+ on PATH, Inno Setup 6 (https://jrsoftware.org/isdl.php)
+rem  Result: dist\CanSatGroundStation-Setup-1.0.0.exe
+rem  Keep comments ASCII: Korean text in rem lines after "chcp 65001"
+rem  makes cmd misread the file and run pieces of the comments.
+rem ============================================================
 chcp 65001 > nul
-rem ============================================================
-rem  CanSat 지상국 설치 프로그램(Setup.exe) 만들기
-rem  필요: Python 3.9 이상 (PATH 등록), Inno Setup 6 (https://jrsoftware.org/isdl.php)
-rem  결과: dist\CanSatGroundStation-Setup-1.0.0.exe
-rem ============================================================
 cd /d "%~dp0"
 
 set PY=
@@ -19,9 +21,21 @@ if not defined PY (
 )
 
 set ISCC=
-if exist "%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe" set ISCC="%ProgramFiles(x86)%\Inno Setup 6\ISCC.exe"
-if exist "%ProgramFiles%\Inno Setup 6\ISCC.exe" set ISCC="%ProgramFiles%\Inno Setup 6\ISCC.exe"
-if exist "%LocalAppData%\Programs\Inno Setup 6\ISCC.exe" set ISCC="%LocalAppData%\Programs\Inno Setup 6\ISCC.exe"
+for %%v in (6 7) do (
+  if exist "%ProgramFiles(x86)%\Inno Setup %%v\ISCC.exe" set ISCC="%ProgramFiles(x86)%\Inno Setup %%v\ISCC.exe"
+  if exist "%ProgramFiles%\Inno Setup %%v\ISCC.exe" set ISCC="%ProgramFiles%\Inno Setup %%v\ISCC.exe"
+  if exist "%LocalAppData%\Programs\Inno Setup %%v\ISCC.exe" set ISCC="%LocalAppData%\Programs\Inno Setup %%v\ISCC.exe"
+)
+if not defined ISCC (
+  for /f "delims=" %%i in ('where ISCC 2^>nul') do set ISCC="%%i"
+)
+if not defined ISCC (
+  for %%k in (HKLM\SOFTWARE\WOW6432Node HKLM\SOFTWARE HKCU\SOFTWARE) do (
+    for /f "tokens=2,*" %%a in ('reg query "%%k\Microsoft\Windows\CurrentVersion\Uninstall\Inno Setup 6_is1" /v InstallLocation 2^>nul ^| find "InstallLocation"') do (
+      if exist "%%bISCC.exe" set ISCC="%%bISCC.exe"
+    )
+  )
+)
 if not defined ISCC (
   echo [오류] Inno Setup 6 을 찾을 수 없습니다.
   echo        https://jrsoftware.org/isdl.php 에서 설치한 뒤 다시 실행하세요.
