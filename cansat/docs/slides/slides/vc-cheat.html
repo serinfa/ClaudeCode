@@ -1,0 +1,16 @@
+<section id="vc-cheat">
+<p class="eyebrow">③ 도전 · AI와 함께 코딩</p>
+<h2>부품별 빈칸 모음: 그대로 복사해 쓰세요</h2>
+<table>
+<tr><th style="width:17%">부품</th><th style="width:47%">[부품] 칸</th><th>[라이브러리] 칸</th></tr>
+<tr><td>온습도·기압</td><td>AHT20+BMP280 센서를 I2C(SDA, SCL)에 연결했어</td><td>Adafruit_AHTX0, Adafruit_BMP280 설치함</td></tr>
+<tr><td>기울기</td><td>MPU6050 센서를 I2C에 연결했어. 주소는 0x68이야</td><td>Wire.h만 써 줘</td></tr>
+<tr><td>GPS</td><td>NEO-7M GPS의 TX를 D0(Serial1)에 연결했어. 속도 9600</td><td>TinyGPSPlus 설치함</td></tr>
+<tr><td>LED 매트릭스</td><td>보드에 붙어 있는 12×8 LED 매트릭스를 쓸 거야</td><td>Arduino_LED_Matrix.h (보드에 기본 포함)</td></tr>
+</table>
+<div class="row" style="gap:28px">
+<div class="card rise" style="--i:1"><p class="tag">[조건] 칸은 늘 같아요</p><p class="body">시리얼 속도 115200. 전체 코드를 한 번에 주고, 줄마다 쉬운 한국어 설명을 달아 줘.</p></div>
+<div class="card rise" style="--i:2"><p class="tag">두 부품을 함께 쓸 때</p><p class="body">[부품]과 [라이브러리] 칸에 두 줄을 모두 적어요.</p></div>
+</div>
+<aside>활동지나 공유 문서에 이 표를 붙여 두면 학생들이 복사해 쓰기 쉽습니다. 이미 설치한 라이브러리를 알려 주지 않으면 AI가 다른 라이브러리(예: Adafruit_MPU6050, ArduinoGraphics)를 쓰는 코드를 주어 "No such file or directory" 오류가 납니다. 그때는 "설치한 라이브러리만 써서 다시 만들어 줘"라고 요청하게 합니다.</aside>
+</section>
