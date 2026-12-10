@@ -1,20 +1,35 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><title>캔위성 번호 스티커</title>
+<html lang="ko"><head><meta charset="utf-8"><title>캔위성 번호 스티커 (프린텍 V3350)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>
+/* 프린텍 애니라벨 V3350: A4, 27칸(3열 x 9행), 칸 62.7 x 30.1 mm
+   시트 위치가 다르면 아래 네 값만 고칩니다. 먼저 일반 A4에 인쇄해 라벨지와 겹쳐 보세요. */
+:root {
+  --top: 13.05mm;    /* 위 여백 */
+  --left: 8.45mm;    /* 왼쪽 여백 */
+  --col-gap: 2.5mm;  /* 칸 사이 가로 간격 */
+  --row-gap: 0mm;    /* 칸 사이 세로 간격 */
+  --guide: none;     /* 시험 인쇄 때 칸 테두리를 보려면 0.2mm dashed #999 */
+}
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "Noto Sans KR", "WenQuanYi Zen Hei", "Malgun Gothic", sans-serif; color: #111; background: #fff; }
-.page { width: 210mm; height: 296mm; padding: 8mm 7mm; page-break-after: always; overflow: hidden; }
-.sheet { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(5, minmax(0, 1fr)); height: 280mm; }
-.lab { border: 0.3mm dashed #999; padding: 3mm 3.2mm; display: flex; flex-direction: column; }
-.top { display: flex; justify-content: space-between; font-size: 8pt; color: #555; }
-.tag { background: #111; color: #fff; padding: 0 2mm; border-radius: 1mm; font-weight: 700; }
-.num { font-size: 48pt; font-weight: 900; line-height: 1; text-align: center; margin: 1.5mm 0 1mm; letter-spacing: -1px; }
-.ssid { font-size: 14pt; font-weight: 700; text-align: center; border: 0.5mm solid #111; border-radius: 1.5mm; padding: .6mm 0; margin-bottom: 2mm; }
-.kv { display: flex; justify-content: space-between; font-size: 9pt; line-height: 1.55; }
+body { margin: 0; font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; color: #111; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; position: relative; page-break-after: always; overflow: hidden; }
+.sheet { position: absolute; top: var(--top); left: var(--left); display: grid;
+  grid-template-columns: repeat(3, 62.7mm); grid-template-rows: repeat(9, 30.1mm);
+  column-gap: var(--col-gap); row-gap: var(--row-gap); }
+.lab { border: var(--guide); padding: 2.6mm 3mm; display: flex; gap: 2.5mm; align-items: center; overflow: hidden; }
+.left { width: 19mm; flex: none; display: flex; flex-direction: column; align-items: center; gap: .8mm; }
+.tag { background: #111; color: #fff; padding: .2mm 2mm; border-radius: 1mm; font-size: 7pt; font-weight: 700; }
+.num { font-size: 34pt; font-weight: 900; line-height: .95; letter-spacing: -1px; }
+.num.blank { width: 17mm; height: 12mm; border-bottom: .4mm solid #111; }
+.right { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .5mm; border-left: .3mm solid #bbb; padding-left: 2.5mm; }
+.ssid { font-size: 11pt; font-weight: 900; margin-bottom: .6mm; white-space: nowrap; }
+.kv { display: flex; justify-content: space-between; font-size: 7.5pt; line-height: 1.35; white-space: nowrap; }
 .kv span { color: #555; }
-.name { margin-top: auto; border-top: 0.3mm solid #999; padding-top: 1mm; font-size: 8pt; color: #777; height: 7mm; }
+.line { display: inline-block; width: 8mm; border-bottom: .3mm solid #111; height: 3.6mm; vertical-align: -0.6mm; }
+.line.s { width: 5mm; }
+.tpage { padding: 8mm 7mm; height: auto; }
 h1 { font-size: 16pt; margin: 0 0 2mm; }
 p { font-size: 9.5pt; margin: 0 0 3mm; line-height: 1.5; }
 table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
@@ -25,172 +40,40 @@ code { font-family: Consolas, monospace; font-size: 9pt; }
 ol { font-size: 9.5pt; margin: 0 0 3mm; padding-left: 5mm; line-height: 1.6; }
 </style></head><body>
 <div class="page"><div class="sheet">
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 6</span></div>
-  <div class="num">01</div>
-  <div class="ssid">CANSAT-01</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 11</span></div>
-  <div class="num">02</div>
-  <div class="ssid">CANSAT-02</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 1</span></div>
-  <div class="num">03</div>
-  <div class="ssid">CANSAT-03</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 6</span></div>
-  <div class="num">04</div>
-  <div class="ssid">CANSAT-04</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 11</span></div>
-  <div class="num">05</div>
-  <div class="ssid">CANSAT-05</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 1</span></div>
-  <div class="num">06</div>
-  <div class="ssid">CANSAT-06</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 6</span></div>
-  <div class="num">07</div>
-  <div class="ssid">CANSAT-07</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 11</span></div>
-  <div class="num">08</div>
-  <div class="ssid">CANSAT-08</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 1</span></div>
-  <div class="num">09</div>
-  <div class="ssid">CANSAT-09</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 6</span></div>
-  <div class="num">10</div>
-  <div class="ssid">CANSAT-10</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 11</span></div>
-  <div class="num">11</div>
-  <div class="ssid">CANSAT-11</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 1</span></div>
-  <div class="num">12</div>
-  <div class="ssid">CANSAT-12</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 6</span></div>
-  <div class="num">13</div>
-  <div class="ssid">CANSAT-13</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 11</span></div>
-  <div class="num">14</div>
-  <div class="ssid">CANSAT-14</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 1</span></div>
-  <div class="num">15</div>
-  <div class="ssid">CANSAT-15</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 6</span></div>
-  <div class="num">16</div>
-  <div class="ssid">CANSAT-16</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 11</span></div>
-  <div class="num">17</div>
-  <div class="ssid">CANSAT-17</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 1</span></div>
-  <div class="num">18</div>
-  <div class="ssid">CANSAT-18</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 6</span></div>
-  <div class="num">19</div>
-  <div class="ssid">CANSAT-19</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
-<div class="lab">
-  <div class="top"><span class="tag">캔위성</span><span class="ch">채널 11</span></div>
-  <div class="num">20</div>
-  <div class="ssid">CANSAT-20</div>
-  <div class="kv"><span>비밀번호</span><b>cansat1234</b></div>
-  <div class="kv"><span>주소</span><b>192.168.4.1</b></div>
-  <div class="name">이름</div>
-</div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">01</div></div><div class="right"><div class="ssid">CANSAT-01</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>6</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">02</div></div><div class="right"><div class="ssid">CANSAT-02</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>11</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">03</div></div><div class="right"><div class="ssid">CANSAT-03</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>1</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">04</div></div><div class="right"><div class="ssid">CANSAT-04</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>6</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">05</div></div><div class="right"><div class="ssid">CANSAT-05</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>11</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">06</div></div><div class="right"><div class="ssid">CANSAT-06</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>1</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">07</div></div><div class="right"><div class="ssid">CANSAT-07</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>6</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">08</div></div><div class="right"><div class="ssid">CANSAT-08</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>11</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">09</div></div><div class="right"><div class="ssid">CANSAT-09</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>1</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">10</div></div><div class="right"><div class="ssid">CANSAT-10</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>6</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">11</div></div><div class="right"><div class="ssid">CANSAT-11</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>11</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">12</div></div><div class="right"><div class="ssid">CANSAT-12</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>1</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">13</div></div><div class="right"><div class="ssid">CANSAT-13</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>6</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">14</div></div><div class="right"><div class="ssid">CANSAT-14</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>11</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">15</div></div><div class="right"><div class="ssid">CANSAT-15</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>1</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">16</div></div><div class="right"><div class="ssid">CANSAT-16</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>6</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">17</div></div><div class="right"><div class="ssid">CANSAT-17</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>11</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">18</div></div><div class="right"><div class="ssid">CANSAT-18</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>1</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">19</div></div><div class="right"><div class="ssid">CANSAT-19</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>6</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num">20</div></div><div class="right"><div class="ssid">CANSAT-20</div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b>11</b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num blank">&nbsp;</div></div><div class="right"><div class="ssid">CANSAT-<span class="line"></span></div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b><span class="line s"></span></b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num blank">&nbsp;</div></div><div class="right"><div class="ssid">CANSAT-<span class="line"></span></div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b><span class="line s"></span></b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num blank">&nbsp;</div></div><div class="right"><div class="ssid">CANSAT-<span class="line"></span></div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b><span class="line s"></span></b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num blank">&nbsp;</div></div><div class="right"><div class="ssid">CANSAT-<span class="line"></span></div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b><span class="line s"></span></b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num blank">&nbsp;</div></div><div class="right"><div class="ssid">CANSAT-<span class="line"></span></div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b><span class="line s"></span></b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num blank">&nbsp;</div></div><div class="right"><div class="ssid">CANSAT-<span class="line"></span></div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b><span class="line s"></span></b></div></div></div>
+<div class="lab"><div class="left"><span class="tag">캔위성</span><div class="num blank">&nbsp;</div></div><div class="right"><div class="ssid">CANSAT-<span class="line"></span></div><div class="kv"><span>비밀번호</span><b>cansat1234</b></div><div class="kv"><span>주소</span><b>192.168.4.1</b></div><div class="kv"><span>채널</span><b><span class="line s"></span></b></div></div></div>
 </div></div>
-<div class="page">
+
+<div class="page tpage">
 <h1>캔위성 번호표 (선생님용)</h1>
 <p>스티커 번호 = <code>config.h</code>의 <code>CANSAT_ID</code> = LED에 흐르는 번호 = Wi-Fi 이름입니다. 비밀번호는 모두 <b>cansat1234</b>, 주소는 모두 <b>192.168.4.1</b>입니다.</p>
 <ol>
-<li>캔위성 몸체에 스티커를 붙이고, 같은 번호를 학생에게 나눠 줍니다. 1~15번은 학생용, 16~20번은 예비 보드와 시연용입니다.</li>
+<li>캔위성 몸체에 스티커를 붙이고, 같은 번호를 학생에게 나눠 줍니다. 1~15번은 학생용, 16~20번은 예비 보드와 시연용입니다. 남는 7칸(빈칸)은 번호를 손으로 적어 노트북이나 예비 부품에 붙입니다.</li>
 <li>완성 코드(<code>CanSat_R4</code>)를 올리기 전에 <code>config.h</code>의 <code>#define CANSAT_ID 0</code>을 스티커 번호로 바꿉니다. 예: 7번 → <code>#define CANSAT_ID 7</code>.</li>
 <li>업로드 후 LED에 스티커와 같은 번호가 흐르는지 확인합니다. 번호가 같은 보드가 두 대면 서로 섞여 접속되니 꼭 확인하세요.</li>
 <li>L07~L09 수업 예제는 <code>#define TEAM_NUMBER</code>를 같은 번호로 바꾸면 Wi-Fi 이름이 같아집니다.</li>
