@@ -9,7 +9,7 @@
 | [학생 활동지](student-worksheet.md) | 학생 | ①~⑤ 활동 순서에 맞춘 활동지 (① 인공위성 이야기는 A4 양면 2장 분량) |
 | [캠프 준비 체크리스트](camp-checklist.md) | 선생님 | 1주 전 ~ 당일 준비, 보드 점검표, 시간대별 체크, 현장 문제 해결 |
 | [강의 슬라이드](slides/README.md) | 선생님 | 40장 강의 자료 원본 (HTML) |
-| [캔위성 조립 설명서](캔위성_조립설명서.pdf) | 학생·선생님 | 사진 48장으로 보는 12단계 조립 순서, 단계별 배선표, 마지막 점검표 ([Word 파일](캔위성_조립설명서.docx)) |
+| [캔위성 조립 설명서](캔위성_조립설명서.pdf) | 학생·선생님 | 조립 사진으로 보는 12단계 순서, 단계별 배선표, 마지막 점검표 ([Word 파일](캔위성_조립설명서.docx)) |
 | [캔위성 번호 스티커](stickers/cansat-stickers.pdf) | 선생님 | 프린텍 V3350 라벨지(A4 27칸, 62.7×30.1mm)에 CANSAT-01~15 스티커 15개 + 선생님용 번호표. 고쳐 쓰려면 [Word 파일](stickers/cansat-stickers.docx)이나 [원본 HTML](stickers/stickers.html)을 여세요 |
 
 ![시스템 구성도](images/system-diagram.png)
