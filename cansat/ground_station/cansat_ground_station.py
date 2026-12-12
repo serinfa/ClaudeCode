@@ -11,6 +11,7 @@ CanSat 지상국 (PC용 수신 프로그램)
   1) PC를 캔위성 Wi-Fi(기본: CANSAT-R4 / cansat1234)에 연결
   2) pip install -r requirements.txt
   3) python cansat_ground_station.py   (주소 기본값 192.168.4.1)
+     macOS: run_mac.command 더블클릭 / 크롬북(Linux)·리눅스: bash run_linux.sh
 
 외부 패키지: matplotlib(그래프), pillow(사진 표시). 없으면 해당 기능만 꺼집니다.
 """
@@ -20,6 +21,7 @@ import json
 import math
 import os
 import queue
+import subprocess
 import sys
 import threading
 import time
@@ -220,8 +222,9 @@ class GroundStation(tk.Tk):
             style.theme_use("clam")
         except tk.TclError:
             pass
-        style.configure("Big.TLabel", font=("Segoe UI", 22, "bold"))
-        style.configure("Val.TLabel", font=("Consolas", 12))
+        self.ui_font, self.mono_font = pick_fonts(self)
+        style.configure("Big.TLabel", font=(self.ui_font, 22, "bold"))
+        style.configure("Val.TLabel", font=(self.mono_font, 12))
         style.configure("Key.TLabel", foreground="#666")
 
         # 상단 연결 바
@@ -239,7 +242,7 @@ class GroundStation(tk.Tk):
         ttk.Button(top, text="고도 0m 설정", command=self._zero).pack(side="left", padx=4)
         ttk.Button(top, text="로그 폴더 열기", command=self._open_logs).pack(side="left", padx=4)
         self.status_var = tk.StringVar(value="연결 안 됨")
-        self.status_lbl = tk.Label(top, textvariable=self.status_var, fg="#c00", font=("Segoe UI", 11, "bold"))
+        self.status_lbl = tk.Label(top, textvariable=self.status_var, fg="#c00", font=(self.ui_font, 11, "bold"))
         self.status_lbl.pack(side="right")
 
         body = ttk.Frame(self, padding=(8, 0, 8, 8))
@@ -376,10 +379,10 @@ class GroundStation(tk.Tk):
         try:
             if os.name == "nt":
                 os.startfile(target)  # type: ignore[attr-defined]
-            elif os.uname().sysname == "Darwin":
-                os.system(f'open "{target}"')
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", target])
             else:
-                os.system(f'xdg-open "{target}"')
+                subprocess.Popen(["xdg-open", target])
         except Exception:
             messagebox.showinfo("로그 폴더", target)
 
@@ -672,12 +675,32 @@ class GroundStation(tk.Tk):
         self.destroy()
 
 
+def pick_fonts(root):
+    """운영체제마다 있는 글꼴을 고릅니다 (Windows / macOS / 크롬북·리눅스)."""
+    from tkinter import font as tkfont
+
+    have = set(tkfont.families(root))
+
+    def first(*names):
+        for n in names:
+            if n in have:
+                return n
+        return "TkDefaultFont"
+
+    if os.name == "nt":
+        return first("Segoe UI", "Malgun Gothic"), first("Consolas", "Courier New")
+    if sys.platform == "darwin":
+        return first("Apple SD Gothic Neo", "AppleGothic", "Helvetica Neue"), first("Menlo", "Monaco", "Courier")
+    return (first("Noto Sans CJK KR", "Noto Sans KR", "NanumGothic", "DejaVu Sans"),
+            first("DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono", "Monospace"))
+
+
 def setup_korean_font():
     if Figure is None:
         return
     from matplotlib import font_manager, rcParams
 
-    for name in ("Malgun Gothic", "AppleGothic", "NanumGothic", "Noto Sans CJK KR", "Noto Sans KR"):
+    for name in ("Malgun Gothic", "Apple SD Gothic Neo", "AppleGothic", "NanumGothic", "Noto Sans CJK KR", "Noto Sans KR"):
         if any(f.name == name for f in font_manager.fontManager.ttflist):
             rcParams["font.family"] = name
             break

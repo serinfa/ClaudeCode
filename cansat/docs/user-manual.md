@@ -15,7 +15,7 @@ Arduino UNO R4 WiFi로 만든 캔위성을 조립하고, 부품을 점검하고,
 | 카메라 | ArduCAM Mini 2MP (OV2640) | SPI + I2C, JPEG 사진 |
 | 전원 | USB 보조배터리 (5000mAh 이상 권장) | USB-C로 연결 |
 | 케이블 | 데이터 전송용 USB-C 케이블 | 충전 전용 케이블은 업로드 안 됨 |
-| PC | Windows 노트북 | Arduino IDE 2, PC 지상국 프로그램 |
+| PC | Windows 노트북 (맥북·크롬북도 지상국 사용 가능) | Arduino IDE 2, PC 지상국 프로그램 |
 
 모든 코드와 설치 파일은 GitHub 저장소 `serinfa/-`의 `claude/nice-pascal-goevqn` 브랜치, `cansat/` 폴더에 있습니다. 저장소 페이지에서 브랜치를 바꾼 뒤 **Code → Download ZIP**으로 받습니다.
 
@@ -154,9 +154,11 @@ Arduino UNO R4 WiFi로 만든 캔위성을 조립하고, 부품을 점검하고,
 | 휴대폰 화면 | 브라우저 `192.168.4.1/m` | 지원, 탭 4개(요약·카메라·그래프·GPS) |
 | PC 웹 화면 | 브라우저 `192.168.4.1/pc` | 미지원 (실시간 값만) |
 
+macOS는 같은 Actions 실행에서 `CanSatGroundStation-macOS-arm64`(M1~M4) 또는 `-intel`을 받아 씁니다. 크롬북은 브라우저 `192.168.4.1/m`을 쓰거나 Linux 개발 환경에서 `run_linux.sh`로 같은 프로그램을 실행합니다. 자세한 방법은 [`ground_station/README.md`](../ground_station/README.md)에 있습니다.
+
 ### PC 지상국 프로그램 연결
 
-1. **설치**: GitHub 저장소의 **Actions → CanSat ground station (Windows exe)** → 최근 실행 → Artifacts에서 `CanSatGroundStation-Setup`을 받아 실행합니다. "다음"만 누르면 끝나고 관리자 권한은 필요 없습니다. "Windows의 PC 보호"가 나오면 **추가 정보 → 실행**을 누릅니다. 파일은 30일 동안 보관되니, 캠프 전에 USB로 나눠 주거나 미리 설치해 둡니다.
+1. **설치**: GitHub 저장소의 **Actions → CanSat ground station (Windows / macOS)** → 최근 실행 → Artifacts에서 `CanSatGroundStation-Setup`을 받아 실행합니다. "다음"만 누르면 끝나고 관리자 권한은 필요 없습니다. "Windows의 PC 보호"가 나오면 **추가 정보 → 실행**을 누릅니다. 파일은 30일 동안 보관되니, 캠프 전에 USB로 나눠 주거나 미리 설치해 둡니다.
 2. **Wi-Fi 연결**: 노트북 Wi-Fi 목록에서 LED 번호와 같은 `CANSAT-번호`를 고릅니다. 비밀번호는 `cansat1234`입니다.
 3. **실행**: 시작 메뉴 또는 바탕화면의 "CanSat 지상국"을 엽니다.
 4. **연결**: 캔위성 주소 `192.168.4.1`, 수신 주기 0.5초를 그대로 두고 **\[연결\]**을 누릅니다.
