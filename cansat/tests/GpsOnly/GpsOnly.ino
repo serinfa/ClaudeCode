@@ -12,21 +12,17 @@
 //    2) 시리얼 모니터 115200 을 열고, 하늘이 보이는 곳(창가, 야외)에 두기
 //    3) 1초마다 상태가 나와요.  r = GPS 원래 문장 보기/숨기기,  s = 처음부터 다시
 //
-//  GPS 속도(baud)를 자동으로 찾아요: 9600 에서 글자가 깨지면 4800, 38400, 57600, 115200 순서로 바꿔 봐요.
-//
 //  LED 매트릭스 (USB 없이 배터리만 꽂아도 볼 수 있어요)
 //    켜면 1초 모두 켜짐(LED 점검) → 아래 상태
 //    [✗ 깜빡임]        GPS 글자가 안 들어옴 → 배선(TX→D0), 전원 확인
-//    [✗ 계속]          글자는 오는데 깨짐 → 속도를 바꿔 가며 찾는 중
+//    [✗ 계속]          글자는 오는데 깨짐 → GND 선, 단자(CAN 아님) 확인
 //    [숫자 + 도는 점]  연결은 정상, 위치 찾는 중 (숫자 = 보이는 위성 수)
 //    [✓] ↔ [숫자]      위치 잡음! 정상 (숫자 = 위치 계산에 쓴 위성 수)
 // ============================================================================
 #include <Arduino_LED_Matrix.h>
 #include <TinyGPSPlus.h>
 
-const long BAUDS[] = {9600, 4800, 38400, 57600, 115200};   // 9600 이 NEO-7M 기본값
-const int BAUD_COUNT = sizeof(BAUDS) / sizeof(BAUDS[0]);
-int baudIdx = 0;
+const long GPS_BAUD = 9600;         // NEO-7M 기본 속도
 
 ArduinoLEDMatrix matrix;
 TinyGPSPlus gps;
@@ -112,16 +108,7 @@ void ledTick() {
 // ---------------------------------------------------------------- 상태 판단
 uint32_t lastPassed = 0;
 unsigned long lastGoodTime = 0;     // 마지막으로 올바른 문장이 들어온 시각
-unsigned long baudSince = 0;        // 지금 속도로 듣기 시작한 시각
-bool baudFound = false;
-
-void setBaud(int idx) {
-  baudIdx = idx % BAUD_COUNT;
-  Serial1.end();
-  Serial1.begin(BAUDS[baudIdx]);
-  baudSince = millis();
-  lastGoodTime = 0;
-}
+bool talkAnnounced = false;
 
 void updateState() {
   if (gps.passedChecksum() != lastPassed) { lastPassed = gps.passedChecksum(); lastGoodTime = millis(); }
@@ -131,26 +118,10 @@ void updateState() {
   else if (gps.location.isValid() && gps.location.age() < 3000) state = FIXED;
   else state = SEARCHING;
 
-  // 글자가 깨져서 오면 4초마다 다른 속도로 바꿔 봐요
-  if (state == BAD_DATA && millis() - baudSince > 4000) {
-    setBaud(baudIdx + 1);
-    Serial.print("... 글자가 깨져서 GPS 속도를 ");
-    Serial.print(BAUDS[baudIdx]);
-    Serial.println(" 으로 바꿔서 다시 들어 봐요");
-    if (baudIdx == 0) Serial.println("    속도를 모두 바꿔 봐도 깨져요. GND 선이 헐겁거나, GPS 가 아닌 다른 단자(CAN)에 꽂혔는지 확인하세요.");
-  }
-  // 올바른 문장이 처음 들어오면 속도를 알려 줘요
-  if (!baudFound && lastGoodTime != 0) {
-    baudFound = true;
-    Serial.print(">>> GPS 와 대화 성공! 속도 ");
-    Serial.print(BAUDS[baudIdx]);
-    if (BAUDS[baudIdx] == 9600) Serial.println(" (정상) <<<");
-    else {
-      Serial.println(" <<<");
-      Serial.print("    이 GPS 는 9600 이 아니에요. 완성 코드 config.h 의 GPS_BAUD 를 ");
-      Serial.print(BAUDS[baudIdx]);
-      Serial.println(" 으로 바꾸세요.");
-    }
+  // 올바른 문장이 처음 들어오면 알려 줘요
+  if (!talkAnnounced && lastGoodTime != 0) {
+    talkAnnounced = true;
+    Serial.println(">>> GPS 와 대화 성공! 배선은 정상이에요 <<<");
   }
 
   if (state == FIXED && firstFixTime == 0) firstFixTime = millis();
@@ -172,11 +143,9 @@ void printStatus() {
       }
       return;
     case BAD_DATA:
-      Serial.print("[확인 중] 글자는 오는데 깨져 있어요 (속도 ");
-      Serial.print(BAUDS[baudIdx]);
-      Serial.print(", 틀린 문장 ");
+      Serial.print("[실패] 글자는 오는데 깨져 있어요 (틀린 문장 ");
       Serial.print(gps.failedChecksum());
-      Serial.println("개). 다른 속도로 바꿔 보는 중...");
+      Serial.println("개). GND 선이 헐겁지 않은지, CAN 단자가 아닌 UART 단자인지 확인");
       return;
     case SEARCHING:
       Serial.print("[연결 정상] 위치 찾는 중... 보이는 위성 ");
@@ -222,13 +191,13 @@ void setup() {
   unsigned long t0 = millis();
   while (!Serial && millis() - t0 < 3000) {}   // 시리얼 모니터를 기다림 (최대 3초)
 
+  printHelp();
+  Serial1.begin(GPS_BAUD);                     // GPS 는 Serial1 (D0 = RX) 로 9600 속도
+
   matrix.begin();
   memset(frame, 1, sizeof(frame));             // LED 점검: 1초 동안 모두 켜짐
   matrix.renderBitmap(frame, 8, 12);
-  setBaud(0);
   delay(1000);
-
-  printHelp();
   startTime = millis();
 }
 
@@ -266,8 +235,7 @@ void loop() {
       showRaw = !showRaw;
       Serial.println(showRaw ? "\n--- GPS 원래 문장 보기 (r 을 다시 보내면 숨김) ---" : "\n--- 원래 문장 숨김 ---");
     } else if (c == 's' || c == 'S') {
-      firstFixTime = 0; fixAnnounced = false; baudFound = false; lastCharTime = 0;
-      setBaud(0);
+      firstFixTime = 0; fixAnnounced = false; talkAnnounced = false; lastCharTime = 0; lastGoodTime = 0;
       printHelp();
       startTime = millis();
     }
