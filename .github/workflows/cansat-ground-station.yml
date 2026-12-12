@@ -1,7 +1,7 @@
 # CanSat 지상국 빌드 (Windows / macOS)
 # cansat/ground_station 이 바뀌어 푸시되면
 #   Windows: CanSatGroundStation-Setup-x.y.z.exe (설치 프로그램), CanSatGroundStation.exe (단일 파일)
-#   macOS  : CanSatGroundStation-macOS-arm64.zip (M1~M4 맥), CanSatGroundStation-macOS-intel.zip (인텔 맥)
+#   macOS  : CanSatGroundStation-x.y.z-macOS-arm64.dmg (M1~M4 맥), ...-macOS-intel.dmg (인텔 맥) 설치 파일
 # 을 만들고, 실행 결과 페이지의 Artifacts 에 올립니다.
 # 크롬북은 설치 없이 브라우저(192.168.4.1/m)를 쓰거나, Linux 개발 환경에서 run_linux.sh 를 실행합니다.
 name: CanSat ground station (Windows / macOS)
@@ -136,11 +136,32 @@ jobs:
           kill $PID
           echo "launch OK"
 
-      - name: Zip
-        run: ditto -c -k --keepParent dist/CanSatGroundStation.app "dist/CanSatGroundStation-macOS-${{ matrix.arch }}.zip"
+      - name: Build installer (.dmg)
+        run: |
+          STAGE=dmg-stage
+          rm -rf "$STAGE" && mkdir "$STAGE"
+          cp -R dist/CanSatGroundStation.app "$STAGE/"
+          ln -s /Applications "$STAGE/Applications"
+          cat > "$STAGE/처음 열 때 읽어 주세요.txt" <<'TXT'
+          1. CanSatGroundStation 아이콘을 옆의 Applications(응용 프로그램) 폴더로 끌어 놓습니다.
+          2. 응용 프로그램 폴더에서 CanSatGroundStation 을 우클릭(Control-클릭) -> 열기 -> 열기.
+             (처음 한 번만. macOS 15 이상에서 막히면 시스템 설정 -> 개인정보 보호 및 보안 -> 그래도 열기)
+          3. "로컬 네트워크" 접근을 물으면 허용, "문서 폴더" 접근을 물으면 확인을 누릅니다.
+          4. Wi-Fi 를 CANSAT-번호 (비밀번호 cansat1234) 에 연결하고 [연결] 을 누릅니다.
+          기록은 문서/CanSat_logs 폴더에 저장됩니다.
+          TXT
+          DMG="dist/CanSatGroundStation-${APP_VERSION}-macOS-${{ matrix.arch }}.dmg"
+          hdiutil create -volname "CanSat 지상국" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+          # 확인: 마운트해서 앱이 들어 있는지
+          MNT=$(mktemp -d)
+          hdiutil attach "$DMG" -nobrowse -readonly -mountpoint "$MNT"
+          test -x "$MNT/CanSatGroundStation.app/Contents/MacOS/CanSatGroundStation"
+          test -L "$MNT/Applications"
+          hdiutil detach "$MNT"
+          ls -la dist/*.dmg
 
       - uses: actions/upload-artifact@v4
         with:
           name: CanSatGroundStation-macOS-${{ matrix.arch }}
-          path: cansat/ground_station/dist/CanSatGroundStation-macOS-${{ matrix.arch }}.zip
+          path: cansat/ground_station/dist/CanSatGroundStation-*-macOS-${{ matrix.arch }}.dmg
           retention-days: 30

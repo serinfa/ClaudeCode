@@ -154,7 +154,7 @@ Arduino UNO R4 WiFi로 만든 캔위성을 조립하고, 부품을 점검하고,
 | 휴대폰 화면 | 브라우저 `192.168.4.1/m` | 지원, 탭 4개(요약·카메라·그래프·GPS) |
 | PC 웹 화면 | 브라우저 `192.168.4.1/pc` | 미지원 (실시간 값만) |
 
-macOS는 같은 Actions 실행에서 `CanSatGroundStation-macOS-arm64`(M1~M4) 또는 `-intel`을 받아 씁니다. 크롬북은 브라우저 `192.168.4.1/m`을 쓰거나 Linux 개발 환경에서 `run_linux.sh`로 같은 프로그램을 실행합니다. 자세한 방법은 [`ground_station/README.md`](../ground_station/README.md)에 있습니다.
+macOS는 같은 Actions 실행에서 설치 파일 `CanSatGroundStation-macOS-arm64`(M1~M4) 또는 `-intel`(.dmg)을 받아 설치합니다. 설치 없이 Safari에서 `192.168.4.1/m`을 열어도 됩니다. 크롬북은 브라우저 `192.168.4.1/m`을 쓰거나 Linux 개발 환경에서 `run_linux.sh`로 같은 프로그램을 실행합니다. 자세한 방법은 [`ground_station/README.md`](../ground_station/README.md)에 있습니다.
 
 ### PC 지상국 프로그램 연결
 

@@ -5,7 +5,7 @@
 | 컴퓨터 | 가장 쉬운 방법 | 설치 없이 |
 | --- | --- | --- |
 | Windows | 설치 파일 `CanSatGroundStation-Setup-x.y.z.exe` | 브라우저 `192.168.4.1` |
-| macOS | 앱 `CanSatGroundStation-macOS-*.zip` | 브라우저 `192.168.4.1` |
+| macOS | 설치 파일 `CanSatGroundStation-x.y.z-macOS-*.dmg` | 브라우저 `192.168.4.1` |
 | 크롬북 | 브라우저 `192.168.4.1/m` | (그대로) |
 
 설치 파일과 앱은 GitHub 저장소의 **Actions → CanSat ground station (Windows / macOS)** → 최근 실행 → **Artifacts**에서 받습니다. 파일은 30일 동안 보관됩니다.
@@ -16,8 +16,8 @@
 
 ## macOS
 
-1. 맥 종류에 맞는 파일을 받습니다. 애플 메뉴 → **이 Mac에 관하여**에서 칩이 "Apple M1~M4"면 `CanSatGroundStation-macOS-arm64`, "Intel"이면 `CanSatGroundStation-macOS-intel`입니다.
-2. 받은 zip을 풀고(안에 zip이 하나 더 있으면 그것도 풉니다) `CanSatGroundStation.app`을 **응용 프로그램** 폴더로 끌어 옮깁니다.
+1. 맥 종류에 맞는 파일을 받습니다. 애플 메뉴 → **이 Mac에 관하여**에서 칩이 "Apple M1~M4"면 `CanSatGroundStation-macOS-arm64`, "Intel"이면 `CanSatGroundStation-macOS-intel`입니다. 받은 zip을 더블클릭하면 설치 파일 `.dmg`가 나옵니다.
+2. `.dmg`를 더블클릭해 열고, 창 안의 `CanSatGroundStation`을 옆의 **Applications** 폴더로 끌어 놓습니다. 끝나면 창을 닫고 바탕화면의 "CanSat 지상국" 디스크를 휴지통으로 끌어 꺼냅니다.
 3. 처음 한 번은 앱을 **우클릭(Control-클릭) → 열기 → 열기**로 엽니다. 서명되지 않은 학교용 앱이라 그냥 더블클릭하면 막힙니다.
    - macOS 15 이상에서 "열 수 없음"만 나오면 **시스템 설정 → 개인정보 보호 및 보안** 맨 아래의 **그래도 열기**를 누릅니다.
 4. "로컬 네트워크의 기기를 찾고 연결하도록 허용"을 물으면 **허용**, "문서 폴더에 접근"을 물으면 **확인**을 누릅니다. 거절하면 캔위성에 연결되지 않거나 기록이 저장되지 않습니다(시스템 설정 → 개인정보 보호 및 보안 → 로컬 네트워크에서 다시 켤 수 있습니다).
